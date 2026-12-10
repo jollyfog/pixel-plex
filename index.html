@@ -237,6 +237,15 @@ body.mg #top,body.mg .side,body.mg #tabs,body.mg .bubble,body.mg #labels,body.mg
 .tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 6px;border-radius:5px;background:var(--navy);color:#fff;vertical-align:1px}
 .tag.play{background:var(--green)}.tag.new{background:var(--red)}
 .tag.update{background:#3a7bd5}.tag.tweak{background:#8b5cf6}.tag.fix{background:#e67e22}
+.btn.yel{background:var(--kick);color:var(--navy);text-shadow:none}
+.btn.perk{flex-direction:column;white-space:normal;line-height:1.15;gap:2px}.btn.perk small{font-size:15px;font-weight:500;opacity:.92}
+.pick{background:#eef3fb;border:3px dashed var(--navy2);border-radius:14px;padding:8px 8px 2px;margin-bottom:10px}
+.pick-h{font-size:17px;font-weight:700;color:var(--navy);margin:0 4px 8px}
+.row .tile[data-act],.row .mid[data-act]{cursor:pointer}
+.scard{text-align:left}.scard p{text-align:center}
+.tile.big{width:92px;height:92px;margin:2px auto 10px;border-width:3px}
+.sline{background:#fff;border:3px solid var(--navy);border-radius:10px;padding:6px 9px;margin:0 0 8px;font-size:16px;line-height:1.3}
+.sline>b{display:block;font-size:15px;color:var(--navy2)}.sline ul{margin:2px 0 0;padding-left:18px}.sline li{margin:2px 0}
 .btn2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}.btn2 .btn{width:100%}
 textarea.code{width:100%;height:92px;resize:none;border:3px solid var(--navy);border-radius:10px;padding:8px;font:13px/1.3 ui-monospace,Menlo,monospace;word-break:break-all;background:#fff;color:var(--navy);margin:0 0 10px;-webkit-user-select:text;user-select:text}
 .stgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
@@ -509,7 +518,7 @@ const STAFF_ROLES = {
   coach: { name: 'Coach', icon: 'whistle', line: 'ice', desc: '+25% athlete star power', train: '+8% per level', col: '#2b3a67' },
   watchman: { name: 'Night Watchman', icon: 'moon', line: 'tickets', desc: '+1h offline earnings cap', train: '+1h per level', col: '#3b4252' },
 };
-const FIRST_NAMES = ['Hal', 'Gus', 'Marge', 'Dot', 'Earl', 'Bev', 'Lou', 'Pat', 'Moe', 'Rita', 'Sal', 'June', 'Vic', 'Opal', 'Ned', 'Flo', 'Ray', 'Ida', 'Walt', 'Gwen', 'Buck', 'Peg', 'Cy', 'Nan', 'Otis', 'Mabel', 'Stu', 'Fern'];
+const FIRST_NAMES = ['Hal', 'Gus', 'Marge', 'Dot', 'Earl', 'Bev', 'Lou', 'Pat', 'Moe', 'Rita', 'Sal', 'June', 'Vic', 'Opal', 'Ned', 'Flo', 'Ray', 'Ida', 'Walt', 'Gwen', 'Buck', 'Peg', 'Cy', 'Nan', 'Otis', 'Mabel', 'Stu', 'Fern', 'Hank', 'Lois', 'Dale', 'Edna', 'Mick', 'Rosa', 'Barb', 'Chet', 'Vera', 'Duke', 'Irma', 'Wes', 'Joan', 'Lefty', 'Pearl', 'Hoss', 'Tess', 'Al', 'Midge', 'Rocco', 'Nell', 'Butch', 'Lulu', 'Skip', 'Glenda', 'Abe'];
 const DAILY_POOL = [
   { id: 'collect', stat: 'collects', n: [12, 20], gems: 10, xp: 40, text: n => `Collect cash ${n} times` },
   { id: 'upgrades', stat: 'upgrades', n: [4, 7], gems: 15, xp: 50, text: n => `Buy ${n} upgrades` },
@@ -538,6 +547,16 @@ function passReward(i) { // i = 0-based level index (packs rotate through the sp
   return { type: 'cash', mins: 2 + i * 0.25 };
 }
 const PATCH_NOTES = [
+  { v: '1.5.0', date: 'Dec 10, 2026', items: [
+    ['update', 'Staff overhaul! Every hire is now a choice of 3 candidates, each with a name, a face and a trait, like Hot Dog Whisperer: +15% food & merch.'],
+    ['update', 'Staff rarity: Common, Rare, Epic and Legendary. Rarer staff have stronger traits and train higher (to level 10, 15, 20 or 25). Bigger venues find better candidates.'],
+    ['update', 'Perks: every training level offers 2 random perks. Pick one, and it\'s theirs for good.'],
+    ['update', 'Offline pay can reach 100% again. Night Watchman and Manager traits and perks raise it from 60%.'],
+    ['update', 'Staff cards: tap anyone on the Staff tab to see their job, trait and perks, or to replace them.'],
+    ['update', 'Not feeling the candidates? Get 3 new faces for 10 gems.'],
+    ['update', 'Rare, Epic and Legendary vendors bring a fancier cart to their stand. Legendary vendors sparkle.'],
+    ['tweak', 'Staff you already hired are now Rare. They keep their level and get to pick a perk for every level they\'ve trained.'],
+  ] },
   { v: '1.4.0', date: 'Dec 10, 2026', items: [
     ['update', 'Save codes: copy your game as a code from Settings, then Save. Load it on another phone, another browser or your Home Screen app.'],
     ['update', 'Automatic backups: your last 5 saves are kept, made every hour and right before each update. Restore any of them from Settings.'],
@@ -966,6 +985,100 @@ function xpForLevel(L) { return Math.round(70 * Math.pow(L, 1.4)); }
 function levelFromXp(xp) { let L = 1, need = xpForLevel(1); while (xp >= need) { xp -= need; L++; need = xpForLevel(L); } return { level: L, into: xp, need }; }
 const XP_OFF = { hockey: 0, football: 2, basketball: 3 };
 function upgradeXp(t, sp = 'hockey') { return 15 + 12 * (t + (XP_OFF[sp] || 0)); }
+// ===== v1.5.0 STAFF: rarity, traits and perks =====
+// Every hire is picked from 3 candidates. Rarity (same colours as athletes) sets max level and trait strength.
+// Each training level offers 2 random perks; the pick is final.
+const STAFF_MAX = [10, 15, 20, 25];            // max level by rarity
+const TRAIT_X = [1, 1.6, 2.4, 3.5];            // trait strength by rarity
+// odds (%) of Common / Rare / Epic / Legendary candidates by the venue's tier
+const STAFF_ODDS = [[70, 25, 5, 0], [60, 30, 9, 1], [50, 34, 13, 3], [40, 37, 18, 5], [30, 38, 24, 8]];
+const REROLL_GEMS = 10, OFF_BASE = 0.6, TRAIN_TOP = 322; // maxing any rarity costs about the same: ~322x the base price for the last level
+const LAST_INITIALS = 'ABCDEFGHJKLMNOPRSTVWZ';
+const fxPct = v => (Math.round(v * 1000) / 10).toString().replace(/\.0$/, '') + '%';
+const FX_TEXT = {
+  fm: v => `+${fxPct(v)} food & merch`, sp: v => `+${fxPct(v)} star power`, tk: v => `+${fxPct(v)} ticket sales`,
+  inc: v => `+${fxPct(v)} all income`, cap: v => `+${Math.round(v * 10) / 10}h offline time`, off: v => `+${fxPct(v)} offline pay`, tc: v => `training ${fxPct(v)} cheaper`,
+};
+const fxLine = fx => Object.keys(fx).filter(k => fx[k]).map(k => FX_TEXT[k](fx[k])).join(', ');
+// [id, fun name, effect at Common strength]
+const TRAITS = {
+  vendor: [['dog', 'Hot Dog Whisperer', { fm: 0.15 }], ['maven', 'Merch Maven', { fm: 0.1, tk: 0.03 }], ['crowd', 'Crowd Pleaser', { inc: 0.04 }], ['learn', 'Quick Learner', { tc: 0.1 }], ['night', 'Night Market', { cap: 1 }], ['sample', 'Free Samples', { tk: 0.08 }]],
+  coach: [['film', 'Film Junkie', { sp: 0.12 }], ['hype', 'Hype Machine', { inc: 0.04 }], ['learn', 'Quick Learner', { tc: 0.1 }], ['sign', 'Autograph Hound', { fm: 0.1 }], ['early', 'Early Bird', { cap: 1 }], ['play', 'Playbook Genius', { sp: 0.15 }]],
+  manager: [['pinch', 'Penny Pincher', { inc: 0.05 }], ['owl', 'Night Owl', { off: 0.05 }], ['learn', 'Quick Learner', { tc: 0.1 }], ['show', 'Showman', { tk: 0.1 }], ['deal', 'Deal Maker', { fm: 0.1 }], ['work', 'Workaholic', { cap: 2 }]],
+  watchman: [['owl', 'Night Owl', { off: 0.05 }], ['insom', 'Insomniac', { cap: 2 }], ['learn', 'Quick Learner', { tc: 0.1 }], ['eagle', 'Eagle Eye', { inc: 0.03 }], ['grave', 'Graveyard Shift', { off: 0.03, cap: 1 }], ['lock', 'Lock Master', { fm: 0.06 }]],
+};
+// [id, name, effect, weight] (perks can be picked again; rare ones show up less often)
+const PERKS = {
+  vendor: [['fm', 'Extra Mustard', { fm: 0.05 }, 5], ['fm2', 'Combo Deals', { fm: 0.08 }, 2], ['tk', 'Ticket Booth', { tk: 0.03 }, 3], ['inc', 'Service Smile', { inc: 0.015 }, 3], ['tc', 'Fast Learner', { tc: 0.04 }, 2], ['cap', 'Late Hours', { cap: 0.5 }, 2], ['big', 'Golden Grill', { fm: 0.15 }, 0.6]],
+  coach: [['sp', 'Extra Drills', { sp: 0.05 }, 5], ['sp2', 'Game Tape', { sp: 0.08 }, 2], ['tk', 'Pep Talk', { tk: 0.03 }, 3], ['inc', 'Team Spirit', { inc: 0.015 }, 3], ['fm', 'Signing Table', { fm: 0.04 }, 2], ['tc', 'Fast Learner', { tc: 0.04 }, 2], ['big', 'Championship Mindset', { sp: 0.15 }, 0.6]],
+  manager: [['inc', 'Budget Review', { inc: 0.02 }, 5], ['off', 'Remote Work', { off: 0.02 }, 4], ['tk', 'Promo Night', { tk: 0.04 }, 3], ['fm', 'Supplier Deal', { fm: 0.04 }, 3], ['cap', 'Overtime', { cap: 1 }, 2], ['tc', 'Fast Learner', { tc: 0.04 }, 2], ['big', 'Big Sponsor', { inc: 0.06 }, 0.6]],
+  watchman: [['off', 'Night Patrol', { off: 0.02 }, 5], ['cap', 'Thermos of Coffee', { cap: 1 }, 4], ['inc', 'Tight Ship', { inc: 0.01 }, 3], ['tc', 'Fast Learner', { tc: 0.04 }, 2], ['off2', 'Alarm System', { off: 0.04 }, 1.5], ['big', 'Fortress', { off: 0.06, cap: 2 }, 0.6]],
+};
+const traitOf = (role, s) => TRAITS[role].find(t => t[0] === s.tr) || TRAITS[role][0];
+const perkOf = (role, id) => PERKS[role].find(p => p[0] === id);
+const staffMax = s => STAFF_MAX[s.r || 0];
+const pendingPerks = s => s ? Math.max(0, (s.lvl - 1) - (s.pk || []).length) : 0;
+function traitFx(role, s) { const fx = traitOf(role, s)[2], x = TRAIT_X[s.r || 0], o = {}; for (const k in fx) o[k] = fx[k] * x; return o; }
+function staffFxOf(role, s) {
+  const o = traitFx(role, s);
+  for (const id of s.pk || []) { const p = perkOf(role, id); if (p) for (const k in p[2]) o[k] = (o[k] || 0) + p[2][k]; }
+  return o;
+}
+// role's own effect from levels; levels past 10 give a little less each
+const lvlPart = (lvl, a, b) => a * (Math.min(lvl, 10) - 1) + b * Math.max(0, lvl - 10);
+function staffBase(role, s) {
+  if (role === 'vendor') return { fm: 0.3 + lvlPart(s.lvl, 0.1, 0.05) };
+  if (role === 'coach') return { sp: 0.25 + lvlPart(s.lvl, 0.08, 0.04) };
+  if (role === 'manager') return { inc: lvlPart(s.lvl, 0.05, 0.02) };
+  return { cap: s.lvl };
+}
+function staffBaseText(role, s) {
+  const b = staffBase(role, s);
+  if (role === 'manager') return `Auto-collect${b.inc ? ' · ' + FX_TEXT.inc(b.inc) : ''}`;
+  if (role === 'watchman') return `${2 + s.lvl}h offline cap`;
+  return fxLine(b);
+}
+// everything a venue's staff adds up to
+function staffFx(sp) {
+  const st = S[sp].staff, f = { fm: 0, sp: 0, tk: 0, inc: 0, cap: 0, off: 0 };
+  const add = (role, s) => { if (!s) return; for (const o of [staffBase(role, s), staffFxOf(role, s)]) for (const k in f) f[k] += o[k] || 0; };
+  st.vendors.forEach(s => add('vendor', s)); st.coaches.forEach(s => add('coach', s)); add('manager', st.manager); add('watchman', st.watchman);
+  return { vend: f.fm, coach: f.sp, mgr: f.inc, tk: f.tk, cap: (2 + f.cap) * 3600, off: Math.min(1, OFF_BASE + f.off), offBonus: f.off };
+}
+function trainGrowth(s) { return Math.pow(TRAIN_TOP, 1 / (staffMax(s) - 1)); }
+// two perks offered for the next pick; fixed per staff member and level so reopening shows the same pair
+function perkChoices(role, s) {
+  const R = rng(hashStr((s.seed || 0) + ':' + role + ':' + (s.pk || []).length)), pool = PERKS[role].slice(), out = [];
+  while (out.length < 2 && pool.length) { const tot = pool.reduce((a, p) => a + p[3], 0); let r = R() * tot, i = 0; while ((r -= pool[i][3]) > 0 && i < pool.length - 1) i++; out.push(pool.splice(i, 1)[0]); }
+  return out;
+}
+function rollStaffRarity(t) { const o = STAFF_ODDS[Math.min(4, t)]; let r = Math.random() * 100; for (let i = 0; i < 4; i++) if ((r -= o[i]) < 0) return i; return 0; }
+function makeCandidate(sp, role) {
+  const pool = TRAITS[role], tr = pool[Math.floor(Math.random() * pool.length)][0];
+  return { name: nextName() + ' ' + LAST_INITIALS[Math.floor(Math.random() * LAST_INITIALS.length)] + '.', r: rollStaffRarity(S[sp].tier), tr, seed: Math.floor(Math.random() * 1e9), lvl: 1, pk: [] };
+}
+function candidatesFor(sp, role, fresh) {
+  const st = S[sp].staff; if (!st.cand) st.cand = {};
+  if (fresh || !Array.isArray(st.cand[role]) || st.cand[role].length !== 3) st.cand[role] = [0, 1, 2].map(() => makeCandidate(sp, role));
+  return st.cand[role];
+}
+function staffPortrait(sp, role, s, size) {
+  return portrait(s.seed || hashStr(s.name + role), { staff: true, helmet: '#e63946', jersey: sp === 'football' ? '#ff7a1a' : sp === 'basketball' ? '#6b2fb3' : STAFF_ROLES[role].col, size });
+}
+const rarTile = (r, bg) => `style="background:${bg};border-color:${RARITY[r].col};box-shadow:0 0 0 2px ${RARITY[r].col}${r >= 2 ? `,0 0 10px ${RARITY[r].glow}` : ''}"`;
+const rarTag = r => `<span class="tag" style="background:${RARITY[r].col}">${RARITY[r].name.toUpperCase()}</span>`;
+// v1.5.0: staff hired before rarity existed become Rare, keep their level and face, and get a trait
+function migrateStaffV4(o) {
+  for (const sp of ['hockey', 'football', 'basketball']) {
+    const st = o[sp] && o[sp].staff; if (!st) continue;
+    const fix = (role, s) => {
+      if (!s || s.r !== undefined) return;
+      const h = hashStr(s.name + role); s.r = 1; s.seed = h; s.pk = []; s.tr = TRAITS[role][h % TRAITS[role].length][0];
+      s.lvl = Math.min(s.lvl || 1, STAFF_MAX[1]);
+    };
+    (st.vendors || []).forEach(s => fix('vendor', s)); (st.coaches || []).forEach(s => fix('coach', s)); fix('manager', st.manager); fix('watchman', st.watchman);
+  }
+}
 
 // ===== STATE =====
 const SAVE_KEY = 'pixelplex_save_v1';
@@ -974,7 +1087,7 @@ const emptyLv = () => ({ seats: 0, tickets: 0, food: 0, merch: 0, lights: 0, ice
 const emptyStaff = () => ({ manager: null, vendors: [], coaches: [], watchman: null });
 function newState() {
   return {
-    v: 3, econV: 2, gameV: '', seenV: '', t: Date.now(), created: Date.now(), lastSeen: Date.now(),
+    v: 4, econV: 2, gameV: '', seenV: '', t: Date.now(), created: Date.now(), lastSeen: Date.now(),
     cash: 15, gems: 50, xp: 0,
     hockey: { tier: 0, lv: emptyLv(), pile: 8, staff: emptyStaff() },
     football: { owned: false, tier: 0, lv: emptyLv(), pile: 0, staff: emptyStaff() },
@@ -1017,6 +1130,8 @@ function migrate(o) {
   }
   // v1.4.0: save format 3 (adds gameV, seenV; everything else fills in from defaults)
   if (!o.v || o.v < 3) o.v = 3;
+  // v1.5.0: save format 4, staff get rarity, traits and perks
+  if (o.v < 4) { migrateStaffV4(o); o.v = 4; }
   return o;
 }
 function legacyBase(lv, max) {
@@ -1101,17 +1216,10 @@ function athleteSP(id) { const o = S.athletes[id]; if (!o) return 0; return RARI
 function rosterSorted(sp) { return Object.keys(S.athletes).filter(id => ATH[id] && ATH[id].sport === sp).sort((a, b) => athleteSP(b) - athleteSP(a) || ATH[b].r - ATH[a].r); }
 function playingIds(sp) { return rosterSorted(sp).slice(0, tierOf(sp).roster); }
 function ownedCount(sp, r) { return Object.keys(S.athletes).filter(id => ATH[id] && ATH[id].sport === sp && (r === undefined || ATH[id].r === r)).length; }
-function staffBoosts(sp) {
-  const st = S[sp].staff;
-  return {
-    coach: st.coaches.reduce((a, c) => a + 0.25 + 0.08 * (c.lvl - 1), 0),
-    vend: st.vendors.reduce((a, v) => a + 0.3 + 0.1 * (v.lvl - 1), 0),
-    mgr: st.manager ? 0.05 * (st.manager.lvl - 1) : 0,
-  };
-}
+function staffBoosts(sp) { return staffFx(sp); }
 function incomeFor(sp, t, lvIn) {
   const b = staffBoosts(sp), spw = playingIds(sp).reduce((a, id) => a + athleteSP(id), 0);
-  return venueIncome(sp, t, lvIn, 1 + spw / 100 * (1 + b.coach), 1 + b.vend, 1 + b.mgr);
+  return venueIncome(sp, t, lvIn, (1 + spw / 100 * (1 + b.coach)) * (1 + b.tk), 1 + b.vend, 1 + b.mgr);
 }
 function calc() {
   C = { inc: 0, v: {} };
@@ -1120,7 +1228,7 @@ function calc() {
     const V = S[sp], t = V.tier, T = tiersOf(sp)[t], b = staffBoosts(sp);
     const spw = playingIds(sp).reduce((a, id) => a + athleteSP(id), 0), att = 0.6 + 0.4 * V.lv.lights / T.max;
     const inc = incomeFor(sp, t, V.lv);
-    C.v[sp] = { inc, sp: spw, star: spw * (1 + b.coach), boosts: b, att, fans: Math.round(T.cap * (1 + 0.6 * V.lv.seats) * att), pileCap: Math.max(25, inc * 300), offCap: (2 + (V.staff.watchman ? V.staff.watchman.lvl : 0)) * 3600 };
+    C.v[sp] = { inc, sp: spw, star: spw * (1 + b.coach), boosts: b, att, fans: Math.round(T.cap * (1 + 0.6 * V.lv.seats) * att), pileCap: Math.max(25, inc * 300), offCap: b.cap, offRate: b.off };
     C.inc += inc;
   }
 }
@@ -1150,7 +1258,7 @@ function staffCost(sp, role, n, raw) {
   if (role === 'watchman') return upgradeCostS(sp, t, L, Math.min(mx, 2));
   return 0;
 }
-function trainCost(sp, role, lvl) { return Math.ceil(staffCost(sp, role, 0, true) * Math.pow(1.9, lvl)); }
+function trainCost(sp, role, s) { const tc = Math.min(0.5, staffFxOf(role, s).tc || 0); return Math.ceil(staffCost(sp, role, 0, true) * Math.pow(trainGrowth(s), s.lvl) * (1 - tc)); }
 function nextName() { const n = FIRST_NAMES[S.nameIdx % FIRST_NAMES.length]; S.nameIdx++; return n; }
 function staffSlots(sp) { const T = tierOf(sp); return { vendor: T.vendors, coach: T.coaches, manager: 1, watchman: 1 }; }
 
@@ -2663,12 +2771,35 @@ function updateShirts(dt) {
 }
 
 // ---- staff, mascots, crews, cheerleaders, tailgaters ----
+// v1.5.0: rarer vendors get fancier carts beside their stand; Legendary vendors sparkle
+const STAFF_PROPS = {}, propMats = {}, propBox = new THREE.BoxGeometry(1, 1, 1), propCyl = new THREE.CylinderGeometry(0.5, 0.5, 1, 10), propCone = new THREE.ConeGeometry(0.5, 0.4, 8);
+const propMat = (c, basic) => propMats[c + (basic ? 'b' : '')] || (propMats[c + (basic ? 'b' : '')] = basic ? new THREE.MeshBasicMaterial({ color: c }) : new THREE.MeshLambertMaterial({ color: c }));
+function makeCart(r) {
+  const g = new THREE.Group(), body = ['#3a86ff', '#9b5de5', '#f4b400'][r - 1];
+  const part = (geo, col, sx, sy, sz, x, y, z) => { const m = new THREE.Mesh(geo, propMat(col)); m.scale.set(sx, sy, sz); m.position.set(x, y, z); m.castShadow = true; g.add(m); return m; };
+  part(propBox, body, 1.0, 0.5, 0.62, 0, 0.6, 0);
+  part(propBox, r === 3 ? '#fff4c2' : '#ffffff', 1.06, 0.1, 0.68, 0, 0.88, 0);
+  part(propBox, r === 3 ? '#e63946' : '#ffd23f', 0.5, 0.12, 0.05, 0, 0.62, 0.32);
+  for (const sx of [-0.33, 0.33]) for (const sz of [-0.3, 0.3]) part(propCyl, '#2b2b33', 0.32, 0.08, 0.32, sx, 0.18, sz).rotation.x = Math.PI / 2;
+  part(propBox, '#8a8f99', 0.06, 0.55, 0.06, 0.56, 0.9, 0);
+  if (r >= 2) { part(propCyl, '#dde3ea', 0.06, 1.2, 0.06, 0, 1.45, 0); part(propCone, r === 3 ? '#ffd23f' : '#e63946', 1.6, 1, 1.6, 0, 2.15, 0); }
+  if (r === 3) part(propBox, '#ffffff', 0.18, 0.18, 0.18, 0, 2.42, 0);
+  return g;
+}
+function clearStaffProps(sp) { const P = STAFF_PROPS[sp]; if (P) { P.meshes.forEach(m => scene.remove(m)); } STAFF_PROPS[sp] = { meshes: [], spark: [] }; return STAFF_PROPS[sp]; }
 function setupStaff(v) {
   (v.staffFigs || []).forEach(f => despawn(f.p)); v.staffFigs = [];
+  const PR = clearStaffProps(v.sp);
   const sp = v.spots, c = v.counters, t = v.t, st = S[v.sp].staff, fb = v.sp === 'football';
   const SR = rng(hashStr('staff' + v.sp + S.nameIdx)), pk = a => pickR(a, SR), add = (role, o, extra) => { const p = spawn('staff', Object.assign({ v, y: 0.08 }, o)); if (p) v.staffFigs.push(Object.assign({ role, p }, extra || {})); };
   const slots = [...c.food, ...c.merch, ...c.ticket];
-  st.vendors.forEach((vd, i) => { const s = slots[i]; if (s) add('vendor', { shirt: fb ? '#ff7a1a' : '#f39c32', pants: '#3b4252', skin: pk(SKINS), hair: fb ? '#1b1f3b' : '#e63946', x: s.x, z: s.z, ry: s.ry }); });
+  st.vendors.forEach((vd, i) => {
+    const s = slots[i]; if (!s) return;
+    add('vendor', { shirt: fb ? '#ff7a1a' : '#f39c32', pants: '#3b4252', skin: pk(SKINS), hair: fb ? '#1b1f3b' : '#e63946', x: s.x, z: s.z, ry: s.ry });
+    const r = vd.r || 0; if (!r) return;
+    const cart = makeCart(r); cart.position.set(s.x + 1.3, 0.02, s.z + 1.5); cart.rotation.y = -0.35; scene.add(cart); PR.meshes.push(cart);
+    if (r === 3) for (let k = 0; k < 3; k++) { const m = new THREE.Mesh(propBox, propMat('#ffe27a', true)); m.scale.setScalar(0.16); scene.add(m); PR.meshes.push(m); PR.spark.push({ m, x: s.x, z: s.z, ph: k * 2.1 }); }
+  });
   if (sp.coach) st.coaches.forEach((c2, i) => add('coach', { shirt: fb ? '#1b1f3b' : '#24356b', pants: fb ? '#8a8f99' : '#1b1f3b', skin: pk(SKINS), hair: fb ? '#ff7a1a' : pk(HAIRS), x: sp.coach.x - i * 1.1, z: sp.coach.z, ry: 0 }));
   if (st.manager) add('manager', { shirt: '#3b4252', pants: '#1b1f3b', skin: pk(SKINS), hair: '#2b1d14', x: sp.inside.x + 1.7, z: sp.inside.z + 1.4, ry: 0.4 });
   if (v.sp === 'hockey' && t >= 2 && sp.plaza) add('mascot', { shirt: '#8a5a2b', pants: '#8a5a2b', skin: '#a0703f', hair: '#5c3a1a', s: 1.55, wide: 1.15, x: -2, z: 11 }, { wp: 0 });
@@ -2685,6 +2816,8 @@ function setupStaff(v) {
   if (st.watchman) add('watch', { shirt: '#1c2541', pants: '#1c2541', skin: pk(SKINS), hair: '#1c2541', x: PLOTS[v.sp].x - PLOTS[v.sp].w / 2 + 1, z: 16.5 }, { wp: 0 });
 }
 function updateStaff(v, dt, T) {
+  const PR = STAFF_PROPS[v.sp];
+  if (PR) for (const k of PR.spark) { const a = T * 1.6 + k.ph, tw = Math.max(0, Math.sin(T * 5 + k.ph * 3)); k.m.position.set(k.x + Math.cos(a) * 0.55, 1.7 + Math.sin(T * 2.3 + k.ph) * 0.35, k.z + Math.sin(a) * 0.55); k.m.scale.setScalar(0.06 + 0.14 * tw); k.m.rotation.set(a, a * 1.3, 0); }
   const P = PLOTS[v.sp], WP = [[P.x - P.w / 2 + 1, P.z + P.d / 2 - 1.5], [P.x + P.w / 2 - 1, P.z + P.d / 2 - 1.5], [P.x + P.w / 2 - 1, P.z - P.d / 2 + 1.5], [P.x - P.w / 2 + 1, P.z - P.d / 2 + 1.5]];
   for (const f of v.staffFigs) {
     const p = f.p; if (!p || !p.on) continue;
@@ -3295,6 +3428,7 @@ function dot(sel, n) { const el = $(sel); el.classList.toggle('on', !!n); if (n)
 function staffAvailable() {
   for (const sp of ownedSports()) {
     const st = S[sp].staff, sl = staffSlots(sp);
+    if ([...st.vendors, ...st.coaches, st.manager, st.watchman].some(x => pendingPerks(x))) return '!';
     if (st.vendors.length < sl.vendor && S.cash >= staffCost(sp, 'vendor', st.vendors.length)) return '!';
     if (!st.manager && S.cash >= staffCost(sp, 'manager', 0)) return '!';
     if (st.coaches.length < sl.coach && S.cash >= staffCost(sp, 'coach', st.coaches.length)) return '!';
@@ -3409,24 +3543,67 @@ function buyLot(sp) {
   setTimeout(() => modal(wt, `<p>${wb}</p><div class="big">${icon('gem', 30)} +25</div>`, [{ label: "Let's go" }]), 1100);
   save();
 }
-function hire(sp, role, btn) {
-  const st = S[sp].staff, sl = staffSlots(sp), n = role === 'vendor' ? st.vendors.length : role === 'coach' ? st.coaches.length : 0;
-  if ((role === 'vendor' && n >= sl.vendor) || (role === 'coach' && n >= sl.coach) || (role === 'manager' && st.manager) || (role === 'watchman' && st.watchman)) return;
-  const free = sp === 'hockey' && role === 'vendor' && S.tut === 4 && n === 0, cost = free ? 0 : staffCost(sp, role, n);
-  if (S.cash < cost) { deny(btn); return; }
-  S.cash -= cost; const s = { name: nextName(), lvl: 1 };
+// ---- staff: pick 1 of 3 candidates, train, pick perks, replace (v1.5.0) ----
+let hirePick = null;
+const staffAt = (sp, role, i) => { const st = S[sp].staff; return role === 'vendor' ? st.vendors[i] : role === 'coach' ? st.coaches[i] : st[role]; };
+function slotFree(sp, role) { const st = S[sp].staff, sl = staffSlots(sp); return role === 'vendor' ? st.vendors.length < sl.vendor : role === 'coach' ? st.coaches.length < sl.coach : !st[role]; }
+const hireIsFree = (sp, role) => sp === 'hockey' && role === 'vendor' && S.tut === 4 && S[sp].staff.vendors.length === 0;
+function hireCostNow(sp, role) { const st = S[sp].staff, n = role === 'vendor' ? st.vendors.length : role === 'coach' ? st.coaches.length : 0; return hireIsFree(sp, role) ? 0 : staffCost(sp, role, n); }
+function hire(sp, role) {
+  if (!slotFree(sp, role)) return;
+  candidatesFor(sp, role); hirePick = { sp, role }; sfx('click'); renderSheet();
+}
+function hireCand(sp, role, k, btn) {
+  if (!slotFree(sp, role)) return;
+  const st = S[sp].staff, c = candidatesFor(sp, role)[k]; if (!c) return;
+  const cost = hireCostNow(sp, role); if (S.cash < cost) { deny(btn); return; }
+  S.cash -= cost; const s = { name: c.name, r: c.r, tr: c.tr, seed: c.seed, lvl: 1, pk: [] };
   if (role === 'vendor') st.vendors.push(s); else if (role === 'coach') st.coaches.push(s); else st[role] = s;
-  S.stats.staffActions++; addXp(15); addPass(3); sfx('buy'); toast(`${s.name} the ${STAFF_ROLES[role].name} joined the ${SPORT[sp].team}!`);
+  candidatesFor(sp, role, true); hirePick = null;
+  S.stats.staffActions++; addXp(15); addPass(3); sfx(c.r >= 2 ? 'star' : 'buy'); if (c.r >= 2) spawnConfetti(c.r === 3 ? 70 : 35);
+  toast(`${s.name}, ${RARITY[s.r].name} ${STAFF_ROLES[role].name}, joined the ${SPORT[sp].team}!`);
   if (role === 'manager') collect(sp);
   calc(); if (venues[sp]) setupStaff(venues[sp]); renderSheet(); tutEvent('hire'); save();
 }
-function train(sp, role, i, btn) {
-  const st = S[sp].staff, s = role === 'vendor' ? st.vendors[i] : role === 'coach' ? st.coaches[i] : st[role];
-  if (!s || s.lvl >= 10) return; const c = trainCost(sp, role, s.lvl); if (S.cash < c) { deny(btn); return; }
-  S.cash -= c; s.lvl++; S.stats.staffActions++; addXp(10); addPass(1); sfx('buy'); calc(); renderSheet();
+function rerollCands(sp, role, btn) {
+  if (S.gems < REROLL_GEMS) { deny(btn); toast('Not enough gems. Missions and the Season Pass pay gems.'); return; }
+  S.gems -= REROLL_GEMS; candidatesFor(sp, role, true); sfx('pack'); renderSheet(); save();
 }
-
-// ---- venue lifecycle ----
+function train(sp, role, i, btn) {
+  const s = staffAt(sp, role, i); if (!s) return;
+  if (pendingPerks(s)) { openPerkPick(sp, role, i); return; }
+  if (s.lvl >= staffMax(s)) return; const c = trainCost(sp, role, s); if (S.cash < c) { deny(btn); return; }
+  S.cash -= c; s.lvl++; S.stats.staffActions++; addXp(10); addPass(1); sfx('buy'); calc(); renderSheet(); save();
+  openPerkPick(sp, role, i);
+}
+function openPerkPick(sp, role, i) {
+  const s = staffAt(sp, role, i); if (!s || !pendingPerks(s)) return;
+  const ch = perkChoices(role, s), lv = s.pk.length + 2;
+  modal(`${s.name}: level ${lv} perk`, `<p>Pick one. This choice is final.</p>${pendingPerks(s) > 1 ? `<p class="sub">${pendingPerks(s)} perks to pick</p>` : ''}`,
+    ch.map((p, k) => ({ label: `${esc(p[1])}<small>${fxLine(p[2])}</small>`, cls: 'perk ' + (k ? 'navy' : 'blue'), fn: () => {
+      if (staffAt(sp, role, i) !== s || !pendingPerks(s)) return;
+      s.pk.push(p[0]); sfx('buy'); calc(); renderSheet(); save();
+      if (pendingPerks(s)) setTimeout(() => openPerkPick(sp, role, i), 150);
+    } })));
+}
+function staffCard(sp, role, i) {
+  const s = staffAt(sp, role, i); if (!s) return; const R = STAFF_ROLES[role], tr = traitOf(role, s), cnt = {};
+  for (const id of s.pk) cnt[id] = (cnt[id] || 0) + 1;
+  const perks = Object.keys(cnt).map(id => { const p = perkOf(role, id); if (!p) return ''; const fx = {}; for (const k in p[2]) fx[k] = p[2][k] * cnt[id]; return `<li><b>${esc(p[1])}</b>${cnt[id] > 1 ? ' ×' + cnt[id] : ''}: ${fxLine(fx)}</li>`; }).join('');
+  modal(s.name, `<div class="scard"><div class="tile big" ${rarTile(s.r, R.col)}>${staffPortrait(sp, role, s, 76)}</div>
+    <p>${rarTag(s.r)} ${R.name} · Level ${s.lvl} of ${staffMax(s)}</p>
+    <div class="sline"><b>Job</b>${staffBaseText(role, s)}</div>
+    <div class="sline"><b>${esc(tr[1])}</b>${fxLine(traitFx(role, s))}</div>
+    ${perks ? `<div class="sline"><b>Perks</b><ul>${perks}</ul></div>` : `<div class="sline"><b>Perks</b>Train ${s.name.split(' ')[0]} to pick a perk every level.</div>`}</div>`,
+    [{ label: 'Close' }, { label: 'Replace', cls: 'red', fn: () => replaceStaff(sp, role, i) }]);
+}
+function replaceStaff(sp, role, i) {
+  const s = staffAt(sp, role, i); if (!s) return;
+  modal(`Let ${s.name} go?`, `<p>There's no refund. The slot opens up so you can hire someone new.</p>`, [{ label: `Let ${s.name.split(' ')[0]} go`, cls: 'red', fn: () => {
+    const st = S[sp].staff; if (role === 'vendor') st.vendors.splice(i, 1); else if (role === 'coach') st.coaches.splice(i, 1); else st[role] = null;
+    sfx('click'); toast(`${s.name} moved on`); calc(); if (venues[sp]) setupStaff(venues[sp]); renderSheet(); save();
+  } }, { label: 'Keep', cls: 'navy' }]);
+}
 function rebuildVenue(sp, anim, reset) {
   if (!owns(sp)) return;
   const old = venues[sp], tierChanged = !old || old.t !== S[sp].tier;
@@ -3480,7 +3657,7 @@ function openSheet(id, sp) {
   renderSheet(); highlightTab(); sfx('click'); tutEvent('sheet:' + id);
   if (id === 'venue') focusVenue(sheetSport, false);
 }
-function closeSheet() { sheetId = null; body.classList.remove('sheet-open'); $('#sheet').classList.remove('full'); highlightTab(); }
+function closeSheet() { sheetId = null; hirePick = null; body.classList.remove('sheet-open'); $('#sheet').classList.remove('full'); highlightTab(); }
 // hold and drag the sheet header: up to go full screen, down to shrink back or close
 function sheetDragInit() {
   const sh = $('#sheet'), hd = sh.querySelector('.sh-hd'); let d = null;
@@ -3560,29 +3737,41 @@ function rosterHTML() {
   }
   return h;
 }
-function staffEffect(role, s) { if (role === 'vendor') return `+${Math.round((0.3 + 0.1 * (s.lvl - 1)) * 100)}% food & merch`; if (role === 'coach') return `+${Math.round((0.25 + 0.08 * (s.lvl - 1)) * 100)}% star power`; if (role === 'manager') return `Auto-collect · +${5 * (s.lvl - 1)}% income`; return `${2 + s.lvl}h offline cap`; }
 function staffRow(sp, role, s, i) {
   const R = STAFF_ROLES[role], st = S[sp].staff;
   if (!s) {
     const n = role === 'vendor' ? st.vendors.length : role === 'coach' ? st.coaches.length : 0;
     if (i > n) return `<div class="row dim"><div class="tile">${icon(R.icon, 30)}</div><div class="mid"><div class="nm">Open ${R.name} slot</div><div class="sub">Fill the slot above first</div></div></div>`;
-    const free = sp === 'hockey' && role === 'vendor' && S.tut === 4 && n === 0, cost = free ? 0 : staffCost(sp, role, n);
-    return `<div class="row"><div class="tile" style="background:#e9eef4">${icon(R.icon, 30)}</div><div class="mid"><div class="nm">Hire a ${R.name}</div><div class="sub">${R.desc}</div></div><button class="btn tk" ${role === 'vendor' && sp === 'hockey' ? 'id="hireVendor"' : ''} data-act="hire" data-sp="${sp}" data-role="${role}" data-cost="${cost}">${free ? 'FREE' : ico('cash', 18) + money(cost)}</button></div>`;
+    if (hirePick && hirePick.sp === sp && hirePick.role === role) return pickHTML(sp, role);
+    const free = hireIsFree(sp, role), cost = hireCostNow(sp, role);
+    return `<div class="row"><div class="tile" style="background:#e9eef4">${icon(R.icon, 30)}</div><div class="mid"><div class="nm">Hire a ${R.name}</div><div class="sub">${R.desc}. Pick from 3 candidates.</div></div><button class="btn tk" ${role === 'vendor' && sp === 'hockey' ? 'id="hireVendor"' : ''} data-act="hire" data-sp="${sp}" data-role="${role}" data-cost="${cost}">${free ? 'FREE' : ico('cash', 18) + money(cost)}</button></div>`;
   }
-  const mx = s.lvl >= 10, tc = trainCost(sp, role, s.lvl);
-  return `<div class="row"><div class="tile" style="background:${R.col}">${portrait(hashStr(s.name + role), { staff: true, helmet: '#e63946', jersey: sp === 'football' ? '#ff7a1a' : sp === 'basketball' ? '#6b2fb3' : R.col, size: 44 })}</div><div class="mid"><div class="nm">${esc(s.name)} <span class="tag">${R.name}</span></div><div class="sub">Lv ${s.lvl} · ${staffEffect(role, s)}</div><div class="pips">${pips(s.lvl, 10)}</div></div>${mx ? '<button class="btn max" disabled>MAX</button>' : `<button class="btn tk blue" data-act="train" data-sp="${sp}" data-role="${role}" data-i="${i}" data-cost="${tc}">${ico('cash', 18)}${money(tc)}</button>`}</div>`;
+  const mx = s.lvl >= staffMax(s), pend = pendingPerks(s), tc = mx ? 0 : trainCost(sp, role, s), tr = traitOf(role, s);
+  const btn = pend ? `<button class="btn yel" data-act="perk" data-sp="${sp}" data-role="${role}" data-i="${i}">Pick perk</button>`
+    : mx ? '<button class="btn max" disabled>MAX</button>'
+    : `<button class="btn tk blue" data-act="train" data-sp="${sp}" data-role="${role}" data-i="${i}" data-cost="${tc}">${ico('cash', 18)}${money(tc)}</button>`;
+  return `<div class="row"><div class="tile" data-act="scard" data-sp="${sp}" data-role="${role}" data-i="${i}" ${rarTile(s.r, R.col)}>${staffPortrait(sp, role, s, 44)}</div><div class="mid" data-act="scard" data-sp="${sp}" data-role="${role}" data-i="${i}"><div class="nm">${esc(s.name)} ${rarTag(s.r)}</div><div class="sub">Lv ${s.lvl}/${staffMax(s)} · ${staffBaseText(role, s)}</div><div class="sub"><b>${esc(tr[1])}</b>: ${fxLine(traitFx(role, s))}</div><div class="pips">${pips(s.lvl, staffMax(s))}</div></div>${btn}</div>`;
+}
+function pickHTML(sp, role) {
+  const R = STAFF_ROLES[role], cands = candidatesFor(sp, role), cost = hireCostNow(sp, role), free = cost === 0, o = STAFF_ODDS[Math.min(4, S[sp].tier)];
+  let h = `<div class="pick"><div class="pick-h">Choose a ${R.name}</div>`;
+  cands.forEach((c, k) => { const tr = traitOf(role, c);
+    h += `<div class="row cand"><div class="tile" ${rarTile(c.r, R.col)}>${staffPortrait(sp, role, c, 44)}</div><div class="mid"><div class="nm">${esc(c.name)} ${rarTag(c.r)}</div><div class="sub"><b>${esc(tr[1])}</b>: ${fxLine(traitFx(role, c))}</div><div class="sub">Trains up to level ${STAFF_MAX[c.r]}</div></div><button class="btn tk" ${k === 0 && role === 'vendor' && sp === 'hockey' ? 'id="hireVendor"' : ''} data-act="hirec" data-sp="${sp}" data-role="${role}" data-k="${k}" data-cost="${cost}">${free ? 'FREE' : ico('cash', 18) + money(cost)}</button></div>`; });
+  h += `<div class="btn2"><button class="btn blue" data-act="reroll" data-sp="${sp}" data-role="${role}" data-cost="${REROLL_GEMS}" data-cur="gems">${ico('gem', 16)}${REROLL_GEMS} New faces</button><button class="btn navy" data-act="hirecancel">Cancel</button></div>`;
+  return h + `<div class="note">Odds at this venue: Common ${o[0]}% · Rare ${o[1]}% · Epic ${o[2]}% · Legendary ${o[3]}%. Bigger venues find better staff.</div></div>`;
 }
 function staffHTML() {
   const sp = sheetSport; let h = segHTML();
   if (!owns(sp)) return h + lockedNote(sp, `${SPORT[sp].team} staff`);
-  const sl = staffSlots(sp), st = S[sp].staff, sec = (a, b) => `<div class="sec">${a}<span>${b}</span></div>`;
+  const sl = staffSlots(sp), st = S[sp].staff, sec = (a, b) => `<div class="sec">${a}<span>${b}</span></div>`, fx = staffFx(sp);
+  h += `<div class="note">Here: offline pay ${Math.round(fx.off * 100)}% for up to ${Math.round(fx.cap / 360) / 10}h. Tap anyone for their card.</div>`;
   h += sec('Manager', 'Collects cash for you') + staffRow(sp, 'manager', st.manager, 0);
   h += sec('Vendors', `${st.vendors.length}/${sl.vendor} slots`); for (let i = 0; i < sl.vendor; i++) h += staffRow(sp, 'vendor', st.vendors[i], i);
   h += sec('Coaches', sl.coach ? `${st.coaches.length}/${sl.coach} slots` : 'Opens at the next tier');
   if (sl.coach) for (let i = 0; i < sl.coach; i++) h += staffRow(sp, 'coach', st.coaches[i], i);
   else h += `<div class="row dim"><div class="tile">${icon('lock', 26)}</div><div class="mid"><div class="nm">Coach</div><div class="sub">${STAFF_ROLES.coach.desc}</div></div></div>`;
   h += sec('Front office', 'Earn while you are away') + staffRow(sp, 'watchman', st.watchman, 0);
-  return h + `<div class="note">Each venue hires its own staff. Bigger venues open more vendor and coach slots, and staff stay when you upgrade.</div>`;
+  return h + `<div class="note">Each venue hires its own staff. Rarer staff train higher and have stronger traits. Staff stay when you upgrade.</div>`;
 }
 function draftHTML() {
   let h = `<div class="note">Packs cost gems. Earn gems from missions, the Season Pass and building new venues.</div>`;
@@ -3826,8 +4015,13 @@ $('#shBody').addEventListener('click', e => {
     case 'up': buyUpgrade(sp, b.dataset.k, b); break;
     case 'collect': collect(sp); renderSheet(); break;
     case 'transform': doTransform(sp, b); break;
-    case 'hire': hire(sp, b.dataset.role, b); break;
+    case 'hire': hire(sp, b.dataset.role); break;
+    case 'hirec': hireCand(sp, b.dataset.role, +b.dataset.k, b); break;
+    case 'reroll': rerollCands(sp, b.dataset.role, b); break;
+    case 'hirecancel': hirePick = null; sfx('click'); renderSheet(); break;
     case 'train': train(sp, b.dataset.role, +b.dataset.i, b); break;
+    case 'perk': openPerkPick(sp, b.dataset.role, +b.dataset.i); break;
+    case 'scard': staffCard(sp, b.dataset.role, +b.dataset.i); break;
     case 'seg': sheetSport = b.dataset.sp; resetScroll = true; renderSheet(); sfx('click'); break;
     case 'pack': { const p = PACKS.find(q => q.id === b.dataset.p); if (S.gems < p.cost) { deny(b); toast('Not enough gems. Missions and the Season Pass pay gems.'); break; } openPackFlow(p); renderSheet(); break; }
     case 'pass': claimPass(+b.dataset.i); renderSheet(); break;
@@ -3856,11 +4050,12 @@ function welcomeBack() {
   if (offlineSecs < 180 || S.stats.collects === 0) { offlineSecs = 0; return; }
   calc(); const away = offlineSecs; offlineSecs = 0;
   let amt = 0, capped = false;
-  for (const sp in C.v) { const cv = C.v[sp]; amt += cv.inc * Math.min(away, cv.offCap); if (away > cv.offCap) capped = true; }
-  amt *= OFFLINE_RATE;
+  let full = 0;
+  for (const sp in C.v) { const cv = C.v[sp], a = cv.inc * Math.min(away, cv.offCap); full += a; amt += a * (cv.offRate || OFFLINE_RATE); if (away > cv.offCap) capped = true; }
+  const rate = full > 0 ? amt / full : OFFLINE_RATE;
   if (amt < 1) return;
   const give = a => { S.cash += a; S.stats.earned += a; sfx('coin'); flyCoins(innerWidth / 2, innerHeight / 2, 9); save(); };
-  modal('Welcome back!', `<p>You were away for ${fmtTime(away)}. Your complex earned:</p><div class="big">${icon('cash', 34)} ${money(amt)}</div><p class="sub">Offline pay is ${Math.round(OFFLINE_RATE * 100)}% of your normal income.</p>${capped ? `<p class="sub">Offline earnings stop after a few hours. A Night Watchman at each venue keeps them going longer.</p>` : ''}`,
+  modal('Welcome back!', `<p>You were away for ${fmtTime(away)}. Your complex earned:</p><div class="big">${icon('cash', 34)} ${money(amt)}</div><p class="sub">Offline pay was ${Math.round(rate * 100)}% of your normal income${rate < 1 ? '. Night Watchman and Manager perks raise it' : ''}.</p>${capped ? `<p class="sub">Offline earnings stop after a few hours. A Night Watchman at each venue keeps them going longer.</p>` : ''}`,
     [{ label: `${ico('gem', 18)} Double it · 15 gems`, cls: 'blue', fn: () => { if (S.gems >= 15) { S.gems -= 15; give(amt * 2); toast('Doubled!'); } else { toast('Not enough gems'); give(amt); } } }, { label: 'Collect', fn: () => give(amt) }]);
 }
 let hiddenAt = 0;

@@ -127,6 +127,55 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 </style>
 <button id="bubble" class="bubble" aria-label="Collect cash"><span class="ring"><span class="ico" data-i="cash" data-s="20"></span></span><span class="amt">$0</span></button>
 <div id="labels"></div>
+<button id="mgCall" class="mgcall" aria-label="Play a mini game"><span class="ico" data-i="star" data-s="22"></span><b>PLAY!</b></button>
+<div id="mg"><div class="mgtop board"><button id="mgX" aria-label="Quit">✕</button><div class="mgt"><b id="mgName">Shootout</b><small id="mgSub"></small></div><div class="mgclock" id="mgClock">30</div><div class="mgsc"><b id="mgScore">0</b><small id="mgUnit">goals</small></div></div>
+<div id="mgFire">ON FIRE</div><div id="mgHow"></div><div id="mgBan"></div><div id="mgRes"></div></div>
+<div id="mgFade"></div>
+<style>
+body.mg #top,body.mg .side,body.mg #tabs,body.mg .bubble,body.mg #labels,body.mg .mgcall,body.mg #coach{display:none!important}
+.mgcall{position:fixed;left:0;top:0;z-index:13;display:none;align-items:center;gap:5px;padding:5px 12px 6px 8px;background:var(--kick);border:3px solid var(--navy);border-radius:999px;box-shadow:0 3px 0 var(--navy);font-family:inherit;font-size:19px;color:var(--navy);white-space:nowrap;cursor:pointer;animation:mgwob 1.1s ease-in-out infinite}
+.mgcall b{font-weight:400}
+@keyframes mgwob{0%,100%{margin-top:0}50%{margin-top:-6px}}
+#mg{position:fixed;inset:0;z-index:60;display:none;touch-action:none;user-select:none;-webkit-user-select:none}
+#mg.on{display:block}
+.mgtop{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);left:8px;right:8px;display:flex;align-items:center;gap:8px;padding:6px 10px 6px 6px}
+#mgX{width:38px;height:38px;border:3px solid var(--navy);border-radius:10px;background:var(--red);color:#fff;font-size:18px;flex:none}
+.mgt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.05}
+.mgt b{font-family:'Pixelify Sans',sans-serif;font-weight:700;font-size:20px;color:var(--navy)}
+.mgt small{font-size:15px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mgclock{font-size:32px;min-width:58px;text-align:center;color:var(--navy);background:var(--ice);border:3px solid var(--navy);border-radius:10px;padding:0 6px;line-height:1.15}
+.mgsc{display:flex;flex-direction:column;align-items:center;line-height:1;min-width:52px}
+.mgsc b{font-size:34px;color:var(--red);font-weight:400}
+.mgsc small{font-size:14px;color:var(--muted)}
+#mgFire{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 78px);transform:translateX(-50%);display:none;font-family:'Pixelify Sans',sans-serif;font-weight:700;font-size:24px;color:#fff;background:linear-gradient(#ffb03a,#e63946);border:3px solid var(--navy);border-radius:999px;padding:2px 16px 4px;animation:mgfl .35s steps(2) infinite}
+#mgFire.on{display:block}
+@keyframes mgfl{50%{filter:brightness(1.25)}}
+#mgHow{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 16%);transform:translateX(-50%);width:min(330px,86vw);display:none;align-items:center;gap:10px;padding:10px 14px;background:rgba(255,250,240,.94);border:3px solid var(--navy);border-radius:14px;font-size:19px;color:var(--navy);line-height:1.15;pointer-events:none}
+#mgHow.on{display:flex}
+#mgHow .ico{flex:none;animation:mgswipe 1.2s ease-in-out infinite}
+@keyframes mgswipe{0%{transform:translateY(14px);opacity:.3}60%{transform:translateY(-14px);opacity:1}100%{transform:translateY(-14px);opacity:0}}
+#mgBan{position:absolute;left:0;right:0;top:34%;text-align:center;font-family:'Pixelify Sans',sans-serif;font-weight:700;font-size:58px;color:var(--kick);text-shadow:0 5px 0 var(--navy),3px 0 0 var(--navy),-3px 0 0 var(--navy),0 -3px 0 var(--navy);pointer-events:none;opacity:0}
+#mgBan.on{animation:mgban 1.1s ease-out forwards}
+#mgBan.go{color:#7dff9e}#mgBan.bad{color:#ff8a8a}#mgBan.fire{color:#ffb03a;font-size:46px}
+@keyframes mgban{0%{opacity:0;transform:scale(2.2)}15%{opacity:1;transform:scale(.95)}25%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-20px)}}
+#mgRes{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(340px,88vw);display:none;background:var(--paper);border:4px solid var(--navy);border-radius:16px;box-shadow:0 6px 0 var(--navy);padding:14px 16px 16px;text-align:center;color:var(--navy)}
+#mgRes.on{display:block;animation:mgpop .35s ease-out}
+#mgRes h3{margin:0;font-family:'Pixelify Sans',sans-serif;font-size:26px}
+.mgstars{display:flex;justify-content:center;gap:6px;margin:6px 0 2px}
+.mgstars .st{filter:grayscale(1) brightness(.85);opacity:.5;transition:transform .2s}
+.mgstars .st.lit{filter:none;opacity:1;animation:mgpop2 .4s ease-out}
+.mgbig{font-size:60px;line-height:1;color:var(--red)}
+.mgbig small{font-size:22px;color:var(--muted);margin-left:6px}
+.mgsub{font-size:18px;color:var(--muted)}.mgsub.tiny{font-size:15px;margin-top:6px}
+.mgpb{font-family:'Pixelify Sans',sans-serif;font-weight:700;font-size:24px;color:var(--gold);animation:mgfl .4s steps(2) infinite}
+.mgrw{display:flex;justify-content:center;gap:8px;margin:10px 0 4px;flex-wrap:wrap}
+.mgrw span{display:flex;align-items:center;gap:4px;font-size:20px;background:#fff;border:3px solid var(--navy);border-radius:999px;padding:2px 10px 3px 6px}
+#mgRes .btn.wide{margin-top:10px;width:100%}
+@keyframes mgpop{0%{transform:translate(-50%,-50%) scale(.6);opacity:0}70%{transform:translate(-50%,-50%) scale(1.05)}100%{transform:translate(-50%,-50%) scale(1)}}
+@keyframes mgpop2{0%{transform:scale(.3)}70%{transform:scale(1.3)}100%{transform:scale(1)}}
+#mgFade{position:fixed;inset:0;z-index:70;background:#0b1020;opacity:0;pointer-events:none;transition:opacity .25s}
+#mgFade.on{opacity:1}
+</style>
 <div id="toasts"></div>
 
 <style>
@@ -443,6 +492,8 @@ const DAILY_POOL = [
   { id: 'earn', stat: 'earned', dyn: true, gems: 15, xp: 50, text: n => `Earn ${money(n)}` },
   { id: 'pack', stat: 'packs', n: [1, 1], gems: 12, xp: 30, text: () => `Open a draft pack` },
   { id: 'staff', stat: 'staffActions', n: [2, 3], gems: 12, xp: 40, text: n => `Hire or train staff ${n} times` },
+  { id: 'mgplay', stat: 'mgPlays', n: [2, 3], gems: 12, xp: 40, req: () => mgAnyUnlocked(), text: n => `Play ${n} mini games` },
+  { id: 'mgstars', stat: 'mgStars', n: [4, 6], gems: 15, xp: 50, req: () => mgAnyUnlocked(), text: n => `Earn ${n} stars in mini games` },
   { id: 'play', stat: 'playSec', n: [8, 12], mul: 60, gems: 10, xp: 40, text: n => `Play for ${Math.round(n / 60)} minutes` },
 ];
 const SEASONS = ['New Year Faceoff', 'Rivalry Month', 'Spring Thaw', 'Playoff Push', 'Cup Chase', 'Summer League', 'Heatwave Classic', 'Training Camp', 'Preseason Hype', 'Opening Night', 'Frost Fest', 'Winter Classic'];
@@ -455,6 +506,16 @@ function passReward(i) { // i = 0-based level index (packs go to football on odd
   return { type: 'cash', mins: 2 + i * 0.25 };
 }
 const PATCH_NOTES = [
+  { v: '1.3.5', date: 'Dec 10, 2026', items: [
+    ['update', 'Mini games! When you\'re waiting on cash, a golden puck or ball starts bouncing on one of your venues. Tap it to play.'],
+    ['update', 'Hockey Shootout: 30 seconds to beat the goalie. Score 3 in a row and the puck catches fire for bonus goals.'],
+    ['update', 'Football Field Goals: sudden death. Every make moves you back 5 yards, and one miss ends it.'],
+    ['update', 'Basketball Shootaround: 30 seconds of swipe shooting. Every 5th ball is a gold money ball worth 2, and 3 in a row sets you on fire.'],
+    ['update', 'Your best athlete takes the shot. Rarer athletes get a slightly bigger sweet spot.'],
+    ['update', 'Each run is rated 1 to 3 stars and pays up to about 5 minutes of that venue\'s income. 3 stars also pays 3 gems (up to 5 times a day) and extra Season Pass points.'],
+    ['update', 'Personal bests for every mini game, 2 new daily missions and a Mini game milestones chain.'],
+    ['tweak', 'Mini games unlock once you build a sport\'s second venue, and return a couple of minutes after each run.'],
+  ] },
   { v: '1.3.1', date: 'Dec 10, 2026', items: [
     ['tweak', 'Prices are now fixed. Each sport has its own set price ladder, and nothing depends on your other venues.'],
     ['tweak', 'Football runs on numbers about 1,000x hockey\'s, and basketball about 1,000x football\'s.'],
@@ -865,7 +926,8 @@ function newState() {
     football: { owned: false, tier: 0, lv: emptyLv(), pile: 0, staff: emptyStaff() },
     basketball: { owned: false, tier: 0, lv: emptyLv(), pile: 0, staff: emptyStaff() },
     athletes: {},
-    stats: { collects: 0, upgrades: 0, packs: 0, staffActions: 0, playSec: 0, earned: 0, rare: 0, epic: 0, legend: 0 },
+    mg: { best: { so: 0, fg: 0, bb: 0 }, three: { so: false, fg: false, bb: false }, fgLong: 0, plays: 0, next: 0, seen: false, gemDay: '', gemN: 0 },
+    stats: { mgPlays: 0, mgStars: 0, collects: 0, upgrades: 0, packs: 0, staffActions: 0, playSec: 0, earned: 0, rare: 0, epic: 0, legend: 0 },
     missions: { day: '', daily: [], ms: 0, msF: 0, msB: 0 },
     pass: { month: '', xp: 0, claimed: [], v: 2 },
     tut: 0, nameIdx: 0,
@@ -1011,7 +1073,7 @@ function staffSlots(sp) { const T = tierOf(sp); return { vendor: T.vendors, coac
 function ensureDaily() {
   const day = localDay();
   if (S.missions.day === day && S.missions.daily.length) return;
-  const R = rng(hashStr(day + 'pp')), pool = DAILY_POOL.slice(), picks = [];
+  const R = rng(hashStr(day + 'pp')), pool = DAILY_POOL.filter(p => !p.req || p.req()), picks = [];
   while (picks.length < 4 && pool.length) picks.push(pool.splice(Math.floor(R() * pool.length), 1)[0]);
   calc();
   S.missions.day = day;
@@ -1081,17 +1143,29 @@ const MILESTONES_B = [
   ['Draft a Legendary Comets athlete', () => [ownedCount('basketball', 3), 1], 100],
   ['Collect all 30 Comets athletes', () => [ownedCount('basketball'), 30], 300],
 ];
-const MS_KEY = { H: 'ms', F: 'msF', B: 'msB' };
-const msList = which => which === 'F' ? MILESTONES_F : which === 'B' ? MILESTONES_B : MILESTONES;
+const MILESTONES_M = [
+  ['Play a mini game', s => [s.mg.plays, 1], 15],
+  ['Score 5 goals in the Shootout', s => [s.mg.best.so, 5], 20],
+  ['Play 10 mini games', s => [s.mg.plays, 10], 25],
+  ['Make 6 field goals in a row', s => [s.mg.best.fg, 6], 30],
+  ['Get 3 stars in the Shootout', s => [s.mg.best.so, MG_DEF.hockey.stars[2]], 40],
+  ['Make a 50-yard field goal', s => [s.mg.fgLong, 50], 50],
+  ['Score 22 in the Shootaround', s => [s.mg.best.bb, 22], 50],
+  ['Get 3 stars in every mini game', s => [['so', 'fg', 'bb'].filter(k => s.mg.three[k]).length, 3], 80],
+  ['Make a 60-yard field goal', s => [s.mg.fgLong, 60], 80],
+  ['Play 100 mini games', s => [s.mg.plays, 100], 120],
+];
+const MS_KEY = { H: 'ms', F: 'msF', B: 'msB', M: 'msM' };
+const msList = which => which === 'F' ? MILESTONES_F : which === 'B' ? MILESTONES_B : which === 'M' ? MILESTONES_M : MILESTONES;
 const msIdx = which => S.missions[MS_KEY[which]] || 0;
-const msOn = which => which === 'H' || (which === 'F' ? (S.football.owned || lotEligible('football')) : (S.basketball.owned || lotEligible('basketball')));
+const msOn = which => which === 'H' || (which === 'M' ? (mgAnyUnlocked() || S.mg.plays > 0) : which === 'F' ? (S.football.owned || lotEligible('football')) : (S.basketball.owned || lotEligible('basketball')));
 function msProg(which, i) { const m = msList(which)[i]; if (!m) return null; const [cur, tgt] = m[1](S); return { cur: Math.min(cur, tgt), tgt, done: cur >= tgt }; }
 const footballMsOn = () => msOn('F');
 function claimableCount() {
   ensureDaily();
   let n = S.missions.daily.filter(d => !d.claimed && dailyProg(d) >= d.target).length;
   const p = msProg('H', S.missions.ms); if (p && p.done) n++;
-  for (const w of ['F', 'B']) if (msOn(w)) { const q = msProg(w, msIdx(w)); if (q && q.done) n++; }
+  for (const w of ['F', 'B', 'M']) if (msOn(w)) { const q = msProg(w, msIdx(w)); if (q && q.done) n++; }
   return n;
 }
 function claimDaily(i) { const d = S.missions.daily[i]; if (!d || d.claimed || dailyProg(d) < d.target) return; d.claimed = true; S.gems += d.gems; addXp(d.xp); addPass(30); sfx('buy'); toast(`+${d.gems} gems`); }
@@ -1185,6 +1259,18 @@ function sfx(name, arg) {
     case 'legend': [72, 76, 79, 84].forEach((n, i) => tone(midi(n), t + i * 0.09, 0.16, 'square', 0.15)); [84, 88, 91, 96].forEach((n, i) => tone(midi(n), t + 0.4 + i * 0.07, 0.3, 'triangle', 0.17)); noise(t + 0.2, 2, 0.28, 'bandpass', 1100, AU.fx, 0.4); break;
     case 'cheer': noise(t, 2.2, 0.32, 'bandpass', 1100, AU.fx, 0.5); noise(t + 0.1, 1.6, 0.12, 'highpass', 3000, AU.fx, 0.4); break;
     case 'horn': tone(110, t, 1.1, 'sawtooth', 0.12); tone(138.6, t, 1.1, 'sawtooth', 0.1); break;
+    case 'swish': noise(t, 0.28, 0.24, 'highpass', 5200, AU.fx, 0.01); noise(t + 0.05, 0.2, 0.1, 'bandpass', 2600, AU.fx, 0.02); break;
+    case 'rim': tone(520, t, 0.12, 'square', 0.1); tone(790, t + 0.04, 0.2, 'triangle', 0.09); break;
+    case 'doink': tone(1450, t, 0.4, 'triangle', 0.18, AU.fx, 820); tone(2200, t, 0.25, 'sine', 0.06); break;
+    case 'post': tone(2100, t, 0.55, 'triangle', 0.15); tone(3150, t, 0.4, 'sine', 0.06); break;
+    case 'kick': noise(t, 0.12, 0.32, 'lowpass', 500, AU.fx, 0.002); tone(95, t, 0.14, 'sine', 0.28, AU.fx, 50); break;
+    case 'shot': noise(t, 0.09, 0.32, 'bandpass', 2600, AU.fx, 0.002); tone(220, t, 0.05, 'square', 0.06); break;
+    case 'save': noise(t, 0.16, 0.28, 'lowpass', 700, AU.fx, 0.002); break;
+    case 'goal': tone(110, t, 0.65, 'sawtooth', 0.12); tone(138.6, t, 0.65, 'sawtooth', 0.1); noise(t + 0.05, 1.1, 0.18, 'bandpass', 1100, AU.fx, 0.3); break;
+    case 'roar': noise(t, 1.0, 0.22, 'bandpass', 1100, AU.fx, 0.15); break;
+    case 'buzzer': tone(180, t, 0.75, 'square', 0.12); tone(183, t, 0.75, 'square', 0.08); break;
+    case 'whistle': tone(2300, t, 0.12, 'square', 0.06); tone(2300, t + 0.15, 0.28, 'square', 0.06, AU.fx, 2150); break;
+    case 'star': tone(midi(84 + (arg || 0) * 4), t, 0.2, 'square', 0.14); tone(midi(91 + (arg || 0) * 4), t + 0.08, 0.22, 'triangle', 0.12); break;
     case 'tock': tone(1400 + Math.random() * 400, t, 0.03, 'triangle', 0.035); break;
   }
 }
@@ -1228,14 +1314,16 @@ const CAM_LIM = { x0: -95, x1: 75, z0: -105, z1: 40, zMin: 12, zMax: 75 };
 let rt = null, lowW = 200, lowH = 400;
 const postScene = new THREE.Scene(), postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 const postMat = new THREE.ShaderMaterial({
-  uniforms: { tC: { value: null }, tD: { value: null }, res: { value: new THREE.Vector2(200, 400) } },
+  uniforms: { tC: { value: null }, tD: { value: null }, res: { value: new THREE.Vector2(200, 400) }, persp: { value: 0 }, cn: { value: 0.1 }, cf: { value: 260 } },
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
-  fragmentShader: `uniform sampler2D tC; uniform sampler2D tD; uniform vec2 res; varying vec2 vUv;
+  fragmentShader: `uniform sampler2D tC; uniform sampler2D tD; uniform vec2 res; uniform float persp; uniform float cn; uniform float cf; varying vec2 vUv;
     void main(){
       vec2 px = 1.0 / res; vec2 uv = (floor(vUv * res) + 0.5) * px;
       vec3 c = texture2D(tC, uv).rgb; float d = texture2D(tD, uv).x;
       float s = texture2D(tD, uv + vec2(px.x, 0.0)).x + texture2D(tD, uv - vec2(px.x, 0.0)).x + texture2D(tD, uv + vec2(0.0, px.y)).x + texture2D(tD, uv - vec2(0.0, px.y)).x;
-      float e = smoothstep(0.0006, 0.002, s - 4.0 * d);
+      float e;
+      if (persp > 0.5) { float z = cn * cf / (cf - d * (cf - cn)); e = smoothstep(0.12, 0.4, (s - 4.0 * d) * (cf - cn) / (cn * cf) * z * z); }
+      else e = smoothstep(0.0006, 0.002, s - 4.0 * d);
       gl_FragColor = vec4(c * (1.0 - e * 0.42), 1.0);
     }`,
   depthTest: false, depthWrite: false,
@@ -2448,6 +2536,380 @@ function updateEmos(dt) {
     e.el.style.display = sc.vis ? 'block' : 'none';
   }
 }
+// ===== MINI GAMES (v1.3.5) =====
+const MG_DEF = {
+  hockey: { key: 'so', name: 'Shootout', unit: 'goals', stars: [5, 10, 15], timed: 30, fov: 44, how: 'Swipe up to shoot past the goalie. A longer swipe shoots higher. Score 3 in a row to catch fire!' },
+  football: { key: 'fg', name: 'Field Goals', unit: 'makes', stars: [3, 6, 9], timed: 0, fov: 50, how: 'Swipe up to kick. Every make moves you 5 yards back. One miss and it’s over!' },
+  basketball: { key: 'bb', name: 'Shootaround', unit: 'points', stars: [8, 15, 22], timed: 30, fov: 50, how: 'Swipe up to shoot. Every 5th ball is gold and worth 2. Hit 3 in a row to catch fire!' },
+};
+const MG_COOLDOWN = 150, MG_GEM_CAP = 5, MG_GEMS = 3;
+const mgCam = new THREE.PerspectiveCamera(50, 1, 0.1, 260);
+const mgFireMat = new THREE.MeshBasicMaterial({ color: 0xff8c1a }), mgGoldMat = new THREE.MeshLambertMaterial({ color: 0xffc93c, emissive: 0x6a4a00 });
+const mgPartGeo = new THREE.BoxGeometry(0.09, 0.09, 0.09), mgPartMats = [new THREE.MeshBasicMaterial({ color: 0xffd23f }), new THREE.MeshBasicMaterial({ color: 0xff7a1a }), new THREE.MeshBasicMaterial({ color: 0xe63946 })];
+let MG = null;
+const mgCall = { sp: null, mesh: null, t: 0, off: 0, acc: 0 };
+const _mv = new THREE.Vector3();
+
+const mgUnlocked = sp => owns(sp) && S[sp].tier >= 1 && S.tut >= 99;
+const mgAnyUnlocked = () => SPORTS.some(mgUnlocked);
+function mgWaiting() {
+  if (!C.inc) return false;
+  let minC = Infinity, saving = false;
+  for (const sp of ownedSports()) {
+    const V = S[sp], t = V.tier, T = tiersOf(sp)[t];
+    for (const k of LINE_KEYS) if (V.lv[k] < T.max) minC = Math.min(minC, upgradeCostS(sp, t, k, V.lv[k]));
+    if (allMaxed(sp) && t < 4 && S.cash < transformCostS(sp, t)) saving = true;
+  }
+  for (const sp of ['football', 'basketball']) if (!S[sp].owned && lotEligible(sp) && lotLevelOk(sp) && S.cash < lotPrice(sp)) saving = true;
+  return saving || minC === Infinity || (minC - S.cash) / C.inc > 60;
+}
+
+// ---- the bouncing invite on the map ----
+function mgShowCall(sp) {
+  const v = venues[sp]; if (!v) return;
+  mgCall.sp = sp; mgCall.t = 0; mgCall.off = 0;
+  const m = sp === 'hockey' ? new THREE.Mesh(puckGeo, mgGoldMat) : sp === 'football' ? new THREE.Mesh(ballGeo, mgGoldMat) : new THREE.Mesh(bballGeo, mgGoldMat);
+  if (sp === 'hockey') m.scale.set(3.6, 3.6, 3.6); else if (sp === 'football') m.scale.set(1.3, 0.8, 0.8); else m.scale.setScalar(2.8);
+  m.castShadow = true; scene.add(m); mgCall.mesh = m;
+  const el = $('#mgCall'); el.querySelector('b').textContent = S.mg.seen ? 'PLAY!' : 'MINI GAME!'; el.style.display = 'flex';
+}
+function mgHideCall() {
+  if (mgCall.mesh) scene.remove(mgCall.mesh);
+  mgCall.mesh = null; mgCall.sp = null; $('#mgCall').style.display = 'none';
+  if (!S.mg.seen && S.tut >= 99) $('#hand').style.display = 'none';
+}
+function mgCallUpdate(dt) {
+  if (MG) return;
+  if ((mgCall.acc += dt) > 1) {
+    mgCall.acc = 0;
+    const elig = SPORTS.filter(mgUnlocked), ok = elig.length && Date.now() >= (S.mg.next || 0) && mgWaiting();
+    if (mgCall.sp && !mgUnlocked(mgCall.sp)) mgHideCall();
+    if (ok) { mgCall.off = 0; if (!mgCall.sp) mgShowCall(pick(elig)); }
+    else if (mgCall.sp && ++mgCall.off > 5) mgHideCall();
+  }
+  if (!mgCall.sp) return;
+  const v = venues[mgCall.sp]; if (!v) { mgHideCall(); return; }
+  mgCall.t += dt;
+  const x = v.R.cx, z = v.R.cz + (mgCall.sp === 'basketball' ? 0 : v.R.d * 0.18), y = 0.5 + Math.abs(Math.sin(mgCall.t * 3.2)) * 1.7, m = mgCall.mesh;
+  m.position.set(x, y, z); m.rotation.y += dt * 2.5; if (mgCall.sp === 'hockey') m.rotation.x = Math.sin(mgCall.t * 3.2) * 0.5;
+  const el = $('#mgCall'), sc = toScreen(x, y + 1.6, z), show = sc.vis && !body.classList.contains('sheet-open') && !body.classList.contains('mg');
+  el.style.display = show ? 'flex' : 'none';
+  if (show) el.style.transform = `translate(${sc.x}px, ${sc.y}px) translate(-50%, -100%)`;
+  const hand = $('#hand');
+  if (!S.mg.seen && S.tut >= 99) { hand.style.display = show ? 'block' : 'none'; if (show) { hand.style.left = (sc.x + 4) + 'px'; hand.style.top = (sc.y + 6) + 'px'; } }
+}
+
+// ---- run lifecycle ----
+function mgKit(sp, id) {
+  const pool = sp === 'basketball' ? KITS_B : sp === 'football' ? KITS_F : KITS;
+  if (!id) return { shirt: pool.home.J, pants: pool.home.P, skin: SKINS[1], hair: sp === 'basketball' ? HAIRS[0] : (pool.home.H || '#1c2541') };
+  const L = athleteLook(id), k = pool[L.kit] || pool.home;
+  return { shirt: k.J, pants: k.P, skin: L.skin, hair: sp === 'basketball' ? L.hair : (k.H || '#1c2541') };
+}
+function mgStart(sp) {
+  if (MG || !venues[sp] || !mgUnlocked(sp)) return;
+  auInit(); sfx('whistle'); closeSheet(); mgHideCall();
+  S.mg.seen = true; $('#hand').style.display = 'none';
+  const id = rosterSorted(sp)[0] || null, r = id ? ATH[id].r : 0, def = MG_DEF[sp];
+  MG = { sp, v: venues[sp], def, id, r, perk: 1 + 0.06 * r, phase: 'in', t: 0, score: 0, streak: 0, fire: false, time: def.timed, n: 0, cool: 0, shots: [], parts: [], figs: [], meshes: [], camOn: false, D: 20, made: 0, long: 0, endT: 0 };
+  body.classList.add('mg'); $('#mg').classList.add('on'); $('#mgRes').classList.remove('on'); $('#mgFire').classList.remove('on');
+  $('#mgName').textContent = def.name; $('#mgUnit').textContent = def.unit; $('#mgScore').textContent = '0';
+  $('#mgClock').textContent = def.timed ? def.timed : '20 yd'; $('#mgSub').textContent = id ? `${ATH[id].name} (${RARITY[r].name})` : SPORT[sp].team;
+  $('#mgHow').innerHTML = `${ico('hand', 30)}<span>${def.how}</span>`; $('#mgHow').classList.add('on');
+  mgFade(() => { mgSetup(); MG.camOn = true; });
+}
+function mgFade(mid) {
+  const f = $('#mgFade'); f.classList.add('on');
+  setTimeout(() => { try { mid(); } catch (e) { console.error(e); } setTimeout(() => f.classList.remove('on'), 60); }, 260);
+}
+function mgFig(kind, o) { const p = spawn(kind, o); if (p) MG.figs.push(p); return p; }
+function mgMesh(geo, mat) { const m = new THREE.Mesh(geo, mat); m.castShadow = true; scene.add(m); MG.meshes.push(m); return m; }
+function mgSetup() {
+  const M = MG, v = M.v, sp = M.sp, kit = mgKit(sp, M.id);
+  (v.players || []).forEach(s => { if (s.p) s.p.hidden = true; }); (v.balls || []).forEach(b => b.visible = false);
+  if (sp === 'basketball') {
+    const h = v.spots.hoops.find(q => q.ix > 0) || v.spots.hoops[0];
+    M.fwd = { x: -h.ix, z: -h.iz }; M.rim = new THREE.Vector3(h.x, RIM_Y, h.z); M.dist = 3.3;
+    M.from = { x: h.x + h.ix * M.dist, z: h.z + h.iz * M.dist };
+    const rr = { x: h.iz, z: -h.ix }; // screen-right as seen from behind the shooter
+    M.camB = new THREE.Vector3(h.x + h.ix * (M.dist + 3.0) + rr.x * 0.35, 2.75, h.z + h.iz * (M.dist + 3.0) + rr.z * 0.35); M.look = new THREE.Vector3(h.x + h.ix * 1.1, 1.55, h.z);
+    M.shooter = mgFig('player', Object.assign({}, kit, { x: M.from.x, z: M.from.z, y: 0.13, s: 1.06, ry: Math.atan2(M.fwd.x, M.fwd.z) }));
+    M.held = mgMesh(bballGeo, bballMat);
+  } else if (sp === 'hockey') {
+    const R = v.R, gl = R.w / 2 - R.w * 0.055, xm = R.cx - (gl + 0.35) + 0.3;
+    M.fwd = { x: -1, z: 0 }; M.xm = xm; M.cz = R.cz; M.dist = 2.7;
+    M.from = { x: xm + M.dist + 0.2, z: R.cz };
+    M.camB = new THREE.Vector3(xm + 6.3, 2.15, R.cz - 0.2); M.look = new THREE.Vector3(xm + 0.4, 0.3, R.cz);
+    M.shooter = mgFig('player', Object.assign({}, kit, { x: M.from.x, z: M.from.z + 0.36, y: 0.18, s: 0.95, ry: -Math.PI / 2, stick: true, stickCol: '#2b2f3d' }));
+    M.goalie = mgFig('goalie', { shirt: '#1c2541', pants: '#f4f6f8', skin: '#f4f6f8', hair: '#1c2541', wide: 1.5, s: 0.62, stick: true, stickCol: '#1b1f3b', x: xm + 0.32, z: R.cz, y: 0.16, ry: Math.PI / 2 });
+    M.g = { z: 0, tz: 0, k: 0 };
+    M.held = mgMesh(puckGeo, puckMat);
+  } else {
+    const F = v.R; M.gx = F.cx - (F.w / 2 + 0.5); M.cz = F.cz; M.yd = F.w / 120; M.fwd = { x: -1, z: 0 };
+    M.shooter = mgFig('player', Object.assign({}, kit, { x: 0, z: F.cz + 0.45, y: 0.13, s: 1, ry: -Math.PI / 2.4 }));
+    M.held = mgMesh(ballGeo, ballMat); M.held.scale.set(0.34, 0.21, 0.21); M.held.rotation.z = Math.PI / 2;
+    mgPlaceKick(true); M.shooter.x = M.from.x + 0.5;
+  }
+  M.camA = M.camB.clone().add(new THREE.Vector3(-M.fwd.x * 5, 7, -M.fwd.z * 5));
+  mgCam.fov = M.def.fov; mgCam.position.copy(M.camA); mgCam.lookAt(M.look);
+  M.bg = scene.background.clone(); scene.background = new THREE.Color('#1d2547').lerp(new THREE.Color('#9fd8ff'), dayK);
+  CAM.goal = null; CAM.vx = CAM.vz = 0; CAM.tx = M.look.x; CAM.tz = M.look.z; CAM.zoom = 26; updateCam();
+}
+function mgPlaceKick(first) {
+  const M = MG, kx = M.gx + M.D * M.yd;
+  M.from = { x: kx, z: M.cz };
+  M.camB = new THREE.Vector3(kx + 3.9, 2.45, M.cz - 0.35); M.look = new THREE.Vector3(M.gx, 1.7, M.cz);
+  if (first) return;
+  M.camFrom = mgCam.position.clone(); M.lookFrom = M.lookCur ? M.lookCur.clone() : M.look.clone(); M.moveT = 0;
+}
+function mgEndRun(banner) {
+  if (MG.phase !== 'play') return;
+  MG.phase = 'end'; MG.endT = 0; MG.banner = banner;
+  $('#mgFire').classList.remove('on');
+}
+function mgQuit() {
+  if (!MG) return; S.mg.next = Date.now() + 30000;
+  mgFade(mgTeardown);
+}
+function mgTeardown() {
+  const M = MG; if (!M) return;
+  if (M.bg) scene.background = M.bg; M.figs.forEach(despawn); M.meshes.forEach(m => scene.remove(m)); M.shots.forEach(s => scene.remove(s.mesh)); M.parts.forEach(p => scene.remove(p.m));
+  (M.v.players || []).forEach(s => { if (s.p) s.p.hidden = false; }); (M.v.balls || []).forEach(b => b.visible = true);
+  body.classList.remove('mg'); $('#mg').classList.remove('on'); $('#mgRes').classList.remove('on'); $('#mgBan').className = '';
+  const sp = M.sp, stars = M.stars || 0; MG = null;
+  focusVenue(sp, true); if (CAM.goal) { CAM.tx = CAM.goal.x; CAM.tz = CAM.goal.z; CAM.zoom = CAM.goal.zoom; CAM.goal = null; } updateCam();
+  if (stars >= 2) { cheerT = 3; sfx('cheer'); if (stars === 3) spawnConfetti(70); }
+  updateHUD(); save();
+}
+function mgFinish() {
+  const M = MG, def = M.def, sp = M.sp, key = def.key, score = M.score;
+  const stars = def.stars.filter(s => score >= s).length; M.stars = stars; M.phase = 'res';
+  const best0 = S.mg.best[key] || 0, pb = score > best0; if (pb) S.mg.best[key] = score;
+  if (sp === 'football') S.mg.fgLong = Math.max(S.mg.fgLong || 0, M.long);
+  if (stars === 3) S.mg.three[key] = true;
+  const inc = C.v[sp] ? C.v[sp].inc : 0, cash = Math.ceil(inc * 300 * Math.max(0.1, Math.min(1.25, score / def.stars[2])));
+  const day = localDay(); if (S.mg.gemDay !== day) { S.mg.gemDay = day; S.mg.gemN = 0; }
+  const gems = stars === 3 && S.mg.gemN < MG_GEM_CAP ? MG_GEMS : 0; if (gems) S.mg.gemN++;
+  S.cash += cash; S.stats.earned += cash; S.gems += gems; addPass(stars === 3 ? 6 : 3); addXp(20 + stars * 10);
+  S.mg.plays++; S.stats.mgPlays = (S.stats.mgPlays || 0) + 1; S.stats.mgStars = (S.stats.mgStars || 0) + stars;
+  S.mg.next = Date.now() + MG_COOLDOWN * 1000;
+  const sub = sp === 'football' ? (M.long ? `Longest: ${M.long} yards` : 'No makes this time') : `${def.unit[0].toUpperCase() + def.unit.slice(1)} in 30 seconds`;
+  const res = $('#mgRes');
+  res.innerHTML = `<h3>${def.name}</h3><div class="mgstars">${[0, 1, 2].map(i => `<span class="st" data-i="${i}">${ico('star', 44)}</span>`).join('')}</div>
+    <div class="mgbig">${score}<small>${def.unit}</small></div><div class="mgsub">${sub}</div>
+    ${pb ? '<div class="mgpb">NEW BEST!</div>' : `<div class="mgsub">Best: ${best0} ${def.unit}</div>`}
+    <div class="mgrw"><span>${ico('cash', 20)}+${money(cash)}</span>${gems ? `<span>${ico('gem', 18)}+${gems}</span>` : ''}<span>${ico('ticket', 20)}+${stars === 3 ? 6 : 3}</span></div>
+    <div class="mgsub tiny">Next: ${def.stars.map((s, i) => `${'★'.repeat(i + 1)} ${s}`).join(' · ')}${stars === 3 && !gems ? ' · daily gem limit reached' : ''}</div>
+    <button class="btn wide" id="mgDone">Collect</button>`;
+  res.classList.add('on'); sfx('buzzer');
+  for (let i = 0; i < stars; i++) setTimeout(() => { const s = res.querySelector(`.st[data-i="${i}"]`); if (s) s.classList.add('lit'); sfx('star', i); }, 450 + i * 380);
+  if (pb) setTimeout(() => sfx('levelup'), 450 + stars * 380 + 150);
+  $('#mgDone').onclick = () => { sfx('coin'); mgFade(mgTeardown); };
+  updateHUD(); save();
+}
+
+// ---- input: swipe up ----
+const mgPtr = { on: false, x: 0, y: 0, t: 0 };
+function mgDown(e) { if (!MG || MG.phase !== 'play') return; mgPtr.on = true; mgPtr.x = e.clientX; mgPtr.y = e.clientY; mgPtr.t = performance.now(); e.preventDefault(); }
+function mgUp(e) {
+  if (!mgPtr.on) return; mgPtr.on = false;
+  if (!MG || MG.phase !== 'play' || MG.cool > 0) return;
+  const dx = e.clientX - mgPtr.x, dy = e.clientY - mgPtr.y, len = Math.hypot(dx, dy);
+  if (dy > -28 || len < 36) return;
+  $('#mgHow').classList.remove('on');
+  const th = Math.atan2(dx, -dy), L = len / innerHeight;
+  if (MG.sp === 'basketball') mgShootB(th, L); else if (MG.sp === 'hockey') mgShootH(th, L); else mgKick(th, L);
+}
+
+// ---- helpers ----
+function mgScreen(p) { _mv.copy(p).project(mgCam); return { x: (_mv.x + 1) / 2 * innerWidth, y: (1 - _mv.y) / 2 * innerHeight }; }
+function mgFloat(p, txt, cls) { const s = mgScreen(p); floatText(s.x, s.y, txt, cls); }
+function mgBanner(txt, cls = '') { const b = $('#mgBan'); b.className = ''; void b.offsetWidth; b.textContent = txt; b.className = 'on ' + cls; }
+function mgRight() { return { x: -MG.fwd.z, z: MG.fwd.x }; }
+function mgAddScore(pts, at, label, plain) {
+  const M = MG; M.streak++; const wasFire = M.fire; if (!plain && M.streak >= 3) M.fire = true;
+  const total = pts + (wasFire && !plain ? 1 : 0); M.score += total;
+  $('#mgScore').textContent = M.score; $('#mgScore').animate([{ transform: 'scale(1.5)' }, { transform: 'scale(1)' }], { duration: 260 });
+  mgFloat(at, plain ? label : `${label} +${total}`, 'g');
+  if (M.fire && !wasFire) { $('#mgFire').classList.add('on'); sfx('legend'); mgBanner('ON FIRE!', 'fire'); }
+}
+function mgMiss(at, label) {
+  const M = MG; if (M.fire) $('#mgFire').classList.remove('on');
+  M.streak = 0; M.fire = false; if (label) mgFloat(at, label, '');
+}
+function mgTrail(pos) {
+  const m = new THREE.Mesh(mgPartGeo, pick(mgPartMats)); m.position.copy(pos).add(new THREE.Vector3(rand(-0.06, 0.06), rand(-0.06, 0.06), rand(-0.06, 0.06))); scene.add(m);
+  MG.parts.push({ m, t: 0 });
+}
+function mgShotMesh(geo, mat) { const m = new THREE.Mesh(geo, mat); m.castShadow = true; scene.add(m); return m; }
+// arc flight: from a to b over dur, with extra height `arc` at the middle
+function mgArc(s, u) { const p = s.a.clone().lerp(s.b, u); p.y += 4 * s.arc * u * (1 - u); return p; }
+function mgArcVel(s, u) { const v = s.b.clone().sub(s.a).multiplyScalar(1 / s.dur); v.y += 4 * s.arc * (1 - 2 * u) / s.dur; return v; }
+function mgPhysics(s, dt, floorY, r) {
+  s.vel.y -= 13 * dt; s.mesh.position.addScaledVector(s.vel, dt);
+  if (s.mesh.position.y < floorY + r) { s.mesh.position.y = floorY + r; if (s.vel.y < 0) { s.vel.y *= -0.5; s.vel.x *= 0.8; s.vel.z *= 0.8; } }
+}
+
+// ---- basketball: shootaround ----
+function mgShootB(th, L) {
+  const M = MG, f = M.fwd, rt = mgRight(); M.n++; M.cool = 0.5;
+  const money = M.n % 5 === 0, help = 0.7;
+  const lat = Math.tan(th) * M.dist * 0.55 * help, dep = (L / 0.3 - 1) * 1.6 * help, err = Math.hypot(lat, dep);
+  const res = err < 0.24 * M.perk ? 'make' : err < 0.5 ? 'rim' : 'miss', board = res !== 'make' && dep > 0.3;
+  const dd = board ? 0.3 : dep, end = M.rim.clone().add(new THREE.Vector3(rt.x * lat + f.x * dd, 0.05, rt.z * lat + f.z * dd));
+  if (res === 'make') end.set(M.rim.x, RIM_Y + 0.05, M.rim.z);
+  const a = new THREE.Vector3(M.from.x + f.x * 0.32, 1.4, M.from.z + f.z * 0.32);
+  const mesh = mgShotMesh(bballGeo, M.fire ? mgFireMat : money ? mgGoldMat : bballMat);
+  M.shots.push({ kind: 'b', mesh, a, b: end, arc: 1.5, dur: 0.78, t: 0, res, board, money, fire: M.fire, phase: 'fly', off: { lat, dep } });
+  M.shooter.bob = 0.25; sfx('click');
+}
+function mgUpdateB(s, dt) {
+  const M = MG;
+  if (s.phase === 'fly') {
+    s.t += dt; const u = Math.min(1, s.t / s.dur); s.mesh.position.copy(mgArc(s, u)); s.mesh.rotation.x -= dt * 8;
+    if (s.fire) mgTrail(s.mesh.position);
+    if (u >= 1) {
+      const at = M.rim.clone().add(new THREE.Vector3(0, 0.6, 0));
+      if (s.res === 'make') { s.phase = 'drop'; s.t = 0; sfx('swish'); mgAddScore(s.money ? 2 : 1, at, s.money ? 'MONEY!' : 'SWISH!'); if (M.streak % 3 === 0) sfx('roar'); }
+      else if (s.res === 'rim' && !s.board) { s.phase = 'bounce'; s.t = 0; const away = s.mesh.position.clone().sub(M.rim); away.y = 0; if (away.lengthSq() < 0.001) away.set(-M.fwd.x, 0, -M.fwd.z); away.normalize(); s.vel = away.multiplyScalar(2.2).add(new THREE.Vector3(0, 2.6, 0)); sfx('rim'); mgMiss(at, 'RIM OUT'); }
+      else if (s.board) { s.phase = 'bounce'; s.t = 0; s.vel = new THREE.Vector3(-M.fwd.x * 1.8, 0.6, -M.fwd.z * 1.8); sfx('rim'); mgMiss(at, s.res === 'rim' ? 'RIM OUT' : 'BRICK'); }
+      else { s.phase = 'bounce'; s.t = 0; s.vel = mgArcVel(s, 1); mgMiss(at, s.off.dep < -0.5 ? 'AIRBALL' : 'MISS'); }
+    }
+  } else if (s.phase === 'drop') {
+    s.t += dt; s.mesh.position.y -= dt * 3.2; if (s.t > 0.35) { s.phase = 'bounce'; s.t = 0; s.vel = new THREE.Vector3(-M.fwd.x * 0.8, -1, -M.fwd.z * 0.8); }
+  } else { s.t += dt; mgPhysics(s, dt, 0.13, 0.17); if (s.t > 1.4) s.dead = true; }
+}
+
+// ---- hockey: shootout ----
+function mgShootH(th, L) {
+  const M = MG; M.n++; M.cool = 0.6;
+  const z = Math.tan(th) * M.dist * 0.7 * 0.7, y = Math.max(0.06, Math.min(1.6, L / 0.28) * 0.4);
+  // the camera looks along -x, so a swipe to the right aims at world -z
+  const a = new THREE.Vector3(M.from.x - 0.55, 0.17, M.cz + 0.22), b = new THREE.Vector3(M.xm, y, M.cz - z);
+  const mesh = mgShotMesh(puckGeo, M.fire ? mgFireMat : puckMat);
+  M.shots.push({ kind: 'h', mesh, a, b, arc: 0.05, dur: 0.22, t: 0, phase: 'fly', z: -z, y, fire: M.fire });
+  if (Math.random() < 0.45) M.g.tz = Math.max(-0.32, Math.min(0.32, -z * 0.8));
+  sfx('shot'); M.shooter.bob = 0.12;
+}
+function mgUpdateGoalie(dt) {
+  const M = MG, g = M.g; g.k -= dt;
+  if (g.k <= 0) { g.k = rand(0.45, 1.1); g.tz = rand(-0.32, 0.32); }
+  const d = g.tz - g.z, st = Math.min(Math.abs(d), 1.05 * dt); g.z += Math.sign(d) * st;
+  M.goalie.z = M.cz + g.z; M.goalie.bob = Math.abs(Math.sin(M.t * 7)) * 0.03;
+}
+function mgUpdateH(s, dt) {
+  const M = MG;
+  if (s.phase === 'fly') {
+    s.t += dt; const u = Math.min(1, s.t / s.dur); s.mesh.position.copy(mgArc(s, u));
+    if (s.fire) mgTrail(s.mesh.position);
+    if (u >= 1) {
+      const at = new THREE.Vector3(M.xm, 1.05, M.cz), half = 0.5 * M.perk, gHalf = 0.25 / M.perk, z = s.z, y = s.y;
+      const inNet = Math.abs(z) < half && y < 0.72, onPost = !inNet && Math.abs(z) < 0.64 && y < 0.86 && (Math.abs(z) >= half || y >= 0.72);
+      const blocked = inNet && Math.abs(z - M.g.z) < gHalf + 0.05 && y < 0.8;
+      s.phase = 'after'; s.t = 0;
+      if (blocked) { s.vel = new THREE.Vector3(1.8, 1.4, rand(-1.2, 1.2)); sfx('save'); mgMiss(at, 'SAVE!'); M.goalie.bob = 0.12; }
+      else if (inNet) { s.vel = new THREE.Vector3(-1.2, 0, 0); s.inNet = true; sfx('goal'); mgAddScore(1, at, 'GOAL!'); }
+      else if (onPost) { s.vel = new THREE.Vector3(1.5, 1.2, Math.sign(z || 1) * -1.5); sfx('post'); mgMiss(at, y >= 0.72 && Math.abs(z) < half ? 'CROSSBAR!' : 'POST!'); }
+      else { s.vel = mgArcVel(s, 1); mgMiss(at, y >= 0.86 ? 'OVER' : 'WIDE'); }
+    }
+  } else {
+    s.t += dt;
+    if (s.inNet) { s.mesh.position.addScaledVector(s.vel, dt); s.vel.multiplyScalar(Math.pow(0.02, dt)); if (s.mesh.position.x < M.xm - 0.45) s.vel.set(0, 0, 0); }
+    else mgPhysics(s, dt, 0.13, 0.035);
+    if (s.t > 1.3) s.dead = true;
+  }
+}
+
+// ---- football: sudden-death field goals ----
+function mgKick(th, L) {
+  const M = MG; M.cool = 99; M.n++;
+  const Dw = M.D * M.yd, lat = Math.tan(th) * Dw * 0.42, maxY = 72 * Math.min(1.15, L / 0.5);
+  const half = 1.38 * M.perk, absL = Math.abs(lat);
+  let res = 'good';
+  if (maxY < M.D) res = 'short'; else if (absL >= half && absL < 1.7) res = Math.random() < 0.35 ? 'doinkin' : 'doink'; else if (absL >= 1.7) res = 'wide';
+  const a = new THREE.Vector3(M.from.x, 0.25, M.cz), cross = Math.min(4.2, 1.5 + 0.7 + (maxY - M.D) * 0.06);
+  let b, arc = 1.2 + Dw * 0.12;
+  if (res === 'short') { const land = Math.max(0, maxY - 4) * M.yd; b = new THREE.Vector3(M.from.x - land, 0.2, M.cz - lat * (land / Dw)); }
+  else b = new THREE.Vector3(M.gx, res === 'good' || res === 'wide' ? cross : 2.4, M.cz - (res === 'doink' || res === 'doinkin' ? Math.sign(lat || 1) * 1.5 : lat));
+  const mesh = mgShotMesh(ballGeo, M.fire ? mgFireMat : ballMat); mesh.scale.set(0.34, 0.21, 0.21);
+  M.shots.push({ kind: 'f', mesh, a, b, arc: res === 'short' ? arc * 0.7 : arc * 0.5, dur: 0.75 + Dw * 0.05, t: 0, phase: 'fly', res, lat });
+  M.held.visible = false; M.shooter.x -= 0.35; sfx('kick');
+}
+function mgUpdateF(s, dt) {
+  const M = MG;
+  if (s.phase === 'fly') {
+    s.t += dt; const u = Math.min(1, s.t / s.dur); s.mesh.position.copy(mgArc(s, u)); s.mesh.rotation.z += dt * 11;
+    if (u >= 1) {
+      const at = new THREE.Vector3(M.gx, 4.6, M.cz); s.phase = 'after'; s.t = 0;
+      if (s.res === 'good' || s.res === 'doinkin') {
+        s.vel = mgArcVel(s, 1); if (s.res === 'doinkin') { sfx('doink'); s.vel.set(-2, 1, Math.sign(s.lat || 1) * 1.2); }
+        M.made++; M.long = M.D; sfx('roar'); mgAddScore(1, at, `${s.res === 'doinkin' ? 'DOINK... GOOD!' : 'GOOD!'} ${M.D} YD`, true);
+        s.next = true;
+      } else {
+        if (s.res === 'doink') { sfx('doink'); s.vel = new THREE.Vector3(2.4, 1.5, Math.sign(s.lat || 1) * 1.5); }
+        else s.vel = mgArcVel(s, 1);
+        mgMiss(at, s.res === 'short' ? 'SHORT!' : s.res === 'doink' ? 'DOINK!' : s.lat > 0 ? 'WIDE RIGHT' : 'WIDE LEFT');
+        s.endRun = true;
+      }
+    }
+  } else {
+    s.t += dt; mgPhysics(s, dt, 0.13, 0.1);
+    if (s.t > 0.9 && s.next) { s.next = false; M.D += 5; $('#mgClock').textContent = M.D + ' yd'; mgPlaceKick(false); }
+    if (s.t > 0.6 && s.endRun) { s.endRun = false; mgEndRun('NO GOOD'); }
+    if (s.t > 1.6) s.dead = true;
+  }
+}
+
+// ---- per-frame ----
+function mgFrame(dt) {
+  mgCallUpdate(dt);
+  const M = MG; if (!M || !M.camOn) return;
+  M.t += dt; mgCam.aspect = innerWidth / innerHeight;
+  // camera: swoop in, then hold (football re-spots after each make)
+  if (M.phase === 'in') {
+    const u = Math.min(1, M.t / 1.0), e = 1 - Math.pow(1 - u, 3);
+    mgCam.position.lerpVectors(M.camA, M.camB, e); M.lookCur = M.look.clone(); mgCam.lookAt(M.look);
+    if (u >= 1) { M.phase = 'ready'; M.t = 0; mgBanner('READY'); }
+  } else if (M.phase === 'ready') {
+    if (M.t > 0.75 && !M.go) { M.go = true; mgBanner('GO!', 'go'); sfx('whistle'); }
+    if (M.t > 1.05) { M.phase = 'play'; M.cool = 0; }
+  }
+  if (M.moveT !== undefined && M.camFrom) {
+    M.moveT += dt; const u = Math.min(1, M.moveT / 0.8), e = u * u * (3 - 2 * u);
+    mgCam.position.lerpVectors(M.camFrom, M.camB, e); M.lookCur = M.lookFrom.clone().lerp(M.look, e); mgCam.lookAt(M.lookCur);
+    M.shooter.x = lerp(M.shooter.x, M.from.x + 0.5, Math.min(1, dt * 6));
+    if (u >= 1) { M.camFrom = null; M.cool = 0; }
+  } else if (M.phase !== 'in') { mgCam.position.copy(M.camB); mgCam.lookAt(M.look); }
+  mgCam.updateProjectionMatrix(); mgCam.updateMatrixWorld();
+  // timer
+  if (M.phase === 'play') {
+    M.cool -= dt;
+    if (M.def.timed) { M.time -= dt; $('#mgClock').textContent = Math.max(0, Math.ceil(M.time)); if (M.time <= 5 && Math.ceil(M.time) !== M.lastTick) { M.lastTick = Math.ceil(M.time); if (M.time > 0) sfx('tock'); } if (M.time <= 0) mgEndRun('TIME!'); }
+  }
+  if (M.phase === 'end') { M.endT += dt; if (M.endT > 0.05 && !M.banned) { M.banned = true; mgBanner(M.banner, M.banner === 'TIME!' ? '' : 'bad'); } const flying = M.shots.some(s => s.phase === 'fly'); if (M.endT > 1.6 && !flying) mgFinish(); }
+  // held ball / shooter
+  const f = M.fwd, rt = mgRight();
+  if (M.held) {
+    if (M.sp === 'basketball') { M.held.visible = M.phase !== 'res' && M.cool <= 0.1; M.held.material = M.fire ? mgFireMat : (M.n + 1) % 5 === 0 ? mgGoldMat : bballMat; M.held.position.set(M.from.x + f.x * 0.34, 1.32, M.from.z + f.z * 0.34); }
+    else if (M.sp === 'hockey') { M.held.visible = M.phase !== 'res' && M.cool <= 0.15; M.held.material = M.fire ? mgFireMat : puckMat; M.held.position.set(M.from.x - 0.55, 0.17, M.cz + 0.22); }
+    else { const ready = M.cool <= 0 && !M.camFrom; if (ready || M.phase === 'ready' || M.phase === 'in') { M.held.visible = true; M.held.position.set(M.from.x, 0.3, M.cz); M.shooter.x = lerp(M.shooter.x, M.from.x + 0.5, Math.min(1, dt * 8)); } if (M.fire) M.held.material = mgFireMat; }
+  }
+  if (M.shooter) M.shooter.bob = Math.max(0, (M.shooter.bob || 0) - dt * 0.8);
+  if (M.goalie && M.phase !== 'res') mgUpdateGoalie(dt);
+  for (const s of M.shots) { if (s.kind === 'b') mgUpdateB(s, dt); else if (s.kind === 'h') mgUpdateH(s, dt); else mgUpdateF(s, dt); }
+  for (const s of M.shots) if (s.dead) scene.remove(s.mesh);
+  M.shots = M.shots.filter(s => !s.dead);
+  for (const p of M.parts) { p.t += dt; p.m.scale.setScalar(Math.max(0.01, 1 - p.t / 0.35)); p.m.position.y += dt * 0.4; if (p.t > 0.35) scene.remove(p.m); }
+  M.parts = M.parts.filter(p => p.t <= 0.35);
+}
+function mgActiveCam() { return MG && MG.camOn ? mgCam : cam; }
+function mgBind() {
+  const el = $('#mg');
+  el.addEventListener('pointerdown', mgDown); el.addEventListener('pointerup', mgUp); el.addEventListener('pointercancel', () => { mgPtr.on = false; });
+  $('#mgX').addEventListener('click', e => { e.stopPropagation(); sfx('click'); mgQuit(); });
+  $('#mgX').addEventListener('pointerdown', e => e.stopPropagation());
+  $('#mgCall').addEventListener('click', () => { if (mgCall.sp) mgStart(mgCall.sp); });
+}
 
 // ===== VENUES + UI =====
 const body = document.body;
@@ -2772,7 +3234,7 @@ function msSection(which, title) {
   let h = `<div class="sec">${title} <span>${idx}/${list.length} done</span></div>`;
   for (let k = idx; k < Math.min(list.length, idx + 3); k++) {
     const m = list[k], p = msProg(which, k), first = k === idx;
-    h += `<div class="row ${!first ? 'dim' : p.done ? 'hl' : ''}"><div class="tile">${icon(which === 'F' ? 'ball' : which === 'B' ? 'bball' : 'star', 28)}</div><div class="mid"><div class="nm">${m[0]}</div>${first ? `<div class="prog"><i style="width:${p.cur / p.tgt * 100}%"></i></div><div class="sub">${p.tgt >= 1000 ? money(p.cur) + ' / ' + money(p.tgt) : p.cur + ' / ' + p.tgt}</div>` : '<div class="sub">Up next</div>'}</div><button class="btn ${first && p.done ? '' : 'no'}" ${first && p.done ? `data-act="ms" data-w="${which}"` : 'disabled'}>${ico('gem', 16)}${m[2]}</button></div>`;
+    h += `<div class="row ${!first ? 'dim' : p.done ? 'hl' : ''}"><div class="tile">${icon(which === 'F' ? 'ball' : which === 'B' ? 'bball' : which === 'M' ? 'whistle' : 'star', 28)}</div><div class="mid"><div class="nm">${m[0]}</div>${first ? `<div class="prog"><i style="width:${p.cur / p.tgt * 100}%"></i></div><div class="sub">${p.tgt >= 1000 ? money(p.cur) + ' / ' + money(p.tgt) : p.cur + ' / ' + p.tgt}</div>` : '<div class="sub">Up next</div>'}</div><button class="btn ${first && p.done ? '' : 'no'}" ${first && p.done ? `data-act="ms" data-w="${which}"` : 'disabled'}>${ico('gem', 16)}${m[2]}</button></div>`;
   }
   if (idx >= list.length) h += `<div class="note">Every ${title.toLowerCase()} done!</div>`;
   return h;
@@ -2788,6 +3250,7 @@ function missionsHTML() {
   h += msSection('H', 'Hockey milestones');
   if (msOn('F')) h += msSection('F', 'Football milestones');
   if (msOn('B')) h += msSection('B', 'Basketball milestones');
+  if (msOn('M')) h += msSection('M', 'Mini game milestones');
   return h;
 }
 function settingsHTML() {
@@ -3050,7 +3513,8 @@ function frame(now) {
   if ((refAcc += dt) > 0.3) { refAcc = 0; refreshSheet(); }
   if ((dnAcc += dt) > 20) { dnAcc = 0; applyDayNight(); }
   if ((saveAcc += dt) > 10) { saveAcc = 0; save(); }
-  renderer.setRenderTarget(rt); renderer.render(scene, cam); renderer.setRenderTarget(null); renderer.render(postScene, postCam);
+  mgFrame(dt); const rc = mgActiveCam(); postMat.uniforms.persp.value = rc === cam ? 0 : 1;
+  renderer.setRenderTarget(rt); renderer.render(scene, rc); renderer.setRenderTarget(null); renderer.render(postScene, postCam);
   requestAnimationFrame(frame);
 }
 
@@ -3059,7 +3523,7 @@ function boot() {
   hydrateIcons();
   ['touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, auInit, { passive: true }));
   dayMode = S.settings.day || 'real';
-  resize(); buildWorld(); buildTraffic(); initPeople(); initLabels();
+  mgBind(); resize(); buildWorld(); buildTraffic(); initPeople(); initLabels();
   ensureDaily(); ensurePass(); calc();
   for (const sp of ownedSports()) rebuildVenue(sp, null, true);
   applyDayNight(); updateHUD();

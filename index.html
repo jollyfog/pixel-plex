@@ -156,7 +156,10 @@ body.mg #top,body.mg .side,body.mg #tabs,body.mg .bubble,body.mg #labels,body.mg
 @keyframes mgfl{50%{filter:brightness(1.25)}}
 #mgHow{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 16%);transform:translateX(-50%);width:min(330px,86vw);display:none;align-items:center;gap:10px;padding:10px 14px;background:rgba(255,250,240,.94);border:3px solid var(--navy);border-radius:14px;font-size:19px;color:var(--navy);line-height:1.15;pointer-events:none}
 #mgHow.on{display:flex}
+#mgHow.top{bottom:auto;top:calc(var(--sat) + 96px)}
 #mgHow .ico{flex:none;animation:mgswipe 1.2s ease-in-out infinite}
+#mgHow.top .ico{animation:mgtap .9s ease-in-out infinite}
+@keyframes mgtap{0%,100%{transform:scale(1)}40%{transform:scale(.8) translateY(4px)}}
 @keyframes mgswipe{0%{transform:translateY(14px);opacity:.3}60%{transform:translateY(-14px);opacity:1}100%{transform:translateY(-14px);opacity:0}}
 #mgBan{position:absolute;left:0;right:0;top:34%;text-align:center;font-family:'Pixelify Sans',sans-serif;font-weight:700;font-size:58px;color:var(--kick);text-shadow:0 5px 0 var(--navy),3px 0 0 var(--navy),-3px 0 0 var(--navy),0 -3px 0 var(--navy);pointer-events:none;opacity:0}
 #mgBan.on{animation:mgban 1.1s ease-out forwards}
@@ -380,7 +383,8 @@ const ease = t => 1 - Math.pow(1 - t, 3);
 const easeBack = t => { const c = 1.6; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
 function hashStr(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
 function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-const SUF = ['', 'K', 'M', 'B', 'T', 'Qa', 'Qi', 'Sx', 'Sp', 'Oc', 'No', 'Dc'];
+// v1.6.0: past trillions, numbers use letters (aa, ab, ... az, ba, ...)
+const SUF = ['', 'K', 'M', 'B', 'T'].concat(Array.from({ length: 26 * 26 }, (_, i) => String.fromCharCode(97 + Math.floor(i / 26)) + String.fromCharCode(97 + i % 26)));
 function fmt(n) {
   if (!isFinite(n)) return '∞';
   if (n < 1000) return n < 100 && n % 1 ? (Math.floor(n * 10) / 10).toFixed(n < 10 ? 1 : 0) : Math.floor(n).toString();
@@ -446,6 +450,10 @@ const ICONS = {
   grass: ['..g...g...', '.gg.g.gg.g', '.g.gg..ggg', 'gggggggggg', 'GGGGGGGGGG'],
   bball: ['..ooooo..', '.ooNoNoo.', 'oooNoNooo', 'NNNNNNNNN', 'oooNoNooo', '.ooNoNoo.', '..ooooo..'],
   hoop: ['wwwwwwwww', 'w..rrr..w', 'w..r.r..w', 'wwwwwwwww', '...ooo...', '...w.w...', '....w....'],
+  baseball: ['..wwwww..', '.rwwwwwr.', 'wrwwwwwrw', 'wrwwwwwrw', 'wrwwwwwrw', '.rwwwwwr.', '..wwwww..'],
+  bat: ['.......nn', '......nnn', '.....nnn.', '....nnn..', '...nnn...', '..nnn....', '.nn......', 'kk.......', 'kk.......'],
+  diamond: ['....w....', '...nnn...', '..nngnn..', '.nngggnn.', 'wngggggnw', '.nngggnn.', '..nngnn..', '...nnn...', '....w....'],
+  cap: ['...BBBB...', '..BByyBB..', '.BBBBBBBB.', '.BBBBBBBB.', 'BBBBBBBBBBB'],
   helmet: ['...ooooo..', '.ooookoooo', 'oooookooooo', 'ooooookoooo', 'oooodddddd.', 'oooodkkdkd.', '.ooodddddd.'],
 };
 const ICON_CACHE = {};
@@ -497,7 +505,12 @@ const ATHLETES = [
   ['Crossover Castellanos', 'PG', 2], ['Posterizer Pruitt', 'PF', 2], ['Orbit Oyelaran', 'SF', 2], ['Rim Protector Rasmussen', 'C', 2], ['Deadeye Duarte', 'SG', 2],
   ['Ankle Breaker Abara', 'PG', 1], ['Swish Saunders', 'SG', 1], ['Glass Cleaner Grady', 'C', 1], ['Alley-Oop Albright', 'SF', 1], ['Fadeaway Fairbanks', 'SF', 1], ['Pickpocket Petrakis', 'PG', 1], ['Hook Shot Hollis', 'C', 1], ['Euro Step Eriksen', 'SG', 1], ['Bank Shot Bianchi', 'PF', 1],
   ['Airball Ainsworth', 'SG', 0], ['Bench Mob Banerjee', 'SF', 0], ['Free Throw Foley', 'SG', 0], ['Bounce Pass Bello', 'PG', 0], ['Elbow Jumper Esposito', 'SF', 0], ['Box Out Boateng', 'PF', 0], ['Shot Clock Shah', 'PG', 0], ['Pump Fake Pak', 'SF', 0], ['Rebound Reyes', 'C', 0], ['Corner Three Cho', 'SG', 0], ['Hustle Haddad', 'PG', 0], ['Screen Setter Schultz', 'C', 0], ['Tip-In Tamura', 'PF', 0], ['Hardwood Hendricks', 'PF', 0],
-].map(([name, pos, r], i) => ({ id: 'b' + (i + 1), name, pos, r, sport: 'basketball' })));
+].map(([name, pos, r], i) => ({ id: 'b' + (i + 1), name, pos, r, sport: 'basketball' }))).concat([
+  ['Lefty Morales', 'P', 3], ['Moonshot Mancuso', '1B', 3],
+  ['Dusty Kane', 'CF', 2], ['Big Sal Ruiz', 'C', 2], ['Smokey Vasquez', 'P', 2], ['Slugger Osei', 'RF', 2], ['Flash Fujimoto', 'SS', 2],
+  ['Sparky Delgado', '2B', 1], ['Knuckles Brennan', 'P', 1], ['Doc Whitfield', '3B', 1], ['Scooter Lindqvist', 'LF', 1], ['Hoss Abernathy', '1B', 1], ['Red Okafor', 'C', 1], ['Speedy Gonsalves', 'CF', 1], ['Ace Holloway', 'P', 1], ['Tex Marlowe', 'RF', 1],
+  ['Bunt Bellamy', '2B', 0], ['Peanuts Park', 'SS', 0], ['Cookie Castillo', 'LF', 0], ['Bubba Nkemelu', '1B', 0], ['Choo Choo Carver', 'CF', 0], ['Rusty Iwamoto', '3B', 0], ['Skip Baptiste', '2B', 0], ['Butch Kowal', 'C', 0], ['Lucky Laramie', 'RF', 0], ['Shorty Mendez', 'SS', 0], ['Gabby Torvald', 'P', 0], ['Pee Wee Pham', '2B', 0], ['Tiny Thibodeaux', '1B', 0], ['Mudcat Mbeki', 'P', 0],
+].map(([name, pos, r], i) => ({ id: 'd' + (i + 1), name, pos, r, sport: 'baseball' })));
 const ATH = Object.fromEntries(ATHLETES.map(a => [a.id, a]));
 const COPIES_NEED = [0, 2, 3, 4, 6, 8, 10, 13, 16, 20, 0]; // copies to go from level L to L+1
 const MAX_ATH_LV = 10;
@@ -511,6 +524,9 @@ const PACKS = [
   { id: 'b_rookie', sport: 'basketball', name: 'Rookie Pack', cost: 40, cards: 1, odds: [78, 18, 3.6, 0.4], guar: 0, col: '#6b2fb3', blurb: '1 Comets athlete' },
   { id: 'b_pro', sport: 'basketball', name: 'Pro Pack', cost: 120, cards: 4, odds: [68, 24, 7, 1], guar: 1, col: '#1b1f3b', blurb: '4 athletes · 1 Rare or better' },
   { id: 'b_allstar', sport: 'basketball', name: 'All-Star Pack', cost: 300, cards: 6, odds: [52, 31, 13.5, 3.5], guar: 2, col: '#ffc93c', blurb: '6 athletes · 1 Epic or better' },
+  { id: 'd_rookie', sport: 'baseball', name: 'Rookie Pack', cost: 40, cards: 1, odds: [78, 18, 3.6, 0.4], guar: 0, col: '#203a74', blurb: '1 Owls athlete' },
+  { id: 'd_pro', sport: 'baseball', name: 'Pro Pack', cost: 120, cards: 4, odds: [68, 24, 7, 1], guar: 1, col: '#1b1f3b', blurb: '4 athletes · 1 Rare or better' },
+  { id: 'd_allstar', sport: 'baseball', name: 'All-Star Pack', cost: 300, cards: 6, odds: [52, 31, 13.5, 3.5], guar: 2, col: '#ffc23c', blurb: '6 athletes · 1 Epic or better' },
 ];
 const STAFF_ROLES = {
   manager: { name: 'Manager', icon: 'brief', line: 'lights', desc: 'Collects your cash automatically', train: '+5% all income per level', col: '#24356b' },
@@ -530,9 +546,11 @@ const DAILY_POOL = [
   { id: 'upH', stat: 'up_hockey', n: [4, 6], gems: 12, xp: 40, text: n => `Buy ${n} hockey upgrades` },
   { id: 'upF', stat: 'up_football', n: [4, 6], gems: 12, xp: 40, req: () => owns('football'), text: n => `Buy ${n} football upgrades` },
   { id: 'upB', stat: 'up_basketball', n: [4, 6], gems: 12, xp: 40, req: () => owns('basketball'), text: n => `Buy ${n} basketball upgrades` },
+  { id: 'upD', stat: 'up_baseball', n: [4, 6], gems: 12, xp: 40, req: () => owns('baseball'), text: n => `Buy ${n} baseball upgrades` },
   { id: 'goals', stat: 'mgGoals', n: [8, 12], gems: 15, xp: 50, req: () => mgUnlocked('hockey'), text: n => `Score ${n} goals in the Shootout` },
   { id: 'fgs', stat: 'mgFG', n: [4, 7], gems: 15, xp: 50, req: () => mgUnlocked('football'), text: n => `Make ${n} field goals` },
   { id: 'buckets', stat: 'mgBuckets', n: [12, 20], gems: 15, xp: 50, req: () => mgUnlocked('basketball'), text: n => `Score ${n} points in the Shootaround` },
+  { id: 'homers', stat: 'mgHomers', n: [6, 10], gems: 15, xp: 50, req: () => mgUnlocked('baseball'), text: n => `Hit ${n} homers in the Home Run Derby` },
   { id: 'mg3', stat: 'mg3', n: [1, 1], gems: 20, xp: 60, req: () => mgAnyUnlocked(), text: () => `Get 3 stars in a mini game` },
   { id: 'play', stat: 'playSec', n: [8, 12], mul: 60, gems: 10, xp: 40, text: n => `Play for ${Math.round(n / 60)} minutes` },
 ];
@@ -547,6 +565,17 @@ function passReward(i) { // i = 0-based level index (packs rotate through the sp
   return { type: 'cash', mins: 2 + i * 0.25 };
 }
 const PATCH_NOTES = [
+  { v: '1.6.0', date: 'Dec 10, 2026', items: [
+    ['update', 'Baseball is here! The lot by the river goes up for sale after the Comets build the High School Gym (owner level 22). Buy it to found the Owls.'],
+    ['update', '5 baseball tiers: Backyard Wiffle Ball, Sandlot, Little League Field, Minor League Park and the Waterfront Park, with a river running behind the outfield.'],
+    ['update', 'Little League has dugouts full of kids, a snack shack and parents in lawn chairs. The Minor League Park has a hand-turned scoreboard and a bullpen. The Waterfront Park has a giant video board, a bridge over the river and fans in kayaks.'],
+    ['update', 'Home Run Derby mini game: 30 seconds of tap-timing swings against mixed fastballs and changeups. Every 5th pitch is gold and worth 2, and 3 homers in a row sets you on fire.'],
+    ['update', 'Hootie the owl dances on the dugout and fires hot dogs into the crowd. Night homers set off fireworks over the river.'],
+    ['update', '30 Owls athletes with retro nicknames (P, C, 1B, 2B, 3B, SS, LF, CF, RF) and full-body card art in navy and gold, plus baseball packs, staff, missions and a milestone chain.'],
+    ['tweak', 'Past trillions, numbers now use letters: aa, ab, ac and so on.'],
+    ['tweak', 'New Owner and Mini game milestones, including Own 4 venues and Reach owner level 30.'],
+    ['fix', 'With four venues open, the town could run out of room for people, so new players and staff stopped appearing. The town now holds many more.'],
+  ] },
   { v: '1.5.0', date: 'Dec 10, 2026', items: [
     ['update', 'Staff overhaul! Every hire is now a choice of 3 candidates, each with a name, a face and a trait, like Hot Dog Whisperer: +15% food & merch.'],
     ['update', 'Staff rarity: Common, Rare, Epic and Legendary. Rarer staff have stronger traits and train higher (to level 10, 15, 20 or 25). Bigger venues find better candidates.'],
@@ -668,6 +697,13 @@ const KITS_F = {
   third: { J: '#1b1f3b', T: '#ff7a1a', N: '#ff7a1a', P: '#1b1f3b', H: '#ff7a1a', p: '#ff7a1a' },
   retro: { J: '#ffc93c', T: '#1b1f3b', N: '#1b1f3b', P: '#f4f6f8', H: '#ffc93c', p: '#1b1f3b' },
 };
+const CROWD_Y = ['#203a74', '#ffc23c', '#ffffff', '#203a74', '#e63946', '#f5c49a', '#3a7bd5', '#203a74'];
+const KITS_Y = {
+  home: { J: '#f4f6f8', T: '#203a74', N: '#203a74', P: '#f4f6f8', H: '#203a74', p: '#ffc23c' },
+  away: { J: '#9aa5b8', T: '#203a74', N: '#203a74', P: '#9aa5b8', H: '#203a74', p: '#ffc23c' },
+  third: { J: '#203a74', T: '#ffc23c', N: '#ffc23c', P: '#f4f6f8', H: '#203a74', p: '#ffc23c' },
+  retro: { J: '#ffc23c', T: '#203a74', N: '#203a74', P: '#f4f6f8', H: '#203a74', p: '#203a74' },
+};
 function hexShade(h, f) { const n = parseInt(h.slice(1), 16); const c = v => Math.max(0, Math.min(255, Math.round(v * f))); return '#' + ((1 << 24) | (c(n >> 16 & 255) << 16) | (c(n >> 8 & 255) << 8) | c(n & 255)).toString(16).slice(1); }
 const mkGrid = (w, h, c = null) => Array.from({ length: h }, () => Array(w).fill(c));
 function gset(g, x, y, c) { x = Math.round(x); y = Math.round(y); if (y >= 0 && y < g.length && x >= 0 && x < g[0].length) g[y][x] = c; }
@@ -754,6 +790,30 @@ const BGS = {
     grect(g, 0, 17, 24, 13, '#3a3f4b'); grect(g, 6, 21, 12, 9, '#3a6ea5'); grect(g, 6, 21, 12, 1, '#f4f6f8'); grect(g, 0, 18, 24, 1, '#f4f6f8');
     for (let x = 0; x < 24; x += 2) gset(g, x, 16, '#9aa3b0');
   },
+  diamond(g, R, p) {
+    grect(g, 0, 0, 24, 7, '#203a74'); for (let y = 0; y < 7; y++) for (let x = 0; x < 24; x++) if (R() < 0.36) gset(g, x, y, CROWD_Y[Math.floor(R() * CROWD_Y.length)]);
+    grect(g, 0, 7, 24, 2, '#2e7d32'); grect(g, 0, 9, 24, 1, '#ffc23c');
+    for (let y = 10; y < 30; y++) grect(g, 0, y, 24, 1, Math.floor((y - 10) / 2) % 2 ? '#4caf50' : '#43a047');
+    for (let y = 18; y < 30; y++) { const w = (y - 18) * 1.3 + 2; grect(g, 12 - w, y, w * 2, 1, '#c98a55'); }
+    grect(g, 11, 22, 3, 2, '#43a047'); grect(g, 11, 27, 3, 1, '#f4f6f8');
+  },
+  dugout(g, R, p) {
+    grect(g, 0, 0, 24, 30, '#5a6b8a'); for (let y = 0; y < 13; y++) grect(g, 0, y, 24, 1, y % 3 === 2 ? '#3f4c66' : '#4d5c7a');
+    grect(g, 0, 13, 24, 2, '#203a74'); for (let x = 1; x < 24; x += 5) grect(g, x, 13, 3, 1, '#ffc23c');
+    grect(g, 0, 15, 24, 4, '#2b3245'); for (let x = 0; x < 24; x += 3) grect(g, x, 16, 2, 2, ['#f4f6f8', '#203a74', '#ffc23c'][Math.floor(R() * 3)]);
+    grect(g, 0, 19, 24, 11, '#c98a55'); for (let i = 0; i < 10; i++) gset(g, R() * 24, 20 + R() * 10, '#b57a48');
+  },
+  river(g, R, p) {
+    ['#ffb27c', '#ffc589', '#ffd89c', '#ffe7b8', '#fff0cc'].forEach((c, i) => grect(g, 0, i * 2, 24, 2, c));
+    for (let i = 0; i < 5; i++) { const x = i * 5 + Math.floor(R() * 2), h = 3 + Math.floor(R() * 5); grect(g, x, 10 - h, 4, h, i % 2 ? '#5a6b8a' : '#6d7fa0'); }
+    grect(g, 0, 10, 24, 4, '#3d8fd1'); for (let x = 0; x < 24; x += 3) gset(g, x + (x % 2), 11, '#8fd3ff');
+    grect(g, 0, 14, 24, 2, '#ffc23c'); grect(g, 0, 16, 24, 14, '#43a047'); for (let y = 16; y < 30; y += 2) grect(g, 0, y, 24, 1, '#4caf50');
+  },
+  arenaY(g, R, p) {
+    BGS.arena(g, R, p);
+    for (let y = 24; y < 30; y++) grect(g, 0, y, 24, 1, y % 2 ? '#43a047' : '#4caf50');
+    for (let y = 25; y < 30; y++) for (let x = 0; x < 24; x++) if (((x - 12) / 10) ** 2 + ((y - 27.5) / 2.4) ** 2 < 1) gset(g, x, y, '#c98a55');
+  },
   rays(g, R, p) {
     for (let y = 0; y < 30; y++) for (let x = 0; x < 24; x++) { const a = Math.atan2(y - 13, x - 12), d = Math.hypot(x - 12, y - 13); gset(g, x, y, d < 5 ? p.c3 : Math.floor((a + Math.PI) / (Math.PI / 9)) % 2 ? p.c1 : p.c2); }
     grect(g, 0, 26, 24, 4, hexShade(p.c1, 0.7));
@@ -836,6 +896,35 @@ function drawBaller(g, k, L, pos) {
   else if (L.style === 'band') { grect(g, 9, 3, 6, 1, H); grect(g, 8, 4, 8, 1, T); }
   else { grect(g, 9, 3, 6, 2, H); gset(g, 8, 4, H); gset(g, 15, 4, H); }
 }
+function drawBatter(g, k, L, pos) {
+  const J = k.J, T = k.T, SK = L.skin, SH = hexShade(L.skin, 0.85), CAP = k.H, BAT = '#c9a26b', BALL = '#f4f6f8', big = pos === '1B' || pos === 'C';
+  // cleats, socks, pants with stripe
+  grect(g, 7, 27, 4, 2, '#1b1f3b'); grect(g, 13, 27, 4, 2, '#1b1f3b');
+  grect(g, 8, 24, 3, 3, CAP); grect(g, 13, 24, 3, 3, CAP);
+  grect(g, 8, 18, 8, 6, k.P); grect(g, 8, 18, 1, 6, T); grect(g, 15, 18, 1, 6, T); grect(g, 11, 22, 2, 2, null); grect(g, 8, 18, 8, 1, '#1b1f3b');
+  // jersey with buttons and number
+  const w0 = big ? 6 : 7, w1 = big ? 17 : 16;
+  grect(g, w0, 10, w1 - w0 + 1, 8, J); grect(g, 11, 10, 1, 8, T); grect(g, w0, 10, w1 - w0 + 1, 1, T);
+  gdigits(g, L.num, 14, 12, k.N);
+  const aL = w0 - 2, aR = w1 + 1;
+  if (L.pose === 'pitch') { // wind-up: glove arm forward, throwing arm back with the ball
+    grect(g, aL, 9, 2, 5, SK); grect(g, aL - 1, 8, 3, 3, '#8a4b22'); grect(g, aR, 6, 2, 6, SK); grect(g, aR, 4, 2, 2, BALL); gset(g, aR + 1, 5, '#e63946');
+  } else if (L.pose === 'catch') { // glove up
+    grect(g, aL, 11, 2, 5, SK); grect(g, aR, 6, 2, 6, SK); grect(g, aR - 1, 3, 4, 4, '#8a4b22'); grect(g, aR, 4, 2, 2, '#6b3a17'); gset(g, aR + 1, 4, BALL);
+  } else if (L.pose === 'celly') { // bat raised over head
+    grect(g, aL, 4, 2, 7, SK); grect(g, aR, 4, 2, 7, SK); gline(g, aL, 3, aR + 4, 0, BAT); gline(g, aL + 1, 3, aR + 5, 0, BAT);
+  } else { // batting stance: bat over the back shoulder
+    grect(g, aL + 1, 11, 2, 4, SK); grect(g, aR - 1, 11, 2, 4, SK); grect(g, aR - 2, 13, 3, 2, '#f4f6f8');
+    gline(g, aR - 1, 12, aR + 4, 1, BAT); gline(g, aR, 12, aR + 5, 1, BAT); grect(g, aR + 4, 0, 2, 2, BAT);
+  }
+  // head, cap, face
+  grect(g, 9, 4, 6, 6, SK); grect(g, 14, 5, 1, 4, SH); gset(g, 8, 6, SK); gset(g, 15, 6, SK);
+  gset(g, 10, 6, '#1b1f3b'); gset(g, 13, 6, '#1b1f3b'); grect(g, 11, 8, 2, 1, L.pose === 'celly' ? '#7a1f2b' : '#b5655a');
+  if (L.beard) { grect(g, 9, 8, 6, 2, L.hair); grect(g, 11, 8, 2, 1, '#7a1f2b'); }
+  if (L.flow) { grect(g, 8, 5, 1, 4, L.hair); grect(g, 15, 5, 1, 4, L.hair); }
+  grect(g, 9, 2, 6, 3, CAP); grect(g, 8, 3, 8, 2, CAP); grect(g, 9, 5, 9, 1, CAP); grect(g, 11, 2, 2, 2, k.p); // cap with bill
+  if (pos === 'C' && L.pose !== 'celly') { grect(g, 9, 4, 6, 1, '#3b4252'); gline(g, 9, 6, 9, 9, '#3b4252'); gline(g, 14, 6, 14, 9, '#3b4252'); grect(g, 9, 7, 6, 1, '#3b4252'); }
+}
 function outlineHex(sp, col) {
   const H = sp.length, W = sp[0].length, out = sp.map(r => r.slice());
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (!sp[y][x] && ((sp[y - 1] && sp[y - 1][x]) || (sp[y + 1] && sp[y + 1][x]) || sp[y][x - 1] || sp[y][x + 1])) out[y][x] = col;
@@ -843,22 +932,23 @@ function outlineHex(sp, col) {
 }
 const ART_CACHE = {};
 function athleteLook(id) {
-  const a = ATH[id], R = rng(hashStr(id + 'art')), r = a.r, fb = a.sport === 'football', bb = a.sport === 'basketball';
-  const bgPool = bb ? [['court', 'gym', 'street'], ['arenaB', 'gym', 'stripes'], ['stripes', 'arenaB', 'rays'], ['rays', 'arenaB']][r] : fb ? [['field', 'stands', 'park'], ['arenaF', 'stands', 'stripes'], ['stripes', 'arenaF', 'rays'], ['rays', 'arenaF']][r] : [['ice', 'boards', 'pond'], ['arena', 'boards', 'stripes'], ['stripes', 'arena', 'rays'], ['rays', 'arena']][r];
+  const a = ATH[id], R = rng(hashStr(id + 'art')), r = a.r, fb = a.sport === 'football', bb = a.sport === 'basketball', yb = a.sport === 'baseball';
+  const bgPool = yb ? [['diamond', 'dugout', 'river'], ['arenaY', 'dugout', 'stripes'], ['stripes', 'arenaY', 'rays'], ['rays', 'arenaY']][r] : bb ? [['court', 'gym', 'street'], ['arenaB', 'gym', 'stripes'], ['stripes', 'arenaB', 'rays'], ['rays', 'arenaB']][r] : fb ? [['field', 'stands', 'park'], ['arenaF', 'stands', 'stripes'], ['stripes', 'arenaF', 'rays'], ['rays', 'arenaF']][r] : [['ice', 'boards', 'pond'], ['arena', 'boards', 'stripes'], ['stripes', 'arena', 'rays'], ['rays', 'arena']][r];
   const kitPool = [['home', 'away'], ['home', 'away', 'home'], ['home', 'away', 'third'], ['third', 'retro']][r];
   const L = { bg: bgPool[Math.floor(R() * bgPool.length)], kit: kitPool[Math.floor(R() * kitPool.length)], skin: SKINS[Math.floor(R() * SKINS.length)], hair: HAIRS[Math.floor(R() * HAIRS.length)], visor: R() < 0.6, beard: R() < 0.3, flow: R() < 0.45, num: 2 + Math.floor(R() * 97), pose: ['ready', 'shoot', 'celly'][Math.floor(R() * 3)], stick: R() < 0.5 ? '#c9a26b' : '#2b2f3d', mask: Math.floor(R() * 3), R };
-  L.glove = R() < 0.5 ? (bb ? KITS_B : fb ? KITS_F : KITS)[L.kit].J : '#6b4226';
+  L.glove = R() < 0.5 ? (yb ? KITS_Y : bb ? KITS_B : fb ? KITS_F : KITS)[L.kit].J : '#6b4226';
   if (bb) { L.style = ['short', 'afro', 'flat', 'band'][Math.floor(R() * 4)]; L.pose = r === 3 ? 'celly' : ['dribble', 'shoot', 'celly', 'dribble'][Math.floor(R() * 4)]; L.num = Math.floor(R() * 55); }
   if (r === 3 && a.pos !== 'G') L.pose = 'celly';
+  if (yb) { L.pose = a.pos === 'P' ? (r === 3 ? 'celly' : 'pitch') : a.pos === 'C' ? (R() < 0.6 ? 'catch' : 'swing') : r === 3 ? 'celly' : (R() < 0.7 ? 'swing' : 'catch'); L.num = 1 + Math.floor(R() * 60); }
   if (fb) { L.visor = R() < 0.3; L.pose = a.pos === 'QB' ? (R() < 0.7 ? 'throw' : 'celly') : r === 3 ? 'celly' : (R() < 0.75 ? 'carry' : 'celly'); if (a.pos === 'OL' || a.pos === 'DL') L.num = 50 + Math.floor(R() * 49); if (a.pos === 'K') L.num = 1 + Math.floor(R() * 9); }
   return L;
 }
 function athleteArt(id, locked) {
   const key = id + (locked ? 'L' : ''); if (ART_CACHE[key]) return ART_CACHE[key];
-  const a = ATH[id], L = athleteLook(id), k = (a.sport === 'basketball' ? KITS_B : a.sport === 'football' ? KITS_F : KITS)[L.kit], g = mkGrid(24, 30), sp = mkGrid(24, 30);
+  const a = ATH[id], L = athleteLook(id), k = (a.sport === 'baseball' ? KITS_Y : a.sport === 'basketball' ? KITS_B : a.sport === 'football' ? KITS_F : KITS)[L.kit], g = mkGrid(24, 30), sp = mkGrid(24, 30);
   if (locked) { for (let y = 0; y < 30; y++) for (let x = 0; x < 24; x++) gset(g, x, y, ((x + y) >> 2) % 2 ? '#d5dbe2' : '#cbd2da'); }
   else BGS[L.bg](g, L.R, RPAL[a.r]);
-  if (a.sport === 'basketball') drawBaller(sp, k, L, a.pos); else if (a.sport === 'football') drawFootballer(sp, k, L, a.pos); else if (a.pos === 'G') drawGoalie(sp, k, L); else drawSkater(sp, k, L);
+  if (a.sport === 'baseball') drawBatter(sp, k, L, a.pos); else if (a.sport === 'basketball') drawBaller(sp, k, L, a.pos); else if (a.sport === 'football') drawFootballer(sp, k, L, a.pos); else if (a.pos === 'G') drawGoalie(sp, k, L); else drawSkater(sp, k, L);
   let out = outlineHex(sp, '#1b1f3b');
   if (locked) out = out.map(r => r.map(c => c ? (c === '#1b1f3b' ? '#3b4252' : '#5b6474') : null));
   for (let y = 0; y < 30; y++) for (let x = 0; x < 24; x++) if (out[y][x]) g[y][x] = out[y][x];
@@ -888,6 +978,13 @@ const TIERS_BY = {
     { key: 'college', name: 'College Arena', max: 9, req: 20, cap: 4000, roster: 9, vendors: 4, coaches: 2 },
     { key: 'pro', name: 'Pro Arena', max: 10, req: 22, cap: 18000, roster: 12, vendors: 5, coaches: 3 },
   ],
+  baseball: [
+    { key: 'backyard', name: 'Backyard Wiffle Ball', max: 5, req: 22, cap: 16, roster: 3, vendors: 1, coaches: 1 },
+    { key: 'sandlot', name: 'Sandlot', max: 6, req: 23, cap: 140, roster: 5, vendors: 2, coaches: 1 },
+    { key: 'littleleague', name: 'Little League Field', max: 8, req: 24, cap: 900, roster: 7, vendors: 3, coaches: 2 },
+    { key: 'minor', name: 'Minor League Park', max: 9, req: 25, cap: 5000, roster: 9, vendors: 4, coaches: 2 },
+    { key: 'pro', name: 'Waterfront Park', max: 10, req: 26, cap: 24000, roster: 12, vendors: 5, coaches: 3 },
+  ],
 };
 const TIERS = TIERS_BY.hockey;
 const LINE_KEYS = ['seats', 'tickets', 'food', 'merch', 'lights', 'ice'];
@@ -916,12 +1013,21 @@ const LINE_NAMES_BY = {
     lights: ['Porch Light', 'Court Lights', 'Scoreboard', 'Video Board', 'Jumbotron'],
     ice: ['Fresh Net', 'Painted Court', 'Hardwood Floor', 'Glass Backboards', 'Championship Court'],
   },
+  baseball: {
+    seats: ['Lawn Chairs', 'Bleachers', 'Grandstand', 'Box Seats', 'Waterfront Suites'],
+    tickets: ['Lemonade Jar', 'Gate Table', 'Ticket Booth', 'Season Tickets', 'Dugout Club Passes'],
+    food: ['Cooler of Pops', 'Snack Shack', 'Hot Dog Stands', 'Ballpark Food Court', 'Gourmet Concourse'],
+    merch: ['Baseball Card Table', 'Cap Stand', 'Jersey Store', 'Owls Store', 'Flagship Store'],
+    lights: ['Porch Light', 'Field Lights', 'Scoreboard', 'Light Towers', 'Video Board'],
+    ice: ['Mowed Lawn', 'Raked Infield', 'Fresh Chalk', 'Pro Diamond', 'Championship Diamond'],
+  },
 };
 const LINE_NAMES = LINE_NAMES_BY.hockey;
 const LINE_DESC_BY = {
   hockey: { seats: 'More seats, more fans', tickets: 'Fans pay more per visit', food: 'Snacks for every fan', merch: 'Gear sales for every fan', lights: 'Fills the stands', ice: 'Smoother ice, happier fans' },
   football: { seats: 'More seats, more fans', tickets: 'Fans pay more per visit', food: 'Food for every fan', merch: 'Gear sales for every fan', lights: 'Fills the stands', ice: 'Better field, happier fans' },
   basketball: { seats: 'More seats, more fans', tickets: 'Fans pay more per visit', food: 'Snacks for every fan', merch: 'Gear sales for every fan', lights: 'Fills the stands', ice: 'Better court, happier fans' },
+  baseball: { seats: 'More seats, more fans', tickets: 'Fans pay more per visit', food: 'Ballpark food for every fan', merch: 'Gear sales for every fan', lights: 'Fills the stands', ice: 'Better diamond, happier fans' },
 };
 const LINE_DESC = LINE_DESC_BY.hockey;
 
@@ -931,24 +1037,26 @@ const LINE_DESC = LINE_DESC_BY.hockey;
 const LINE_W = { seats: 1.0, tickets: 1.1, food: 0.85, merch: 0.95, lights: 1.2, ice: 1.35 };
 const SUM_W = LINE_KEYS.reduce((a, k) => a + LINE_W[k], 0);
 const TICKET_SIDE = { seats: 1, tickets: 1, lights: 1, ice: 1, food: 0, merch: 0 }; // star power boosts these; vendors boost food & merch
-const SPORT_X = { hockey: 1, football: 1000, basketball: 1e6 };
+const SPORT_X = { hockey: 1, football: 1000, basketball: 1e6, baseball: 1e9 };
 const GROW = [25, 18, 14, 12, 10], STEP = 1.3, LV_R = 1.22;
 // target seconds between purchases at the start and end of each tier, and minutes of income to build the next tier
 const PACE = {
   hockey: { first: [5, 14, 15, 15, 17], last: [35, 70, 75, 80, 95], timeT: [240, 330, 420, 480, 540] },
   football: { first: [7, 12, 15, 16, 18], last: [32, 62, 75, 80, 95], timeT: [330, 420, 480, 540, 600] },
   basketball: { first: [7, 12, 18, 20, 22], last: [32, 62, 95, 105, 115], timeT: [330, 420, 480, 540, 600] },
+  baseball: { first: [7, 12, 18, 20, 22], last: [32, 62, 95, 105, 115], timeT: [330, 420, 480, 540, 600] },
 };
 // expected income from your other venues while each tier is being built (fixed numbers, from playtest sims)
 const OTHER = {
   hockey: [0, 0, 5000, 93000, 350000],
   football: [21000, 420000, 7.0e6, 9.2e7, 3.5e8],
   basketball: [2.5e7, 4.3e8, 1.3e9, 1.3e9, 1.3e9],
+  baseball: [1.3e11, 8.1e11, 1.3e12, 1.3e12, 1.3e12],
 };
-const LOT_PRICE = { football: 370000, basketball: 1.4e9 };
+const LOT_PRICE = { football: 370000, basketball: 1.4e9, baseball: 1.8e13 };
 function nice(c) { if (!isFinite(c)) return c; if (c < 100) return Math.ceil(c); const p = Math.pow(10, Math.floor(Math.log10(c)) - 2); return Math.ceil(c / p) * p; }
 const ECON = {};
-for (const sp of ['hockey', 'football', 'basketball']) {
+for (const sp of ['hockey', 'football', 'basketball', 'baseball']) {
   const tiers = TIERS_BY[sp], P = PACE[sp], E = { tiers, A: [], B: [], gain: [], cum: [], cost: [], xf: [] };
   let a = SPORT_X[sp];
   for (let t = 0; t < tiers.length; t++) {
@@ -983,7 +1091,7 @@ function transformCostS(sp, t) { return ECON[sp].xf[t]; }
 function lotCost(sp) { return LOT_PRICE[sp]; }
 function xpForLevel(L) { return Math.round(70 * Math.pow(L, 1.4)); }
 function levelFromXp(xp) { let L = 1, need = xpForLevel(1); while (xp >= need) { xp -= need; L++; need = xpForLevel(L); } return { level: L, into: xp, need }; }
-const XP_OFF = { hockey: 0, football: 2, basketball: 3 };
+const XP_OFF = { hockey: 0, football: 2, basketball: 3, baseball: 4 };
 function upgradeXp(t, sp = 'hockey') { return 15 + 12 * (t + (XP_OFF[sp] || 0)); }
 // ===== v1.5.0 STAFF: rarity, traits and perks =====
 // Every hire is picked from 3 candidates. Rarity (same colours as athletes) sets max level and trait strength.
@@ -1063,13 +1171,13 @@ function candidatesFor(sp, role, fresh) {
   return st.cand[role];
 }
 function staffPortrait(sp, role, s, size) {
-  return portrait(s.seed || hashStr(s.name + role), { staff: true, helmet: '#e63946', jersey: sp === 'football' ? '#ff7a1a' : sp === 'basketball' ? '#6b2fb3' : STAFF_ROLES[role].col, size });
+  return portrait(s.seed || hashStr(s.name + role), { staff: true, helmet: '#e63946', jersey: sp === 'football' ? '#ff7a1a' : sp === 'basketball' ? '#6b2fb3' : sp === 'baseball' ? '#203a74' : STAFF_ROLES[role].col, size });
 }
 const rarTile = (r, bg) => `style="background:${bg};border-color:${RARITY[r].col};box-shadow:0 0 0 2px ${RARITY[r].col}${r >= 2 ? `,0 0 10px ${RARITY[r].glow}` : ''}"`;
 const rarTag = r => `<span class="tag" style="background:${RARITY[r].col}">${RARITY[r].name.toUpperCase()}</span>`;
 // v1.5.0: staff hired before rarity existed become Rare, keep their level and face, and get a trait
 function migrateStaffV4(o) {
-  for (const sp of ['hockey', 'football', 'basketball']) {
+  for (const sp of ['hockey', 'football', 'basketball', 'baseball']) {
     const st = o[sp] && o[sp].staff; if (!st) continue;
     const fix = (role, s) => {
       if (!s || s.r !== undefined) return;
@@ -1082,7 +1190,7 @@ function migrateStaffV4(o) {
 
 // ===== STATE =====
 const SAVE_KEY = 'pixelplex_save_v1';
-const SPORTS = ['hockey', 'football', 'basketball'];
+const SPORTS = ['hockey', 'football', 'basketball', 'baseball'];
 const emptyLv = () => ({ seats: 0, tickets: 0, food: 0, merch: 0, lights: 0, ice: 0 });
 const emptyStaff = () => ({ manager: null, vendors: [], coaches: [], watchman: null });
 function newState() {
@@ -1092,8 +1200,9 @@ function newState() {
     hockey: { tier: 0, lv: emptyLv(), pile: 8, staff: emptyStaff() },
     football: { owned: false, tier: 0, lv: emptyLv(), pile: 0, staff: emptyStaff() },
     basketball: { owned: false, tier: 0, lv: emptyLv(), pile: 0, staff: emptyStaff() },
+    baseball: { owned: false, tier: 0, lv: emptyLv(), pile: 0, staff: emptyStaff() },
     athletes: {},
-    mg: { best: { so: 0, fg: 0, bb: 0 }, three: { so: false, fg: false, bb: false }, fgLong: 0, plays: 0, next: 0, seen: false, gemDay: '', gemN: 0 },
+    mg: { best: { so: 0, fg: 0, bb: 0, hr: 0 }, three: { so: false, fg: false, bb: false, hr: false }, fgLong: 0, plays: 0, next: 0, seen: false, gemDay: '', gemN: 0 },
     stats: { mgPlays: 0, mgStars: 0, collects: 0, upgrades: 0, packs: 0, staffActions: 0, playSec: 0, earned: 0, rare: 0, epic: 0, legend: 0 },
     missions: { day: '', daily: [], ms: 0, msF: 0, msB: 0 },
     pass: { month: '', xp: 0, claimed: [], v: 2 },
@@ -1244,6 +1353,7 @@ function allMaxed(sp) { return tierLinesMaxed(sp, S[sp].tier) === 6; }
 const LOTS = {
   football: { after: 'the Junior Arena', eligible: () => S.hockey.tier >= 2 },
   basketball: { after: 'the College Stadium', eligible: () => S.football.owned && S.football.tier >= 2 },
+  baseball: { after: 'the High School Gym', eligible: () => S.basketball.owned && S.basketball.tier >= 2 },
 };
 function lotEligible(sp = 'football') { return LOTS[sp].eligible(); }
 function lotLevelOk(sp = 'football') { return lvlInfo().level >= TIERS_BY[sp][0].req; }
@@ -1355,6 +1465,28 @@ const MILESTONES_B = [
   ['Own 22 different Comets athletes', () => [ownedCount('basketball'), 22], 100],
   ['Collect all 30 Comets athletes', () => [ownedCount('basketball'), 30], 300],
 ];
+const MILESTONES_D = [
+  ['Buy the baseball lot', s => [s.baseball.owned ? 1 : 0, 1], 40],
+  ['Buy 10 baseball upgrades', s => [s.baseball.owned ? (s.baseball.tier * 30 + LINE_KEYS.reduce((a, k) => a + s.baseball.lv[k], 0)) : 0, 10], 20],
+  ['Hire a baseball vendor', s => [s.baseball.staff.vendors.length, 1], 15],
+  ['Open a baseball draft pack', () => [ownedCount('baseball'), 1], 20],
+  ['Hire a baseball manager', s => [s.baseball.staff.manager ? 1 : 0, 1], 25],
+  ['Build the Sandlot', s => [s.baseball.owned && s.baseball.tier >= 1 ? 1 : 0, 1], 50],
+  ['Own 5 different Owls athletes', () => [ownedCount('baseball'), 5], 25],
+  ['Hire a baseball coach', s => [s.baseball.staff.coaches.length, 1], 20],
+  ['Build the Little League Field', s => [s.baseball.owned && s.baseball.tier >= 2 ? 1 : 0, 1], 70],
+  ['Draft a Rare Owls athlete', () => [ownedCount('baseball', 1) + ownedCount('baseball', 2) + ownedCount('baseball', 3), 1], 30],
+  ['Build the Minor League Park', s => [s.baseball.owned && s.baseball.tier >= 3 ? 1 : 0, 1], 100],
+  ['Draft an Epic Owls athlete', () => [ownedCount('baseball', 2) + ownedCount('baseball', 3), 1], 50],
+  ['Build the Waterfront Park', s => [s.baseball.owned && s.baseball.tier >= 4 ? 1 : 0, 1], 150],
+  ['Max out every Waterfront Park upgrade', () => [tierLinesMaxed('baseball', 4), 6], 200],
+  ['Draft a Legendary Owls athlete', () => [ownedCount('baseball', 3), 1], 100],
+  ['Hire 3 baseball vendors', s => [s.baseball.staff.vendors.length, 3], 30],
+  ['Hire 3 baseball coaches', s => [s.baseball.staff.coaches.length, 3], 40],
+  ['Own 15 different Owls athletes', () => [ownedCount('baseball'), 15], 60],
+  ['Own 22 different Owls athletes', () => [ownedCount('baseball'), 22], 100],
+  ['Collect all 30 Owls athletes', () => [ownedCount('baseball'), 30], 300],
+];
 const MILESTONES_M = [
   ['Play a mini game', s => [s.mg.plays, 1], 15],
   ['Score 5 goals in the Shootout', s => [s.mg.best.so, 5], 20],
@@ -1363,9 +1495,12 @@ const MILESTONES_M = [
   ['Get 3 stars in the Shootout', s => [s.mg.best.so, MG_DEF.hockey.stars[2]], 40],
   ['Make a 50-yard field goal', s => [s.mg.fgLong, 50], 50],
   ['Score 22 in the Shootaround', s => [s.mg.best.bb, 22], 50],
-  ['Get 3 stars in every mini game', s => [['so', 'fg', 'bb'].filter(k => s.mg.three[k]).length, 3], 80],
+  ['Get 3 stars in every mini game', s => [['so', 'fg', 'bb', 'hr'].filter(k => s.mg.three[k]).length, 4], 80],
   ['Make a 60-yard field goal', s => [s.mg.fgLong, 60], 80],
   ['Play 100 mini games', s => [s.mg.plays, 100], 120],
+  ['Hit 10 homers in the Home Run Derby', s => [s.mg.best.hr, 10], 80],
+  ['Hit 300 homers in the Home Run Derby', s => [s.stats.mgHomers || 0, 300], 120],
+  ['Play 250 mini games', s => [s.mg.plays, 250], 150],
 ];
 const allAth = () => SPORTS.reduce((a, sp) => a + ownedCount(sp), 0);
 const MILESTONES_O = [
@@ -1394,19 +1529,24 @@ const MILESTONES_O = [
   [`Earn ${money(1e15)} in total`, s => [s.stats.earned, 1e15], 120],
   ['Complete 100 daily missions', s => [s.stats.dailyDone || 0, 100], 120],
   ['Reach owner level 23', () => [lvlInfo().level, 23], 150],
-  ['Collect all 90 athletes', () => [allAth(), 90], 500],
+  ['Collect all 120 athletes', () => [allAth(), 120], 500],
+  ['Own 4 venues', () => [ownedSports().length, 4], 80],
+  ['Reach owner level 26', () => [lvlInfo().level, 26], 150],
+  [`Earn ${money(1e18)} in total`, s => [s.stats.earned, 1e18], 150],
+  ['Reach owner level 30', () => [lvlInfo().level, 30], 200],
 ];
-const MS_KEY = { H: 'ms', F: 'msF', B: 'msB', M: 'msM', O: 'msO' };
-const msList = which => which === 'F' ? MILESTONES_F : which === 'B' ? MILESTONES_B : which === 'M' ? MILESTONES_M : which === 'O' ? MILESTONES_O : MILESTONES;
+const MS_KEY = { H: 'ms', F: 'msF', B: 'msB', D: 'msD', M: 'msM', O: 'msO' };
+const msList = which => which === 'F' ? MILESTONES_F : which === 'B' ? MILESTONES_B : which === 'D' ? MILESTONES_D : which === 'M' ? MILESTONES_M : which === 'O' ? MILESTONES_O : MILESTONES;
 const msIdx = which => S.missions[MS_KEY[which]] || 0;
-const msOn = which => which === 'H' || which === 'O' || (which === 'M' ? (mgAnyUnlocked() || S.mg.plays > 0) : which === 'F' ? (S.football.owned || lotEligible('football')) : (S.basketball.owned || lotEligible('basketball')));
+const MS_SPORT = { F: 'football', B: 'basketball', D: 'baseball' };
+const msOn = which => which === 'H' || which === 'O' || (which === 'M' ? (mgAnyUnlocked() || S.mg.plays > 0) : (S[MS_SPORT[which]].owned || lotEligible(MS_SPORT[which])));
 function msProg(which, i) { const m = msList(which)[i]; if (!m) return null; const [cur, tgt] = m[1](S); return { cur: Math.min(cur, tgt), tgt, done: cur >= tgt }; }
 const footballMsOn = () => msOn('F');
 function claimableCount() {
   ensureDaily();
   let n = S.missions.daily.filter(d => !d.claimed && dailyProg(d) >= d.target).length + (sweepReady() ? 1 : 0);
   const p = msProg('H', S.missions.ms); if (p && p.done) n++;
-  for (const w of ['O', 'F', 'B', 'M']) if (msOn(w)) { const q = msProg(w, msIdx(w)); if (q && q.done) n++; }
+  for (const w of ['O', 'F', 'B', 'D', 'M']) if (msOn(w)) { const q = msProg(w, msIdx(w)); if (q && q.done) n++; }
   return n;
 }
 function claimDaily(i) { const d = S.missions.daily[i]; if (!d || d.claimed || dailyProg(d) < d.target) return; d.claimed = true; S.gems += d.gems; S.stats.dailyDone = (S.stats.dailyDone || 0) + 1; addXp(d.xp); addPass(30); sfx('buy'); toast(`+${d.gems} gems`); }
@@ -1426,7 +1566,7 @@ function passLevel() { return Math.min(PASS_LEVELS, Math.floor(S.pass.xp / PASS_
 function passClaimable() { ensurePass(); const L = passLevel(); let n = 0; for (let i = 0; i < L; i++) if (!S.pass.claimed.includes(i)) n++; return n; }
 function seasonName() { return SEASONS[new Date().getMonth()]; }
 function seasonDaysLeft() { const d = new Date(), end = new Date(d.getFullYear(), d.getMonth() + 1, 1); return Math.max(1, Math.ceil((end - d) / 86400000)); }
-function passPack(r, i) { const os = ownedSports(), sp = os[i % os.length]; return ({ hockey: '', football: 'f_', basketball: 'b_' })[sp] + r.pack; }
+function passPack(r, i) { const os = ownedSports(), sp = os[i % os.length]; return ({ hockey: '', football: 'f_', basketball: 'b_', baseball: 'd_' })[sp] + r.pack; }
 function rewardText(r, i) { if (r.type === 'gems') return `${r.n} gems`; if (r.type === 'pack') { const p = PACKS.find(q => q.id === passPack(r, i)); return `${p.name} (${p.sport[0].toUpperCase() + p.sport.slice(1)})`; } return `${money(Math.max(100, C.inc * 60 * r.mins))} cash`; }
 function claimPass(i) {
   if (i >= passLevel() || S.pass.claimed.includes(i)) return;
@@ -1516,6 +1656,11 @@ function sfx(name, arg) {
     case 'whistle': tone(2300, t, 0.12, 'square', 0.06); tone(2300, t + 0.15, 0.28, 'square', 0.06, AU.fx, 2150); break;
     case 'star': tone(midi(84 + (arg || 0) * 4), t, 0.2, 'square', 0.14); tone(midi(91 + (arg || 0) * 4), t + 0.08, 0.22, 'triangle', 0.12); break;
     case 'tock': tone(1400 + Math.random() * 400, t, 0.03, 'triangle', 0.035); break;
+    case 'crack': noise(t, 0.07, 0.42, 'bandpass', 3200, AU.fx, 0.001); tone(880, t, 0.04, 'square', 0.07); tone(1320, t + 0.01, 0.05, 'triangle', 0.05); break;
+    case 'pop': noise(t, 0.25, 0.2, 'lowpass', 900, AU.fx, 0.002); tone(180, t, 0.18, 'triangle', 0.08, AU.fx, -120); break;
+    case 'splash': noise(t, 0.45, 0.24, 'lowpass', 1800, AU.fx, 0.01); noise(t + 0.08, 0.3, 0.12, 'highpass', 5000, AU.fx, 0.02); break;
+    case 'organ': [523, 659, 784, 1047].forEach((f, i) => { tone(f, t + i * 0.13, 0.12, 'square', 0.05); tone(f / 2, t + i * 0.13, 0.12, 'triangle', 0.05); }); tone(784, t + 0.6, 0.12, 'square', 0.05); tone(1047, t + 0.75, 0.35, 'square', 0.06); break;
+    case 'whiff': noise(t, 0.12, 0.12, 'bandpass', 1400, AU.fx, 0.03); break;
   }
 }
 // 16-bar song (A + B), 112 bpm eighth notes, pre-rendered once and looped forever
@@ -1614,6 +1759,7 @@ const MAT = {
   ice: new THREE.MeshLambertMaterial({ vertexColors: true, emissive: 0x000000 }),
   turf: new THREE.MeshLambertMaterial({ vertexColors: true, emissive: 0x000000 }),
   court: new THREE.MeshLambertMaterial({ vertexColors: true, emissive: 0x000000 }),
+  dia: new THREE.MeshLambertMaterial({ vertexColors: true, emissive: 0x000000 }),
   glass: new THREE.MeshLambertMaterial({ color: 0xd8f4ff, transparent: true, opacity: 0.3, depthWrite: false }),
 };
 function flat(g) { g = g.index ? g.toNonIndexed() : g; g.computeVertexNormals(); return g; }
@@ -1718,10 +1864,38 @@ function blocked(x, z, pad = 0) {
   if (inBox(x, z, -400, 400, 20.5 - pad, 33.5 + pad)) return true;      // main street
   if (inBox(x, z, 24.5 - pad, 35.5 + pad, -125, 24)) return true;       // plex ave
   if (inBox(x, z, 35, 64, -16, 22)) return true;                        // parking
-  if (inBox(x, z, -34 - pad, -22 + pad, -72, 24)) return true;           // paths
+  if (inBox(x, z, -34 - pad, -22 + pad, -66, 24)) return true;           // paths
   if (inBox(x, z, -90, 24, -30 - pad, -18 + pad)) return true;
   if (((x + 20) / 29) ** 2 + ((z + 96) / 16) ** 2 < 1) return true;     // pond
+  if (onRiver(x, z, pad + 1.5)) return true;                              // river (v1.6.0)
   return false;
+}
+// v1.6.0: a river runs behind the baseball lot and bends into the pond
+const RIVER = { z: -70.8, w: 6, x0: -170, x1: -38, cx: -38, cz: -83.8, r: 13 };
+function onRiver(x, z, pad = 0) {
+  const R = RIVER, hw = R.w / 2 + pad;
+  if (x >= R.x0 && x <= R.x1 && Math.abs(z - R.z) < hw) return true;
+  if (x >= R.cx && z <= R.z + hw && z >= R.cz) { const d = Math.hypot(x - R.cx, z - R.cz); if (Math.abs(d - R.r) < hw) return true; }
+  return false;
+}
+function buildRiver(B) {
+  const R = RIVER, len = R.x1 - R.x0, mid = (R.x0 + R.x1) / 2;
+  B.box(len, 0.05, R.w + 1.6, '#e8d9a8', mid, 0.02, R.z); B.box(len, 0.06, R.w, '#4fa8dc', mid, 0.04, R.z); B.box(len, 0.02, R.w * 0.45, '#6cc3ee', mid, 0.1, R.z - 0.4);
+  const N = 9;
+  for (let i = 0; i < N; i++) {
+    const a0 = Math.PI / 2 * (1 - i / N), a1 = Math.PI / 2 * (1 - (i + 1) / N), am = (a0 + a1) / 2, x = R.cx + Math.cos(am) * R.r, z = R.cz + Math.sin(am) * R.r, l = R.r * (a0 - a1) + 0.5, ry = -(am + Math.PI / 2) + Math.PI;
+    B.box(l, 0.05, R.w + 1.6, '#e8d9a8', x, 0.02, z, ry); B.box(l, 0.06, R.w, '#4fa8dc', x, 0.04, z, ry); B.box(l, 0.02, R.w * 0.45, '#6cc3ee', x, 0.1, z, ry);
+  }
+  // reeds, lily pads and stones along the banks
+  for (let x = R.x0 + 3; x < R.x1 - 2; x += 2.6) {
+    if (Math.random() < 0.35) for (let k = 0; k < 3; k++) B.box(0.08, rand(0.5, 0.9), 0.08, '#3e8a42', x + rand(-0.5, 0.5), 0, R.z + (Math.random() < 0.5 ? -1 : 1) * (R.w / 2 + rand(0.1, 0.6)));
+    if (Math.random() < 0.25) B.add(G.disc, '#3f9f4a', x + rand(-1, 1), 0.12, R.z + rand(-2, 2), 0, rand(0.6, 1), rand(0.6, 1), 1, -Math.PI / 2);
+    if (Math.random() < 0.2) B.add(G.ico, '#9aa3ad', x, 0.08, R.z + (Math.random() < 0.5 ? -1 : 1) * (R.w / 2 + 0.5), rand(0, 3), 0.7, 0.35, 0.6);
+  }
+  // wooden footbridge where the town path meets the river
+  for (let i = 0; i < 18; i++) B.box(2.6, 0.16, 0.55, '#a0703f', -30.5, 0.38 + Math.sin(i / 17 * Math.PI) * 0.5, -66 - i * 0.82);
+  for (const sx of [-1.3, 1.3]) for (let i = 0; i <= 17; i += 3) B.box(0.14, 0.9, 0.14, '#6b4226', -30.5 + sx, 0.4 + Math.sin(i / 17 * Math.PI) * 0.5, -66 - i * 0.82);
+  for (const sx of [-1.3, 1.3]) for (let i = 0; i < 17; i++) B.box(0.1, 0.1, 0.84, '#8a5a32', -30.5 + sx, 1.25 + Math.sin((i + 0.5) / 17 * Math.PI) * 0.5, -66.4 - i * 0.82);
 }
 function buildWorld() {
   const B = new Builder(), GL = new Builder(), R = rng(1234);
@@ -1744,7 +1918,7 @@ function buildWorld() {
   const carCols = ['#e63946', '#3a7bd5', '#f4b400', '#2fbf63', '#f4f6f8', '#8b5cf6', '#ff8c42', '#1c2541'];
   for (let i = 0; i < 8; i++) for (const zz of [-10, -1, 7, 16]) if (R() < 0.55) car(B, 39 + i * 3, zz, Math.PI / 2 + (zz > 3 ? Math.PI : 0), pick2(carCols, R));
   // paths between lots
-  B.box(12, 0.05, 98, PATH, -28, 0, -25); B.box(118, 0.05, 12, PATH, -31, 0, -24);
+  B.box(12, 0.05, 90, PATH, -28, 0, -21); B.box(118, 0.05, 12, PATH, -31, 0, -24);
   // locked lots
   for (const k of ['football', 'basketball', 'baseball']) {
     const p = PLOTS[k], WB = B, B2 = new Builder();
@@ -1767,6 +1941,7 @@ function buildWorld() {
   for (let x = -150; x < 140; x += 13) { if (R() < 0.2) continue; const w = rand(6, 8), d = rand(5, 6.5); house(B, GL, x + rand(-1, 1), 41 + rand(0, 2), w, d, rand(2.8, 3.6), pick2(walls, R), pick2(roofs, R), Math.PI); B.box(1.2, 0.04, 6, '#d9d9d9', x, 0.02, 35.5); }
   for (let z = -100; z < 18; z += 12) { if (R() < 0.25) continue; house(B, GL, 76 + rand(0, 3), z, rand(6, 8), rand(5, 6.5), rand(2.8, 3.6), pick2(walls, R), pick2(roofs, R), -Math.PI / 2); }
   for (let x = -150; x < -95; x += 14) for (let z = -60; z < 15; z += 13) if (R() < 0.5) house(B, GL, x, z, rand(6, 8), rand(5, 6.5), rand(2.8, 3.6), pick2(walls, R), pick2(roofs, R), R() < 0.5 ? 0 : Math.PI / 2);
+  buildRiver(B);
   // pond + dock
   B.add(G.cyl, '#e8d9a8', -20, 0.05, -96, 0, 60, 0.1, 33);
   B.add(G.cyl, '#4fa8dc', -20, 0.1, -96, 0, 56, 0.1, 29);
@@ -1792,7 +1967,7 @@ function buildWorld() {
   }
   const world = B.build(); scene.add(world);
   for (const k in lotMeshes) { const m = lotMeshes[k].build(); lotMeshes[k] = m; scene.add(m); }
-  for (const k of ['football', 'basketball']) if (S[k].owned && lotMeshes[k]) lotMeshes[k].visible = false;
+  for (const k of ['football', 'basketball', 'baseball']) if (S[k].owned && lotMeshes[k]) lotMeshes[k].visible = false;
   worldGlow.mesh = GL.build(MAT.glow, false); scene.add(worldGlow.mesh);
   // arch sign
   const tex = textTexture('PIXEL PLEX', 256, 40, '#1c2541', '#ffc93c', '#e63946');
@@ -1846,6 +2021,8 @@ function updateIceGlow() {
   MAT.turf.emissive.setRGB(0.04 * k + 0.12 * k * ff, 0.08 * k + 0.26 * k * ff, 0.06 * k + 0.12 * k * ff);
   const bf = S.basketball.lv.lights / TIERS_BY.basketball[S.basketball.tier].max;
   MAT.court.emissive.setRGB(0.08 * k + 0.3 * k * bf, 0.06 * k + 0.22 * k * bf, 0.05 * k + 0.12 * k * bf);
+  const yf = S.baseball.lv.lights / TIERS_BY.baseball[S.baseball.tier].max;
+  MAT.dia.emissive.setRGB(0.05 * k + 0.14 * k * yf, 0.08 * k + 0.24 * k * yf, 0.05 * k + 0.12 * k * yf);
 }
 
 // ===== HOCKEY VENUE (5 tiers, look follows every upgrade) =====
@@ -2466,9 +2643,206 @@ function buildBasketball(t, lv) {
   if (GB.p.length) group.add(GB.build(MAT.glass, false));
   return { group, glow, seats, counters, spots, R: { cx: Cc.cx, cz: Cc.cz, w: Cc.w, d: Cc.d }, t };
 }
+// ===== BASEBALL (5 tiers, the Owls) =====
+// Home plate sits near the lot's south edge, the outfield fans out north toward the river.
+const OWL_NAVY = '#203a74', OWL_GOLD = '#ffc23c', DIRT = '#c98a55', DIRT2 = '#b97a48', CHALK = '#f4f6f8';
+const BB_HOME = [[-52, -41], [-59, -37], [-59, -37], [-59, -37], [-59, -37]];
+const BB_R = [10, 15, 19, 23, 26], BB_BASE = [3, 4.2, 5, 5.6, 6];
+// a point at distance r from home, angle a from straight out (north); positive a leans to right field (+x)
+const yP = (H, r, a) => [H[0] + Math.sin(a) * r, H[1] - Math.cos(a) * r];
+const sector = (r0, r1, a0, a1, n = 36) => flat(r0 > 0 ? new THREE.RingGeometry(r0, r1, n, 1, a0, a1 - a0) : new THREE.CircleGeometry(r1, n, a0, a1 - a0));
+// field sector in world terms: angle a (from north, + to +x) maps to the flat geometry angle PI/2 - a
+function fieldSector(T, col, H, r0, r1, a0, a1, y, n) { T.add(sector(r0, r1, Math.PI / 2 - a1, Math.PI / 2 - a0, n), col, H[0], y, H[1], 0, 1, 1, 1, -Math.PI / 2); }
+// a stand facing any direction: (ax, az) points away from the field
+function standA(B, GL, seats, o) {
+  const ax = o.ax, az = o.az, ux = -az, uz = ax, ry = Math.atan2(-uz, ux), fanRy = Math.atan2(-ax, -az);
+  const rowH = o.rowH || 0.45, rowD = o.rowD || 0.8, base = o.base || 0;
+  const W = (u, v) => [o.x + ux * u + ax * v, o.z + uz * u + az * v];
+  let top = base;
+  for (let i = 0; i < o.rows; i++) {
+    top = base + (i + 1) * rowH; const v = (i + 0.5) * rowD;
+    let [x, z] = W(0, v); B.box(o.len, top, rowD + 0.02, i % 2 ? o.struct : shade(o.struct, 0.94), x, 0, z, ry);
+    [x, z] = W(0, i * rowD + 0.52); B.box(o.len - 0.1, 0.2, 0.34, i % 2 ? o.seat : shade(o.seat, 0.88), x, top, z, ry);
+    for (let u = -o.len / 2 + 0.45; u <= o.len / 2 - 0.4; u += 0.72) { if (o.len > 9 && Math.abs(((u + o.len / 2) % 6) - 3) < 0.4) continue; [x, z] = W(u, i * rowD + 0.55); seats.push({ x, y: top + 0.05, z, ry: fanRy, row: i }); }
+  }
+  let [x, z] = W(0, o.rows * rowD + 0.12); B.box(o.len + 0.36, top + 0.7, 0.24, shade(o.struct, 0.85), x, 0, z, ry);
+  const ads = o.ads || [OWL_NAVY, OWL_GOLD, '#ffffff'], n = Math.max(1, Math.round(o.len / 3));
+  for (let k = 0; k < n; k++) { const u = -o.len / 2 + (k + 0.5) * o.len / n, [px, pz] = W(u, -0.08); B.box(o.len / n - 0.05, 0.5, 0.14, ads[k % ads.length], px, base, pz, ry); }
+  if (o.roof) { const [rx, rz] = W(0, o.rows * rowD * 0.55); B.box(o.len + 0.6, 0.25, o.rows * rowD * 0.95, o.roof, rx, top + 2.2, rz, ry); for (const s of [-1, 1]) { const [qx, qz] = W(s * o.len / 2, o.rows * rowD); B.box(0.25, top + 2.2, 0.25, '#9aa3b0', qx, 0, qz, ry); } }
+  return { top, W };
+}
+function lawnChair(B, seats, x, z, ry, col) {
+  B.box(0.55, 0.07, 0.5, col, x, 0.32, z, ry); for (const a of [-0.22, 0.22]) B.box(0.06, 0.32, 0.45, '#cfd6de', x + Math.cos(ry) * a, 0, z - Math.sin(ry) * a, ry);
+  B.box(0.55, 0.5, 0.06, col, x - Math.sin(ry) * 0.25, 0.36, z - Math.cos(ry) * 0.25, ry);
+  seats.push({ x, y: 0.4, z, ry, row: 0 });
+}
+function ballpark(T, B, GB, GL, H, R, b, t, lv, max) {
+  const q = lv.ice / max, g1 = q > 0.6 ? '#3fb34a' : q > 0.25 ? '#47a84c' : '#54a050', g2 = q > 0.6 ? '#35a040' : q > 0.25 ? '#3e9a44' : '#4c964b';
+  const A = Math.PI / 4;
+  // outfield grass with mowing stripes (they get crisper with diamond upgrades)
+  fieldSector(T, g1, H, 0, R, -A, A, 0.07, 40);
+  if (lv.ice >= 1 || t >= 1) for (let r = 2; r < R - (t >= 2 ? 1.2 : 0.4); r += 1.6) fieldSector(T, g2, H, r, r + 0.8, -A, A, 0.075, 40);
+  if (t >= 2) fieldSector(T, DIRT2, H, R - 1.1, R, -A, A, 0.08, 40); // warning track
+  // foul territory grass hugging the lines
+  fieldSector(T, g2, H, 0, Math.min(R * 0.55, 9), A, A + 0.5, 0.068, 10); fieldSector(T, g2, H, 0, Math.min(R * 0.55, 9), -A - 0.5, -A, 0.068, 10);
+  // infield
+  const sand = t === 1 ? '#c48b5a' : DIRT;
+  fieldSector(T, sand, H, 0, b * 1.55, -A, A, 0.085, 24);
+  const [mx, mz] = yP(H, b * 0.7071, 0);
+  if (t !== 1 || lv.ice >= 2) T.box(b - 0.85, 0.02, b - 0.85, t === 0 ? g2 : g1, mx, 0.09, mz, A);
+  T.add(G.disc, sand, H[0], 0.1, H[1], 0, 2.1, 2.1, 1, -Math.PI / 2);
+  if (t >= 1) { const [px, pz] = yP(H, b * 0.673, 0); B.add(G.cyl, DIRT, px, 0.08, pz, 0, 1.6, 0.16, 1.6); B.box(0.5, 0.03, 0.12, CHALK, px, 0.16, pz); }
+  // bases + home plate (towels and frisbees in the backyard)
+  const baseCols = t === 0 ? ['#e63946', '#3a7bd5', '#ffd23f'] : [CHALK, CHALK, CHALK];
+  [yP(H, b, A), yP(H, b * 1.4142, 0), yP(H, b, -A)].forEach(([x, z], i) => T.box(t === 0 ? 0.6 : 0.36, 0.05, t === 0 ? 0.6 : 0.36, baseCols[i], x, 0.11, z, A));
+  if (t >= 1 || lv.ice >= 4) T.box(0.38, 0.04, 0.38, CHALK, H[0], 0.12, H[1] - 0.05, 0); else T.add(G.disc, '#2fbf63', H[0], 0.12, H[1], 0, 0.6, 0.6, 1, -Math.PI / 2);
+  // chalk lines + batter's boxes
+  if (t >= 1 || lv.ice >= 3) {
+    for (const s of [-1, 1]) { const [cx, cz] = yP(H, R / 2, s * A); T.box(R, 0.012, 0.09, CHALK, cx, 0.125, cz, s > 0 ? A : -A); }
+    for (const s of [-1, 1]) { const bx = H[0] + s * 0.62; T.box(0.06, 0.012, 1.1, CHALK, bx - 0.25, 0.13, H[1]); T.box(0.06, 0.012, 1.1, CHALK, bx + 0.25, 0.13, H[1]); T.box(0.56, 0.012, 0.06, CHALK, bx, 0.13, H[1] - 0.55); T.box(0.56, 0.012, 0.06, CHALK, bx, 0.13, H[1] + 0.55); }
+  }
+  // outfield fence
+  const wallH = [0.9, 1.3, 1.5, 2.2, 3][t], wallC = [ '#ffffff', '#a0703f', '#2f7d3a', '#1f5e33', '#1f4e3a'][t], capC = t >= 2 ? OWL_GOLD : shade(wallC, 0.85);
+  const segs = Math.ceil(R * Math.PI / 2 / 1.25);
+  for (let i = 0; i < segs; i++) {
+    const a = -A + (i + 0.5) * (2 * A / segs), [x, z] = yP(H, R + 0.15, a), l = (R + 0.15) * 2 * A / segs + 0.04;
+    if (t === 0) { for (let k = 0; k < 3; k++) { const [px, pz] = yP(H, R + 0.15, a - A / segs + (k + 0.5) * 2 * A / segs / 3); B.box(0.14, wallH, 0.08, '#ffffff', px, 0, pz, -a); } B.box(l, 0.08, 0.06, '#ffffff', x, wallH * 0.7, z, -a); continue; }
+    if (t === 2) { B.box(0.12, wallH + 0.2, 0.12, '#9aa3b0', x, 0, z); GB.box(l, wallH, 0.05, '#cfd8e3', x, 0, z, -a); B.box(l, 0.5, 0.07, wallC, x, wallH - 0.5, z, -a); }
+    else B.box(l, wallH, 0.3, i % 4 === 1 && t >= 3 ? [OWL_NAVY, '#e63946', '#3a7bd5', '#ffffff'][(i >> 2) % 4] : wallC, x, 0, z, -a);
+    B.box(l, 0.12, 0.34, capC, x, wallH, z, -a);
+  }
+  if (t >= 1) for (const s of [-1, 1]) { const [x, z] = yP(H, R + 0.2, s * A); B.box(0.18, wallH + [0, 3, 4, 6, 8][t], 0.18, '#ffd23f', x, 0, z); }
+  // backstop behind home
+  if (t >= 1) {
+    const rb = [0, 3.2, 3.8, 4.2, 4.4][t], hb = [0, 2.6, 3.6, 4.2, 4.6][t], n = 7;
+    for (let i = 0; i < n; i++) {
+      const a = Math.PI - 0.95 + (i + 0.5) * 1.9 / n, [x, z] = yP(H, rb, a), l = rb * 1.9 / n + 0.03;
+      if (t === 1) { B.box(0.16, hb, 0.16, '#8a5a32', x, 0, z); GB.box(l, hb - 0.3, 0.05, '#cfd8e3', x, 0.3, z, -a); }
+      else if (t === 2) { B.box(0.12, hb, 0.12, '#9aa3b0', x, 0, z); GB.box(l, hb, 0.05, '#cfd8e3', x, 0, z, -a); B.box(l, 0.08, 0.1, '#9aa3b0', x, hb, z, -a); }
+      else { B.box(l, 0.8, 0.3, OWL_NAVY, x, 0, z, -a); GB.box(l, hb, 0.05, '#e9f4ff', x, 0.8, z, -a); B.box(0.12, hb + 0.8, 0.12, '#9aa3b0', x, 0, z); }
+    }
+  }
+}
+function dugout(B, GL, H, b, side, t) {
+  // side +1 = first-base side, -1 = third-base side; sits in foul ground along the line
+  const a = side * Math.PI / 4, [lx, lz] = yP(H, b * 0.95, a), ox = side * 0.7071, oz = 0.7071, x = lx + ox * 2.4, z = lz + oz * 2.4, ry = side > 0 ? Math.PI / 4 : -Math.PI / 4;
+  B.box(4.2, 1.1, 1.5, shade('#9aa3b0', 0.9), x + ox * 0.35, 0, z + oz * 0.35, ry);
+  B.box(4.4, 0.18, 1.9, OWL_NAVY, x, 1.1, z, ry); B.box(4.4, 0.12, 0.12, OWL_GOLD, x - ox * 0.92, 1.12, z - oz * 0.92, ry);
+  B.box(3.8, 0.3, 0.4, '#8a5a32', x + ox * 0.35, 0.2, z + oz * 0.35, ry);
+  if (t >= 3) B.box(4.2, 0.4, 0.08, OWL_GOLD, x - ox * 0.78, 0.7, z - oz * 0.78, ry);
+  return { x, z, roofY: 1.3, ox, oz, ry, side };
+}
+function buildBaseball(t, lv) {
+  const B = new Builder(), GL = new Builder(), T = new Builder(), GB = new Builder();
+  const RR = rng(900 + t), rr = (a, b) => a + RR() * (b - a);
+  const H = BB_HOME[t], R = BB_R[t], b = BB_BASE[t], max = TIERS_BY.baseball[t].max, half = Math.ceil(max / 2);
+  const P = PLOTS.baseball, seats = [], counters = { food: [], merch: [], ticket: [] }, spots = {};
+  const nStalls = l => l <= 0 ? 0 : 1 + (l >= half ? 1 : 0) + (l >= max ? 1 : 0);
+  const s = lv.seats, L = lv.lights;
+  B.box(P.w, 0.06, P.d, '#6dbb58', P.x, 0, P.z);
+  if (t >= 1) B.box(P.w, 0.06, 4.6, t >= 3 ? '#cfd5dc' : '#d9c9a3', P.x, 0.02, P.z + P.d / 2 - 2.3); // concourse along the street side
+  ballpark(T, B, GB, GL, H, R, b, t, lv, max);
+  const dug = [];
+  if (t === 0) {
+    house(B, GL, -74, -56.5, 11, 7, 3.9, '#dfe9f5', OWL_NAVY, 0);
+    B.box(4, 0.16, 2.2, '#a0703f', -74, 0, -52.1); // back deck
+    for (const [x, z] of [[-40, -60], [-38, -45], [-81, -45], [-63, -61], [-44, -52]]) roundTree(B, x, z, rr(0.9, 1.3), pick2(['#4fae4a', '#5cbf55', '#3e9a46', '#f08a3c'], RR));
+    // kiddie pool + garden gnome + a bucket of balls
+    B.add(G.cyl, '#5ad1ff', -66, 0.05, -45, 0, 2.4, 0.4, 2.4); B.add(G.cyl, '#bfefff', -66, 0.3, -45, 0, 2, 0.1, 2);
+    B.add(G.cyl, '#ffffff', -49.5, 0, -39.5, 0, 0.5, 0.5, 0.5); for (let i = 0; i < 4; i++) B.add(G.ico, '#ffffff', -49.5 + rr(-0.15, 0.15), 0.55, -39.5 + rr(-0.15, 0.15), 0, 0.14, 0.14, 0.14);
+    const nCh = Math.min(16, 4 + 3 * s), cc = [OWL_NAVY, OWL_GOLD, '#e63946', '#3a7bd5', '#2fbf63'];
+    for (let i = 0; i < nCh; i++) { const side = i % 2 ? 1 : -1, k = Math.floor(i / 2), [x, z] = yP(H, 2.6 + k * 1.05, side * (Math.PI / 4 + 0.62)); lawnChair(B, seats, x, z, Math.atan2(H[0] - x, H[1] - 6 - z), cc[i % 5]); }
+    if (L >= 1) glowBox(B, GL, 0.35, 0.4, 0.3, '#f4f6f8', '#ffe28a', -71, 2.6, -52.9);
+    if (L >= 3) for (let k = 0; k < 12; k++) glowBox(B, GL, 0.16, 0.2, 0.16, ['#ff5a5a', '#5ad1ff', '#ffe066', '#c9a7ff'][k % 4], ['#ff5a5a', '#5ad1ff', '#ffe066', '#c9a7ff'][k % 4], -78 + k * 0.85, 3.4 - Math.sin(k / 11 * Math.PI) * 0.3, -52.8);
+    if (L >= 5) floodPole(B, GL, H[0] + 7, H[1] + 1, 5.5, H[0], H[1] - 5);
+    spots.coach = { x: H[0] + 3.2, z: H[1] - 0.5 };
+  } else {
+    if (t >= 2) { dug.push(dugout(B, GL, H, b, 1, t)); dug.push(dugout(B, GL, H, b, -1, t)); }
+    const sc = { seat: [null, '#a0703f', '#c3ccd6', OWL_NAVY, OWL_NAVY][t], struct: [null, '#8a5a32', '#9aa3b0', '#8f9aa8', '#b8c0cc'][t] };
+    if (t <= 2) {
+      // wooden/aluminum bleachers either side of home
+      for (const side of [-1, 1]) standA(B, GL, seats, Object.assign({ ax: 0, az: 1, x: H[0] + side * 5.4, z: H[1] + 2.4, len: 5.2, rows: 2 + Math.floor(s / 2), rowH: 0.4, rowD: 0.66 }, sc));
+      if (t === 1) {
+        for (const side of [-1, 1]) { const [x, z] = yP(H, b * 0.9, side * Math.PI / 4); B.box(3.4, 0.45, 0.5, '#8a5a32', x + side * 1.7, 0, z + 1.7, side * Math.PI / 4); } // team benches
+        for (const [x, z] of [[-40, -61], [-80, -60], [-82, -46], [-37, -46]]) roundTree(B, x, z, rr(1, 1.3), pick2(['#4fae4a', '#5cbf55', '#3e9a46'], RR));
+        B.box(2.2, 1.6, 1.6, '#8a5a32', -79, 0, -38); B.box(2.4, 0.2, 1.8, '#6b4226', -79, 1.6, -38); // equipment shed
+      } else {
+        // parents in lawn chairs down the third-base line
+        const nP = Math.min(10, 4 + 2 * s), pc = ['#e63946', '#3a7bd5', OWL_GOLD, '#2fbf63', '#ff8c42'];
+        for (let i = 0; i < nP; i++) { const [x, z] = yP(H, b * 1.4 + i * 0.95 + (i % 2) * 0.3, -Math.PI / 4 - 0.38 - (i % 2) * 0.12); lawnChair(B, seats, x, z, Math.atan2(H[0] + 4 - x, H[1] - 8 - z), pc[i % 5]); }
+        // snack shack with a hand-painted sign
+        B.box(4.6, 2.6, 3, '#f3e3c3', -79, 0, -50); B.box(5, 0.3, 3.4, '#c0504d', -79, 2.6, -50); glowBox(B, GL, 3, 0.8, 0.06, '#2b3a67', '#ffe9a8', -79, 1.1, -48.46);
+        B.box(3.4, 0.7, 0.12, OWL_GOLD, -79, 2.95, -48.6);
+        for (const [x, z] of [[-82, -60], [-37, -61]]) roundTree(B, x, z, rr(1, 1.3), pick2(['#4fae4a', '#5cbf55'], RR));
+      }
+    } else {
+      // grandstands: behind home and down both lines
+      const big = t === 4, rowsB = (big ? 4 : 3) + Math.floor(s / (big ? 3 : 4)), rowsL = (big ? 4 : 3) + Math.floor(s / 3);
+      standA(B, GL, seats, Object.assign({ ax: 0, az: 1, x: H[0], z: H[1] + 3.6, len: 9.5, rows: Math.min(rowsB, 4), rowH: 0.45, rowD: 0.62, roof: big && s >= 4 ? OWL_NAVY : null }, sc));
+      for (const side of [-1, 1]) {
+        const a = side * Math.PI / 4, ax = side * 0.7071, az = 0.7071, len = big ? 10 : 9.5, [lx, lz] = yP(H, b * 1.05 + 3.2 + len / 2, a);
+        standA(B, GL, seats, Object.assign({ ax, az, x: lx + ax * 3.4, z: lz + az * 3.4, len, rows: Math.min(rowsL, big ? 8 : 6), rowH: 0.48, rowD: 0.74, roof: big && s >= 8 ? OWL_NAVY : null }, sc));
+      }
+      // hand-turned scoreboard (minor league) or the giant video board (waterfront)
+      if (t === 3) {
+        const [x, z] = yP(H, R + 2.2, -0.42), ry = 0.42;
+        for (const o of [-2.6, 2.6]) B.box(0.3, 3, 0.3, '#3b4252', x + Math.cos(ry) * o, 0, z - Math.sin(ry) * o);
+        B.box(6.4, 3, 0.35, '#1f5e33', x, 3, z, ry); B.box(6.6, 0.4, 0.45, OWL_GOLD, x, 6, z, ry);
+        for (let r = 0; r < 2; r++) for (let c = 0; c < 9; c++) B.box(0.5, 0.6, 0.38, c === 0 ? OWL_NAVY : '#f4f6f8', x + Math.cos(ry) * (-2.6 + c * 0.62), 3.6 + r * 0.9, z - Math.sin(ry) * (-2.6 + c * 0.62) + 0.02, ry);
+        if (L >= 3) glowBox(B, GL, 1.8, 0.4, 0.4, '#e9edf2', '#fffbe0', x, 6.4, z, ry);
+        // bullpen down the right-field line: a mound and a plate
+      } else {
+        const [x, z] = yP(H, R + 2.6, 0.5), ry = -0.5;
+        for (const o of [-3.6, 3.6]) B.box(0.5, 4.2, 0.5, '#3b4252', x + Math.cos(ry) * o, 0, z - Math.sin(ry) * o);
+        B.box(9.4, 5, 0.6, '#1b1f3b', x, 4.2, z, ry); B.box(9.8, 0.5, 0.8, OWL_GOLD, x, 9.2, z, ry);
+        glowBox(B, GL, 8.6, 4.2, 0.08, L >= 1 ? '#3a5a9a' : '#2b3245', '#8fd3ff', x + Math.sin(ry) * 0.32, 4.6, z + Math.cos(ry) * 0.32, ry);
+        spots.board = { x: x + Math.sin(ry) * 0.4, y: 6.7, z: z + Math.cos(ry) * 0.4, ry };
+        // outfield bleachers in left field, looking back at home
+        const [ox, oz] = yP(H, R + 1.6, -0.55); standA(B, GL, seats, { ax: Math.sin(-0.55), az: -Math.cos(-0.55), x: ox, z: oz, len: 7, rows: 2 + Math.min(2, Math.floor(s / 4)), rowH: 0.4, rowD: 0.6, seat: OWL_GOLD, struct: '#9aa3b0' });
+        // bridge over the river + kayaks waiting for homers
+        const brx = -66;
+        for (let i = 0; i < 16; i++) B.box(3, 0.2, 0.7, '#9aa3b0', brx, 0.5 + Math.sin(i / 15 * Math.PI) * 1.1, -64.4 - i * 0.82);
+        for (const sx of [-1.5, 1.5]) { for (let i = 0; i < 16; i++) B.box(0.1, 0.1, 0.86, OWL_NAVY, brx + sx, 1.45 + Math.sin((i + 0.5) / 15 * Math.PI) * 1.1, -64.8 - i * 0.82); for (let i = 0; i <= 15; i += 3) B.box(0.12, 1, 0.12, OWL_NAVY, brx + sx, 0.5 + Math.sin(i / 15 * Math.PI) * 1.1, -64.4 - i * 0.82); }
+        spots.bridge = { x: brx, z0: -64.4, z1: -76.7 };
+        spots.kayaks = [];
+        const kc = ['#e63946', OWL_GOLD, '#3a7bd5', '#2fbf63', '#ff8c42'];
+        for (const kx0 of [-79, -73.5, -59.5, -53, -46.5, -40]) { const i = spots.kayaks.length, kx = kx0 + rr(-0.8, 0.8), kz = RIVER.z + rr(-1.4, 1.4); B.box(1.8, 0.22, 0.5, kc[i % 5], kx, 0.12, kz); B.box(0.5, 0.06, 0.3, '#1b1f3b', kx, 0.34, kz); spots.kayaks.push({ x: kx, z: kz }); }
+      }
+      // bullpen down the right-field line: pitchers throw toward home, parallel to the line
+      { const [bx, bz] = yP(H, R - 3, Math.PI / 4 + 0.13), cx = bx - 3.4 * 0.7071, cz = bz + 3.4 * 0.7071; B.add(G.cyl, DIRT, bx, 0.06, bz, 0, 1.5, 0.12, 1.5); B.box(0.36, 0.04, 0.36, CHALK, cx, 0.1, cz, Math.PI / 4); spots.pen = { x: bx, z: bz, cx, cz }; }
+      // light towers
+      const nT = L >= 5 ? 6 : L >= 2 ? 4 : 0, TP = [[-1.15, 0.6], [1.15, 0.6], [-0.98, 1.1], [0.98, 1.1], [-0.55, 1.18], [0.55, 1.18]];
+      for (let k = 0; k < nT; k++) { const [a, rf] = TP[k], [x, z] = yP(H, R * rf, a); floodPole(B, GL, x, z, big ? 13 : 10, H[0], H[1] - R * 0.5); }
+      if (t === 4 && L >= 5) for (let k = 0; k < 12; k++) { const [x, z] = yP(H, R + 0.4, -Math.PI / 4 + (k + 0.5) * Math.PI / 24); glowBox(B, GL, 0.9, 0.3, 0.3, OWL_GOLD, '#fff1a8', x, 3.2, z, 0); }
+    }
+    if (t >= 1 && t <= 2) { const nP = [0, 0, 2, 2, 4, 4, 6, 6, 6][L] || 0, TP = [[-1.05, 0.55], [1.05, 0.55], [-0.85, 1.05], [0.85, 1.05], [-0.4, 1.12], [0.4, 1.12]]; for (let k = 0; k < Math.min(nP, t === 1 ? 4 : 6); k++) { const [a, rf] = TP[k], [x, z] = yP(H, R * rf, a); floodPole(B, GL, x, z, t === 1 ? 7 : 8.5, H[0], H[1] - R * 0.5); } }
+    spots.coach = dug[0] ? { x: dug[0].x - dug[0].ox * 1.6, z: dug[0].z - dug[0].oz * 1.6 } : { x: H[0] + 3.4, z: H[1] - 1 };
+  }
+  // stands along the street side: food to the left of home, merch + tickets to the right
+  const bigS = t >= 3;
+  for (let i = 0; i < nStalls(lv.food); i++) counters.food.push(stall(B, GL, (bigS ? -80 : -80.5) + i * (bigS ? 5.3 : 4.5), -33.4, 'food', t, bigS));
+  for (let i = 0; i < Math.min(2, nStalls(lv.merch)); i++) counters.merch.push(stall(B, GL, -42.6 + i * 5, -33.4, 'merch', t, bigS && (i === 0 || lv.merch >= max)));
+  if (lv.tickets > 0) counters.ticket.push(stall(B, GL, -46.9, -32.8, 'ticket', t, false));
+  // spots used by the people systems
+  spots.home = { x: H[0], z: H[1] }; spots.R = R; spots.b = b;
+  spots.mound = (([x, z]) => ({ x, z }))(yP(H, b * 0.673, 0));
+  spots.bases = [yP(H, b, Math.PI / 4), yP(H, b * 1.4142, 0), yP(H, b, -Math.PI / 4)];
+  spots.dugouts = dug;
+  spots.hootie = dug[0] ? { x: dug[0].x, z: dug[0].z, y: dug[0].roofY + 0.05 } : t >= 1 ? { x: H[0] + 6.5, z: H[1] + 0.4, y: 0.08 } : null;
+  spots.ent = { x: -50.2, z: -30.8 }; spots.inside = { x: -50.2, z: -34.2 }; spots.qTurn = -24; spots.qDir = 1;
+  spots.spawns = [[-30, -26, -24.6, -23.4], [-96, -90, -24.6, -23.4]];
+  spots.plaza = [[-66, -32.6], [-58, -32.4], [-52, -32.6], [-62, -32.6]];
+  spots.sideline = []; for (let i = 0; i < 8; i++) { const [x, z] = yP(H, b * 1.3 + i * 0.7, Math.PI / 4 + 0.5); spots.sideline.push({ x, z }); }
+  const group = new THREE.Group();
+  const main = B.build(), glow = GL.build(MAT.glow, false), floor = T.build(MAT.dia, false);
+  group.add(main, glow, floor);
+  if (GB.p.length) group.add(GB.build(MAT.glass, false));
+  // R frames the camera: the fan leans right on screen, so aim a little right of home and well into the outfield
+  return { group, glow, seats, counters, spots, R: { cx: H[0] + R * 0.12 - (t === 0 ? 7 : 0), cz: H[1] - R * 0.68 - (t === 0 ? 2 : 0), w: R * 1.45, d: R }, t };
+}
 
 // ===== PEOPLE (instanced blocky folks, shared by every venue) =====
-const MAXP = 1400;
+const MAXP = 2400; // v1.6.0: four venues of fans, walkers, players and staff (1400 ran out once baseball opened)
 let PEOPLE = []; for (let i = 0; i < MAXP; i++) PEOPLE.push({ on: false });
 const PARTS = {};
 const PART_DEF = { legs: [0.34, 0.36, 0.22, 0, 0.18, 0], torso: [0.44, 0.44, 0.28, 0, 0.58, 0], head: [0.36, 0.34, 0.34, 0, 0.97, 0], hair: [0.38, 0.12, 0.36, 0, 1.18, 0], stick: [0.06, 0.06, 1.0, 0.3, 0.1, 0.36] };
@@ -2514,11 +2888,13 @@ function renderPeople() {
 const SHIRTS = ['#e63946', '#e63946', '#e63946', '#ffffff', '#1c2541', '#3a7bd5', '#ffd23f', '#2fbf63', '#ff8c42', '#8b5cf6', '#e63946', '#f4f6f8'];
 const SHIRTS_F = ['#ff7a1a', '#ff7a1a', '#ff7a1a', '#1b1f3b', '#1b1f3b', '#ffffff', '#ffd23f', '#3a7bd5', '#ff7a1a', '#2fbf63'];
 const SHIRTS_B = ['#6b2fb3', '#6b2fb3', '#6b2fb3', '#ffc93c', '#ffc93c', '#ffffff', '#1b1f3b', '#e63946', '#6b2fb3', '#2fbf63'];
+const SHIRTS_Y = ['#203a74', '#203a74', '#203a74', '#ffc23c', '#ffc23c', '#ffffff', '#ffffff', '#e63946', '#3a7bd5', '#2fbf63'];
+const CAPS_Y = ['#203a74', '#203a74', '#ffc23c', '#e63946', '#1b1f3b'];
 const PANTS = ['#2b3a67', '#3b4252', '#1c2541', '#5b6270', '#4a3b2a'];
 const TOQUES = ['#e63946', '#ffffff', '#3a7bd5', '#ffd23f', '#1c2541', '#2fbf63'];
 const HELMET_BY_RARITY = ['#1c2541', '#3a7bd5', '#8b5cf6', '#f4b400'];
 const pickR = (a, R) => a[Math.floor(R() * a.length)];
-const personCols = (R = Math.random, sp = 'hockey') => ({ shirt: pickR(sp === 'basketball' ? SHIRTS_B : sp === 'football' ? SHIRTS_F : SHIRTS, R), pants: pickR(PANTS, R), skin: pickR(SKINS, R), hair: R() < (sp === 'football' ? 0.25 : 0.45) ? pickR(TOQUES, R) : pickR(HAIRS, R) });
+const personCols = (R = Math.random, sp = 'hockey') => ({ shirt: pickR(sp === 'baseball' ? SHIRTS_Y : sp === 'basketball' ? SHIRTS_B : sp === 'football' ? SHIRTS_F : SHIRTS, R), pants: pickR(PANTS, R), skin: pickR(SKINS, R), hair: sp === 'baseball' ? (R() < 0.55 ? pickR(CAPS_Y, R) : pickR(HAIRS, R)) : R() < (sp === 'football' ? 0.25 : 0.45) ? pickR(TOQUES, R) : pickR(HAIRS, R) });
 function moveTo(p, tx, tz, spd, dt) {
   const dx = tx - p.x, dz = tz - p.z, d = Math.hypot(dx, dz);
   if (d < 0.05) return true;
@@ -2537,7 +2913,7 @@ function clearVenuePeople(v) {
 // ---- fans in seats ----
 function seatFans(v) {
   (v.fans || []).forEach(despawn); v.fans = [];
-  const seats = v.seats, cv = C.v[v.sp], n = Math.min(seats.length, 520, Math.max(2, Math.round(seats.length * (cv ? cv.att : 0.6))));
+  const seats = v.seats, cv = C.v[v.sp], n = Math.min(seats.length, 440, Math.max(2, Math.round(seats.length * (cv ? cv.att : 0.6))));
   const order = seats.map((s, i) => i).sort((a, b) => (hashStr('s' + a) % 997) - (hashStr('s' + b) % 997));
   for (let k = 0; k < n; k++) { const st = seats[order[k]]; const p = spawn('fan', Object.assign(personCols(rng(hashStr('f' + order[k] + v.t + v.sp)), v.sp), { v, x: st.x, y: st.y - 0.36, z: st.z, ry: st.ry, seated: true })); if (!p) break; v.fans.push(p); }
 }
@@ -2755,6 +3131,122 @@ function updateBasketball(v, dt, T) {
   }
 }
 
+// ---- baseball: batting practice, bullpen, dugouts, kayaks (v1.6.0) ----
+const hbGeo = new THREE.SphereGeometry(0.12, 8, 6), hbMat = new THREE.MeshLambertMaterial({ color: 0xf4f6f8 });
+const batGeo = new THREE.CylinderGeometry(0.035, 0.06, 0.95, 6), batMat = new THREE.MeshLambertMaterial({ color: 0xc9a26b });
+const BB_FIELD = [[1, 0.72, 0.5], [1, 0.78, 0], [1, 0.72, -0.5], [0, 1.05, 0.68], [0, 1.25, 0.26], [0, 1.25, -0.26], [0, 1.05, -0.68]]; // [outfield?, distance (R or b), angle]
+function bbFieldSpot(v, i) { const sp = v.spots, f = BB_FIELD[i % BB_FIELD.length], H = [sp.home.x, sp.home.z]; return yP(H, f[0] ? sp.R * f[1] : sp.b * f[1], f[2]); }
+function setupBaseball(v) {
+  (v.players || []).forEach(k => despawn(k.p)); v.players = []; (v.balls || []).forEach(m => scene.remove(m)); v.balls = [];
+  const t = v.t, sp = v.spots, H = sp.home, ids = playingIds('baseball'), nF = Math.min(7, [2, 3, 5, 7, 7][t]);
+  const pitchers = ids.filter(id => ATH[id].pos === 'P'), hitters = ids.filter(id => ATH[id].pos !== 'P');
+  const look = (aid, k) => { const R = rng(hashStr('yb' + k + t)); return aid ? { shirt: KITS_Y.home.J, pants: '#f4f6f8', hair: HELMET_BY_RARITY[ATH[aid].r] === '#1c2541' ? OWL_NAVY : HELMET_BY_RARITY[ATH[aid].r], skin: pickR(SKINS, R) } : t === 0 ? { shirt: pickR(['#3a7bd5', '#e63946', '#2fbf63', '#ffd23f', '#ff8c42'], R), pants: pickR(PANTS, R), hair: pickR(HAIRS, R), skin: pickR(SKINS, R) } : { shirt: '#c9d1d9', pants: '#f4f6f8', hair: OWL_NAVY, skin: pickR(SKINS, R) }; };
+  const add = (role, aid, k, o, extra) => { const p = spawn('player', Object.assign(look(aid, k), { v, y: 0.13, s: t === 0 && !aid ? 0.86 : 1 }, o)); if (p) v.players.push(Object.assign({ p, role, k }, extra || {})); return p; };
+  add('batter', hitters[0], 0, { x: H.x - 0.62, z: H.z, ry: Math.PI / 2 });
+  if (t >= 1) add('pitcher', pitchers[0], 1, { x: sp.mound.x, z: sp.mound.z, ry: Math.PI });
+  if (t >= 1) add('catcher', hitters[1], 2, { x: H.x, z: H.z + 0.85, ry: Math.PI, s: 0.9 });
+  for (let i = 0; i < nF; i++) { const [x, z] = bbFieldSpot(v, i); add('fielder', hitters[2 + i], 3 + i, { x, z, ry: Math.atan2(H.x - x, H.z - z) }, { home: [x, z], i }); }
+  // dugouts full of kids (Little League) or teammates
+  for (const d of sp.dugouts || []) for (let j = 0; j < (t === 2 ? 5 : 3); j++) { const u = -1.5 + j * 0.75, ux = d.side > 0 ? 0.7071 : -0.7071, uz = -0.7071; add('bench', null, 20 + j + d.side * 7, { x: d.x + ux * u + d.ox * 0.4, z: d.z + uz * u + d.oz * 0.4, ry: Math.atan2(-d.ox, -d.oz), s: t === 2 ? 0.78 : 0.95, shirt: t === 2 ? pick([OWL_NAVY, '#e63946', '#3a7bd5']) : '#c9d1d9', hair: OWL_NAVY }, { j }); }
+  if (sp.pen) { add('pen', pitchers[1] || null, 40, { x: sp.pen.x, z: sp.pen.z, ry: Math.atan2(sp.pen.cx - sp.pen.x, sp.pen.cz - sp.pen.z) }); add('pencatch', null, 41, { x: sp.pen.cx, z: sp.pen.cz, ry: Math.atan2(sp.pen.x - sp.pen.cx, sp.pen.z - sp.pen.cz), s: 0.9 }); }
+  for (const kq of sp.kayaks || []) add('kayak', null, 50 + v.players.length, Object.assign(personCols(Math.random, 'baseball'), { x: kq.x, z: kq.z, y: 0.02, seated: true, ry: Math.PI }));
+  if (sp.bridge) for (let j = 0; j < 3; j++) add('bridge', null, 60 + j, Object.assign(personCols(Math.random, 'baseball'), { x: sp.bridge.x + (j - 1) * 0.6, z: lerp(sp.bridge.z0, sp.bridge.z1, j / 3) }), { dir: j % 2 ? 1 : -1 });
+  const ball = new THREE.Mesh(hbGeo, hbMat); ball.castShadow = true; scene.add(ball); v.balls.push(ball);
+  const bat = new THREE.Mesh(batGeo, batMat); scene.add(bat); v.balls.push(bat);
+  if (sp.pen) { const pb = new THREE.Mesh(hbGeo, hbMat); scene.add(pb); v.balls.push(pb); }
+  v.bp = { t: rand(0, 2), cyc: 3.8, res: null, aim: null, catcher: null, pen: 0 };
+}
+function bbNewSwing(v) {
+  const B = v.bp, sp = v.spots, H = [sp.home.x, sp.home.z], fs = v.players.filter(s => s.role === 'fielder'), r = Math.random(), hrOdds = [0.18, 0.2, 0.22, 0.24, 0.26][v.t];
+  B.res = r < hrOdds ? 'hr' : r < 0.9 ? 'fly' : 'foul';
+  if (B.res === 'hr') { const a = rand(-0.62, 0.62), d = sp.R + rand(3, 15); B.aim = yP(H, d, a); B.catcher = null; }
+  else if (B.res === 'fly' && fs.length) { const f = pick(fs); B.catcher = f; const [x, z] = f.home; B.aim = [x + rand(-2.2, 2.2), z + rand(-2.2, 2.2)]; }
+  else { B.res = 'foul'; B.aim = yP(H, rand(5, 9), (Math.random() < 0.5 ? -1 : 1) * rand(1.0, 1.5)); B.catcher = null; }
+}
+function updateBaseball(v, dt, T) {
+  const sp = v.spots, B = v.bp, H = sp.home, ball = v.balls[0], bat = v.balls[1]; if (!B) return;
+  const pit = v.players.find(s => s.role === 'pitcher'), bt = v.players.find(s => s.role === 'batter');
+  B.t += dt; if (B.t > B.cyc) { B.t -= B.cyc; bbNewSwing(v); B.landed = false; }
+  if (!B.res) bbNewSwing(v);
+  const tt = B.t, mound = pit ? [pit.p.x, pit.p.z] : [H.x, H.z - 4];
+  const hitT = 0.95, fly = B.res === 'hr' ? 2.1 : B.res === 'fly' ? 1.7 : 0.9;
+  if (bt && bt.p.on) { const p = bt.p; p.y = 0.13; const sw = tt > hitT - 0.12 && tt < hitT + 0.25 ? (tt - hitT + 0.12) / 0.37 : 0; p.ry = Math.PI / 2 + sw * 1.6; p.bob = 0;
+    bat.visible = !MG; const ang = p.ry - 0.6 - sw * 1.2; bat.position.set(p.x + Math.sin(p.ry) * 0.25 + Math.sin(ang) * 0.3, 1.05, p.z + Math.cos(p.ry) * 0.25 + Math.cos(ang) * 0.3); bat.rotation.set(sw > 0 ? Math.PI / 2 : 0.5, ang, sw > 0 ? 0 : 0.4, 'YXZ'); }
+  if (pit && pit.p.on) { const p = pit.p; p.y = 0.13; p.bob = tt > 0.2 && tt < 0.55 ? Math.sin((tt - 0.2) / 0.35 * Math.PI) * 0.18 : 0; turnTo(p, Math.atan2(H.x - p.x, H.z - p.z), dt); }
+  // the ball: pitch, hit, fly, land
+  if (tt < 0.55) { ball.visible = !!pit; ball.position.set(mound[0] + 0.25, 1.25, mound[1] + 0.15); }
+  else if (tt < hitT) { const f = (tt - 0.55) / (hitT - 0.55); ball.visible = true; ball.position.set(lerp(mound[0], H.x - 0.1, f), lerp(1.25, 0.85, f), lerp(mound[1], H.z, f)); }
+  else if (tt < hitT + fly) {
+    const f = (tt - hitT) / fly, peak = B.res === 'hr' ? 9 + sp.R * 0.2 : B.res === 'fly' ? 5 + sp.R * 0.12 : 3; ball.visible = true;
+    ball.position.set(lerp(H.x, B.aim[0], f), 0.85 + Math.sin(f * Math.PI) * peak - (B.res === 'hr' ? f * 0.9 : 0), lerp(H.z, B.aim[1], f));
+    if (!B.cracked) { B.cracked = true; if (CAM.zoom < 34 && !MG) sfx('crack'); }
+  } else if (!B.landed) {
+    B.landed = true; B.cracked = false;
+    if (B.res === 'hr') {
+      cheerT = Math.max(cheerT, 1.6); for (const s of v.players) if (s.role === 'bench' || s.role === 'kayak') s.p.hop = rand(0.8, 1.4);
+      const wet = onRiver(B.aim[0], B.aim[1]); if (wet) { splash(B.aim[0], B.aim[1]); if (CAM.zoom < 40 && !MG) sfx('splash'); }
+      if (nightOn && v.t >= 2) fireworks(rand(-74, -44), rand(13, 17), RIVER.z - rand(0, 3), v.t >= 4 ? 3 : 1);
+    }
+    ball.visible = B.res === 'fly' && !!B.catcher;
+  } else if (B.res === 'fly' && B.catcher && B.catcher.p.on) { const c = B.catcher.p; ball.position.set(c.x + 0.2, 1.1 + c.bob, c.z); }
+  else ball.visible = false;
+  // fielders drift under fly balls, then jog home
+  for (const s of v.players) {
+    const p = s.p; if (!p.on) continue;
+    if (s.role === 'fielder') {
+      const chase = B.catcher === s && tt > hitT && tt < hitT + fly + 0.6, [tx, tz] = chase ? B.aim : s.home;
+      const moving = !moveTo(p, tx, tz, chase ? 3.4 : 1.6, dt); p.y = 0.13; p.bob = moving ? Math.abs(Math.sin(T * 11 + p.ph)) * 0.06 : 0;
+      if (!moving) turnTo(p, Math.atan2(H.x - p.x, H.z - p.z), dt);
+    } else if (s.role === 'catcher') { p.y = 0.05; p.bob = 0; }
+    else if (s.role === 'bench' || s.role === 'kayak') { if (p.hop > 0) { p.hop -= dt; p.bob = Math.abs(Math.sin(p.hop * 11)) * 0.35; } else p.bob = s.role === 'kayak' ? Math.sin(T * 1.6 + p.ph) * 0.05 + 0.05 : Math.pow(Math.max(0, Math.sin(T * 1.3 + p.ph * 3)), 10) * 0.2; if (s.role === 'bench') p.y = 0.25; }
+    else if (s.role === 'bridge') { const z = s.dir > 0 ? sp.bridge.z1 : sp.bridge.z0; if (moveTo(p, sp.bridge.x + (s.k - 61) * 0.6, z, 1.1, dt)) s.dir *= -1; const u = (p.z - sp.bridge.z0) / (sp.bridge.z1 - sp.bridge.z0); p.y = 0.6 + Math.sin(Math.max(0, Math.min(1, u)) * Math.PI) * 1.1; p.bob = Math.abs(Math.sin(T * 8 + p.ph)) * 0.05; }
+  }
+  // bullpen: a pitcher warming up
+  if (sp.pen && v.balls[2]) {
+    B.pen += dt; const pc = 2.4, u = B.pen % pc, pb = v.balls[2], pp = v.players.find(s => s.role === 'pen');
+    if (pp && pp.p.on) pp.p.bob = u > 0.3 && u < 0.6 ? Math.sin((u - 0.3) / 0.3 * Math.PI) * 0.15 : 0;
+    if (u > 0.55 && u < 1.0) { const f = (u - 0.55) / 0.45; pb.visible = !MG; pb.position.set(lerp(sp.pen.x, sp.pen.cx, f), lerp(1.2, 0.75, f), lerp(sp.pen.z, sp.pen.cz, f)); } else pb.visible = false;
+  }
+  if (MG && MG.v === v) for (const m of v.balls) m.visible = false; // the derby uses its own ball
+  updateFireworks(dt);
+}
+// splash + fireworks
+const fxGeo = new THREE.BoxGeometry(1, 1, 1), fxMats = {}, fxParts = [];
+const fxMat = c => fxMats[c] || (fxMats[c] = new THREE.MeshBasicMaterial({ color: c }));
+function fxPart(col, x, y, z, vx, vy, vz, life, size, grav) {
+  let m = fxParts.find(q => !q.on); if (!m && fxParts.length < 160) { m = { mesh: new THREE.Mesh(fxGeo, fxMat(col)) }; scene.add(m.mesh); fxParts.push(m); }
+  if (!m) return; m.on = true; m.mesh.visible = true; m.mesh.material = fxMat(col); m.mesh.position.set(x, y, z); m.v = [vx, vy, vz]; m.life = life; m.t = 0; m.size = size; m.g = grav;
+}
+function splash(x, z) { for (let i = 0; i < 14; i++) { const a = rand(0, 6.28), sp = rand(0.6, 1.8); fxPart(i % 3 ? '#e9f6ff' : '#8fd3ff', x, 0.2, z, Math.cos(a) * sp, rand(2.5, 4.5), Math.sin(a) * sp, 0.8, 0.14, 9); } }
+function fireworks(x, y, z, n = 1) {
+  const cols = ['#ffd23f', '#e63946', '#5ad1ff', '#2fbf63', '#c9a7ff', '#ffffff', OWL_GOLD];
+  for (let b = 0; b < n; b++) { const cx = x + (b ? rand(-8, 8) : 0), cy = y + (b ? rand(-2, 2) : 0), col = pick(cols), col2 = pick(cols);
+    for (let i = 0; i < 26; i++) { const a = rand(0, 6.28), e = rand(-1, 1), sp = rand(3.5, 5.5); fxPart(i % 2 ? col : col2, cx, cy, z, Math.cos(a) * Math.sqrt(1 - e * e) * sp, e * sp, Math.sin(a) * Math.sqrt(1 - e * e) * sp * 0.6, 1.5, 0.3, 2.2); } }
+  if (CAM.zoom < 70 && !MG) sfx('pop');
+}
+function updateFireworks(dt) {
+  for (const m of fxParts) {
+    if (!m.on) continue; m.t += dt; if (m.t > m.life) { m.on = false; m.mesh.visible = false; continue; }
+    m.v[1] -= m.g * dt; const P = m.mesh.position; P.x += m.v[0] * dt; P.y += m.v[1] * dt; P.z += m.v[2] * dt; if (P.y < 0.1) { m.on = false; m.mesh.visible = false; continue; }
+    m.mesh.scale.setScalar(m.size * (1 - m.t / m.life * 0.7));
+  }
+}
+// hot dogs from Hootie's launcher
+const dogBun = new THREE.BoxGeometry(0.5, 0.14, 0.2), dogMeat = new THREE.BoxGeometry(0.62, 0.1, 0.1), dogMats = [new THREE.MeshLambertMaterial({ color: 0xe0a85a }), new THREE.MeshLambertMaterial({ color: 0xc0392b })];
+const hotdogs = [];
+function fireHotdog(from, fan) {
+  let g = hotdogs.find(o => !o.visible);
+  if (!g && hotdogs.length < 6) { g = new THREE.Group(); const a = new THREE.Mesh(dogBun, dogMats[0]), b = new THREE.Mesh(dogMeat, dogMats[1]); b.position.y = 0.08; g.add(a, b); scene.add(g); hotdogs.push(g); }
+  if (!g) return; g.visible = true; g.userData = { t: 0, a: [from.x, (from.y || 0) + 1.6, from.z], b: [fan.x, fan.y + 1.3, fan.z], fan };
+}
+function updateHotdogs(dt) {
+  for (const g of hotdogs) {
+    if (!g.visible) continue; const u = g.userData; u.t += dt; const f = Math.min(1, u.t / 1.3);
+    g.position.set(lerp(u.a[0], u.b[0], f), lerp(u.a[1], u.b[1], f) + Math.sin(f * Math.PI) * 5.5, lerp(u.a[2], u.b[2], f)); g.rotation.set(u.t * 5, u.t * 3, 0);
+    if (f >= 1) { g.visible = false; if (u.fan && u.fan.on) u.fan.hop = 1.6; cheerT = Math.max(cheerT, 0.6); }
+  }
+}
+
 // ---- T-shirt cannon shots ----
 const shirtGeo = new THREE.BoxGeometry(0.4, 0.08, 0.32), shirtMats = [new THREE.MeshLambertMaterial({ color: 0x6b2fb3 }), new THREE.MeshLambertMaterial({ color: 0xffc93c })];
 const shirts = [];
@@ -2806,6 +3298,7 @@ function setupStaff(v) {
   if (fb && t >= 1) add('mascot', { shirt: '#ff7a1a', pants: '#1b1f3b', skin: '#ff9a3c', hair: '#1b1f3b', s: 1.55, wide: 1.15, x: -55, z: 11 }, { wp: 1 });
   if (!fb && t >= 1 && sp.plaza) add('crew', { shirt: '#ff7a1a', pants: '#2b3a67', skin: pk(SKINS), hair: '#ffd23f', x: 12, z: 9.6, stick: true, stickCol: '#9a6532' }, { wp: 3 });
   if (fb && t >= 1 && S.football.lv.ice >= 2) add('painter', { shirt: '#2fbf63', pants: '#2b3a67', skin: pk(SKINS), hair: '#f4f6f8', x: v.R.cx, z: v.R.cz + v.R.d / 2 + 0.3, stick: true, stickCol: '#f4f6f8' }, { dir: 1 });
+  if (v.sp === 'baseball' && t >= 1 && sp.hootie) add('hootie', { shirt: OWL_NAVY, pants: '#8a5a32', skin: '#e8cf9a', hair: '#7a5230', s: 1.5, wide: 1.2, x: sp.hootie.x, z: sp.hootie.z, y: sp.hootie.y, ry: Math.PI }, { acc: rand(4, 8) });
   const bb = v.sp === 'basketball';
   if (bb && t >= 1) add('mascot', { shirt: '#eef2f6', pants: '#eef2f6', skin: '#cfd6de', hair: '#bfe6ff', s: 1.5, wide: 1.15, x: -6, z: -33 }, { wp: 2 });
   if (bb) { const nD = [0, 2, 4, 6, 8][t]; for (let i = 0; i < nD; i++) { const s2 = sp.sideline[i % sp.sideline.length]; add('cheer', { shirt: i % 2 ? '#ffc93c' : '#6b2fb3', pants: '#1b1f3b', skin: pk(SKINS), hair: pk(HAIRS), x: s2.x, z: s2.z, ry: Math.PI, s: 0.95 }, { i }); } }
@@ -2824,6 +3317,7 @@ function updateStaff(v, dt, T) {
     if (f.role === 'vendor' || f.role === 'manager' || f.role === 'tail') { p.bob = Math.abs(Math.sin(T * 2 + p.ph)) * 0.04; if (f.role === 'tail' && Math.sin(T * 0.7 + f.i) > 0.97) p.bob = 0.2; }
     else if (f.role === 'coach') { p.ry = Math.sin(T * 0.5 + p.ph) * 0.5; }
     else if (f.role === 'cheer') { const beat = T * 4.2; p.bob = Math.abs(Math.sin(beat + (f.i % 2) * 0.4)) * 0.32; const spin = (T % 7) / 7; p.ry = Math.PI + (spin > 0.88 ? (spin - 0.88) / 0.12 * Math.PI * 2 : 0); }
+    else if (f.role === 'hootie') { const beat = T * 3.4; p.bob = Math.abs(Math.sin(beat)) * 0.32; p.ry = Math.PI + Math.sin(beat * 0.5) * 0.9 + ((T % 9) > 8.2 ? ((T % 9) - 8.2) / 0.8 * Math.PI * 2 : 0); f.acc -= dt; if (f.acc <= 0 && v.fans.length) { f.acc = rand(8, 14); fireHotdog(p, pick(v.fans)); p.bob = 0.4; if (CAM.zoom < 40) sfx('tock'); } }
     else if (f.role === 'cannon') { f.acc -= dt; p.bob = 0; if (f.acc <= 0 && v.fans.length) { f.acc = rand(7, 13); fireShirt(p, pick(v.fans)); p.bob = 0.2; sfx('tock'); } }
     else if (f.role === 'mop') { const R = v.R, x1 = R.cx - R.w / 2 + 0.6, x2 = R.cx + R.w / 2 - 0.6; if (moveTo(p, f.dir > 0 ? x2 : x1, R.cz + f.lane, 1.0, dt)) f.dir *= -1; p.y = 0.13; p.bob = Math.abs(Math.sin(T * 6 + p.ph)) * 0.03; }
     else if (f.role === 'painter') { const R = v.R, x1 = R.cx - R.w / 2 + 0.5, x2 = R.cx + R.w / 2 - 0.5; if (moveTo(p, f.dir > 0 ? x2 : x1, R.cz + R.d / 2 + 0.25, 0.9, dt)) f.dir *= -1; p.bob = Math.abs(Math.sin(T * 7)) * 0.03; }
@@ -2859,7 +3353,7 @@ function updateEmos(dt) {
     emoAcc = 0; let pool = [];
     for (const sp in venues) { const v = venues[sp]; if (v) pool = pool.concat(v.fans || [], (v.walkers || []).map(w => w.p)); }
     const p = pool[Math.floor(Math.random() * pool.length)];
-    if (p && p.on) { const el = document.createElement('div'); el.className = 'emo'; el.innerHTML = icon(pick(['face', 'face', 'heart', 'wow', p.v && p.v.sp === 'football' ? 'ball' : p.v && p.v.sp === 'basketball' ? 'bball' : 'mug']), 18); $('#labels').appendChild(el); emos.push({ el, p, t: 0 }); }
+    if (p && p.on) { const el = document.createElement('div'); el.className = 'emo'; el.innerHTML = icon(pick(['face', 'face', 'heart', 'wow', p.v && p.v.sp === 'football' ? 'ball' : p.v && p.v.sp === 'baseball' ? 'baseball' : p.v && p.v.sp === 'basketball' ? 'bball' : 'mug']), 18); $('#labels').appendChild(el); emos.push({ el, p, t: 0 }); }
   }
   for (let i = emos.length - 1; i >= 0; i--) {
     const e = emos[i]; e.t += dt;
@@ -2874,6 +3368,7 @@ const MG_DEF = {
   hockey: { key: 'so', name: 'Shootout', unit: 'goals', stars: [5, 10, 15], timed: 30, fov: 44, how: 'Swipe up to shoot past the goalie. A longer swipe shoots higher. Score 3 in a row to catch fire!' },
   football: { key: 'fg', name: 'Field Goals', unit: 'makes', stars: [3, 6, 9], timed: 0, fov: 50, how: 'Swipe up to kick. Every make moves you 5 yards back. One miss and it’s over!' },
   basketball: { key: 'bb', name: 'Shootaround', unit: 'points', stars: [8, 15, 22], timed: 30, fov: 50, how: 'Swipe up to shoot. Every 5th ball is gold and worth 2. Hit 3 in a row to catch fire!' },
+  baseball: { key: 'hr', name: 'Home Run Derby', unit: 'homers', stars: [3, 5, 8], timed: 30, fov: 62, how: 'Tap to swing as the pitch reaches the plate. Watch for slow changeups! Every 5th pitch is gold and worth 2.' },
 };
 const MG_COOLDOWN = 150, MG_GEM_CAP = 5, MG_GEMS = 3;
 const mgCam = new THREE.PerspectiveCamera(50, 1, 0.1, 260);
@@ -2893,7 +3388,7 @@ function mgWaiting() {
     for (const k of LINE_KEYS) if (V.lv[k] < T.max) minC = Math.min(minC, upgradeCostS(sp, t, k, V.lv[k]));
     if (allMaxed(sp) && t < 4 && S.cash < transformCostS(sp, t)) saving = true;
   }
-  for (const sp of ['football', 'basketball']) if (!S[sp].owned && lotEligible(sp) && lotLevelOk(sp) && S.cash < lotPrice(sp)) saving = true;
+  for (const sp of ['football', 'basketball', 'baseball']) if (!S[sp].owned && lotEligible(sp) && lotLevelOk(sp) && S.cash < lotPrice(sp)) saving = true;
   return saving || minC === Infinity || (minC - S.cash) / C.inc > 60;
 }
 
@@ -2901,8 +3396,8 @@ function mgWaiting() {
 function mgShowCall(sp) {
   const v = venues[sp]; if (!v) return;
   mgCall.sp = sp; mgCall.t = 0; mgCall.off = 0;
-  const m = sp === 'hockey' ? new THREE.Mesh(puckGeo, mgGoldMat) : sp === 'football' ? new THREE.Mesh(ballGeo, mgGoldMat) : new THREE.Mesh(bballGeo, mgGoldMat);
-  if (sp === 'hockey') m.scale.set(3.6, 3.6, 3.6); else if (sp === 'football') m.scale.set(1.3, 0.8, 0.8); else m.scale.setScalar(2.8);
+  const m = sp === 'hockey' ? new THREE.Mesh(puckGeo, mgGoldMat) : sp === 'football' ? new THREE.Mesh(ballGeo, mgGoldMat) : sp === 'baseball' ? new THREE.Mesh(hbGeo, mgGoldMat) : new THREE.Mesh(bballGeo, mgGoldMat);
+  if (sp === 'hockey') m.scale.set(3.6, 3.6, 3.6); else if (sp === 'football') m.scale.set(1.3, 0.8, 0.8); else if (sp === 'baseball') m.scale.setScalar(4.6); else m.scale.setScalar(2.8);
   m.castShadow = true; scene.add(m); mgCall.mesh = m;
   const el = $('#mgCall'); el.querySelector('b').textContent = S.mg.seen ? 'PLAY!' : 'MINI GAME!'; el.style.display = 'flex';
 }
@@ -2934,7 +3429,7 @@ function mgCallUpdate(dt) {
 
 // ---- run lifecycle ----
 function mgKit(sp, id) {
-  const pool = sp === 'basketball' ? KITS_B : sp === 'football' ? KITS_F : KITS;
+  const pool = sp === 'baseball' ? KITS_Y : sp === 'basketball' ? KITS_B : sp === 'football' ? KITS_F : KITS;
   if (!id) return { shirt: pool.home.J, pants: pool.home.P, skin: SKINS[1], hair: sp === 'basketball' ? HAIRS[0] : (pool.home.H || '#1c2541') };
   const L = athleteLook(id), k = pool[L.kit] || pool.home;
   return { shirt: k.J, pants: k.P, skin: L.skin, hair: sp === 'basketball' ? L.hair : (k.H || '#1c2541') };
@@ -2943,12 +3438,12 @@ function mgStart(sp) {
   if (MG || !venues[sp] || !mgUnlocked(sp)) return;
   auInit(); sfx('whistle'); closeSheet(); mgHideCall();
   S.mg.seen = true; $('#hand').style.display = 'none';
-  const id = rosterSorted(sp)[0] || null, r = id ? ATH[id].r : 0, def = MG_DEF[sp];
+  const ros = rosterSorted(sp), id = (sp === 'baseball' ? ros.find(i => ATH[i].pos !== 'P') : null) || ros[0] || null, r = id ? ATH[id].r : 0, def = MG_DEF[sp]; // the derby sends up your best hitter
   MG = { sp, v: venues[sp], def, id, r, perk: 1 + 0.06 * r, phase: 'in', t: 0, score: 0, streak: 0, fire: false, time: def.timed, n: 0, cool: 0, shots: [], parts: [], figs: [], meshes: [], camOn: false, D: 20, made: 0, long: 0, endT: 0 };
   body.classList.add('mg'); $('#mg').classList.add('on'); $('#mgRes').classList.remove('on'); $('#mgFire').classList.remove('on');
   $('#mgName').textContent = def.name; $('#mgUnit').textContent = def.unit; $('#mgScore').textContent = '0';
   $('#mgClock').textContent = def.timed ? def.timed : '20 yd'; $('#mgSub').textContent = id ? `${ATH[id].name} (${RARITY[r].name})` : SPORT[sp].team;
-  $('#mgHow').innerHTML = `${ico('hand', 30)}<span>${def.how}</span>`; $('#mgHow').classList.add('on');
+  $('#mgHow').innerHTML = `${ico('hand', 30)}<span>${def.how}</span>`; $('#mgHow').classList.add('on'); $('#mgHow').classList.toggle('top', sp === 'baseball');
   mgFade(() => { mgSetup(); MG.camOn = true; });
 }
 function mgFade(mid) {
@@ -2977,6 +3472,16 @@ function mgSetup() {
     M.goalie = mgFig('goalie', { shirt: '#1c2541', pants: '#f4f6f8', skin: '#f4f6f8', hair: '#1c2541', wide: 1.5, s: 0.62, stick: true, stickCol: '#1b1f3b', x: xm + 0.32, z: R.cz, y: 0.16, ry: Math.PI / 2 });
     M.g = { z: 0, tz: 0, k: 0 };
     M.held = mgMesh(puckGeo, puckMat);
+  } else if (sp === 'baseball') {
+    const H = v.spots.home, md = v.spots.mound;
+    M.H = H; M.md = md; M.fwd = { x: 0, z: -1 }; M.from = { x: H.x - 0.62, z: H.z };
+    M.camB = new THREE.Vector3(H.x + 0.4, 3.2, H.z + 2.6); M.look = new THREE.Vector3(H.x - 0.35, 0.25, H.z - 4.6); // inside the backstop, looking down at the plate
+    M.shooter = mgFig('player', Object.assign({}, kit, { x: M.from.x, z: M.from.z, y: 0.13, ry: Math.PI / 2 }));
+    const pid = rosterSorted('baseball').find(id => ATH[id].pos === 'P' && id !== M.id) || null;
+    M.pitcher = mgFig('player', Object.assign({}, mgKit(sp, pid), { x: md.x, z: md.z, y: 0.2, ry: Math.PI }));
+    M.bat = mgMesh(batGeo, batMat); M.held = mgMesh(hbGeo, hbMat); M.held.scale.setScalar(1.35);
+    M.p = { st: 'wait', t: 0.4, swung: false, swingT: 9 };
+    for (const k of v.players || []) if (['kayak', 'bridge', 'bench', 'pen', 'pencatch'].includes(k.role)) k.p.hidden = false; // keep the crowd around the field
   } else {
     const F = v.R; M.gx = F.cx - (F.w / 2 + 0.5); M.cz = F.cz; M.yd = F.w / 120; M.fwd = { x: -1, z: 0 };
     M.shooter = mgFig('player', Object.assign({}, kit, { x: 0, z: F.cz + 0.45, y: 0.13, s: 1, ry: -Math.PI / 2.4 }));
@@ -3016,7 +3521,7 @@ function mgTeardown() {
 }
 function mgFinish() {
   const M = MG, def = M.def, sp = M.sp, key = def.key, score = M.score;
-  const stars = def.stars.filter(s => score >= s).length; M.stars = stars; M.phase = 'res';
+  const stars = def.stars.filter(s => score >= s).length; M.stars = stars; M.phase = 'res'; $('#mgHow').classList.remove('on');
   const best0 = S.mg.best[key] || 0, pb = score > best0; if (pb) S.mg.best[key] = score;
   if (sp === 'football') S.mg.fgLong = Math.max(S.mg.fgLong || 0, M.long);
   if (stars === 3) S.mg.three[key] = true;
@@ -3025,7 +3530,7 @@ function mgFinish() {
   const gems = stars === 3 && S.mg.gemN < MG_GEM_CAP ? MG_GEMS : 0; if (gems) S.mg.gemN++;
   S.cash += cash; S.stats.earned += cash; S.gems += gems; addPass(stars === 3 ? 6 : 3); addXp(20 + stars * 10);
   S.mg.plays++; S.stats.mgPlays = (S.stats.mgPlays || 0) + 1; S.stats.mgStars = (S.stats.mgStars || 0) + stars;
-  const sk = { hockey: 'mgGoals', football: 'mgFG', basketball: 'mgBuckets' }[sp]; S.stats[sk] = (S.stats[sk] || 0) + score;
+  const sk = { hockey: 'mgGoals', football: 'mgFG', basketball: 'mgBuckets', baseball: 'mgHomers' }[sp]; S.stats[sk] = (S.stats[sk] || 0) + score;
   if (stars === 3) S.stats.mg3 = (S.stats.mg3 || 0) + 1;
   S.mg.next = Date.now() + MG_COOLDOWN * 1000;
   const sub = sp === 'football' ? (M.long ? `Longest: ${M.long} yards` : 'No makes this time') : `${def.unit[0].toUpperCase() + def.unit.slice(1)} in 30 seconds`;
@@ -3045,7 +3550,7 @@ function mgFinish() {
 
 // ---- input: swipe up ----
 const mgPtr = { on: false, x: 0, y: 0, t: 0 };
-function mgDown(e) { if (!MG || MG.phase !== 'play') return; mgPtr.on = true; mgPtr.x = e.clientX; mgPtr.y = e.clientY; mgPtr.t = performance.now(); e.preventDefault(); }
+function mgDown(e) { if (!MG || MG.phase !== 'play') return; if (MG.sp === 'baseball') { e.preventDefault(); $('#mgHow').classList.remove('on'); mgSwing(e.timeStamp || performance.now()); return; } mgPtr.on = true; mgPtr.x = e.clientX; mgPtr.y = e.clientY; mgPtr.t = performance.now(); e.preventDefault(); }
 function mgUp(e) {
   if (!mgPtr.on) return; mgPtr.on = false;
   if (!MG || MG.phase !== 'play' || MG.cool > 0) return;
@@ -3195,6 +3700,63 @@ function mgUpdateF(s, dt) {
   }
 }
 
+// ---- baseball: home run derby ----
+const DERBY = { perfect: 0.04, good: 0.08, fly: 0.15, foul: 0.24 }; // seconds of timing error (medium help; rarity widens it a little)
+function mgPitchPos(u) { const M = MG, a = [M.md.x + 0.25, 1.5, M.md.z + 0.2], b = [M.H.x - 0.05, 0.82, M.H.z]; return new THREE.Vector3(lerp(a[0], b[0], u), lerp(a[1], b[1], u) + Math.sin(Math.min(1, u) * Math.PI) * (MG.p.kind === 'change' ? 0.45 : 0.12), lerp(a[2], b[2], u)); }
+function mgSwing(ts) {
+  const M = MG, P = M.p; if (!P || P.st !== 'pitch' || P.swung) return;
+  P.swung = true; P.swingT = 0; sfx('whiff');
+  const e = (ts - P.arr) / 1000, w = M.perk, ae = Math.abs(e);
+  const res = ae <= DERBY.perfect * w ? 'moon' : ae <= DERBY.good * w ? 'hr' : ae <= DERBY.fly * w ? 'fly' : ae <= DERBY.foul ? 'foul' : 'whiff';
+  if (res === 'whiff') { P.whiff = true; mgMiss(M.H && new THREE.Vector3(M.H.x, 1.6, M.H.z - 1), e < 0 ? 'TOO EARLY' : 'TOO LATE'); return; }
+  P.st = 'after'; P.t = 1.0; M.held.visible = false; sfx('crack');
+  const H = [M.H.x, M.H.z], a = Math.max(-0.68, Math.min(0.68, (res === 'foul' ? Math.sign(e || 1) * 0.95 : e * 4.6))), at = new THREE.Vector3(M.H.x, 0.9, M.H.z - 0.2);
+  let land, arc, dur;
+  if (res === 'moon' || res === 'hr') {
+    const toRiver = (M.H.z - RIVER.z) / Math.max(0.6, Math.cos(a)), d = res === 'moon' ? Math.max(M.v.spots.R + 10, toRiver + rand(-1.5, 1.8)) : M.v.spots.R + rand(2.5, 8);
+    land = yP(H, d, a); arc = 9 + d * 0.22; dur = 1.35 + d * 0.018;
+  } else if (res === 'fly') { land = yP(H, M.v.spots.R * rand(0.6, 0.88), a); arc = 6; dur = 1.25; }
+  else { land = yP(H, rand(5, 8), a > 0 ? 1.25 : -1.25); arc = 2.6; dur = 0.8; }
+  const mesh = mgShotMesh(hbGeo, M.fire ? mgFireMat : P.gold ? mgGoldMat : hbMat); mesh.scale.setScalar(1.35);
+  M.shots.push({ kind: 'y', mesh, a: at, b: new THREE.Vector3(land[0], 0.15, land[1]), arc, dur, t: 0, phase: 'fly', res, fire: M.fire });
+  if (res === 'moon' || res === 'hr') { mgAddScore(P.gold ? 2 : 1, new THREE.Vector3(M.H.x, 2.2, M.H.z - 2), res === 'moon' ? (P.gold ? 'GOLDEN MOONSHOT!' : 'MOONSHOT!') : (P.gold ? 'GOLD HOMER!' : 'HOMER!')); sfx('roar'); if (M.streak % 3 === 0) sfx('organ'); }
+  else mgMiss(new THREE.Vector3(M.H.x, 2, M.H.z - 2), res === 'fly' ? (e < 0 ? 'FLY OUT (EARLY)' : 'FLY OUT (LATE)') : 'FOUL BALL');
+}
+function mgUpdateDerby(dt) {
+  const M = MG, P = M.p; if (!P) return;
+  // batter + bat
+  P.swingT += dt; const sw = Math.min(1, P.swingT / 0.18), b = M.shooter;
+  if (b) { b.ry = Math.PI / 2 + (sw < 1 ? sw : Math.max(0, 1 - (P.swingT - 0.18) * 2)) * 1.7; b.bob = 0; }
+  const ang = b.ry - 0.7 - (sw < 1 ? sw : Math.max(0, 1 - (P.swingT - 0.18) * 2)) * 1.4;
+  M.bat.position.set(b.x + Math.sin(b.ry) * 0.22 + Math.sin(ang) * 0.32, 1.12, b.z + Math.cos(b.ry) * 0.22 + Math.cos(ang) * 0.32); M.bat.rotation.set(sw < 1 || P.swingT < 0.6 ? Math.PI / 2 : 0.5, ang, sw < 1 || P.swingT < 0.6 ? 0 : 0.4, 'YXZ');
+  if (M.phase !== 'play' && M.phase !== 'ready') { if (P.st === 'pitch') { P.st = 'done'; M.held.visible = false; } return; }
+  const pit = M.pitcher;
+  if (P.st === 'wait') {
+    P.t -= dt; M.held.visible = true; P.gold = (M.n + 1) % 5 === 0; M.held.material = M.fire ? mgFireMat : P.gold ? mgGoldMat : hbMat;
+    M.held.position.set(M.md.x + 0.25, 1.15, M.md.z + 0.15); if (pit) pit.bob = 0;
+    if (P.t <= 0 && M.phase === 'play') { P.st = 'windup'; P.t = 0.5; P.kind = Math.random() < 0.6 ? 'fast' : 'change'; P.dur = P.kind === 'fast' ? rand(0.56, 0.66) : rand(0.92, 1.05); }
+  } else if (P.st === 'windup') {
+    P.t -= dt; if (pit) pit.bob = Math.sin((0.5 - P.t) / 0.5 * Math.PI) * 0.22; M.held.position.set(M.md.x + 0.25, 1.15 + (0.5 - P.t) * 0.8, M.md.z + 0.2);
+    if (P.t <= 0) { P.st = 'pitch'; P.t0 = performance.now(); P.arr = P.t0 + P.dur * 1000; P.swung = false; P.whiff = false; M.n++; mgFloat(new THREE.Vector3(M.md.x, 2.3, M.md.z), P.kind === 'fast' ? 'FASTBALL' : 'CHANGEUP', P.kind === 'fast' ? '' : 'g'); }
+  } else if (P.st === 'pitch') {
+    const u = (performance.now() - P.t0) / (P.dur * 1000); M.held.position.copy(mgPitchPos(u)); if (M.fire) mgTrail(M.held.position);
+    if (u > 1.28) { M.held.visible = false; P.st = 'after'; P.t = 0.55; if (!P.swung) mgMiss(new THREE.Vector3(M.H.x, 1.6, M.H.z - 1), 'STRIKE'); sfx('save'); }
+  } else if (P.st === 'after') { P.t -= dt; if (pit) pit.bob = 0; if (P.t <= 0) { P.st = 'wait'; P.t = 0.3; } }
+}
+function mgUpdateY(s, dt) {
+  const M = MG;
+  if (s.phase === 'fly') {
+    s.t += dt; const u = Math.min(1, s.t / s.dur); s.mesh.position.copy(mgArc(s, u)); s.mesh.rotation.x -= dt * 9;
+    if (s.fire) mgTrail(s.mesh.position);
+    if (u >= 1) {
+      s.phase = 'after'; s.t = 0; s.vel = mgArcVel(s, 1).multiplyScalar(0.25);
+      const x = s.b.x, z = s.b.z;
+      if (onRiver(x, z)) { splash(x, z); sfx('splash'); s.sunk = true; mgFloat(s.b.clone().setY(1.2), 'SPLASH!', 'g'); for (const k of (M.v.players || [])) if (k.role === 'kayak') k.p.hop = rand(0.8, 1.4); }
+      if ((s.res === 'moon') && nightOn) fireworks(x + rand(-6, 6), rand(13, 16), Math.min(z, RIVER.z), 2);
+    }
+  } else { s.t += dt; if (s.sunk) { s.mesh.position.y -= dt * 0.6; } else mgPhysics(s, dt, 0.13, 0.12); if (s.t > 1.2) s.dead = true; }
+}
+
 // ---- per-frame ----
 function mgFrame(dt) {
   mgCallUpdate(dt);
@@ -3227,11 +3789,13 @@ function mgFrame(dt) {
   if (M.held) {
     if (M.sp === 'basketball') { M.held.visible = M.phase !== 'res' && M.cool <= 0.1; M.held.material = M.fire ? mgFireMat : (M.n + 1) % 5 === 0 ? mgGoldMat : bballMat; M.held.position.set(M.from.x + f.x * 0.34, 1.32, M.from.z + f.z * 0.34); }
     else if (M.sp === 'hockey') { M.held.visible = M.phase !== 'res' && M.cool <= 0.15; M.held.material = M.fire ? mgFireMat : puckMat; M.held.position.set(M.from.x - 0.55, 0.17, M.cz + 0.22); }
+    else if (M.sp === 'baseball') { /* the derby moves its own ball */ }
     else { const ready = M.cool <= 0 && !M.camFrom; if (ready || M.phase === 'ready' || M.phase === 'in') { M.held.visible = true; M.held.position.set(M.from.x, 0.3, M.cz); M.shooter.x = lerp(M.shooter.x, M.from.x + 0.5, Math.min(1, dt * 8)); } if (M.fire) M.held.material = mgFireMat; }
   }
   if (M.shooter) M.shooter.bob = Math.max(0, (M.shooter.bob || 0) - dt * 0.8);
   if (M.goalie && M.phase !== 'res') mgUpdateGoalie(dt);
-  for (const s of M.shots) { if (s.kind === 'b') mgUpdateB(s, dt); else if (s.kind === 'h') mgUpdateH(s, dt); else mgUpdateF(s, dt); }
+  if (M.sp === 'baseball') mgUpdateDerby(dt);
+  for (const s of M.shots) { if (s.kind === 'b') mgUpdateB(s, dt); else if (s.kind === 'h') mgUpdateH(s, dt); else if (s.kind === 'y') mgUpdateY(s, dt); else mgUpdateF(s, dt); }
   for (const s of M.shots) if (s.dead) scene.remove(s.mesh);
   M.shots = M.shots.filter(s => !s.dead);
   for (const p of M.parts) { p.t += dt; p.m.scale.setScalar(Math.max(0.01, 1 - p.t / 0.35)); p.m.position.y += dt * 0.4; if (p.t > 0.35) scene.remove(p.m); }
@@ -3336,13 +3900,13 @@ function saveSectionHTML() {
 function statsHTML() {
   calc();
   const st = S.stats, n = x => Math.round(x || 0).toLocaleString(), have = Object.keys(S.athletes).filter(id => ATH[id]).length, all = Object.keys(ATH).length;
-  const venues = ownedSports().reduce((a, sp) => a + S[sp].tier + 1, 0), ms = ['O', 'H', 'F', 'B', 'M'].reduce((a, w) => a + msIdx(w), 0);
+  const venues = ownedSports().reduce((a, sp) => a + S[sp].tier + 1, 0), ms = ['O', 'H', 'F', 'B', 'D', 'M'].reduce((a, w) => a + msIdx(w), 0);
   const sec = (title, items) => `<div class="sec">${title}</div><div class="stgrid">${items.map(([k, v]) => `<div><b>${v}</b><span>${k}</span></div>`).join('')}</div>`;
   return sec('Your complex', [['Owner level', lvlInfo().level], ['Play time', fmtTime(st.playSec)], ['Playing since', new Date(S.created).toLocaleDateString(undefined, new Date(S.created).getFullYear() === new Date().getFullYear() ? { month: 'short', day: 'numeric' } : { month: 'short', year: 'numeric' })], ['Income now', money(C.inc) + '/s'], ['Total earned', money(st.earned)], ['Teams', ownedSports().length]])
     + sec('Building', [['Upgrades bought', n(st.upgrades)], ['Times collected', n(st.collects)], ['Venues built', venues], ['Staff hires + training', n(st.staffActions)]])
     + sec('Draft', [['Packs opened', n(st.packs)], ['Athletes', `${have} / ${all}`], ['Rare pulls', n(st.rare)], ['Epic pulls', n(st.epic)], ['Legendary pulls', n(st.legend)]])
     + sec('Missions', [['Daily missions', n(st.dailyDone)], ['Pass rewards', n(st.passClaims)], ['Milestones', n(ms)]])
-    + sec('Mini games', [['Games played', n(st.mgPlays)], ['Stars earned', n(st.mgStars)], ['Best Shootout', `${S.mg.best.so || 0} goals`], ['Longest field goal', `${S.mg.fgLong || 0} yd`], ['Field goal streak', S.mg.best.fg || 0], ['Best Shootaround', `${S.mg.best.bb || 0} pts`]]);
+    + sec('Mini games', [['Games played', n(st.mgPlays)], ['Stars earned', n(st.mgStars)], ['Best Shootout', `${S.mg.best.so || 0} goals`], ['Longest field goal', `${S.mg.fgLong || 0} yd`], ['Field goal streak', S.mg.best.fg || 0], ['Best Shootaround', `${S.mg.best.bb || 0} pts`], ['Best Home Run Derby', `${S.mg.best.hr || 0} homers`], ['Derby homers', n(st.mgHomers)]]);
 }
 
 // ---- what's new (once after each update) ----
@@ -3390,15 +3954,17 @@ function installHelp() {
 
 // ===== VENUES + UI =====
 const body = document.body;
-const venues = { hockey: null, football: null, basketball: null };
+const venues = { hockey: null, football: null, basketball: null, baseball: null };
 const SPORT = {
   hockey: { name: 'Hockey', team: 'Pixel Plex', icon: 'puck', lineIcon: { seats: 'chair', tickets: 'ticket', food: 'hotdog', merch: 'toque', lights: 'bulb', ice: 'flake' }, gems: [0, 25, 40, 60, 100], bubbleY: [4.5, 6, 8, 10, 12], home: [25, 31, 37, 44, 50], sheet: [15, 19, 24, 29, 33], fz: [0, 1, 2, 2.5, 3], build: buildHockey, setup: setupSkaters, update: updateSkaters, xpOff: 0 },
   football: { name: 'Football', team: 'Tigers', icon: 'ball', lineIcon: { seats: 'chair', tickets: 'ticket', food: 'hotdog', merch: 'jersey', lights: 'bulb', ice: 'grass' }, gems: [0, 25, 40, 60, 100], bubbleY: [4, 6, 9, 11, 13], home: [30, 36, 42, 48, 52], sheet: [18, 22, 27, 31, 35], fz: [0, 1, 2, 2.5, 3], build: buildFootball, setup: setupFootball, update: updateFootball, xpOff: 2 },
   basketball: { name: 'Basketball', short: 'Hoops', team: 'Comets', icon: 'bball', lineIcon: { seats: 'chair', tickets: 'ticket', food: 'mug', merch: 'jersey', lights: 'bulb', ice: 'hoop' }, gems: [0, 25, 40, 60, 100], bubbleY: [4.5, 6, 9, 11, 13], home: [22, 28, 36, 42, 46], sheet: [14, 18, 24, 28, 31], fz: [0, 1, 2, 2.5, 3], build: buildBasketball, setup: setupBasketball, update: updateBasketball, xpOff: 3 },
+  baseball: { name: 'Baseball', short: 'Baseball', team: 'Owls', icon: 'baseball', lineIcon: { seats: 'chair', tickets: 'ticket', food: 'hotdog', merch: 'cap', lights: 'bulb', ice: 'diamond' }, gems: [0, 25, 40, 60, 100], bubbleY: [4, 6, 8, 10, 12], home: [34, 38, 44, 52, 58], sheet: [24, 27, 31, 36, 40], fz: [0, 0, 0, 0, 0], build: buildBaseball, setup: setupBaseball, update: updateBaseball, xpOff: 4 },
 };
 const LOT_COPY = {
   football: { blurb: 'Found the <b>Tigers</b>! Build a Park Field next door. Football runs on bigger numbers than hockey.', welcome: ['Welcome, Tigers!', 'The Park Field is open. Tap it to collect cash and buy upgrades. Football has its own staff and draft packs.'] },
-  basketball: { blurb: 'Found the <b>Comets</b>! Put up a Driveway Hoop behind your rink. Basketball runs on the biggest numbers in town.', welcome: ['Welcome, Comets!', 'The Driveway Hoop is up. Tap it to collect cash and buy upgrades. Basketball has its own staff and draft packs.'] },
+  basketball: { blurb: 'Found the <b>Comets</b>! Put up a Driveway Hoop behind your rink. Basketball runs on bigger numbers than football.', welcome: ['Welcome, Comets!', 'The Driveway Hoop is up. Tap it to collect cash and buy upgrades. Basketball has its own staff and draft packs.'] },
+  baseball: { blurb: 'Found the <b>Owls</b>! Start with a backyard wiffle ball game by the river. Baseball runs on the biggest numbers yet.', welcome: ['Welcome, Owls!', 'The Backyard Wiffle Ball field is open. Tap it to collect cash and buy upgrades. Baseball has its own staff, draft packs and the Home Run Derby.'] },
 };
 function toast(msg) { const box = $('#toasts'), el = document.createElement('div'); el.className = 'toast'; el.textContent = msg; box.appendChild(el); while (box.children.length > 3) box.firstChild.remove(); setTimeout(() => el.remove(), 2300); }
 function floatText(x, y, txt, cls = '') { const el = document.createElement('div'); el.className = 'ftxt ' + cls; el.textContent = txt; el.style.left = x + 'px'; el.style.top = y + 'px'; body.appendChild(el); setTimeout(() => el.remove(), 1350); }
@@ -3711,7 +4277,7 @@ function venueHTML(sp) {
       <div class="req ${okL ? 'ok' : ''}"><i>${okL ? '✓' : '✗'}</i>Owner level ${nx.req} (you're ${L})</div>
       <div class="req"><i style="background:var(--kick);color:var(--navy)">+</i>${SPORT[sp].gems[t + 1]} gems · ${nx.roster} roster spots · ${nx.vendors} vendor slots</div>
       <button class="btn wide" data-act="transform" data-sp="${sp}" data-cost="${c}" ${okA && okL ? '' : 'data-locked="1"'}>${ico('cash', 20)} Build for ${money(c)}</button></div>`;
-  } else h += `<div class="xform"><h3>${ico('star', 20)} Top of the ${SPORT[sp].name.toLowerCase()} ladder</h3><div class="req ok"><i>✓</i>${sp === 'hockey' ? (S.football.owned ? 'Keep growing your other teams.' : 'Football is next door: buy the lot to found the Tigers.') : sp === 'football' && !S.basketball.owned ? 'Basketball is next: buy the lot behind your rink to found the Comets.' : 'Baseball opens in a future update.'}</div></div>`;
+  } else h += `<div class="xform"><h3>${ico('star', 20)} Top of the ${SPORT[sp].name.toLowerCase()} ladder</h3><div class="req ok"><i>✓</i>${sp === 'hockey' ? (S.football.owned ? 'Keep growing your other teams.' : 'Football is next door: buy the lot to found the Tigers.') : sp === 'football' && !S.basketball.owned ? 'Basketball is next: buy the lot behind your rink to found the Comets.' : sp === 'basketball' && !S.baseball.owned ? 'Baseball is next: buy the lot by the river to found the Owls.' : 'Keep growing your other teams. More sports are coming.'}</div></div>`;
   return h;
 }
 const POS_NAME = { C: 'centre', LW: 'left wing', RW: 'right wing', D: 'defenceman', G: 'goalie', QB: 'quarterback', RB: 'running back', WR: 'wide receiver', TE: 'tight end', OL: 'offensive lineman', DL: 'defensive lineman', LB: 'linebacker', CB: 'cornerback', S: 'safety', K: 'kicker' };
@@ -3821,6 +4387,7 @@ function missionsHTML() {
   h += msSection('H', 'Hockey milestones');
   if (msOn('F')) h += msSection('F', 'Football milestones');
   if (msOn('B')) h += msSection('B', 'Basketball milestones');
+  if (msOn('D')) h += msSection('D', 'Baseball milestones');
   if (msOn('M')) h += msSection('M', 'Mini game milestones');
   return h;
 }
@@ -3990,8 +4557,7 @@ function tapWorld(x, y) {
   const g = groundAt(x, y); if (!g) return;
   const inPlot = k => { const p = PLOTS[k]; return Math.abs(g.x - p.x) < p.w / 2 && Math.abs(g.z - p.z) < p.d / 2; };
   if (inPlot('hockey')) { collect('hockey'); openSheet('venue', 'hockey'); return; }
-  for (const sp of ['football', 'basketball']) if (inPlot(sp)) { if (S[sp].owned) { collect(sp); openSheet('venue', sp); } else lotFlow(sp); return; }
-  if (inPlot('baseball')) { toast('Baseball opens in a future update'); sfx('click'); return; }
+  for (const sp of ['football', 'basketball', 'baseball']) if (inPlot(sp)) { if (S[sp].owned) { collect(sp); openSheet('venue', sp); } else lotFlow(sp); return; }
 }
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
   auInit(); const id = t.dataset.tab;
@@ -4070,7 +4636,7 @@ function onStateReplaced() {
   dayMode = S.settings.day || 'real'; ensureDaily(); ensurePass(); calc();
   closeSheet();
   for (const sp of SPORTS) { if (venues[sp]) { clearVenuePeople(venues[sp]); scene.remove(venues[sp].group); venues[sp] = null; } }
-  for (const k of ['football', 'basketball']) if (lotMeshes[k]) lotMeshes[k].visible = !S[k].owned;
+  for (const k of ['football', 'basketball', 'baseball']) if (lotMeshes[k]) lotMeshes[k].visible = !S[k].owned;
   for (const sp of ownedSports()) rebuildVenue(sp, null, true);
   setVolumes(); coachStep = -1; renderCoach(); updateHUD(); focusVenue('hockey', true);
 }
@@ -4104,7 +4670,7 @@ function frameBody(now) {
   cheerT = Math.max(0, cheerT - dt);
   updateVenueAnims(dt); updateTraffic(dt);
   for (const sp of SPORTS) { const v = venues[sp]; if (!v) continue; updateFans(v, dt, T); updateWalkers(v, dt); SPORT[sp].update(v, dt, T); updateStaff(v, dt, T); }
-  updateSmoke(dt); updateShirts(dt); updateEmos(dt); renderPeople(); updateOverlays(dt); tutUpdate();
+  updateSmoke(dt); updateShirts(dt); updateHotdogs(dt); updateEmos(dt); renderPeople(); updateOverlays(dt); tutUpdate();
   if ((hudAcc += dt) > 0.15) { hudAcc = 0; updateHUD(); }
   if ((refAcc += dt) > 0.3) { refAcc = 0; refreshSheet(); }
   if ((dnAcc += dt) > 20) { dnAcc = 0; applyDayNight(); }

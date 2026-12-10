@@ -519,6 +519,10 @@ function passReward(i) { // i = 0-based level index (packs rotate through the sp
   return { type: 'cash', mins: 2 + i * 0.25 };
 }
 const PATCH_NOTES = [
+  { v: '1.3.7', date: 'Dec 10, 2026', items: [
+    ['tweak', 'Offline earnings now pay 60% of your normal income. The 15-gem Double still doubles what you earned.'],
+    ['tweak', 'Managers cost 2.5x more to hire at every venue. Training a manager costs the same as before.'],
+  ] },
   { v: '1.3.6', date: 'Dec 10, 2026', items: [
     ['fix', 'Hiring a basketball manager froze the game (money, income and panning stopped). Fixed. The game also keeps running now if anything ever goes wrong in a frame.'],
     ['fix', 'Driveway Hoop players were shooting from the middle of town, hidden behind the hockey arena. They now start at the hoop, and football players start on their field.'],
@@ -1079,15 +1083,16 @@ function lotEligible(sp = 'football') { return LOTS[sp].eligible(); }
 function lotLevelOk(sp = 'football') { return lvlInfo().level >= TIERS_BY[sp][0].req; }
 function lotPrice(sp = 'football') { return lotCost(sp); }
 // ===== STAFF COSTS =====
-function staffCost(sp, role, n) {
+const MGR_X = 2.5; // managers cost 2.5x their old price to hire (v1.3.7); training keeps the old base
+function staffCost(sp, role, n, raw) {
   const t = S[sp].tier, mx = tiersOf(sp)[t].max - 1, L = STAFF_ROLES[role].line;
   if (role === 'vendor') return upgradeCostS(sp, t, L, Math.min(mx, 1 + 2 * n));
   if (role === 'coach') return upgradeCostS(sp, t, L, Math.min(mx, 2 + 2 * n));
-  if (role === 'manager') return sp === 'hockey' && t === 0 ? 400 : upgradeCostS(sp, t, L, Math.min(mx, 2));
+  if (role === 'manager') { const b = sp === 'hockey' && t === 0 ? 400 : upgradeCostS(sp, t, L, Math.min(mx, 2)); return raw ? b : nice(b * MGR_X); }
   if (role === 'watchman') return upgradeCostS(sp, t, L, Math.min(mx, 2));
   return 0;
 }
-function trainCost(sp, role, lvl) { return Math.ceil(staffCost(sp, role, 0) * Math.pow(1.9, lvl)); }
+function trainCost(sp, role, lvl) { return Math.ceil(staffCost(sp, role, 0, true) * Math.pow(1.9, lvl)); }
 function nextName() { const n = FIRST_NAMES[S.nameIdx % FIRST_NAMES.length]; S.nameIdx++; return n; }
 function staffSlots(sp) { const T = tierOf(sp); return { vendor: T.vendors, coach: T.coaches, manager: 1, watchman: 1 }; }
 
@@ -3635,14 +3640,16 @@ $('#shBody').addEventListener('click', e => {
 $('#shBody').addEventListener('input', e => { const k = e.target.dataset.set; if (!k) return; S.settings[k] = e.target.value / 100; setVolumes(); });
 
 // ---- offline + lifecycle ----
+const OFFLINE_RATE = 0.6; // offline pay is 60% of normal income (v1.3.7)
 function welcomeBack() {
   if (offlineSecs < 180 || S.stats.collects === 0) { offlineSecs = 0; return; }
   calc(); const away = offlineSecs; offlineSecs = 0;
   let amt = 0, capped = false;
   for (const sp in C.v) { const cv = C.v[sp]; amt += cv.inc * Math.min(away, cv.offCap); if (away > cv.offCap) capped = true; }
+  amt *= OFFLINE_RATE;
   if (amt < 1) return;
   const give = a => { S.cash += a; S.stats.earned += a; sfx('coin'); flyCoins(innerWidth / 2, innerHeight / 2, 9); save(); };
-  modal('Welcome back!', `<p>You were away for ${fmtTime(away)}. Your complex earned:</p><div class="big">${icon('cash', 34)} ${money(amt)}</div>${capped ? `<p class="sub">Offline earnings stop after a few hours. A Night Watchman at each venue keeps them going longer.</p>` : ''}`,
+  modal('Welcome back!', `<p>You were away for ${fmtTime(away)}. Your complex earned:</p><div class="big">${icon('cash', 34)} ${money(amt)}</div><p class="sub">Offline pay is ${Math.round(OFFLINE_RATE * 100)}% of your normal income.</p>${capped ? `<p class="sub">Offline earnings stop after a few hours. A Night Watchman at each venue keeps them going longer.</p>` : ''}`,
     [{ label: `${ico('gem', 18)} Double it · 15 gems`, cls: 'blue', fn: () => { if (S.gems >= 15) { S.gems -= 15; give(amt * 2); toast('Doubled!'); } else { toast('Not enough gems'); give(amt); } } }, { label: 'Collect', fn: () => give(amt) }]);
 }
 let hiddenAt = 0;

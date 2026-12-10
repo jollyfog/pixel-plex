@@ -220,6 +220,7 @@ body.mg #top,body.mg .side,body.mg #tabs,body.mg .bubble,body.mg #labels,body.mg
 .btn.no{background:#a6afba}
 .btn.max{background:var(--gold)}
 .btn.red{background:var(--red)}.btn.blue{background:#3a7bd5}.btn.navy{background:var(--navy2)}
+.btn.no,.btn.no.blue,.btn.no.red,.btn.no.navy,.btn.no.yel{background:#a6afba}
 .btn.wide{width:100%;padding:13px;font-size:19px}
 .btn.tk::before,.btn.tk::after{content:"";position:absolute;top:50%;width:9px;height:9px;margin-top:-6px;border-radius:50%;background:#fff;border:3px solid var(--navy)}
 .btn.tk::before{left:-8px}.btn.tk::after{right:-8px}
@@ -228,6 +229,8 @@ body.mg #top,body.mg .side,body.mg #tabs,body.mg .bubble,body.mg #labels,body.mg
 .vhead{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
 .stat{background:#fff;border:3px solid var(--navy);border-radius:10px;padding:6px 6px 8px;text-align:center}
 .stat b{display:block;font-size:19px;white-space:nowrap}
+.shim{background:linear-gradient(100deg,#1c9a43 0%,#1c9a43 38%,#9bffb0 50%,#1c9a43 62%,#1c9a43 100%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;animation:shimmer 2.4s linear infinite;text-shadow:none}
+@keyframes shimmer{from{background-position:120% 0}to{background-position:-120% 0}}
 .stat span{font-size:14px;color:var(--muted)}
 .xform{background:var(--navy);color:#fff;border:3px solid var(--navy);border-radius:14px;padding:12px;margin-top:6px;box-shadow:0 3px 0 rgba(0,0,0,.3)}
 .xform h3{margin:0 0 8px;font-size:19px;display:flex;align-items:center;gap:8px}
@@ -565,6 +568,16 @@ function passReward(i) { // i = 0-based level index (packs rotate through the sp
   return { type: 'cash', mins: 2 + i * 0.25 };
 }
 const PATCH_NOTES = [
+  { v: '1.6.1', date: 'Dec 10, 2026', items: [
+    ['update', 'Zoom out farther and pan wider to see the whole town.'],
+    ['update', 'Mini games come around more often, with a shorter wait between runs. Rewards per run are a bit smaller to keep the pace steady.'],
+    ['update', 'The football pitch now shows the Tigers\u2019 tiger face at midfield.'],
+    ['tweak', 'Football Field Goals is harder: aim is trickier and the posts are narrower. The camera sits farther back and higher so the ball stays on screen.'],
+    ['tweak', 'The hockey goalie is a little quicker and covers more of the net.'],
+    ['tweak', 'Staff buttons turn grey until you can afford them. \u201cPer second\u201d and +$/s now shimmer green in the upgrades tab.'],
+    ['tweak', 'The Season Pass opens at your latest reward instead of the top.'],
+    ['fix', 'Pixels no longer crawl and flash while you pan around the map.'],
+  ] },
   { v: '1.6.0', date: 'Dec 10, 2026', items: [
     ['update', 'Baseball is here! The lot by the river goes up for sale after the Comets build the High School Gym (owner level 22). Buy it to found the Owls.'],
     ['update', '5 baseball tiers: Backyard Wiffle Ball, Sandlot, Little League Field, Minor League Park and the Waterfront Park, with a river running behind the outfield.'],
@@ -1699,7 +1712,7 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x6fb85e);
 const cam = new THREE.OrthographicCamera(-10, 10, 10, -10, 1, 700);
 const CAM = { tx: 4, tz: 3, zoom: 30, yaw: 0.6, pitch: 0.84, vx: 0, vz: 0, goal: null };
-const CAM_LIM = { x0: -95, x1: 75, z0: -105, z1: 40, zMin: 12, zMax: 75 };
+const CAM_LIM = { x0: -110, x1: 90, z0: -125, z1: 55, zMin: 12, zMax: 105 };
 let rt = null, lowW = 200, lowH = 400;
 const postScene = new THREE.Scene(), postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 const postMat = new THREE.ShaderMaterial({
@@ -1735,8 +1748,15 @@ function updateCam() {
   const d = 250, cp = Math.cos(CAM.pitch);
   cam.position.set(CAM.tx + Math.sin(CAM.yaw) * cp * d, Math.sin(CAM.pitch) * d, CAM.tz + Math.cos(CAM.yaw) * cp * d);
   cam.lookAt(CAM.tx, 0, CAM.tz); cam.updateMatrixWorld();
+  // snap the camera to the low-res pixel grid so the picture steps whole pixels instead of shimmering
+  if (lowW > 16) {
+    const e = cam.matrixWorld.elements, tx = (cam.right - cam.left) / lowW, ty = (cam.top - cam.bottom) / lowH;
+    const px = cam.position.x * e[0] + cam.position.y * e[1] + cam.position.z * e[2], py = cam.position.x * e[4] + cam.position.y * e[5] + cam.position.z * e[6];
+    const dx = Math.round(px / tx) * tx - px, dy = Math.round(py / ty) * ty - py;
+    cam.position.x += e[0] * dx + e[4] * dy; cam.position.y += e[1] * dx + e[5] * dy; cam.position.z += e[2] * dx + e[6] * dy; cam.updateMatrixWorld();
+  }
   // keep the sun's shadow box around the view
-  const ext = clamp(CAM.zoom * 1.15, 22, 80), sc = sun.shadow.camera, step = (2 * ext) / 2048;
+  const ext = clamp(CAM.zoom * 1.15, 22, 112), sc = sun.shadow.camera, step = (2 * ext) / 2048;
   const sx = Math.round(CAM.tx / step) * step, sz = Math.round(CAM.tz / step) * step;
   sc.left = -ext; sc.right = ext; sc.top = ext; sc.bottom = -ext; sc.updateProjectionMatrix();
   sun.position.set(sx - 45, 90, sz + 28); sun.target.position.set(sx, 0, sz); sun.target.updateMatrixWorld();
@@ -2343,6 +2363,19 @@ const FIELDS = [
   { cx: -59, cz: -2, w: 32, d: 14.2 },
 ];
 const ORANGE = '#ff7a1a', BLACK = '#1b1f3b';
+// the Tigers' face at midfield, seen from above
+function tigerLogo(T, cx, cz, R) {
+  const dsc = (col, x, y, z, r) => T.add(G.disc, col, cx + x * R, y, cz + z * R, 0, r * 2 * R, r * 2 * R, 1, -Math.PI / 2);
+  const bx = (col, x, y, z, w, d) => T.box(w * R, 0.014, d * R, col, cx + x * R, y, cz + z * R);
+  for (const s of [-1, 1]) { dsc(BLACK, s * 0.74, 0.146, -0.74, 0.34); dsc(ORANGE, s * 0.74, 0.152, -0.74, 0.22); }
+  dsc(ORANGE, 0, 0.15, 0, 1);
+  ring(T, BLACK, cx, cz, R, 0.2);
+  for (const x of [-0.3, 0, 0.3]) bx(BLACK, x, 0.162, -0.62, 0.1, x ? 0.3 : 0.4);
+  for (const s of [-1, 1]) for (const z of [-0.28, 0.02, 0.32]) bx(BLACK, s * 0.76, 0.162, z, 0.3, 0.09);
+  dsc('#f4f6f8', 0, 0.17, 0.36, 0.4);
+  for (const s of [-1, 1]) { bx('#f4f6f8', s * 0.38, 0.168, -0.2, 0.2, 0.15); bx(BLACK, s * 0.38, 0.178, -0.2, 0.08, 0.12); }
+  bx(BLACK, 0, 0.182, 0.12, 0.24, 0.14); bx(BLACK, 0, 0.18, 0.3, 0.05, 0.2); bx(BLACK, 0, 0.18, 0.4, 0.4, 0.05);
+}
 function fieldSurface(T, B, F, t, lvIce, max) {
   const q = lvIce / max, g1 = q > 0.6 ? '#3fb34a' : q > 0.2 ? '#46a84b' : '#52a052', g2 = q > 0.6 ? '#36a141' : q > 0.2 ? '#3d9a43' : '#4a944a';
   const seg = F.w / 12, x0 = F.cx - F.w / 2;
@@ -2355,7 +2388,7 @@ function fieldSurface(T, B, F, t, lvIce, max) {
   for (let i = 1; i < 12; i++) T.box(0.12, 0.015, F.d, W, x0 + i * seg, y, F.cz);
   for (const s of [-1, 1]) { T.box(F.w + 0.2, 0.015, 0.16, W, F.cx, y, F.cz + s * F.d / 2); T.box(0.16, 0.015, F.d + 0.2, W, F.cx + s * F.w / 2, y, F.cz); }
   for (let i = 2; i < 22; i++) for (const s of [-1, 1]) T.box(0.06, 0.015, 0.35, W, x0 + seg + i * seg / 2, y, F.cz + s * F.d * 0.12);
-  if (t >= 1) { T.add(G.disc, ORANGE, F.cx, 0.15, F.cz, 0, F.d * (t >= 4 ? 0.34 : 0.24), F.d * (t >= 4 ? 0.34 : 0.24), 1, -Math.PI / 2); ring(T, BLACK, F.cx, F.cz, F.d * (t >= 4 ? 0.17 : 0.12), 0.18); T.add(G.disc, BLACK, F.cx, 0.16, F.cz, 0, F.d * 0.06, F.d * 0.06, 1, -Math.PI / 2); }
+  if (t >= 1) tigerLogo(T, F.cx, F.cz, F.d * (t >= 4 ? 0.17 : 0.12));
   // goalposts
   for (const s of [-1, 1]) {
     const gx = F.cx + s * (F.w / 2 + 0.5), col = t === 0 ? '#f4f6f8' : '#ffd23f';
@@ -3370,7 +3403,7 @@ const MG_DEF = {
   basketball: { key: 'bb', name: 'Shootaround', unit: 'points', stars: [8, 15, 22], timed: 30, fov: 50, how: 'Swipe up to shoot. Every 5th ball is gold and worth 2. Hit 3 in a row to catch fire!' },
   baseball: { key: 'hr', name: 'Home Run Derby', unit: 'homers', stars: [3, 5, 8], timed: 30, fov: 62, how: 'Tap to swing as the pitch reaches the plate. Watch for slow changeups! Every 5th pitch is gold and worth 2.' },
 };
-const MG_COOLDOWN = 150, MG_GEM_CAP = 5, MG_GEMS = 3;
+const MG_COOLDOWN = 70, MG_GEM_CAP = 5, MG_GEMS = 3;
 const mgCam = new THREE.PerspectiveCamera(50, 1, 0.1, 260);
 const mgFireMat = new THREE.MeshBasicMaterial({ color: 0xff8c1a }), mgGoldMat = new THREE.MeshLambertMaterial({ color: 0xffc93c, emissive: 0x6a4a00 });
 const mgPartGeo = new THREE.BoxGeometry(0.09, 0.09, 0.09), mgPartMats = [new THREE.MeshBasicMaterial({ color: 0xffd23f }), new THREE.MeshBasicMaterial({ color: 0xff7a1a }), new THREE.MeshBasicMaterial({ color: 0xe63946 })];
@@ -3389,7 +3422,7 @@ function mgWaiting() {
     if (allMaxed(sp) && t < 4 && S.cash < transformCostS(sp, t)) saving = true;
   }
   for (const sp of ['football', 'basketball', 'baseball']) if (!S[sp].owned && lotEligible(sp) && lotLevelOk(sp) && S.cash < lotPrice(sp)) saving = true;
-  return saving || minC === Infinity || (minC - S.cash) / C.inc > 60;
+  return saving || minC === Infinity || (minC - S.cash) / C.inc > 20;
 }
 
 // ---- the bouncing invite on the map ----
@@ -3496,7 +3529,7 @@ function mgSetup() {
 function mgPlaceKick(first) {
   const M = MG, kx = M.gx + M.D * M.yd;
   M.from = { x: kx, z: M.cz };
-  M.camB = new THREE.Vector3(kx + 3.9, 2.45, M.cz - 0.35); M.look = new THREE.Vector3(M.gx, 1.7, M.cz);
+  M.camB = new THREE.Vector3(kx + 6.2, 4.7, M.cz - 0.3); M.look = new THREE.Vector3(kx - clamp(M.D * M.yd * 0.3, 2.2, 3.4), 0.8, M.cz);
   if (first) return;
   M.camFrom = mgCam.position.clone(); M.lookFrom = M.lookCur ? M.lookCur.clone() : M.look.clone(); M.moveT = 0;
 }
@@ -3525,7 +3558,7 @@ function mgFinish() {
   const best0 = S.mg.best[key] || 0, pb = score > best0; if (pb) S.mg.best[key] = score;
   if (sp === 'football') S.mg.fgLong = Math.max(S.mg.fgLong || 0, M.long);
   if (stars === 3) S.mg.three[key] = true;
-  const inc = C.v[sp] ? C.v[sp].inc : 0, cash = Math.ceil(inc * 300 * Math.max(0.1, Math.min(1.25, score / def.stars[2])));
+  const inc = C.v[sp] ? C.v[sp].inc : 0, cash = Math.ceil(inc * 170 * Math.max(0.1, Math.min(1.25, score / def.stars[2])));
   const day = localDay(); if (S.mg.gemDay !== day) { S.mg.gemDay = day; S.mg.gemN = 0; }
   const gems = stars === 3 && S.mg.gemN < MG_GEM_CAP ? MG_GEMS : 0; if (gems) S.mg.gemN++;
   S.cash += cash; S.stats.earned += cash; S.gems += gems; addPass(stars === 3 ? 6 : 3); addXp(20 + stars * 10);
@@ -3628,13 +3661,13 @@ function mgShootH(th, L) {
   const a = new THREE.Vector3(M.from.x - 0.55, 0.17, M.cz + 0.22), b = new THREE.Vector3(M.xm, y, M.cz - z);
   const mesh = mgShotMesh(puckGeo, M.fire ? mgFireMat : puckMat);
   M.shots.push({ kind: 'h', mesh, a, b, arc: 0.05, dur: 0.22, t: 0, phase: 'fly', z: -z, y, fire: M.fire });
-  if (Math.random() < 0.45) M.g.tz = Math.max(-0.32, Math.min(0.32, -z * 0.8));
+  if (Math.random() < 0.6) M.g.tz = Math.max(-0.32, Math.min(0.32, -z * 0.8));
   sfx('shot'); M.shooter.bob = 0.12;
 }
 function mgUpdateGoalie(dt) {
   const M = MG, g = M.g; g.k -= dt;
-  if (g.k <= 0) { g.k = rand(0.45, 1.1); g.tz = rand(-0.32, 0.32); }
-  const d = g.tz - g.z, st = Math.min(Math.abs(d), 1.05 * dt); g.z += Math.sign(d) * st;
+  if (g.k <= 0) { g.k = rand(0.4, 0.95); g.tz = rand(-0.32, 0.32); }
+  const d = g.tz - g.z, st = Math.min(Math.abs(d), 1.3 * dt); g.z += Math.sign(d) * st;
   M.goalie.z = M.cz + g.z; M.goalie.bob = Math.abs(Math.sin(M.t * 7)) * 0.03;
 }
 function mgUpdateH(s, dt) {
@@ -3643,7 +3676,7 @@ function mgUpdateH(s, dt) {
     s.t += dt; const u = Math.min(1, s.t / s.dur); s.mesh.position.copy(mgArc(s, u));
     if (s.fire) mgTrail(s.mesh.position);
     if (u >= 1) {
-      const at = new THREE.Vector3(M.xm, 1.05, M.cz), half = 0.5 * M.perk, gHalf = 0.25 / M.perk, z = s.z, y = s.y;
+      const at = new THREE.Vector3(M.xm, 1.05, M.cz), half = 0.5 * M.perk, gHalf = 0.3 / M.perk, z = s.z, y = s.y;
       const inNet = Math.abs(z) < half && y < 0.72, onPost = !inNet && Math.abs(z) < 0.64 && y < 0.86 && (Math.abs(z) >= half || y >= 0.72);
       const blocked = inNet && Math.abs(z - M.g.z) < gHalf + 0.05 && y < 0.8;
       s.phase = 'after'; s.t = 0;
@@ -3663,10 +3696,10 @@ function mgUpdateH(s, dt) {
 // ---- football: sudden-death field goals ----
 function mgKick(th, L) {
   const M = MG; M.cool = 99; M.n++;
-  const Dw = M.D * M.yd, lat = Math.tan(th) * Dw * 0.42, maxY = 72 * Math.min(1.15, L / 0.5);
-  const half = 1.38 * M.perk, absL = Math.abs(lat);
+  const Dw = M.D * M.yd, lat = Math.tan(th) * Dw * 0.56 + (Math.random() - 0.5) * Dw * 0.09, maxY = 72 * Math.min(1.15, L / 0.5);
+  const half = 1.1 * M.perk, absL = Math.abs(lat);
   let res = 'good';
-  if (maxY < M.D) res = 'short'; else if (absL >= half && absL < 1.7) res = Math.random() < 0.35 ? 'doinkin' : 'doink'; else if (absL >= 1.7) res = 'wide';
+  if (maxY < M.D) res = 'short'; else if (absL >= half && absL < 1.5) res = Math.random() < 0.35 ? 'doinkin' : 'doink'; else if (absL >= 1.5) res = 'wide';
   const a = new THREE.Vector3(M.from.x, 0.25, M.cz), cross = Math.min(4.2, 1.5 + 0.7 + (maxY - M.D) * 0.06);
   let b, arc = 1.2 + Dw * 0.12;
   if (res === 'short') { const land = Math.max(0, maxY - 4) * M.yd; b = new THREE.Vector3(M.from.x - land, 0.2, M.cz - lat * (land / Dw)); }
@@ -4036,7 +4069,7 @@ function updateOverlays(dt) {
       const txt = !LOTS[L.k] ? `${icon('lock', 16)} ${p.name} <small>Coming soon</small>` : lotEligible(L.k) ? `${icon(SPORT[L.k].icon, 18)} ${p.name} <small>For sale · ${money(lotPrice(L.k))}</small>` : `${icon('lock', 16)} ${p.name} <small>Opens after ${LOTS[L.k].after}</small>`;
       if (txt !== L.txt) { L.el.innerHTML = txt; L.txt = txt; }
     }
-    place(L.el, sc, sc.vis && CAM.zoom < 72);
+    place(L.el, sc, sc.vis && CAM.zoom < 104);
   }
   if (labelAcc > 1) labelAcc = 0;
   for (const sp of SPORTS) {
@@ -4262,13 +4295,13 @@ function segHTML() { return `<div class="seg">${SPORTS.map(sp => `<button data-a
 function lockedNote(sp, what) { return `<div class="note">${what} unlock when you buy the ${sp} lot. ${lotEligible(sp) ? 'It is for sale now: tap the lot on the map.' : `The lot goes up for sale after you build ${LOTS[sp].after}.`}</div>`; }
 function venueHTML(sp) {
   const V = S[sp], t = V.tier, T = tierOf(sp), lv = V.lv, cv = C.v[sp];
-  let h = `<div class="vhead"><div class="stat"><b>${money(cv.inc)}</b><span>per second</span></div><div class="stat"><b>${fmt(cv.fans)}</b><span>fans</span></div><div class="stat"><b>+${Math.round(cv.star)}%</b><span>star power</span></div></div>`;
+  let h = `<div class="vhead"><div class="stat"><b class="shim">${money(cv.inc)}</b><span class="shim">per second</span></div><div class="stat"><b>${fmt(cv.fans)}</b><span>fans</span></div><div class="stat"><b>+${Math.round(cv.star)}%</b><span>star power</span></div></div>`;
   if (!V.staff.manager) h += `<div class="row"><div class="tile">${icon('cash', 32)}</div><div class="mid"><div class="nm">Cash waiting</div><div class="sub" id="pileTxt"></div></div><button class="btn" data-act="collect" data-sp="${sp}">Collect</button></div>`;
   h += `<div class="sec">Upgrades <span>Tier ${t + 1} of 5</span></div>`;
   for (const k of LINE_KEYS) {
     const l = lv[k], mx = T.max, maxed = l >= mx, cost = maxed ? 0 : upgradeCostS(sp, t, k, l);
     const gain = maxed ? 0 : incomeFor(sp, t, Object.assign({}, lv, { [k]: l + 1 })) - cv.inc;
-    h += `<div class="row"><div class="tile">${icon(SPORT[sp].lineIcon[k], 32)}</div><div class="mid"><div class="nm">${LINE_NAMES_BY[sp][k][t]}</div><div class="sub">${maxed ? 'Maxed out' : `${LINE_DESC_BY[sp][k]} · <b>+${money(gain)}/s</b>`}</div><div class="pips">${pips(l, mx)}</div></div>${maxed ? '<button class="btn max" disabled>MAX</button>' : `<button class="btn tk" data-act="up" data-sp="${sp}" data-k="${k}" data-cost="${cost}">${ico('cash', 18)}${money(cost)}</button>`}</div>`;
+    h += `<div class="row"><div class="tile">${icon(SPORT[sp].lineIcon[k], 32)}</div><div class="mid"><div class="nm">${LINE_NAMES_BY[sp][k][t]}</div><div class="sub">${maxed ? 'Maxed out' : `${LINE_DESC_BY[sp][k]} · <b class="shim">+${money(gain)}/s</b>`}</div><div class="pips">${pips(l, mx)}</div></div>${maxed ? '<button class="btn max" disabled>MAX</button>' : `<button class="btn tk" data-act="up" data-sp="${sp}" data-k="${k}" data-cost="${cost}">${ico('cash', 18)}${money(cost)}</button>`}</div>`;
   }
   if (t < 4) {
     const nx = tiersOf(sp)[t + 1], c = transformCostS(sp, t), L = lvlInfo().level, okA = allMaxed(sp), okL = L >= nx.req;
@@ -4354,12 +4387,13 @@ function bookHTML() {
   ATHLETES.filter(a => a.sport === sp).sort((a, b) => b.r - a.r).forEach(a => { h += athleteCard(a.id, '', !S.athletes[a.id]); });
   return h + '</div>';
 }
+function passFocus(L) { for (let i = 0; i < Math.min(L, PASS_LEVELS); i++) if (!S.pass.claimed.includes(i)) return i; return Math.min(L, PASS_LEVELS - 1); }
 function passHTML() {
   ensurePass(); const L = passLevel(), into = S.pass.xp - L * PASS_XP;
   let h = `<div class="row" style="background:var(--navy);color:#fff"><div class="tile" style="background:var(--kick)">${icon('ticket', 34)}</div><div class="mid"><div class="nm">${seasonName()}</div><div class="sub" style="color:#c6d4f5">Free pass · ends in ${seasonDaysLeft()} days</div>${L < PASS_LEVELS ? `<div class="prog"><i style="width:${into / PASS_XP * 100}%"></i></div><div class="sub" style="color:#c6d4f5">Level ${L} · ${Math.floor(into)}/${PASS_XP} points to level ${L + 1}</div>` : '<div class="sub" style="color:#c6d4f5">Pass complete!</div>'}</div></div><div class="note">Pass points come from daily missions (+30), the daily sweep (+40), milestones (+20), new venues (+60) and mini games, plus a little from upgrades, hires and packs. A new season starts each month.</div>`;
   for (let i = 0; i < PASS_LEVELS; i++) {
     const r = passReward(i), got = S.pass.claimed.includes(i), open = i < L, ic = r.type === 'gems' ? 'gem' : r.type === 'pack' ? 'pack' : 'cash';
-    h += `<div class="row ${open && !got ? 'hl' : ''} ${!open ? 'dim' : ''}"><div class="tile">${icon(ic, 28)}</div><div class="mid"><div class="nm">Level ${i + 1}</div><div class="sub">${rewardText(r, i)}</div></div>${got ? `<button class="btn max" disabled>${ico('check', 16)} Got it</button>` : open ? `<button class="btn" data-act="pass" data-i="${i}">Claim</button>` : `<button class="btn no" disabled>${ico('lock', 16)}</button>`}</div>`;
+    h += `<div class="row ${open && !got ? 'hl' : ''} ${!open ? 'dim' : ''}" ${i === passFocus(L) ? 'id="passNow"' : ''}><div class="tile">${icon(ic, 28)}</div><div class="mid"><div class="nm">Level ${i + 1}</div><div class="sub">${rewardText(r, i)}</div></div>${got ? `<button class="btn max" disabled>${ico('check', 16)} Got it</button>` : open ? `<button class="btn" data-act="pass" data-i="${i}">Claim</button>` : `<button class="btn no" disabled>${ico('lock', 16)}</button>`}</div>`;
   }
   return h;
 }
@@ -4418,11 +4452,12 @@ const SHEETS = {
   stats: () => ['Lifetime stats', 'Everything you\'ve done so far', statsHTML],
 };
 function renderSheet() {
-  if (!sheetId) return; const b = $('#shBody'), st = resetScroll ? 0 : b.scrollTop; resetScroll = false;
+  if (!sheetId) return; const b = $('#shBody'), fresh = resetScroll, st = resetScroll ? 0 : b.scrollTop; resetScroll = false;
   if (sheetId === 'venue' && !owns(sheetSport)) sheetSport = 'hockey';
   const [t, sub, fn] = SHEETS[sheetId]();
   $('#shTitle').innerHTML = esc(t) + (sub ? `<small>${esc(sub)}</small>` : '');
   b.innerHTML = fn(); b.scrollTop = st; refreshSheet();
+  if (fresh && sheetId === 'pass') { const n = $('#passNow'); if (n) b.scrollTop = Math.max(0, b.scrollTop + n.getBoundingClientRect().top - b.getBoundingClientRect().top - 150); }
 }
 function refreshSheet() {
   if (!sheetId) return;

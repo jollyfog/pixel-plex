@@ -183,6 +183,11 @@ body.mg #top,body.mg .side,body.mg #tabs,body.mg .bubble,body.mg #labels,body.mg
 .sheet-open #sheetBack{display:block}
 #sheet{position:fixed;left:6px;right:6px;bottom:calc(var(--sab) + 84px);height:min(54%,calc(100% - var(--sat) - 170px));z-index:25;display:flex;flex-direction:column;background:var(--paper);border:3px solid var(--navy);border-radius:16px;box-shadow:0 5px 0 var(--navy);transform:translateY(calc(100% + 120px));transition:transform .3s cubic-bezier(.2,.9,.3,1.12);overflow:hidden}
 #sheet.tall{height:calc(100% - var(--sat) - 160px)}
+#sheet{transition:transform .3s cubic-bezier(.2,.9,.3,1.12),height .25s ease}
+#sheet.full{height:calc(100% - var(--sat) - var(--sab) - 92px)}
+.sh-hd{touch-action:none;cursor:grab}
+.sh-hd::before{content:"";position:absolute;left:50%;top:4px;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:rgba(255,255,255,.45)}
+#satProbe{position:fixed;top:var(--sat);left:0;width:1px;height:1px;pointer-events:none;visibility:hidden}
 .sheet-open #sheet{transform:none}
 .sh-hd{background:var(--navy);color:#fff;padding:10px 10px 16px 14px;display:flex;align-items:center;gap:10px;position:relative;flex:none}
 .sh-hd::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:linear-gradient(#fff 0 30%,var(--red) 30% 70%,#fff 70%)}
@@ -258,7 +263,7 @@ body.mg #top,body.mg .side,body.mg #tabs,body.mg .bubble,body.mg #labels,body.mg
 .pnote ul{margin:0;padding:0}
 </style>
 <div id="sheetBack"></div>
-<section id="sheet" aria-live="polite"><header class="sh-hd"><h2 id="shTitle">Sheet</h2><button class="sh-x" id="shX" aria-label="Close">✕</button></header><div class="sh-body" id="shBody"></div></section>
+<div id="satProbe"></div><section id="sheet" aria-live="polite"><header class="sh-hd"><h2 id="shTitle">Sheet</h2><button class="sh-x" id="shX" aria-label="Close">✕</button></header><div class="sh-body" id="shBody"></div></section>
 
 <style>
 #modal{position:fixed;inset:0;z-index:70;background:rgba(13,19,38,.62);display:none;align-items:center;justify-content:center;padding:20px}
@@ -494,18 +499,35 @@ const DAILY_POOL = [
   { id: 'staff', stat: 'staffActions', n: [2, 3], gems: 12, xp: 40, text: n => `Hire or train staff ${n} times` },
   { id: 'mgplay', stat: 'mgPlays', n: [2, 3], gems: 12, xp: 40, req: () => mgAnyUnlocked(), text: n => `Play ${n} mini games` },
   { id: 'mgstars', stat: 'mgStars', n: [4, 6], gems: 15, xp: 50, req: () => mgAnyUnlocked(), text: n => `Earn ${n} stars in mini games` },
+  { id: 'upH', stat: 'up_hockey', n: [4, 6], gems: 12, xp: 40, text: n => `Buy ${n} hockey upgrades` },
+  { id: 'upF', stat: 'up_football', n: [4, 6], gems: 12, xp: 40, req: () => owns('football'), text: n => `Buy ${n} football upgrades` },
+  { id: 'upB', stat: 'up_basketball', n: [4, 6], gems: 12, xp: 40, req: () => owns('basketball'), text: n => `Buy ${n} basketball upgrades` },
+  { id: 'goals', stat: 'mgGoals', n: [8, 12], gems: 15, xp: 50, req: () => mgUnlocked('hockey'), text: n => `Score ${n} goals in the Shootout` },
+  { id: 'fgs', stat: 'mgFG', n: [4, 7], gems: 15, xp: 50, req: () => mgUnlocked('football'), text: n => `Make ${n} field goals` },
+  { id: 'buckets', stat: 'mgBuckets', n: [12, 20], gems: 15, xp: 50, req: () => mgUnlocked('basketball'), text: n => `Score ${n} points in the Shootaround` },
+  { id: 'mg3', stat: 'mg3', n: [1, 1], gems: 20, xp: 60, req: () => mgAnyUnlocked(), text: () => `Get 3 stars in a mini game` },
   { id: 'play', stat: 'playSec', n: [8, 12], mul: 60, gems: 10, xp: 40, text: n => `Play for ${Math.round(n / 60)} minutes` },
 ];
 const SEASONS = ['New Year Faceoff', 'Rivalry Month', 'Spring Thaw', 'Playoff Push', 'Cup Chase', 'Summer League', 'Heatwave Classic', 'Training Camp', 'Preseason Hype', 'Opening Night', 'Frost Fest', 'Winter Classic'];
-const PASS_XP = 120, PASS_LEVELS = 30;
-function passReward(i) { // i = 0-based level index (packs go to football on odd levels once you own the lot)
-  if (i === 29) return { type: 'pack', pack: 'allstar' };
-  if (i === 9 || i === 19) return { type: 'pack', pack: 'pro' };
+const PASS_XP = 120, PASS_LEVELS = 50, DAILY_COUNT = 5;
+function passReward(i) { // i = 0-based level index (packs rotate through the sports you own)
+  if (i === 29 || i === 49) return { type: 'pack', pack: 'allstar' };
+  if (i === 9 || i === 19 || i === 39) return { type: 'pack', pack: 'pro' };
+  if (i === 24 || i === 34 || i === 44) return { type: 'gems', n: 60 + i };
   if (i % 5 === 4) return { type: 'pack', pack: 'rookie' };
   if (i % 3 === 2) return { type: 'gems', n: 10 + i };
   return { type: 'cash', mins: 2 + i * 0.25 };
 }
 const PATCH_NOTES = [
+  { v: '1.3.6', date: 'Dec 10, 2026', items: [
+    ['fix', 'Hiring a basketball manager froze the game (money, income and panning stopped). Fixed. The game also keeps running now if anything ever goes wrong in a frame.'],
+    ['fix', 'Driveway Hoop players were shooting from the middle of town, hidden behind the hockey arena. They now start at the hoop, and football players start on their field.'],
+    ['update', 'Hold and drag the top of any sheet: drag up for full screen, drag down to shrink it back or close it.'],
+    ['update', 'The Pro Arena is now a real indoor arena: walls with a roof rim and steel trusses, a rooftop PIXEL PLEX ARENA sign, luxury suites, championship banners, roof lights and a glass entrance.'],
+    ['update', 'Season Pass now has 50 levels, with a new All-Star pack at level 50 and big gem drops at 25, 35 and 45.'],
+    ['update', '5 daily missions a day (up from 4), with new sport and mini game missions, plus a Daily sweep bonus for clearing them all.'],
+    ['update', 'New Owner milestones chain (26 goals), and 4 more milestones in each sport\'s chain.'],
+  ] },
   { v: '1.3.5', date: 'Dec 10, 2026', items: [
     ['update', 'Mini games! When you\'re waiting on cash, a golden puck or ball starts bouncing on one of your venues. Tap it to play.'],
     ['update', 'Hockey Shootout: 30 seconds to beat the goalie. Score 3 in a row and the puck catches fire for bonus goals.'],
@@ -1072,9 +1094,16 @@ function staffSlots(sp) { const T = tierOf(sp); return { vendor: T.vendors, coac
 // ===== MISSIONS =====
 function ensureDaily() {
   const day = localDay();
-  if (S.missions.day === day && S.missions.daily.length) return;
+  if (S.missions.day === day && S.missions.daily.length) {
+    // top up older saves that were made when there were fewer daily missions
+    if (S.missions.daily.length < DAILY_COUNT) {
+      const R2 = rng(hashStr(day + 'pp2')), have = new Set(S.missions.daily.map(d => d.id)), extra = DAILY_POOL.filter(p => !have.has(p.id) && (!p.req || p.req()));
+      while (S.missions.daily.length < DAILY_COUNT && extra.length) { const p = extra.splice(Math.floor(R2() * extra.length), 1)[0]; calc(); S.missions.daily.push({ id: p.id, stat: p.stat, target: p.dyn ? Math.max(200, Math.ceil(C.inc * 900)) : Math.round(lerp(p.n[0], p.n[1], R2())) * (p.mul || 1), base: S.stats[p.stat] || 0, gems: p.gems, xp: p.xp, claimed: false }); }
+    }
+    return;
+  }
   const R = rng(hashStr(day + 'pp')), pool = DAILY_POOL.filter(p => !p.req || p.req()), picks = [];
-  while (picks.length < 4 && pool.length) picks.push(pool.splice(Math.floor(R() * pool.length), 1)[0]);
+  while (picks.length < DAILY_COUNT && pool.length) picks.push(pool.splice(Math.floor(R() * pool.length), 1)[0]);
   calc();
   S.missions.day = day;
   S.missions.daily = picks.map(p => ({ id: p.id, stat: p.stat, target: p.dyn ? Math.max(200, Math.ceil(C.inc * 900)) : Math.round(lerp(p.n[0], p.n[1], R())) * (p.mul || 1), base: S.stats[p.stat] || 0, gems: p.gems, xp: p.xp, claimed: false }));
@@ -1105,6 +1134,10 @@ const MILESTONES = [
   ['Build the Pro Arena', s => [s.hockey.tier >= 4 ? 1 : 0, 1], 120],
   ['Max out every Pro Arena upgrade', () => [tierLinesMaxed('hockey', 4), 6], 200],
   ['Draft a Legendary athlete', s => [s.stats.legend, 1], 100],
+  ['Hire 3 hockey vendors', s => [s.hockey.staff.vendors.length, 3], 30],
+  ['Hire 3 hockey coaches', s => [s.hockey.staff.coaches.length, 3], 40],
+  ['Own 15 different hockey athletes', () => [ownedCount('hockey'), 15], 60],
+  ['Own 22 different hockey athletes', () => [ownedCount('hockey'), 22], 100],
   ['Collect all 30 hockey athletes', () => [ownedCount('hockey'), 30], 300],
 ];
 const MILESTONES_F = [
@@ -1123,6 +1156,10 @@ const MILESTONES_F = [
   ['Build the Pro Stadium', s => [s.football.owned && s.football.tier >= 4 ? 1 : 0, 1], 150],
   ['Max out every Pro Stadium upgrade', () => [tierLinesMaxed('football', 4), 6], 200],
   ['Draft a Legendary Tigers athlete', () => [ownedCount('football', 3), 1], 100],
+  ['Hire 3 football vendors', s => [s.football.staff.vendors.length, 3], 30],
+  ['Hire 3 football coaches', s => [s.football.staff.coaches.length, 3], 40],
+  ['Own 15 different Tigers athletes', () => [ownedCount('football'), 15], 60],
+  ['Own 22 different Tigers athletes', () => [ownedCount('football'), 22], 100],
   ['Collect all 30 Tigers athletes', () => [ownedCount('football'), 30], 300],
 ];
 const MILESTONES_B = [
@@ -1141,6 +1178,10 @@ const MILESTONES_B = [
   ['Build the Comets Pro Arena', s => [s.basketball.owned && s.basketball.tier >= 4 ? 1 : 0, 1], 150],
   ['Max out every Comets Pro Arena upgrade', () => [tierLinesMaxed('basketball', 4), 6], 200],
   ['Draft a Legendary Comets athlete', () => [ownedCount('basketball', 3), 1], 100],
+  ['Hire 3 basketball vendors', s => [s.basketball.staff.vendors.length, 3], 30],
+  ['Hire 3 basketball coaches', s => [s.basketball.staff.coaches.length, 3], 40],
+  ['Own 15 different Comets athletes', () => [ownedCount('basketball'), 15], 60],
+  ['Own 22 different Comets athletes', () => [ownedCount('basketball'), 22], 100],
   ['Collect all 30 Comets athletes', () => [ownedCount('basketball'), 30], 300],
 ];
 const MILESTONES_M = [
@@ -1155,20 +1196,52 @@ const MILESTONES_M = [
   ['Make a 60-yard field goal', s => [s.mg.fgLong, 60], 80],
   ['Play 100 mini games', s => [s.mg.plays, 100], 120],
 ];
-const MS_KEY = { H: 'ms', F: 'msF', B: 'msB', M: 'msM' };
-const msList = which => which === 'F' ? MILESTONES_F : which === 'B' ? MILESTONES_B : which === 'M' ? MILESTONES_M : MILESTONES;
+const allAth = () => SPORTS.reduce((a, sp) => a + ownedCount(sp), 0);
+const MILESTONES_O = [
+  ['Complete 3 daily missions', s => [s.stats.dailyDone || 0, 3], 15],
+  ['Claim 5 Season Pass rewards', s => [s.stats.passClaims || 0, 5], 20],
+  ['Reach owner level 4', () => [lvlInfo().level, 4], 20],
+  ['Get a daily sweep', s => [s.missions.sweep ? 1 : 0, 1], 25],
+  ['Open 5 draft packs', s => [s.stats.packs, 5], 25],
+  ['Complete 10 daily missions', s => [s.stats.dailyDone || 0, 10], 30],
+  ['Own 2 venues', () => [ownedSports().length, 2], 40],
+  ['Reach owner level 12', () => [lvlInfo().level, 12], 40],
+  ['Claim 15 Season Pass rewards', s => [s.stats.passClaims || 0, 15], 30],
+  [`Earn ${money(1e9)} in total`, s => [s.stats.earned, 1e9], 50],
+  ['Open 15 draft packs', s => [s.stats.packs, 15], 40],
+  ['Complete 25 daily missions', s => [s.stats.dailyDone || 0, 25], 40],
+  ['Own 3 venues', () => [ownedSports().length, 3], 60],
+  ['Reach owner level 15', () => [lvlInfo().level, 15], 60],
+  ['Collect 25 athletes across all sports', () => [allAth(), 25], 50],
+  [`Earn ${money(1e12)} in total`, s => [s.stats.earned, 1e12], 80],
+  ['Open 30 draft packs', s => [s.stats.packs, 30], 60],
+  ['Reach owner level 18', () => [lvlInfo().level, 18], 80],
+  ['Complete 50 daily missions', s => [s.stats.dailyDone || 0, 50], 60],
+  ['Claim 50 Season Pass rewards', s => [s.stats.passClaims || 0, 50], 80],
+  ['Collect 50 athletes across all sports', () => [allAth(), 50], 100],
+  ['Reach owner level 20', () => [lvlInfo().level, 20], 100],
+  [`Earn ${money(1e15)} in total`, s => [s.stats.earned, 1e15], 120],
+  ['Complete 100 daily missions', s => [s.stats.dailyDone || 0, 100], 120],
+  ['Reach owner level 23', () => [lvlInfo().level, 23], 150],
+  ['Collect all 90 athletes', () => [allAth(), 90], 500],
+];
+const MS_KEY = { H: 'ms', F: 'msF', B: 'msB', M: 'msM', O: 'msO' };
+const msList = which => which === 'F' ? MILESTONES_F : which === 'B' ? MILESTONES_B : which === 'M' ? MILESTONES_M : which === 'O' ? MILESTONES_O : MILESTONES;
 const msIdx = which => S.missions[MS_KEY[which]] || 0;
-const msOn = which => which === 'H' || (which === 'M' ? (mgAnyUnlocked() || S.mg.plays > 0) : which === 'F' ? (S.football.owned || lotEligible('football')) : (S.basketball.owned || lotEligible('basketball')));
+const msOn = which => which === 'H' || which === 'O' || (which === 'M' ? (mgAnyUnlocked() || S.mg.plays > 0) : which === 'F' ? (S.football.owned || lotEligible('football')) : (S.basketball.owned || lotEligible('basketball')));
 function msProg(which, i) { const m = msList(which)[i]; if (!m) return null; const [cur, tgt] = m[1](S); return { cur: Math.min(cur, tgt), tgt, done: cur >= tgt }; }
 const footballMsOn = () => msOn('F');
 function claimableCount() {
   ensureDaily();
-  let n = S.missions.daily.filter(d => !d.claimed && dailyProg(d) >= d.target).length;
+  let n = S.missions.daily.filter(d => !d.claimed && dailyProg(d) >= d.target).length + (sweepReady() ? 1 : 0);
   const p = msProg('H', S.missions.ms); if (p && p.done) n++;
-  for (const w of ['F', 'B', 'M']) if (msOn(w)) { const q = msProg(w, msIdx(w)); if (q && q.done) n++; }
+  for (const w of ['O', 'F', 'B', 'M']) if (msOn(w)) { const q = msProg(w, msIdx(w)); if (q && q.done) n++; }
   return n;
 }
-function claimDaily(i) { const d = S.missions.daily[i]; if (!d || d.claimed || dailyProg(d) < d.target) return; d.claimed = true; S.gems += d.gems; addXp(d.xp); addPass(30); sfx('buy'); toast(`+${d.gems} gems`); }
+function claimDaily(i) { const d = S.missions.daily[i]; if (!d || d.claimed || dailyProg(d) < d.target) return; d.claimed = true; S.gems += d.gems; S.stats.dailyDone = (S.stats.dailyDone || 0) + 1; addXp(d.xp); addPass(30); sfx('buy'); toast(`+${d.gems} gems`); }
+const SWEEP_GEMS = 30, SWEEP_PASS = 40;
+const sweepReady = () => S.missions.daily.length > 0 && S.missions.daily.every(d => d.claimed) && S.missions.sweep !== S.missions.day;
+function claimSweep() { if (!sweepReady()) return; S.missions.sweep = S.missions.day; S.gems += SWEEP_GEMS; addXp(60); addPass(SWEEP_PASS); sfx('levelup'); spawnConfetti(60); toast(`Daily sweep! +${SWEEP_GEMS} gems`); }
 function claimMilestone(which) {
   const i = msIdx(which), p = msProg(which, i); if (!p || !p.done) return;
   const m = msList(which)[i]; S.gems += m[2]; addXp(30 + 10 * i); addPass(20);
@@ -1186,7 +1259,7 @@ function passPack(r, i) { const os = ownedSports(), sp = os[i % os.length]; retu
 function rewardText(r, i) { if (r.type === 'gems') return `${r.n} gems`; if (r.type === 'pack') { const p = PACKS.find(q => q.id === passPack(r, i)); return `${p.name} (${p.sport[0].toUpperCase() + p.sport.slice(1)})`; } return `${money(Math.max(100, C.inc * 60 * r.mins))} cash`; }
 function claimPass(i) {
   if (i >= passLevel() || S.pass.claimed.includes(i)) return;
-  const r = passReward(i); S.pass.claimed.push(i);
+  const r = passReward(i); S.pass.claimed.push(i); S.stats.passClaims = (S.stats.passClaims || 0) + 1;
   if (r.type === 'gems') { S.gems += r.n; toast(`+${r.n} gems`); sfx('buy'); }
   else if (r.type === 'cash') { const a = Math.max(100, C.inc * 60 * r.mins); S.cash += a; S.stats.earned += a; toast(`+${money(a)}`); sfx('coin'); }
   else openPackFlow(PACKS.find(p => p.id === passPack(r, i)), true);
@@ -1730,9 +1803,71 @@ function hungBoard(B, GL, x, z, y, s, spanZ0, spanZ1) {
 function snowman(B, x, z) { B.add(G.ico, '#f7fbff', x, 0.55, z, 0, 1.2, 1.1, 1.2); B.add(G.ico, '#f7fbff', x, 1.45, z, 1, 0.85, 0.8, 0.85); B.add(G.ico, '#f7fbff', x, 2.1, z, 2, 0.6, 0.6, 0.6); B.add(G.cone, '#f39c32', x, 2.1, z + 0.38, 0, 0.12, 0.35, 0.12, Math.PI / 2); B.box(0.5, 0.35, 0.5, '#1b1f3b', x, 2.35, z); B.box(0.7, 0.06, 0.7, '#1b1f3b', x, 2.35, z); B.box(0.62, 0.14, 0.2, '#e63946', x, 1.8, z + 0.3); }
 function banner(B, x, z, col) { B.box(0.16, 4.2, 0.16, '#6b7484', x, 0, z); B.box(1.1, 1.9, 0.08, col, x + 0.55, 2.1, z); B.box(1.1, 0.25, 0.1, '#ffffff', x + 0.55, 2.4, z); }
 
+
+// ---- Pro Arena shell: tall cutaway back walls, roof rim + trusses, low front walls, entrance, signage ----
+const SIGN_MATS = {};
+function signMat(key, text, w, h, bg, fg, stroke) {
+  if (SIGN_MATS[key]) return SIGN_MATS[key];
+  const m = new THREE.MeshBasicMaterial({ map: textTexture(text, w, h, bg, fg, stroke) });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { m.map = textTexture(text, w, h, bg, fg, stroke); m.needsUpdate = true; });
+  return (SIGN_MATS[key] = m);
+}
+function signMesh(mat, w, h, x, y, z, ry = 0) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.position.set(x, y, z); m.rotation.y = ry; return m; }
+function arenaShell(B, GL, GB, lv, extras) {
+  const N = -19.4, Wx = -21.4, E = 20.8, So = 9.8, Hn = 12.6, He = 3.8, Hs = 2.3, L = lv.lights;
+  const wall = '#d5dce6', cap = '#e63946', navy = '#1c2541', pil = '#b4bfcc', steel = '#5b6270';
+  const seg = (x0, x1, z0, z1, h) => { const alongX = Math.abs(x1 - x0) > Math.abs(z1 - z0); B.box(alongX ? x1 - x0 : 0.7, h, alongX ? 0.7 : z1 - z0, wall, (x0 + x1) / 2, 0, (z0 + z1) / 2); B.box(alongX ? x1 - x0 + 0.1 : 0.85, 0.45, alongX ? 0.85 : z1 - z0 + 0.1, cap, (x0 + x1) / 2, h, (z0 + z1) / 2); };
+  // tall back walls, stepping down toward the camera so the bowl stays visible
+  seg(Wx - 0.7, 11, N - 0.35, N - 0.35, Hn); seg(11, 16, N - 0.35, N - 0.35, Hn * 0.66); seg(16, E + 0.7, N - 0.35, N - 0.35, He + 2.2);
+  seg(Wx - 0.35, Wx - 0.35, N, -3, Hn); seg(Wx - 0.35, Wx - 0.35, -3, 4, Hn * 0.62); seg(Wx - 0.35, Wx - 0.35, 4, So + 0.7, Hs + 1.4);
+  // low front walls, with a door gap for fans at x 1.6..6.4
+  seg(E + 0.35, E + 0.35, N, So + 0.7, He);
+  seg(Wx, 1.6, So + 0.35, So + 0.35, Hs); seg(6.4, E + 0.7, So + 0.35, So + 0.35, Hs);
+  // pilasters + navy kick band on the inside of the tall walls
+  for (let x = Wx + 2; x < 11; x += 4) B.box(0.5, Hn, 0.3, pil, x, 0, N + 0.1);
+  for (let z = N + 3; z < -3; z += 4) B.box(0.3, Hn, 0.5, pil, Wx + 0.1, 0, z);
+  B.box(E - Wx, 0.9, 0.12, navy, (Wx + E) / 2, 0, N + 0.03);
+  // glass along the outside of the low walls (south + east faces are what you see)
+  for (let x = Wx + 1.5; x < E - 1; x += 2.6) if (x < 0.6 || x > 7.4) GB.box(1.9, 1.3, 0.08, '#9fd3ef', x, 0.55, So + 0.74);
+  for (let z = N + 3; z < So - 1; z += 2.6) GB.box(0.08, 2.2, 1.9, '#9fd3ef', E + 0.74, 0.8, z);
+  // entrance canopy + pylons + sign
+  for (const x of [1.2, 6.8]) { B.box(0.8, 4.6, 0.8, navy, x, 0, So + 0.4); B.box(0.95, 0.35, 0.95, cap, x, 4.6, So + 0.4); }
+  B.box(6.8, 0.45, 2.6, cap, 4, 3.4, So + 1.3); B.box(6.8, 0.15, 2.6, '#ffffff', 4, 3.25, So + 1.3);
+  B.box(4.7, 1.35, 0.15, navy, 4, 3.85, So + 0.95); extras.push(signMesh(signMat('arenaDoor', 'ARENA', 160, 40, navy, '#ffc93c', cap), 4.4, 1.1, 4, 4.52, So + 1.04));
+  GB.box(4.6, 2.9, 0.08, '#bfe8ff', 4, 0, So + 0.2);
+  // roof rim along the tall walls
+  B.box(E - Wx + 0.7, 0.5, 1.5, '#8a96a6', (Wx + E) / 2 - 0.35, Hn - 0.5, N + 0.75); B.box(E - Wx + 0.7, 0.45, 0.15, cap, (Wx + E) / 2 - 0.35, Hn - 0.95, N + 1.5);
+  B.box(1.5, 0.5, -3 - N, '#8a96a6', Wx + 0.75, Hn - 0.5, (N - 3) / 2); B.box(0.15, 0.45, -3 - N, cap, Wx + 1.5, Hn - 0.95, (N - 3) / 2);
+  // big rooftop sign on the back wall, facing the camera
+  for (const x of [-10, 3]) B.box(0.35, 1.2, 0.35, steel, x, Hn + 0.45, N - 0.35);
+  B.box(17, 2.6, 0.3, navy, -3.5, Hn + 1.3, N - 0.5);
+  extras.push(signMesh(signMat('arenaBig', 'PIXEL PLEX ARENA', 512, 64, navy, '#ffc93c', cap), 16.4, 2.05, -3.5, Hn + 2.6, N - 0.33));
+  // luxury suites band (windows glow at night)
+  B.box(30, 1.5, 0.4, '#2b3a67', -4, 7.3, N + 0.25);
+  for (let k = 0; k < 12; k++) glowBox(B, GL, 1.7, 0.75, 0.05, '#9fd3ef', '#ffe08a', -18.2 + k * 2.45, 7.7, N + 0.48);
+  // championship banners on the west wall
+  const bc = ['#e63946', '#1c2541', '#ffc93c', '#e63946', '#3a7bd5'];
+  for (let k = 0; k < 5; k++) { const z = N + 2.6 + k * 2.7; B.box(0.08, 2.4, 1.6, bc[k], Wx + 0.45, Hn - 4.4, z); B.box(0.1, 0.3, 1.6, '#ffffff', Wx + 0.46, Hn - 3.6, z); B.box(0.1, 0.16, 1.0, '#ffffff', Wx + 0.46, Hn - 4.0, z); }
+  // steel roof trusses spanning to columns on the low east wall
+  for (const z of [-11.5, -1.5]) {
+    const mid = (Wx + E) / 2, len = E - Wx;
+    B.box(len, 0.35, 0.35, steel, mid, Hn - 0.4, z); B.box(len, 0.3, 0.3, steel, mid, Hn - 1.9, z);
+    for (let x = Wx + 1.5; x < E; x += 2.4) B.box(0.14, 1.5, 0.14, steel, x, Hn - 1.9, z);
+    B.box(0.7, Hn, 0.7, '#6b7484', E + 0.35, 0, z);
+    const nL = Math.min(8, L);
+    for (let k = 0; k < nL; k++) glowBox(B, GL, 0.6, 0.35, 0.6, '#e8eef3', '#fffbe0', Wx + 4 + k * ((len - 8) / 7), Hn - 2.25, z);
+  }
+  // corner video boards on the west wall from lights 7
+  if (L >= 7) for (const z of [-12.5, 0.5]) { B.box(0.5, 3.2, 5.4, navy, Wx + 0.5, 4.6, z); glowBox(B, GL, 0.06, 2.6, 4.8, '#e63946', '#ff8f98', Wx + 0.8, 4.9, z, 0); }
+  // ribbon of lights along the roof rim at max lights
+  if (L >= 10) for (let k = 0; k < 16; k++) glowBox(B, GL, 1.9, 0.25, 0.1, '#ffc93c', '#fff1a8', Wx + 1.6 + k * 2.6, Hn - 0.9, N + 1.62);
+  // concourse floor behind the north upper deck
+  B.box(E - Wx, 0.05, 3.3, '#cfd5dc', (Wx + E) / 2, 0.02, N + 1.6);
+}
+
 function buildHockey(t, lv) {
   const RR = rng(900 + t), rr = (a, b) => a + RR() * (b - a);
-  const B = new Builder(), GL = new Builder(), I = new Builder(), GB = new Builder();
+  const B = new Builder(), GL = new Builder(), I = new Builder(), GB = new Builder(), SH = new Builder(), extras = [];
   const R = RINKS[t], hw = R.w / 2, hd = R.d / 2, max = TIERS[t].max, half = Math.ceil(max / 2);
   const seats = [], counters = { food: [], merch: [], ticket: [] }, spots = {};
   const P = PLOTS.hockey;
@@ -1811,6 +1946,8 @@ function buildHockey(t, lv) {
       B.box(24, 1.3, 0.8, '#2b3a67', R.cx, n.top, lz + 0.2); for (let k = 0; k < 10; k++) glowBox(B, GL, 1.8, 0.6, 0.05, '#9fd3ef', '#ffe08a', R.cx - 10.8 + k * 2.4, n.top + 0.4, lz + 0.62);
       if (s >= 2) mk({ face: 'n', x: R.cx, z: lz - 0.4, len: 24, rows: 2 + Math.floor(s / 3), base: n.top + 1.3, floor: n.top, rowD: 0.7, seat: '#1c2541' });
       if (s >= 6) mk({ face: 'w', x: fW - w.back + 1, z: R.cz, len: 9, rows: 2 + Math.floor((s - 6) / 2), base: w.top + 0.8, floor: w.top, rowD: 0.7, seat: '#1c2541' });
+      if (s >= 3) mk({ face: 'n', x: -16.8, z: fN, len: 8.4, rows: 5 + Math.floor(s / 3) });
+      arenaShell(SH, GL, GB, lv, extras);
     }
     // lights line
     const L = lv.lights;
@@ -1818,12 +1955,10 @@ function buildHockey(t, lv) {
     if (t === 2) { if (L >= 1) hungBoard(B, GL, R.cx, R.cz, 5.5, 1, R.cz - 13.5, R.cz + 7.5); const ps = [[-1, -1], [1, -1], [-1, 1], [1, 1]].slice(0, L >= 6 ? 4 : L >= 3 ? 2 : 0); ps.forEach(([a, b]) => floodPole(B, GL, R.cx + a * (hw + 3.5), R.cz + b * (hd + (b < 0 ? 8 : 4.5)), 10, R.cx, R.cz)); }
     if (t >= 3) {
       if (t === 3 && L >= 1) { B.box(0.5, 9, 0.5, '#6b7484', -5, 0, -17.6); B.box(0.5, 9, 0.5, '#6b7484', 5, 0, -17.6); B.box(11, 4, 0.5, '#1c2541', 0, 8, -17.6); glowBox(B, GL, 10, 3.2, 0.06, '#3a7bd5', '#8fd0ff', 0, 8.4, -17.3); B.box(4, 1, 0.08, '#e63946', 0, 9.3, -17.2); }
-      if (t === 4 && L >= 1) hungBoard(B, GL, R.cx, R.cz, 8.5, 1.6, R.cz - 17, R.cz + 9.5);
+      if (t === 4 && L >= 1) hungBoard(B, GL, R.cx, R.cz, 7.4, 1.6, -19.4, 9.8);
       if (t === 3 && L >= 7) hungBoard(B, GL, R.cx, R.cz, 6.5, 1.2, R.cz - 12, R.cz + 8.5);
-      if (t === 4 && L >= 7) { B.box(0.5, 13, 0.5, '#6b7484', -6, 0, -18.4); B.box(0.5, 13, 0.5, '#6b7484', 6, 0, -18.4); B.box(13, 4.2, 0.5, '#1c2541', 0, 11.5, -18.4); glowBox(B, GL, 12, 3.4, 0.06, '#e63946', '#ff8f98', 0, 11.9, -18.1); }
-      const towers = L >= (t === 3 ? 8 : 5) ? 4 : L >= (t === 3 ? 5 : 99) ? 2 : 0;
+      const towers = t === 4 ? 0 : L >= 8 ? 4 : L >= 5 ? 2 : 0;
       [[-1, 1], [1, 1], [-1, -1], [1, -1]].slice(0, towers).forEach(([a, b]) => floodPole(B, GL, a * 20.5, b < 0 ? -17.5 : 10.5, 14, R.cx, R.cz));
-      if (t === 4 && L >= 10) for (let k = 0; k < 12; k++) glowBox(B, GL, 1.8, 0.25, 0.25, '#ffc93c', '#fff1a8', -11 + k * 2, 11.2, -18.8);
     }
     // food / merch / tickets buildings along the south plaza
     for (let i = 0; i < nStalls(lv.food); i++) counters.food.push(stall(B, GL, -15 + i * (t >= 3 ? 5 : 4.6), 12.6, 'food', t, t >= 3));
@@ -1837,14 +1972,15 @@ function buildHockey(t, lv) {
     // decor
     if (t >= 2) for (const bx of [-1.5, 9.5]) banner(B, bx, 17.6, t === 4 ? '#ffc93c' : '#e63946');
     if (t === 4) { B.add(G.cyl, '#b8c0cc', -6.5, 0, 16.6, 0, 4, 0.5, 4); B.add(G.cyl, '#59b7e6', -6.5, 0.45, 16.6, 0, 3.4, 0.1, 3.4); B.add(G.cyl, '#cfd8e3', -6.5, 0.4, 16.6, 0, 0.6, 1.6, 0.6); glowBox(B, GL, 0.3, 0.8, 0.3, '#bfe8ff', '#bfe8ff', -6.5, 1.9, 16.6); }
-    spots.ent = { x: 4, z: 18.3 }; spots.inside = { x: 4, z: 13.4 };
+    spots.ent = { x: 4, z: 18.3 }; spots.inside = { x: 4, z: t === 4 ? 8.4 : 13.4 };
     spots.bench = []; for (let i = 0; i < 12; i++) spots.bench.push({ x: R.cx - 5.4 + i * 0.95, z: R.cz - hd - (t <= 2 ? 0.75 : 0.45) });
     spots.coach = { x: R.cx - 6.2, z: R.cz - hd - 1.1 };
     spots.plaza = [[-12, 9.5], [-4, 10], [4, 10.2], [12, 9.6], [12, 15], [-2, 15.5], [-12, 15]];
   }
   const group = new THREE.Group();
   const main = B.build(); const glow = GL.build(MAT.glow, false); const ice = I.build(MAT.ice, false);
-  group.add(main, glow, ice);
+  group.add(main, glow, ice); extras.forEach(m => group.add(m));
+  if (SH.p.length) { const sm = SH.build(MAT.std, false); sm.receiveShadow = true; group.add(sm); }
   if (GB.p.length) { const gm = GB.build(MAT.glass, false); gm.castShadow = false; gm.receiveShadow = false; group.add(gm); }
   return { group, glow, seats, counters, spots, R, t };
 }
@@ -2366,7 +2502,7 @@ function setupFootball(v) {
   const look = aid => aid ? { shirt: '#ff7a1a', pants: '#1b1f3b', hair: HELMET_BY_RARITY[ATH[aid].r], skin: pick(SKINS) } : { shirt: '#f4f6f8', pants: '#1b1f3b', hair: '#1b1f3b', skin: pick(SKINS) };
   for (let k = 0; k < n; k++) {
     const aid = k < order.length ? order[k] : null, role = k === 0 ? 'qb' : k <= 4 ? 'wr' : 'ol';
-    const p = spawn('player', Object.assign(look(aid), { v, wide: role === 'ol' ? 1.3 : 1.15, y: 0.14 }));
+    const p = spawn('player', Object.assign(look(aid), { v, wide: role === 'ol' ? 1.3 : 1.15, y: 0.14, x: v.R.cx + (role === 'ol' ? 1.2 : role === 'qb' ? 2.5 : -1 - k * 0.6), z: v.R.cz + ((k % 5) - 2) * 1.3 }));
     if (p) v.players.push({ p, role, k, route: ROUTES[(k - 1) % 4] });
   }
   v.drill = { t: 0, target: 1 };
@@ -2425,10 +2561,11 @@ function setupBasketball(v) {
   for (let k = 0; k < n; k++) {
     const aid = ids[k], R = rng(hashStr('bb' + k + t));
     const cols = aid ? { shirt: '#6b2fb3', pants: '#6b2fb3', hair: pickR(HAIRS, R), skin: pickR(SKINS, R) } : t === 0 ? { shirt: pickR(['#3a7bd5', '#e63946', '#2fbf63', '#ffd23f'], R), pants: pickR(PANTS, R), hair: pickR(HAIRS, R), skin: pickR(SKINS, R) } : { shirt: '#c9d1d9', pants: '#3b4252', hair: pickR(HAIRS, R), skin: pickR(SKINS, R) };
-    const p = spawn('player', Object.assign(cols, { v, s: t === 0 && !aid ? 0.85 : 1.06, y: 0.13 }));
+    const hoop = hoops[k % hoops.length], spot = k * 2 % 5, [sx, sz] = bbSpot(hoop, spot, t === 0);
+    const p = spawn('player', Object.assign(cols, { v, s: t === 0 && !aid ? 0.85 : 1.06, y: 0.13, x: sx, z: sz, ry: Math.atan2(hoop.x - sx, hoop.z - sz) }));
     if (!p) continue;
-    const ball = new THREE.Mesh(bballGeo, bballMat); ball.castShadow = true; scene.add(ball); v.balls.push(ball);
-    v.players.push({ p, ball, hoop: hoops[k % hoops.length], spot: k * 2 % 5, t: (k * 0.83) % 3.4 });
+    const ball = new THREE.Mesh(bballGeo, bballMat); ball.castShadow = true; ball.position.set(sx, 0.3, sz); scene.add(ball); v.balls.push(ball);
+    v.players.push({ p, ball, hoop, spot, t: (k * 0.83) % 3.4 });
   }
 }
 function bbSpot(h, i, half) { const angs = [-1.1, -0.55, 0, 0.55, 1.1], r = half ? [2.2, 2.8, 3.1, 2.8, 2.2][i] : [2.6, 3.3, 3.8, 3.3, 2.6][i], a = Math.atan2(h.ix, h.iz) + angs[i]; return [h.x + Math.sin(a) * r, h.z + Math.cos(a) * r]; }
@@ -2692,6 +2829,8 @@ function mgFinish() {
   const gems = stars === 3 && S.mg.gemN < MG_GEM_CAP ? MG_GEMS : 0; if (gems) S.mg.gemN++;
   S.cash += cash; S.stats.earned += cash; S.gems += gems; addPass(stars === 3 ? 6 : 3); addXp(20 + stars * 10);
   S.mg.plays++; S.stats.mgPlays = (S.stats.mgPlays || 0) + 1; S.stats.mgStars = (S.stats.mgStars || 0) + stars;
+  const sk = { hockey: 'mgGoals', football: 'mgFG', basketball: 'mgBuckets' }[sp]; S.stats[sk] = (S.stats[sk] || 0) + score;
+  if (stars === 3) S.stats.mg3 = (S.stats.mg3 || 0) + 1;
   S.mg.next = Date.now() + MG_COOLDOWN * 1000;
   const sub = sp === 'football' ? (M.long ? `Longest: ${M.long} yards` : 'No makes this time') : `${def.unit[0].toUpperCase() + def.unit.slice(1)} in 30 seconds`;
   const res = $('#mgRes');
@@ -2913,7 +3052,7 @@ function mgBind() {
 
 // ===== VENUES + UI =====
 const body = document.body;
-const venues = { hockey: null, football: null };
+const venues = { hockey: null, football: null, basketball: null };
 const SPORT = {
   hockey: { name: 'Hockey', team: 'Pixel Plex', icon: 'puck', lineIcon: { seats: 'chair', tickets: 'ticket', food: 'hotdog', merch: 'toque', lights: 'bulb', ice: 'flake' }, gems: [0, 25, 40, 60, 100], bubbleY: [4.5, 6, 8, 10, 12], home: [25, 31, 37, 44, 50], sheet: [15, 19, 24, 29, 33], fz: [0, 1, 2, 2.5, 3], build: buildHockey, setup: setupSkaters, update: updateSkaters, xpOff: 0 },
   football: { name: 'Football', team: 'Tigers', icon: 'ball', lineIcon: { seats: 'chair', tickets: 'ticket', food: 'hotdog', merch: 'jersey', lights: 'bulb', ice: 'grass' }, gems: [0, 25, 40, 60, 100], bubbleY: [4, 6, 9, 11, 13], home: [30, 36, 42, 48, 52], sheet: [18, 22, 27, 31, 35], fz: [0, 1, 2, 2.5, 3], build: buildFootball, setup: setupFootball, update: updateFootball, xpOff: 2 },
@@ -3024,7 +3163,7 @@ function collect(sp) {
 function buyUpgrade(sp, k, btn) {
   const V = S[sp], t = V.tier, l = V.lv[k]; if (l >= tiersOf(sp)[t].max) return;
   const c = upgradeCostS(sp, t, k, l); if (S.cash < c) { deny(btn); return; }
-  S.cash -= c; V.lv[k]++; S.stats.upgrades++; addXp(upgradeXp(t, sp)); addPass(1); calc();
+  S.cash -= c; V.lv[k]++; S.stats.upgrades++; S.stats['up_' + sp] = (S.stats['up_' + sp] || 0) + 1; addXp(upgradeXp(t, sp)); addPass(1); calc();
   rebuildVenue(sp, 'bump', k === 'ice'); sfx('buy'); cheerT = 1;
   const r = btn.getBoundingClientRect(); floatText(r.left + r.width / 2, r.top - 6, `${LINE_NAMES_BY[sp][k][t]} Lv ${l + 1}`, 'g');
   renderSheet(); tutEvent('buy:' + k);
@@ -3134,7 +3273,40 @@ function openSheet(id, sp) {
   renderSheet(); highlightTab(); sfx('click'); tutEvent('sheet:' + id);
   if (id === 'venue') focusVenue(sheetSport, false);
 }
-function closeSheet() { sheetId = null; body.classList.remove('sheet-open'); highlightTab(); }
+function closeSheet() { sheetId = null; body.classList.remove('sheet-open'); $('#sheet').classList.remove('full'); highlightTab(); }
+// hold and drag the sheet header: up to go full screen, down to shrink back or close
+function sheetDragInit() {
+  const sh = $('#sheet'), hd = sh.querySelector('.sh-hd'); let d = null;
+  hd.addEventListener('pointerdown', e => {
+    if (e.target.closest('.sh-x') || !sheetId) return;
+    const cur = sh.offsetHeight, wasFull = sh.classList.contains('full');
+    sh.style.transition = 'none'; sh.classList.remove('full'); const normal = sh.offsetHeight;
+    sh.style.height = cur + 'px';
+    const top = ($('#satProbe').getBoundingClientRect().top || 0) + 8, maxH = Math.max(normal, sh.getBoundingClientRect().bottom - top);
+    d = { y0: e.clientY, cur, normal, maxH, wasFull, h: cur, id: e.pointerId };
+    try { hd.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault();
+  });
+  hd.addEventListener('pointermove', e => {
+    if (!d) return;
+    const h = d.cur - (e.clientY - d.y0); d.h = h;
+    if (h >= d.normal) { sh.style.height = Math.min(h, d.maxH) + 'px'; sh.style.transform = 'none'; }
+    else { sh.style.height = d.normal + 'px'; sh.style.transform = `translateY(${d.normal - h}px)`; }
+  });
+  const end = () => {
+    if (!d) return; const { h, normal, maxH, wasFull, cur } = d; d = null;
+    sh.style.transition = '';
+    const moved = Math.abs(h - cur) > 8;
+    requestAnimationFrame(() => {
+      sh.style.transform = '';
+      if (h < normal - (wasFull ? 170 : 90)) { closeSheet(); sh.style.height = ''; return; }
+      const full = moved ? (h > normal + 60 && (!wasFull || h > maxH - 90)) : wasFull;
+      sh.classList.toggle('full', full); sh.style.height = '';
+      if (moved) sfx('click');
+    });
+  };
+  hd.addEventListener('pointerup', end); hd.addEventListener('pointercancel', end);
+}
 function highlightTab() { document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.tab === sheetId && t.dataset.tab !== 'home')); }
 function segHTML() { return `<div class="seg">${SPORTS.map(sp => `<button data-act="seg" data-sp="${sp}" class="${sheetSport === sp ? 'on' : ''}">${icon(SPORT[sp].icon, 18)} ${SPORT[sp].short || SPORT[sp].name}</button>`).join('')}</div>`; }
 function lockedNote(sp, what) { return `<div class="note">${what} unlock when you buy the ${sp} lot. ${lotEligible(sp) ? 'It is for sale now: tap the lot on the map.' : `The lot goes up for sale after you build ${LOTS[sp].after}.`}</div>`; }
@@ -3222,7 +3394,7 @@ function bookHTML() {
 }
 function passHTML() {
   ensurePass(); const L = passLevel(), into = S.pass.xp - L * PASS_XP;
-  let h = `<div class="row" style="background:var(--navy);color:#fff"><div class="tile" style="background:var(--kick)">${icon('ticket', 34)}</div><div class="mid"><div class="nm">${seasonName()}</div><div class="sub" style="color:#c6d4f5">Free pass · ends in ${seasonDaysLeft()} days</div>${L < PASS_LEVELS ? `<div class="prog"><i style="width:${into / PASS_XP * 100}%"></i></div><div class="sub" style="color:#c6d4f5">Level ${L} · ${Math.floor(into)}/${PASS_XP} points to level ${L + 1}</div>` : '<div class="sub" style="color:#c6d4f5">Pass complete!</div>'}</div></div><div class="note">Pass points come from daily missions (+30), milestones (+20) and new venues (+60), plus a little from upgrades, hires and packs. A new season starts each month.</div>`;
+  let h = `<div class="row" style="background:var(--navy);color:#fff"><div class="tile" style="background:var(--kick)">${icon('ticket', 34)}</div><div class="mid"><div class="nm">${seasonName()}</div><div class="sub" style="color:#c6d4f5">Free pass · ends in ${seasonDaysLeft()} days</div>${L < PASS_LEVELS ? `<div class="prog"><i style="width:${into / PASS_XP * 100}%"></i></div><div class="sub" style="color:#c6d4f5">Level ${L} · ${Math.floor(into)}/${PASS_XP} points to level ${L + 1}</div>` : '<div class="sub" style="color:#c6d4f5">Pass complete!</div>'}</div></div><div class="note">Pass points come from daily missions (+30), the daily sweep (+40), milestones (+20), new venues (+60) and mini games, plus a little from upgrades, hires and packs. A new season starts each month.</div>`;
   for (let i = 0; i < PASS_LEVELS; i++) {
     const r = passReward(i), got = S.pass.claimed.includes(i), open = i < L, ic = r.type === 'gems' ? 'gem' : r.type === 'pack' ? 'pack' : 'cash';
     h += `<div class="row ${open && !got ? 'hl' : ''} ${!open ? 'dim' : ''}"><div class="tile">${icon(ic, 28)}</div><div class="mid"><div class="nm">Level ${i + 1}</div><div class="sub">${rewardText(r, i)}</div></div>${got ? `<button class="btn max" disabled>${ico('check', 16)} Got it</button>` : open ? `<button class="btn" data-act="pass" data-i="${i}">Claim</button>` : `<button class="btn no" disabled>${ico('lock', 16)}</button>`}</div>`;
@@ -3234,7 +3406,7 @@ function msSection(which, title) {
   let h = `<div class="sec">${title} <span>${idx}/${list.length} done</span></div>`;
   for (let k = idx; k < Math.min(list.length, idx + 3); k++) {
     const m = list[k], p = msProg(which, k), first = k === idx;
-    h += `<div class="row ${!first ? 'dim' : p.done ? 'hl' : ''}"><div class="tile">${icon(which === 'F' ? 'ball' : which === 'B' ? 'bball' : which === 'M' ? 'whistle' : 'star', 28)}</div><div class="mid"><div class="nm">${m[0]}</div>${first ? `<div class="prog"><i style="width:${p.cur / p.tgt * 100}%"></i></div><div class="sub">${p.tgt >= 1000 ? money(p.cur) + ' / ' + money(p.tgt) : p.cur + ' / ' + p.tgt}</div>` : '<div class="sub">Up next</div>'}</div><button class="btn ${first && p.done ? '' : 'no'}" ${first && p.done ? `data-act="ms" data-w="${which}"` : 'disabled'}>${ico('gem', 16)}${m[2]}</button></div>`;
+    h += `<div class="row ${!first ? 'dim' : p.done ? 'hl' : ''}"><div class="tile">${icon(which === 'F' ? 'ball' : which === 'B' ? 'bball' : which === 'M' ? 'whistle' : which === 'O' ? 'cash' : 'star', 28)}</div><div class="mid"><div class="nm">${m[0]}</div>${first ? `<div class="prog"><i style="width:${p.cur / p.tgt * 100}%"></i></div><div class="sub">${p.tgt >= 1000 ? money(p.cur) + ' / ' + money(p.tgt) : p.cur + ' / ' + p.tgt}</div>` : '<div class="sub">Up next</div>'}</div><button class="btn ${first && p.done ? '' : 'no'}" ${first && p.done ? `data-act="ms" data-w="${which}"` : 'disabled'}>${ico('gem', 16)}${m[2]}</button></div>`;
   }
   if (idx >= list.length) h += `<div class="note">Every ${title.toLowerCase()} done!</div>`;
   return h;
@@ -3247,6 +3419,9 @@ function missionsHTML() {
     const prog = d.id === 'earn' ? money(p) + ' / ' + money(d.target) : d.id === 'play' ? Math.floor(p / 60) + ' / ' + Math.round(d.target / 60) + ' min' : fmt(p) + ' / ' + fmt(d.target);
     h += `<div class="row ${d.claimed ? 'dim' : done ? 'hl' : ''}"><div class="tile">${icon('clip', 28)}</div><div class="mid"><div class="nm">${dailyText(d)}</div><div class="prog"><i style="width:${p / d.target * 100}%"></i></div><div class="sub">${prog}</div></div>${d.claimed ? `<button class="btn max" disabled>${ico('check', 16)}</button>` : `<button class="btn ${done ? '' : 'no'}" ${done ? `data-act="daily" data-i="${i}"` : 'disabled'}>${ico('gem', 16)}${d.gems}</button>`}</div>`;
   });
+  const swept = S.missions.sweep === S.missions.day, ready = sweepReady();
+  h += `<div class="row ${swept ? 'dim' : ready ? 'hl' : ''}"><div class="tile" style="background:var(--kick)">${icon('star', 28)}</div><div class="mid"><div class="nm">Daily sweep</div><div class="sub">${swept ? 'Swept! Come back tomorrow' : `Claim all ${S.missions.daily.length} daily missions for a bonus (+${SWEEP_PASS} pass points)`}</div></div>${swept ? `<button class="btn max" disabled>${ico('check', 16)}</button>` : `<button class="btn ${ready ? '' : 'no'}" ${ready ? 'data-act="sweep"' : 'disabled'}>${ico('gem', 16)}${SWEEP_GEMS}</button>`}</div>`;
+  h += msSection('O', 'Owner milestones');
   h += msSection('H', 'Hockey milestones');
   if (msOn('F')) h += msSection('F', 'Football milestones');
   if (msOn('B')) h += msSection('B', 'Basketball milestones');
@@ -3446,6 +3621,7 @@ $('#shBody').addEventListener('click', e => {
     case 'pack': { const p = PACKS.find(q => q.id === b.dataset.p); if (S.gems < p.cost) { deny(b); toast('Not enough gems. Missions and the Season Pass pay gems.'); break; } openPackFlow(p); renderSheet(); break; }
     case 'pass': claimPass(+b.dataset.i); renderSheet(); break;
     case 'daily': claimDaily(+b.dataset.i); renderSheet(); break;
+    case 'sweep': claimSweep(); renderSheet(); break;
     case 'ms': claimMilestone(b.dataset.w); renderSheet(); break;
     case 'tab': openSheet(b.dataset.tab); break;
     case 'card': showCard(b.dataset.id); break;
@@ -3487,8 +3663,14 @@ function onStateReplaced() {
 
 // ---- main loop ----
 let last = performance.now(), T = 0, saveAcc = 0, dnAcc = 0, hudAcc = 0, refAcc = 0;
-const mgrFx = { hockey: { acc: 0, pop: 0 }, football: { acc: 0, pop: 0 } };
+const mgrFx = Object.fromEntries(SPORTS.map(sp => [sp, { acc: 0, pop: 0 }]));
+let frameErrs = 0;
 function frame(now) {
+  // keep the loop alive even if one frame throws, so money and the map never freeze
+  try { frameBody(now); } catch (e) { if (frameErrs++ < 3) console.error('frame error', e); }
+  requestAnimationFrame(frame);
+}
+function frameBody(now) {
   const dt = Math.min(0.1, Math.max(0, (now - last) / 1000)); last = now; T += dt;
   for (const sp of SPORTS) {
     const cv = C.v[sp]; if (!cv) continue; const V = S[sp], earn = cv.inc * dt;
@@ -3515,7 +3697,6 @@ function frame(now) {
   if ((saveAcc += dt) > 10) { saveAcc = 0; save(); }
   mgFrame(dt); const rc = mgActiveCam(); postMat.uniforms.persp.value = rc === cam ? 0 : 1;
   renderer.setRenderTarget(rt); renderer.render(scene, rc); renderer.setRenderTarget(null); renderer.render(postScene, postCam);
-  requestAnimationFrame(frame);
 }
 
 // ---- boot ----
@@ -3523,7 +3704,7 @@ function boot() {
   hydrateIcons();
   ['touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, auInit, { passive: true }));
   dayMode = S.settings.day || 'real';
-  mgBind(); resize(); buildWorld(); buildTraffic(); initPeople(); initLabels();
+  mgBind(); sheetDragInit(); resize(); buildWorld(); buildTraffic(); initPeople(); initLabels();
   ensureDaily(); ensurePass(); calc();
   for (const sp of ownedSports()) rebuildVenue(sp, null, true);
   applyDayNight(); updateHUD();

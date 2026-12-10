@@ -9,6 +9,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pixel Plex">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Pixelify+Sans:wght@700&display=swap" rel="stylesheet">
@@ -233,6 +237,21 @@ body.mg #top,body.mg .side,body.mg #tabs,body.mg .bubble,body.mg #labels,body.mg
 .tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 6px;border-radius:5px;background:var(--navy);color:#fff;vertical-align:1px}
 .tag.play{background:var(--green)}.tag.new{background:var(--red)}
 .tag.update{background:#3a7bd5}.tag.tweak{background:#8b5cf6}.tag.fix{background:#e67e22}
+.btn2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}.btn2 .btn{width:100%}
+textarea.code{width:100%;height:92px;resize:none;border:3px solid var(--navy);border-radius:10px;padding:8px;font:13px/1.3 ui-monospace,Menlo,monospace;word-break:break-all;background:#fff;color:var(--navy);margin:0 0 10px;-webkit-user-select:text;user-select:text}
+.stgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
+.stgrid div{background:#fff;border:3px solid var(--navy);border-radius:10px;padding:7px 9px 8px;box-shadow:0 3px 0 rgba(28,37,65,.3);min-width:0}
+.stgrid b{display:block;font-family:'Jersey 15',sans-serif;font-size:26px;line-height:1;color:var(--navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stgrid span{display:block;font-size:14px;color:var(--muted);margin-top:3px}
+.wn{text-align:left;max-height:46vh;overflow:auto;margin:0 0 12px;background:#fff;border:3px solid var(--navy);border-radius:12px;padding:8px 10px}
+.wn h4{margin:6px 0 4px;font-size:17px}.wn ul{margin:0;padding:0}.wn li{list-style:none;font-size:16px;line-height:1.35;margin:6px 0}
+#inst{position:fixed;left:10px;right:10px;bottom:calc(var(--sab) + 92px);z-index:22;display:flex;align-items:center;gap:8px;background:#fff;border:3px solid var(--navy);border-radius:14px;box-shadow:0 4px 0 var(--navy);padding:6px 6px 6px 8px;font-size:16px;font-weight:700;color:var(--navy);animation:pin .35s cubic-bezier(.2,.9,.3,1.3)}
+#inst img{width:38px;height:38px;border-radius:9px;image-rendering:pixelated;flex:none}
+#inst span{flex:1;line-height:1.2}
+#inst .btn{padding:6px 12px;font-size:16px;flex:none}
+#inst .inst-x{flex:none;width:32px;height:32px;border:0;background:none;font-size:18px;color:var(--muted);cursor:pointer}
+.appicon{width:84px;height:84px;border-radius:19px;image-rendering:pixelated;display:block;margin:2px auto 8px;box-shadow:0 3px 0 rgba(28,37,65,.35)}
+.steps{text-align:left;margin:0 0 10px;padding-left:22px;font-size:16px;line-height:1.35}.steps li{margin:5px 0}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
 .card{border-radius:10px;border:3px solid var(--navy);background:#fff;overflow:hidden;position:relative;box-shadow:0 3px 0 var(--navy)}
 .card .art{background:var(--rc,#9aa5b1);aspect-ratio:4/5;overflow:hidden;display:grid;place-items:center;border-bottom:3px solid var(--navy);position:relative}
@@ -519,6 +538,15 @@ function passReward(i) { // i = 0-based level index (packs rotate through the sp
   return { type: 'cash', mins: 2 + i * 0.25 };
 }
 const PATCH_NOTES = [
+  { v: '1.4.0', date: 'Dec 10, 2026', items: [
+    ['update', 'Save codes: copy your game as a code from Settings, then Save. Load it on another phone, another browser or your Home Screen app.'],
+    ['update', 'Automatic backups: your last 5 saves are kept, made every hour and right before each update. Restore any of them from Settings.'],
+    ['update', 'Add Pixel Plex to your Home Screen: it gets its own icon, opens full screen and works without internet. A small banner in Safari shows you how.'],
+    ['update', 'Lifetime stats: play time, total earned, packs, big pulls, missions and mini game bests, all in Settings.'],
+    ['update', 'What\'s new: after each update, the new patch notes pop up once, like this.'],
+    ['tweak', 'Buying, opening packs and claiming rewards now save instantly instead of waiting for the next auto-save.'],
+    ['tweak', 'Resetting your progress keeps a backup first, just in case.'],
+  ] },
   { v: '1.3.7', date: 'Dec 10, 2026', items: [
     ['tweak', 'Offline earnings now pay 60% of your normal income. The 15-gem Double still doubles what you earned.'],
     ['tweak', 'Managers cost 2.5x more to hire at every venue. Training a manager costs the same as before.'],
@@ -946,7 +974,7 @@ const emptyLv = () => ({ seats: 0, tickets: 0, food: 0, merch: 0, lights: 0, ice
 const emptyStaff = () => ({ manager: null, vendors: [], coaches: [], watchman: null });
 function newState() {
   return {
-    v: 2, econV: 2, t: Date.now(), created: Date.now(), lastSeen: Date.now(),
+    v: 3, econV: 2, gameV: '', seenV: '', t: Date.now(), created: Date.now(), lastSeen: Date.now(),
     cash: 15, gems: 50, xp: 0,
     hockey: { tier: 0, lv: emptyLv(), pile: 8, staff: emptyStaff() },
     football: { owned: false, tier: 0, lv: emptyLv(), pile: 0, staff: emptyStaff() },
@@ -987,6 +1015,8 @@ function migrate(o) {
     for (const sp of ['hockey', 'football', 'basketball']) if (o[sp]) { delete o[sp].scale; delete o[sp].cm; }
     o.econV = 2;
   }
+  // v1.4.0: save format 3 (adds gameV, seenV; everything else fills in from defaults)
+  if (!o.v || o.v < 3) o.v = 3;
   return o;
 }
 function legacyBase(lv, max) {
@@ -998,17 +1028,45 @@ function legacyMult(sp) {
   for (let t = 1; t < T.length; t++) mult[t] = 1.3 * mult[t - 1] * legacyBase(fill(T[t - 1].max), T[t - 1].max) / legacyBase(fill(0), T[t].max);
   return mult;
 }
+// ===== SAVES: backups (last 5, hourly + before each update) =====
+const BACKUP_KEY = 'pixelplex_backups_v1', BACKUP_MAX = 5, BACKUP_EVERY = 3600e3, GAME_V = PATCH_NOTES[0].v;
+let backups = [];
+try { backups = JSON.parse(localStorage.getItem(BACKUP_KEY) || '[]'); if (!Array.isArray(backups)) backups = []; } catch (e) { backups = []; }
+function saveSummary(o) {
+  return { lvl: levelFromXp(o.xp || 0).level, cash: o.cash || 0, sports: SPORTS.filter(sp => sp === 'hockey' || (o[sp] && o[sp].owned)).length, gameV: o.gameV || '', saved: o.t || 0 };
+}
+function addBackup(why, json) {
+  try {
+    json = json || JSON.stringify(S); const o = JSON.parse(json);
+    backups.unshift(Object.assign({ t: Date.now(), why, json }, saveSummary(o)));
+    backups = backups.slice(0, BACKUP_MAX);
+    for (;;) { try { localStorage.setItem(BACKUP_KEY, JSON.stringify(backups)); break; } catch (e) { if (backups.length <= 1) break; backups.pop(); } }
+  } catch (e) { }
+}
 let S = newState();
 let offlineSecs = 0;
 try {
   const raw = localStorage.getItem(SAVE_KEY);
-  if (raw) { S = mergeState(newState(), migrate(JSON.parse(raw))); offlineSecs = (Date.now() - S.lastSeen) / 1000; }
+  if (raw) {
+    const o = JSON.parse(raw);
+    if (o.gameV !== GAME_V) addBackup(`Before the v${GAME_V} update`, raw);
+    S = mergeState(newState(), migrate(o)); offlineSecs = (Date.now() - S.lastSeen) / 1000;
+  }
 } catch (e) { }
+let lastSavedAt = 0, saveTimer = 0;
 function save() {
-  S.lastSeen = Date.now(); S.t = Date.now();
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) { }
+  S.lastSeen = Date.now(); S.t = Date.now(); S.gameV = GAME_V;
+  let ok = false;
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); ok = true; } catch (e) {
+    // storage full: drop the oldest backups and try again
+    while (!ok && backups.length) { backups.pop(); try { localStorage.setItem(BACKUP_KEY, JSON.stringify(backups)); localStorage.setItem(SAVE_KEY, JSON.stringify(S)); ok = true; } catch (e2) { } }
+  }
+  if (ok) lastSavedAt = Date.now();
+  if (ok && S.stats.collects > 0 && (!backups.length || Date.now() - backups[0].t > BACKUP_EVERY)) addBackup('Hourly backup');
   cloudSave();
 }
+// big actions (buys, packs, claims) save right away; quick taps in a row share one save
+function saveSoon() { clearTimeout(saveTimer); saveTimer = setTimeout(save, 250); }
 let cloudRef = null, cloudBusy = false, cloudLast = 0;
 async function cloudInit() {
   try {
@@ -1020,7 +1078,7 @@ async function cloudInit() {
     const snap = await Promise.race([ref.get(), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 10000))]);
     if (snap && snap.exists && !(snap.metadata && snap.metadata.fromCache)) {
       const d = snap.data();
-      if (d && d.t && d.json && d.t > S.t + 5000) { S = mergeState(newState(), migrate(JSON.parse(d.json))); offlineSecs = 0; onStateReplaced(); toast('Cloud save loaded'); }
+      if (d && d.t && d.json && d.t > S.t + 5000) { addBackup('Before loading your cloud save'); S = mergeState(newState(), migrate(JSON.parse(d.json))); offlineSecs = 0; onStateReplaced(); toast('Cloud save loaded'); }
     }
     cloudRef = ref; cloudSave(true);
   } catch (e) { }
@@ -2848,7 +2906,7 @@ function mgFinish() {
   res.classList.add('on'); sfx('buzzer');
   for (let i = 0; i < stars; i++) setTimeout(() => { const s = res.querySelector(`.st[data-i="${i}"]`); if (s) s.classList.add('lit'); sfx('star', i); }, 450 + i * 380);
   if (pb) setTimeout(() => sfx('levelup'), 450 + stars * 380 + 150);
-  $('#mgDone').onclick = () => { sfx('coin'); mgFade(mgTeardown); };
+  $('#mgDone').onclick = () => { sfx('coin'); saveSoon(); mgFade(mgTeardown); };
   updateHUD(); save();
 }
 
@@ -3054,6 +3112,148 @@ function mgBind() {
   $('#mgX').addEventListener('pointerdown', e => e.stopPropagation());
   $('#mgCall').addEventListener('click', () => { if (mgCall.sp) mgStart(mgCall.sp); });
 }
+// ===== v1.4.0: SAVE CODES, BACKUPS UI, LIFETIME STATS, WHAT'S NEW, HOME SCREEN =====
+const ICON_URL = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAC9klEQVR4XrVWP2gTYRR/CVdaCcVAKijxGhDTQBR0sf7tYIZG6OTQDkGnSiikUFGXEEVEQ1QqpJKhlGRSOjSgk5I6ZAkG06Hg0Cu1EKghOtjAlVC8UKjy5SXvPi/XXK+xP47wennv93v/vi+1nL4QgsOE1RT5euKrKX8AkwLuyXOGApok1AoOkJ0uNEmoAvvJ7gAwN4NWGNbdTsAwGMC47nYC/6Vpgtm2KrJEIT12r2G4OQFFlkqja0QqprUarfJagTYJquzRMtOIOEuja7yGrvw/Aoos9Y8lKMHvC5PUBE0wgTTQIZyVYz47AISzMn7FhozbomEHgP6xBF+QioiTPRwUWZJSgXBWRmoypFSAVcBvy+dnbG5XH6qT1KB64wm96c085r+N+ex8BTGfvdp6F1VzyWoumfHn8dFdEu/4PAD7RDEau5j2YH8AmJiY9mgvu4w/j8EYr8sOAFIqgJ9YARIhht4J9OAb7RZhMLHwENMefkc11IiPc48oBFO04A+OIktLfV26KQ9u7gAYnCkcMjJiimSzCnj2E/lFkvl5xQ8AS31dqIHgL6jWu4RvgFqBIkvWWumL85RuBZfKxd1uUXMrTDjVPOIrIgBMXfygG9647F4Hju810t1uFr/86jw5TDgX779fp+fumRIAzBRG0OHBmyPkOVMYUYc8uLnDH2MEHWbv+DwVMVv2w003scRXWH10JKdv/+Zz3e9lhxSlb1lNoeKAj4RXi8utbRBsLxUl2HiPx1gc8LHjU+cSFwBCZZvLwXah6cY7MITqd1+0QfLpF9vU4WNP8W9he6NCsi5XvfB608m2uRzkU80lyZnshjxsxZ+v1heUuZAtKNGtvcaL2N6oEMXZWy8oA7JJvnfoTj2CnQayBWuN7QAA26Lp2bcAcG8qzNtYgRLdanoy8LbN5agEi9ZaiYrmbctJ93XMtCdyFKtxzLEDUQkW8SVAown4hvckBzahZieIB6ksPy4Pt29Rh7D8KVzrkKI9Ov3HyxCHLvAX4kRdeuiNa8gAAAAASUVORK5CYII=';
+const inFrame = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+const isStandalone = () => navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+function ago(t) { const s = (Date.now() - t) / 1000; if (s < 45) return 'just now'; if (s < 3600) return Math.max(1, Math.round(s / 60)) + ' min ago'; if (s < 86400) return Math.floor(s / 3600) + 'h ago'; return Math.floor(s / 86400) + 'd ago'; }
+function whenStr(t) { const d = new Date(t); return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + ', ' + d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }); }
+
+// ---- save codes: PIXELPLEX-<kind><check>-<data>; Z = deflate-compressed JSON, J = plain JSON ----
+const B64 = {
+  enc(u) { let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); },
+  dec(str) { str = str.replace(/-/g, '+').replace(/_/g, '/'); while (str.length % 4) str += '='; const s = atob(str), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; },
+};
+async function pipeBytes(u, stream) { return new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(stream)).arrayBuffer()); }
+const codeCheck = body => hashStr(body).toString(36).padStart(5, '0').slice(-5);
+async function makeSaveCode() {
+  const raw = new TextEncoder().encode(JSON.stringify(S)); let kind = 'J', data = raw;
+  if (typeof CompressionStream === 'function') { try { data = await pipeBytes(raw, new CompressionStream('deflate-raw')); kind = 'Z'; } catch (e) { data = raw; kind = 'J'; } }
+  const body = B64.enc(data); return `PIXELPLEX-${kind}${codeCheck(body)}-${body}`;
+}
+async function readSaveCode(code) {
+  code = (code || '').replace(/\s+/g, '');
+  if (!code) throw new Error('Paste your save code into the box first.');
+  const m = code.match(/^PIXELPLEX-([JZ])([0-9a-z]{5})-([A-Za-z0-9_-]+)$/);
+  if (!m) throw new Error('That doesn\'t look like a Pixel Plex save code. It should start with PIXELPLEX-.');
+  if (codeCheck(m[3]) !== m[2]) throw new Error('Part of this code is missing or changed. Copy the whole code and try again.');
+  let bytes = B64.dec(m[3]);
+  if (m[1] === 'Z') { if (typeof DecompressionStream !== 'function') throw new Error('This browser is too old to read compressed codes. Update your phone and try again.'); bytes = await pipeBytes(bytes, new DecompressionStream('deflate-raw')); }
+  let o; try { o = JSON.parse(new TextDecoder().decode(bytes)); } catch (e) { throw new Error('This code is damaged. Copy the whole code and try again.'); }
+  if (!o || typeof o !== 'object' || !o.hockey || typeof o.cash !== 'number') throw new Error('There is no Pixel Plex save inside this code.');
+  return o;
+}
+function copyText(text) {
+  try { const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px;top:0'; document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length); const ok = document.execCommand('copy'); ta.remove(); return ok; } catch (e) { return false; }
+}
+async function exportFlow() {
+  save(); const p = makeSaveCode(); let copied = false;
+  try {
+    if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) { await navigator.clipboard.write([new ClipboardItem({ 'text/plain': p.then(c => new Blob([c], { type: 'text/plain' })) })]); copied = true; }
+    else if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(await p); copied = true; }
+  } catch (e) { copied = false; }
+  let code; try { code = await p; } catch (e) { sfx('err'); toast('Couldn\'t make a save code'); return; }
+  if (!copied) copied = copyText(code);
+  sfx(copied ? 'buy' : 'click');
+  const L = lvlInfo().level, buttons = [];
+  if (navigator.share && !inFrame) buttons.push({ label: 'Share code', cls: 'blue', fn: () => { navigator.share({ title: 'Pixel Plex save code', text: code }).catch(() => { }); } });
+  buttons.push({ label: 'Done' });
+  modal(copied ? 'Save code copied' : 'Your save code', `<p>${copied ? 'Paste it somewhere safe, like Notes or a message to yourself.' : 'Tap Copy, then paste it somewhere safe, like Notes.'}</p>
+    <textarea class="code" id="codeBox" readonly>${code}</textarea>
+    ${copied ? '' : `<button class="btn navy" id="codeCopy" style="margin:0 auto 10px">Copy</button>`}
+    <p class="sub">Owner level ${L} · ${money(S.cash)}. To load it, open Settings, then Save, then Load a code.</p>`, buttons);
+  const box = $('#codeBox'); if (box) box.addEventListener('focus', () => box.setSelectionRange(0, box.value.length));
+  const cb = $('#codeCopy'); if (cb) cb.addEventListener('click', () => { const ok = copyText(code) || (box && (box.focus(), box.setSelectionRange(0, code.length), false)); cb.textContent = ok ? 'Copied!' : 'Selected: tap Copy in the menu'; sfx(ok ? 'buy' : 'click'); });
+}
+function importFlow() {
+  modal('Load a save code', `<p>Paste your save code below.</p><textarea class="code" id="impBox" placeholder="PIXELPLEX-…" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea><p class="sub">Your current game is backed up first, so you can always go back.</p>`,
+    [{ label: 'Load code', cls: 'blue', fn: () => { const v = ($('#impBox') || {}).value || ''; readSaveCode(v).then(o => confirmLoad(o, 'Load this save?', 'Before loading a code')).catch(e => { sfx('err'); modal('That code didn\'t work', `<p>${esc(e.message)}</p>`, [{ label: 'Try again', cls: 'blue', fn: importFlow }, { label: 'Cancel', cls: 'navy' }]); }); } }, { label: 'Cancel', cls: 'navy' }]);
+  setTimeout(() => { const b = $('#impBox'); if (b) b.focus(); }, 60);
+}
+function restoreFlow(i) {
+  const b = backups[i]; if (!b) return; let o; try { o = JSON.parse(b.json); } catch (e) { toast('That backup is damaged'); sfx('err'); return; }
+  confirmLoad(o, 'Restore this backup?', 'Before restoring a backup', b.why);
+}
+function confirmLoad(o, title, why, label) {
+  const m = saveSummary(o);
+  modal(title, `${label ? `<p>${esc(label)}</p>` : ''}<p>Owner level ${m.lvl} · ${m.sports} sport${m.sports > 1 ? 's' : ''}</p><div class="big">${icon('cash', 34)} ${money(m.cash)}</div><p class="sub">${m.saved ? 'Saved ' + whenStr(m.saved) + '. ' : ''}This replaces the game on this device. Your current game is backed up first.</p>`,
+    [{ label: 'Load it', cls: 'blue', fn: () => applyLoadedSave(o, why) }, { label: 'Cancel', cls: 'navy' }]);
+}
+function applyLoadedSave(o, why) {
+  save(); addBackup(why);
+  S = mergeState(newState(), migrate(o)); S.seenV = GAME_V; offlineSecs = 0;
+  save(); cloudSave(true); closeSheet(); onStateReplaced();
+  sfx('levelup'); spawnConfetti(30); toast('Save loaded!');
+}
+function saveSectionHTML() {
+  let h = `<div class="sec">Save <span>${cloudRef ? 'this device + Claude account' : 'this device'}</span></div>`;
+  h += `<div class="row"><div class="tile">${icon('check', 28)}</div><div class="mid"><div class="nm">Saved ${ago(lastSavedAt || Date.now())}</div><div class="sub">Big moves like buys, packs and claims save instantly.</div></div></div>`;
+  h += `<div class="row"><div class="tile">${icon('clip', 28)}</div><div class="mid"><div class="nm">Save code</div><div class="sub">Copy it to keep a spare, or move your game to another phone, browser or your Home Screen.</div></div></div>`;
+  h += `<div class="btn2"><button class="btn blue" data-act="export">Copy save code</button><button class="btn navy" data-act="import">Load a code</button></div>`;
+  if (!inFrame && !isStandalone()) h += `<button class="btn wide navy" data-act="install">${ico('home', 20)} Add to Home Screen</button><div style="height:10px"></div>`;
+  h += `<div class="sec">Backups <span>last ${BACKUP_MAX}, hourly + before updates</span></div>`;
+  if (!backups.length) h += `<div class="note">Your first backup is made after an hour of play, and before every update.</div>`;
+  backups.forEach((b, i) => { h += `<div class="row"><div class="tile">${icon('book', 28)}</div><div class="mid"><div class="nm">${esc(b.why)}</div><div class="sub">${whenStr(b.t)} · Lvl ${b.lvl} · ${money(b.cash)}</div></div><button class="btn navy" data-act="restore" data-i="${i}">Restore</button></div>`; });
+  return h;
+}
+
+// ---- lifetime stats ----
+function statsHTML() {
+  calc();
+  const st = S.stats, n = x => Math.round(x || 0).toLocaleString(), have = Object.keys(S.athletes).filter(id => ATH[id]).length, all = Object.keys(ATH).length;
+  const venues = ownedSports().reduce((a, sp) => a + S[sp].tier + 1, 0), ms = ['O', 'H', 'F', 'B', 'M'].reduce((a, w) => a + msIdx(w), 0);
+  const sec = (title, items) => `<div class="sec">${title}</div><div class="stgrid">${items.map(([k, v]) => `<div><b>${v}</b><span>${k}</span></div>`).join('')}</div>`;
+  return sec('Your complex', [['Owner level', lvlInfo().level], ['Play time', fmtTime(st.playSec)], ['Playing since', new Date(S.created).toLocaleDateString(undefined, new Date(S.created).getFullYear() === new Date().getFullYear() ? { month: 'short', day: 'numeric' } : { month: 'short', year: 'numeric' })], ['Income now', money(C.inc) + '/s'], ['Total earned', money(st.earned)], ['Teams', ownedSports().length]])
+    + sec('Building', [['Upgrades bought', n(st.upgrades)], ['Times collected', n(st.collects)], ['Venues built', venues], ['Staff hires + training', n(st.staffActions)]])
+    + sec('Draft', [['Packs opened', n(st.packs)], ['Athletes', `${have} / ${all}`], ['Rare pulls', n(st.rare)], ['Epic pulls', n(st.epic)], ['Legendary pulls', n(st.legend)]])
+    + sec('Missions', [['Daily missions', n(st.dailyDone)], ['Pass rewards', n(st.passClaims)], ['Milestones', n(ms)]])
+    + sec('Mini games', [['Games played', n(st.mgPlays)], ['Stars earned', n(st.mgStars)], ['Best Shootout', `${S.mg.best.so || 0} goals`], ['Longest field goal', `${S.mg.fgLong || 0} yd`], ['Field goal streak', S.mg.best.fg || 0], ['Best Shootaround', `${S.mg.best.bb || 0} pts`]]);
+}
+
+// ---- what's new (once after each update) ----
+function whatsNew() {
+  if (S.seenV === GAME_V) return;
+  const prev = S.seenV, fresh = !S.stats.collects && !S.stats.upgrades;
+  S.seenV = GAME_V; save();
+  if (fresh) return;
+  const list = []; if (!prev) list.push(PATCH_NOTES[0]); else for (const nt of PATCH_NOTES) { if (nt.v === prev || list.length >= 2) break; list.push(nt); }
+  modal(`What's new in v${GAME_V}`, `<div class="wn">${list.map(nt => `${list.length > 1 ? `<h4>v${nt.v}</h4>` : ''}<ul>${nt.items.map(([tg, tx]) => `<li><span class="tag ${tg}">${tg.toUpperCase()}</span> ${esc(tx)}</li>`).join('')}</ul>`).join('')}</div>`,
+    [{ label: 'Let\'s play' }, { label: 'All patch notes', cls: 'navy', fn: () => openSheet('notes') }]);
+}
+
+// ---- Home Screen install + offline ----
+let installEvt = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (!inFrame && !isStandalone()) showInstallBanner(); });
+function installInit() {
+  if ('serviceWorker' in navigator && !inFrame && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
+  if (inFrame) return;
+  if (isStandalone()) {
+    // the Home Screen app keeps its own save: offer to bring the Safari game over on first launch
+    if (!S.stats.collects && !S.stats.upgrades && !S.askedCode) {
+      S.askedCode = true; save();
+      modal('Welcome to Pixel Plex!', `<p>Playing in Safari before? The Home Screen app keeps its own save.</p><p class="sub">Copy your save code in Safari (Settings, then Save), then load it here.</p>`, [{ label: 'Load a save code', cls: 'blue', fn: importFlow }, { label: 'Start fresh' }]);
+    }
+    return;
+  }
+  if (isIOS) showInstallBanner();
+}
+function showInstallBanner() {
+  if ($('#inst') || sessionStorage.getItem('pp_inst_x')) return;
+  const el = document.createElement('div'); el.id = 'inst';
+  el.innerHTML = `<img src="${ICON_URL}" alt=""><span>Add Pixel Plex to your Home Screen</span><button class="btn" id="instGo">How</button><button class="inst-x" id="instX" aria-label="Dismiss">✕</button>`;
+  document.body.appendChild(el);
+  $('#instGo').onclick = () => { auInit(); sfx('click'); installHelp(); };
+  $('#instX').onclick = () => { sfx('click'); el.remove(); try { sessionStorage.setItem('pp_inst_x', '1'); } catch (e) { } };
+}
+function installHelp() {
+  if (installEvt) { installEvt.prompt(); installEvt.userChoice.finally(() => { installEvt = null; const b = $('#inst'); if (b) b.remove(); }); return; }
+  modal('Add to Home Screen', `<img class="appicon" src="${ICON_URL}" alt="Pixel Plex icon">
+    <ol class="steps"><li>Copy your save code first. The Home Screen app keeps its own save.</li><li>Tap the <b>Share</b> button in Safari (the square with an arrow).</li><li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Open Pixel Plex from your Home Screen and load your code.</li></ol>
+    <p class="sub">It opens full screen, works without internet, and your save is safe from Safari clearing old website data.</p>`,
+    [{ label: 'Copy save code', cls: 'blue', fn: exportFlow }, { label: 'Got it' }]);
+}
 
 // ===== VENUES + UI =====
 const body = document.body;
@@ -3081,11 +3281,13 @@ function flyCoins(x, y, n = 7, target = '#cashB', ic = 'cash') {
 }
 function spawnConfetti(n = 60) { const cols = ['#e63946', '#ffc93c', '#3a7bd5', '#2fbf63', '#ffffff', '#8b5cf6', '#ff7a1a']; for (let i = 0; i < n; i++) { const el = document.createElement('div'); el.className = 'confetti'; el.style.left = rand(0, 100) + 'vw'; el.style.background = pick(cols); el.style.animationDuration = rand(1.6, 3) + 's'; el.style.animationDelay = rand(0, 0.4) + 's'; body.appendChild(el); setTimeout(() => el.remove(), 3600); } }
 function deny(btn) { sfx('err'); if (btn && btn.animate) btn.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 240 }); }
+const modalQ = [];
 function modal(title, html, buttons) {
+  if ($('#modal').classList.contains('on')) { modalQ.push([title, html, buttons]); return; }
   $('#mTitle').textContent = title;
   $('#mBody').innerHTML = html + `<div class="acts">${buttons.map((b, i) => `<button class="btn wide ${b.cls || ''}" data-mi="${i}">${b.label}</button>`).join('')}</div>`;
   $('#modal').classList.add('on');
-  $('#mBody').querySelectorAll('[data-mi]').forEach(el => el.onclick = () => { auInit(); $('#modal').classList.remove('on'); const f = buttons[+el.dataset.mi].fn; if (f) f(); updateHUD(); });
+  $('#mBody').querySelectorAll('[data-mi]').forEach(el => el.onclick = () => { auInit(); $('#modal').classList.remove('on'); const f = buttons[+el.dataset.mi].fn; if (f) f(); updateHUD(); saveSoon(); if (!$('#modal').classList.contains('on') && modalQ.length) modal(...modalQ.shift()); });
 }
 
 // ---- HUD ----
@@ -3274,7 +3476,7 @@ function openSheet(id, sp) {
   const nsp = sp || (['roster', 'staff', 'book'].includes(id) ? (sheetId && ['roster', 'staff', 'book', 'venue'].includes(sheetId) ? sheetSport : nearestSport()) : sheetSport);
   if (sheetId === id && id !== 'venue' && !sp) { closeSheet(); return; }
   sheetId = id; sheetSport = nsp; resetScroll = true; body.classList.add('sheet-open');
-  $('#sheet').classList.toggle('tall', ['book', 'pass', 'notes', 'settings', 'missions'].includes(id));
+  $('#sheet').classList.toggle('tall', ['book', 'pass', 'notes', 'settings', 'missions', 'stats'].includes(id));
   renderSheet(); highlightTab(); sfx('click'); tutEvent('sheet:' + id);
   if (id === 'venue') focusVenue(sheetSport, false);
 }
@@ -3439,9 +3641,12 @@ function settingsHTML() {
   <div class="row"><div class="tile">${icon('whistle', 28)}</div><div class="mid"><div class="nm">Sound effects</div><div class="slider"><input type="range" min="0" max="100" value="${Math.round(S.settings.sfx * 100)}" data-set="sfx" aria-label="Sound effects volume"></div></div></div>
   <div class="row"><div class="tile">${icon('moon', 28)}</div><div class="mid"><div class="nm">Time of day</div><div class="sub">${dm === 'real' ? 'Matches your clock' : dm === 'day' ? 'Always day' : 'Always night'}</div></div><button class="btn navy" data-act="daymode">${dm === 'real' ? 'Real time' : dm === 'day' ? 'Day' : 'Night'}</button></div>
   <button class="btn wide blue" data-act="notes">${ico('clip', 20)} Patch Notes</button><div style="height:10px"></div>
+  <button class="btn wide blue" data-act="stats">${ico('star', 20)} Lifetime stats</button><div style="height:10px"></div>
+  ${saveSectionHTML()}
+  <div class="sec">Other</div>
   <button class="btn wide navy" data-act="retut">Replay tutorial</button><div style="height:10px"></div>
   <button class="btn wide red" data-act="reset">Reset progress</button>
-  <div class="note">Pixel Plex v${PATCH_NOTES[0].v} · ${cloudRef ? 'Saved to your account' : 'Saved on this device'}</div>`;
+  <div class="note">Pixel Plex v${PATCH_NOTES[0].v}</div>`;
 }
 function notesHTML() { return PATCH_NOTES.map(n => `<div class="pnote"><h4>v${n.v} <span class="sub">· ${n.date}</span></h4><ul>${n.items.map(([tg, tx]) => `<li><span class="tag ${tg}">${tg.toUpperCase()}</span> ${esc(tx)}</li>`).join('')}</ul></div>`).join(''); }
 const SHEETS = {
@@ -3454,6 +3659,7 @@ const SHEETS = {
   missions: () => ['Missions', 'Finish goals, earn gems', missionsHTML],
   settings: () => ['Settings', '', settingsHTML],
   notes: () => ['Patch Notes', 'Every update, big and small', notesHTML],
+  stats: () => ['Lifetime stats', 'Everything you\'ve done so far', statsHTML],
 };
 function renderSheet() {
   if (!sheetId) return; const b = $('#shBody'), st = resetScroll ? 0 : b.scrollTop; resetScroll = false;
@@ -3516,7 +3722,7 @@ function revealCards(pack, cards) {
   };
   flips.forEach(f => f.onclick = () => show(f));
   $('#revealAll').onclick = async () => { if (busy) return; busy = true; for (const f of flips) { if (f.classList.contains('shown') || f.dataset.busy) continue; await show(f); await wait([170, 380, 750, 1400][+f.dataset.r]); } busy = false; };
-  $('#packDone').onclick = () => { ov.classList.remove('on'); ov.innerHTML = ''; calc(); if (venues[pack.sport]) SPORT[pack.sport].setup(venues[pack.sport]); if (sheetId) renderSheet(); updateHUD(); };
+  $('#packDone').onclick = () => { ov.classList.remove('on'); ov.innerHTML = ''; saveSoon(); calc(); if (venues[pack.sport]) SPORT[pack.sport].setup(venues[pack.sport]); if (sheetId) renderSheet(); updateHUD(); };
 }
 
 // ---- tutorial ----
@@ -3633,9 +3839,14 @@ $('#shBody').addEventListener('click', e => {
     case 'notes': openSheet('notes'); break;
     case 'daymode': { const m = ['real', 'day', 'night'], cur = S.settings.day || 'real'; S.settings.day = m[(m.indexOf(cur) + 1) % 3]; dayMode = S.settings.day; applyDayNight(); renderSheet(); sfx('click'); break; }
     case 'retut': S.tut = 0; coachStep = -1; closeSheet(); renderCoach(); break;
-    case 'reset': modal('Reset progress?', '<p>This wipes your venues, cash, gems, athletes and staff. It cannot be undone.</p>', [{ label: 'Reset everything', cls: 'red', fn: () => { S = newState(); save(); onStateReplaced(); toast('Fresh start!'); } }, { label: 'Cancel', cls: 'navy' }]); break;
+    case 'reset': modal('Reset progress?', '<p>This wipes your venues, cash, gems, athletes and staff.</p><p class="sub">A backup of your current game is kept in Settings, under Backups, in case you change your mind.</p>', [{ label: 'Reset everything', cls: 'red', fn: () => { save(); addBackup('Before reset'); S = newState(); save(); onStateReplaced(); toast('Fresh start!'); } }, { label: 'Cancel', cls: 'navy' }]); break;
+    case 'export': exportFlow(b); break;
+    case 'import': importFlow(); break;
+    case 'restore': restoreFlow(+b.dataset.i); break;
+    case 'stats': openSheet('stats'); break;
+    case 'install': installHelp(); break;
   }
-  updateHUD();
+  updateHUD(); saveSoon();
 });
 $('#shBody').addEventListener('input', e => { const k = e.target.dataset.set; if (!k) return; S.settings[k] = e.target.value / 100; setVolumes(); });
 
@@ -3653,6 +3864,7 @@ function welcomeBack() {
     [{ label: `${ico('gem', 18)} Double it · 15 gems`, cls: 'blue', fn: () => { if (S.gems >= 15) { S.gems -= 15; give(amt * 2); toast('Doubled!'); } else { toast('Not enough gems'); give(amt); } } }, { label: 'Collect', fn: () => give(amt) }]);
 }
 let hiddenAt = 0;
+addEventListener('pagehide', () => save());
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { hiddenAt = Date.now(); save(); if (AU.ctx) AU.ctx.suspend(); }
   else { if (AU.ctx) AU.ctx.resume(); if (hiddenAt) { offlineSecs = (Date.now() - hiddenAt) / 1000; hiddenAt = 0; welcomeBack(); applyDayNight(); } last = performance.now(); }
@@ -3722,7 +3934,9 @@ function boot() {
   requestAnimationFrame(t => { last = t; frame(t); });
   const ld = $('#load'); ld.style.transition = 'opacity .4s'; ld.style.opacity = '0'; setTimeout(() => ld.remove(), 450);
   setTimeout(welcomeBack, 600);
+  setTimeout(whatsNew, 700);
   setTimeout(cloudInit, 800);
+  setTimeout(installInit, 1500);
 }
 try { boot(); } catch (err) { window.__ppStarted = true; $('#loadMsg').textContent = 'Something went wrong starting the game: ' + (err && err.message ? err.message : err); console.error(err); }
 </script>

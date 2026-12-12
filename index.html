@@ -56,9 +56,13 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #top{position:fixed;left:0;right:0;top:0;padding:calc(var(--sat) + 8px) 8px 0;display:flex;gap:6px;align-items:flex-start;z-index:20;pointer-events:none}
 #top>*{pointer-events:auto}
 #lvl{width:60px;flex:none;display:flex;flex-direction:column;align-items:center;gap:3px}
-.jersey{width:56px;height:50px;background:var(--navy);clip-path:polygon(22% 0,38% 9%,62% 9%,78% 0,100% 21%,87% 42%,80% 37%,80% 100%,20% 100%,20% 37%,13% 42%,0 21%);position:relative}
-.jersey i{position:absolute;inset:3px;background:linear-gradient(transparent 58%,#fff 58% 66%,var(--navy) 66% 70%,#fff 70% 78%,transparent 78%),var(--red);clip-path:inherit}
-.jersey b{position:absolute;inset:0;display:grid;place-items:center;padding-top:8px;font-size:23px;color:#fff;text-shadow:2px 0 0 var(--navy),-2px 0 0 var(--navy),0 2px 0 var(--navy),0 -2px 0 var(--navy)}
+.obadge{width:52px;height:52px;position:relative;background:var(--navy);clip-path:polygon(50% 0,61% 12%,77% 7%,80% 23%,96% 28%,89% 43%,100% 55%,87% 65%,90% 82%,73% 83%,64% 98%,50% 89%,36% 98%,27% 83%,10% 82%,13% 65%,0 55%,11% 43%,4% 28%,20% 23%,23% 7%,39% 12%)}
+.obadge i{position:absolute;inset:4px;clip-path:inherit;background:linear-gradient(135deg,#fff3b0 0%,#ffd23f 30%,#f0a500 55%,#ffe27a 70%,#d98a00 100%)}
+.obadge i::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.85) 45%,transparent 60%);background-size:250% 100%;animation:oshine 3.2s ease-in-out infinite}
+@keyframes oshine{0%,55%{background-position:130% 0}100%{background-position:-60% 0}}
+.obadge b{position:absolute;inset:0;display:grid;place-items:center;font-size:22px;color:#fff;text-shadow:2px 0 0 var(--navy),-2px 0 0 var(--navy),0 2px 0 var(--navy),0 -2px 0 var(--navy)}
+.obadge.pop{animation:opop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes opop{0%{transform:scale(1)}40%{transform:scale(1.35) rotate(-8deg)}100%{transform:scale(1)}}
 .xpbar{width:58px;height:12px;border:2px solid var(--navy);border-radius:6px;background:#fff;overflow:hidden;box-shadow:0 2px 0 var(--navy)}
 .xpbar i{display:block;height:100%;background:var(--green);width:0}
 #cashB{flex:1;display:flex;align-items:center;gap:7px;padding:5px 8px 10px 7px;min-height:52px}
@@ -82,7 +86,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .sheet-open .side{opacity:0;pointer-events:none}
 </style>
 <div id="top">
-  <button id="lvl" aria-label="Owner level"><div class="jersey"><i></i><b id="lvlN">1</b></div><div class="xpbar"><i id="xpFill"></i></div></button>
+  <button id="lvl" aria-label="Owner level"><div class="obadge" id="lvlBadge"><i></i><b id="lvlN">1</b></div><div class="xpbar"><i id="xpFill"></i></div></button>
   <div id="cashB" class="board"><span class="ico" data-i="cash" data-s="30"></span><div class="t"><span id="cash">$0</span><span id="rate">+$0/s</span></div></div>
   <button id="gemB" class="board" aria-label="Gems"><span class="ico" data-i="gem" data-s="24"></span><span id="gems">0</span></button>
   <button id="gear" class="board" aria-label="Settings"><span class="ico" data-i="gear" data-s="28"></span></button>
@@ -619,6 +623,14 @@ function passReward(i) { // i = 0-based level index (packs rotate through the sp
   return { type: 'cash', mins: 2 + i * 0.25 };
 }
 const PATCH_NOTES = [
+  { v: '1.7.3', date: 'Dec 12, 2026', items: [
+    ['update', 'Your owner level is now a shiny gold badge that pops when you level up.'],
+    ['update', 'Lights upgrades dress up the front of every venue: lamp posts, a string of coloured bulbs, team banners, and two sweeping searchlights at night once Lights is maxed.'],
+    ['update', 'Corner seats fill the gaps in the bigger hockey arenas (from Seats level 3).'],
+    ['update', 'Four new hockey jerseys on athlete cards: Winter, Heritage, Blackout and Golden.'],
+    ['tweak', 'Shootout: a real net and a goalie in full gear (pads, blocker, glove and a caged mask). He moves a little quicker now.'],
+    ['tweak', 'Field Goals: a striped wind pennant that streams with the wind, wind streaks across the field, a holder, a kicking tee and a line at your spot.'],
+  ] },
   { v: '1.7.2', date: 'Dec 11, 2026', items: [
     ['fix', 'Owner level no longer walls you in. Levels come faster, so you stay ahead of the venue unlock levels all the way through baseball. Your current level goes up a bit and nothing is lost.'],
     ['tweak', 'Building a new venue tier is worth twice the XP.'],
@@ -771,6 +783,11 @@ const KITS = {
   away: { J: '#f4f6f8', T: '#e63946', N: '#e63946', P: '#1c2541', H: '#1c2541', p: '#e63946' },
   third: { J: '#1c2541', T: '#ffc93c', N: '#ffc93c', P: '#1c2541', H: '#ffc93c', p: '#ffc93c' },
   retro: { J: '#ffc93c', T: '#1c2541', N: '#1c2541', P: '#1c2541', H: '#1c2541', p: '#ffc93c' },
+  // v1.7.3: more hockey jerseys
+  winter: { J: '#9fd8ff', T: '#1c2541', N: '#1c2541', P: '#1c2541', H: '#1c2541', p: '#ffffff' },
+  heritage: { J: '#f3e6c8', T: '#a3202b', N: '#a3202b', P: '#1c2541', H: '#a3202b', p: '#1c2541' },
+  blackout: { J: '#22252e', T: '#e63946', N: '#e63946', P: '#22252e', H: '#e63946', p: '#e63946' },
+  golden: { J: '#e8b100', T: '#ffffff', N: '#22252e', P: '#22252e', H: '#22252e', p: '#ffffff' },
 };
 const RPAL = [
   { c1: '#aeb8c4', c2: '#c9d1d9', c3: '#eef1f5', spot: '#33457a' },
@@ -1030,7 +1047,7 @@ const ART_CACHE = {};
 function athleteLook(id) {
   const a = ATH[id], R = rng(hashStr(id + 'art')), r = a.r, fb = a.sport === 'football', bb = a.sport === 'basketball', yb = a.sport === 'baseball';
   const bgPool = yb ? [['diamond', 'dugout', 'river'], ['arenaY', 'dugout', 'stripes'], ['stripes', 'arenaY', 'rays'], ['rays', 'arenaY']][r] : bb ? [['court', 'gym', 'street'], ['arenaB', 'gym', 'stripes'], ['stripes', 'arenaB', 'rays'], ['rays', 'arenaB']][r] : fb ? [['field', 'stands', 'park'], ['arenaF', 'stands', 'stripes'], ['stripes', 'arenaF', 'rays'], ['rays', 'arenaF']][r] : [['ice', 'boards', 'pond'], ['arena', 'boards', 'stripes'], ['stripes', 'arena', 'rays'], ['rays', 'arena']][r];
-  const kitPool = [['home', 'away'], ['home', 'away', 'home'], ['home', 'away', 'third'], ['third', 'retro']][r];
+  const kitPool = (fb || bb || yb) ? [['home', 'away'], ['home', 'away', 'home'], ['home', 'away', 'third'], ['third', 'retro']][r] : [['home', 'away', 'winter'], ['home', 'away', 'heritage', 'winter'], ['third', 'heritage', 'blackout'], ['retro', 'golden', 'blackout']][r]; // v1.7.3: hockey gets 4 more jerseys
   const L = { bg: bgPool[Math.floor(R() * bgPool.length)], kit: kitPool[Math.floor(R() * kitPool.length)], skin: SKINS[Math.floor(R() * SKINS.length)], hair: HAIRS[Math.floor(R() * HAIRS.length)], visor: R() < 0.6, beard: R() < 0.3, flow: R() < 0.45, num: 2 + Math.floor(R() * 97), pose: ['ready', 'shoot', 'celly'][Math.floor(R() * 3)], stick: R() < 0.5 ? '#c9a26b' : '#2b2f3d', mask: Math.floor(R() * 3), R };
   L.glove = R() < 0.5 ? (yb ? KITS_Y : bb ? KITS_B : fb ? KITS_F : KITS)[L.kit].J : '#6b4226';
   if (bb) { L.style = ['short', 'afro', 'flat', 'band'][Math.floor(R() * 4)]; L.pose = r === 3 ? 'celly' : ['dribble', 'shoot', 'celly', 'dribble'][Math.floor(R() * 4)]; L.num = Math.floor(R() * 55); }
@@ -1467,7 +1484,7 @@ function calc() {
 const lvlInfo = () => levelFromXp(S.xp);
 function addXp(n) {
   const before = lvlInfo().level; S.xp += n; const after = lvlInfo().level;
-  if (after > before) { sfx('levelup'); toast(`Owner level ${after}!`); spawnConfetti(30); }
+  if (after > before) { sfx('levelup'); toast(`Owner level ${after}!`); spawnConfetti(30); const bd = document.getElementById('lvlBadge'); if (bd) { bd.classList.remove('pop'); void bd.offsetWidth; bd.classList.add('pop'); } }
 }
 function addPass(n) { ensurePass(); S.pass.xp += Math.round(n * lgPassMul()); }
 function tierLinesMaxed(sp, t) { const V = S[sp]; if (sp !== 'hockey' && !V.owned) return 0; if (V.tier > t) return 6; if (V.tier < t) return 0; return LINE_KEYS.filter(k => V.lv[k] >= tiersOf(sp)[t].max).length; }
@@ -2433,6 +2450,15 @@ function buildHockey(t, lv) {
       if (s >= 6) mk({ face: 'w', x: fW - w.back + 1, z: R.cz, len: 9, rows: 2 + Math.floor((s - 6) / 2), base: w.top + 0.8, floor: w.top, rowD: 0.7, seat: '#1c2541' });
       if (s >= 3) mk({ face: 'n', x: -16.8, z: fN, len: 8.4, rows: 5 + Math.floor(s / 3) });
       arenaShell(SH, GL, GB, lv, extras);
+    }
+    // v1.7.3: corner seats close the gaps between the end and side stands (from Seats level 3)
+    if (t >= 3 && s >= 3) {
+      const nL = t === 3 ? 21 : 24, sL = t === 3 ? 17 : 21, edge = hw + 3, cr = r => Math.min(4, Math.max(2, r));
+      const corner = (face, x0, x1, z, rows) => { if (x1 - x0 > 1.2) mk({ face, x: (x0 + x1) / 2, z, len: x1 - x0, rows: cr(rows) }); };
+      corner('n', R.cx + nL / 2 + 0.15, R.cx + edge, fN, 2 + Math.floor(s / 3));
+      if (t === 3) corner('n', R.cx - edge, R.cx - nL / 2 - 0.15, fN, 2 + Math.floor(s / 3));
+      corner('s', R.cx - 1 + sL / 2 + 0.15, R.cx + edge, fS, 1 + Math.floor(s / 4));
+      corner('s', R.cx - edge, R.cx - 1 - sL / 2 - 0.15, fS, 1 + Math.floor(s / 4));
     }
     // lights line
     const L = lv.lights;
@@ -3786,7 +3812,7 @@ function mgSetup() {
     M.shooter = mgFig('player', Object.assign({}, kit, { x: M.from.x, z: M.from.z + 0.36, y: 0.18, s: 0.95, ry: -Math.PI / 2, stick: true, stickCol: '#2b2f3d' }));
     M.goalie = mgFig('goalie', { shirt: '#1c2541', pants: '#f4f6f8', skin: '#f4f6f8', hair: '#1c2541', wide: 1.5, s: 0.62, stick: true, stickCol: '#1b1f3b', x: xm + 0.32, z: R.cz, y: 0.16, ry: Math.PI / 2 });
     M.g = { z: 0, tz: 0, k: 0 };
-    M.held = mgMesh(puckGeo, puckMat);
+    M.held = mgMesh(puckGeo, puckMat); mgpHockey();
   } else if (sp === 'baseball') {
     const H = v.spots.home, md = v.spots.mound;
     M.H = H; M.md = md; M.fwd = { x: 0, z: -1 }; M.from = { x: H.x - 0.62, z: H.z };
@@ -3802,7 +3828,7 @@ function mgSetup() {
     M.shooter = mgFig('player', Object.assign({}, kit, { x: 0, z: F.cz + 0.45, y: 0.13, s: 1, ry: -Math.PI / 2.4 }));
     M.held = mgMesh(ballGeo, ballMat); M.held.scale.set(0.34, 0.21, 0.21); M.held.rotation.z = Math.PI / 2;
     mgPlaceKick(true); M.shooter.x = M.from.x + 0.5;
-    mgWindSetup();
+    mgWindSetup(); mgpFootball();
   }
   M.camA = M.camB.clone().add(new THREE.Vector3(-M.fwd.x * 5, 7, -M.fwd.z * 5));
   mgCam.fov = M.def.fov; mgCam.position.copy(M.camA); mgCam.lookAt(M.look);
@@ -3945,13 +3971,13 @@ function mgShootH(th, L) {
   const a = new THREE.Vector3(M.from.x - 0.55, 0.17, M.cz + 0.22), b = new THREE.Vector3(M.xm, y, M.cz - z);
   const mesh = mgShotMesh(puckGeo, M.fire ? mgFireMat : puckMat);
   M.shots.push({ kind: 'h', mesh, a, b, arc: 0.05, dur: 0.22, t: 0, phase: 'fly', z: -z, y, fire: M.fire });
-  if (Math.random() < 0.6) M.g.tz = Math.max(-0.32, Math.min(0.32, -z * 0.8));
+  if (Math.random() < 0.7) M.g.tz = Math.max(-0.32, Math.min(0.32, -z * 0.8));
   sfx('shot'); M.shooter.bob = 0.12;
 }
 function mgUpdateGoalie(dt) {
   const M = MG, g = M.g; g.k -= dt;
   if (g.k <= 0) { g.k = rand(0.4, 0.95); g.tz = rand(-0.32, 0.32); }
-  const d = g.tz - g.z, st = Math.min(Math.abs(d), 1.3 * dt); g.z += Math.sign(d) * st;
+  const d = g.tz - g.z, st = Math.min(Math.abs(d), 1.6 * dt); g.z += Math.sign(d) * st;
   M.goalie.z = M.cz + g.z; M.goalie.bob = Math.abs(Math.sin(M.t * 7)) * 0.03;
 }
 function mgUpdateH(s, dt) {
@@ -3960,7 +3986,7 @@ function mgUpdateH(s, dt) {
     s.t += dt; const u = Math.min(1, s.t / s.dur); s.mesh.position.copy(mgArc(s, u));
     if (s.fire) mgTrail(s.mesh.position);
     if (u >= 1) {
-      const at = new THREE.Vector3(M.xm, 1.05, M.cz), half = 0.5 * M.perk, gHalf = 0.3 / M.perk, z = s.z, y = s.y;
+      const at = new THREE.Vector3(M.xm, 1.05, M.cz), half = 0.5 * M.perk, gHalf = 0.33 / M.perk, z = s.z, y = s.y;
       const inNet = Math.abs(z) < half && y < 0.72, onPost = !inNet && Math.abs(z) < 0.64 && y < 0.86 && (Math.abs(z) >= half || y >= 0.72);
       const blocked = inNet && Math.abs(z - M.g.z) < gHalf + 0.05 && y < 0.8;
       s.phase = 'after'; s.t = 0;
@@ -3984,7 +4010,7 @@ function mgWindSetup() {
   M.wind = { mph, dir };
   const pz = M.cz + 1.5, col = new THREE.Color(WIND_COL(mph)); // tied to the left upright, low enough to stay on screen
   const piv = new THREE.Object3D(); piv.position.set(M.gx, 3.75, pz); scene.add(piv); MG.meshes.push(piv);
-  const flag = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.62, 1.25), new THREE.MeshBasicMaterial({ color: col })); flag.position.set(0, -0.31, -dir * 0.66); piv.add(flag);
+  const flag = new THREE.Object3D(); piv.add(flag); // v1.7.3: the striped pennant (mgpFootball) replaces the flat flag
   M.flag = { piv, flag };
   const el = $('#mgWind'); el.style.display = 'flex'; el.style.background = WIND_COL(mph);
   el.innerHTML = mph < 2 ? 'Calm' : `${dir > 0 ? '' : '<b>◀</b>'}${mph} mph${dir > 0 ? '<b>▶</b>' : ''}`;
@@ -3993,9 +4019,59 @@ function mgWindUpdate() {
   const M = MG; if (!M || !M.flag) return;
   const w = M.wind, s = w.mph / 20, droop = (1 - s) * 1.25, flap = Math.sin(M.t * (3 + w.mph * 0.35)) * (0.06 + 0.1 * s);
   M.flag.piv.rotation.set(-w.dir * droop + flap, Math.sin(M.t * (5 + w.mph * 0.4)) * 0.12 * s, 0);
-  const el = $('#mgWind'), sc = mgScreen(new THREE.Vector3(M.gx, 4.35, M.cz + 1.5 - w.dir * 0.6)), show = M.phase !== 'res' && M.camOn;
+  const el = $('#mgWind'), sc = mgScreen(new THREE.Vector3(M.gx, 3.25, M.cz + 1.5)), show = M.phase !== 'res' && M.camOn;
   el.style.display = show ? 'flex' : 'none';
   if (show) el.style.transform = `translate(${clamp(sc.x, 60, innerWidth - 60).toFixed(0)}px, ${clamp(sc.y, 120, innerHeight - 200).toFixed(0)}px) translate(-50%, -100%)`;
+}
+// ---- v1.7.3 mini game polish: a real hockey net and goalie gear, a waving wind pennant, wind streaks, holder and tee ----
+const MGP = { white: new THREE.MeshLambertMaterial({ color: 0xf4f6f8 }), net: new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 }), back: new THREE.MeshBasicMaterial({ color: 0xdfe6ee, transparent: true, opacity: 0.35 }), red: new THREE.MeshLambertMaterial({ color: 0xe63946 }), navy: new THREE.MeshLambertMaterial({ color: 0x1c2541 }), cage: new THREE.MeshLambertMaterial({ color: 0x2b2f3d }), orange: new THREE.MeshLambertMaterial({ color: 0xff8c1a }), streak: new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.6 }), yellow: new THREE.MeshBasicMaterial({ color: 0xffd23f, transparent: true, opacity: 0.8 }) };
+const mgpBox = new THREE.BoxGeometry(1, 1, 1);
+function mgpPart(parent, mat, w, h, d, x, y, z) { const m = new THREE.Mesh(mgpBox, mat); m.scale.set(w, h, d); m.position.set(x, y, z); m.castShadow = true; parent.add(m); return m; }
+function mgpHockey() {
+  const M = MG, g = new THREE.Group(); g.position.set(M.xm, 0.16, M.cz); scene.add(g); M.meshes.push(g);
+  const H = 0.8, W = 0.58, D = 0.5, p = 0.08;
+  // red posts and crossbar, white base frame at the back
+  mgpPart(g, MGP.red, p, H, p, 0, H / 2, -W); mgpPart(g, MGP.red, p, H, p, 0, H / 2, W); mgpPart(g, MGP.red, p, p, W * 2 + p, 0, H, 0);
+  mgpPart(g, MGP.white, D, 0.04, 0.04, -D / 2, 0.02, -W); mgpPart(g, MGP.white, D, 0.04, 0.04, -D / 2, 0.02, W); mgpPart(g, MGP.white, 0.04, 0.04, W * 2, -D, 0.02, 0);
+  // net strands: back wall, roof and sides
+  for (let i = 0; i <= 8; i++) { const z = -W + i * (W / 4); mgpPart(g, MGP.net, 0.035, H * 0.7, 0.035, -D, H * 0.35, z); mgpPart(g, MGP.net, D, 0.03, 0.03, -D / 2, H - 0.02, z); }
+  for (let j = 0; j <= 5; j++) { const y = 0.05 + j * (H * 0.65 / 5); mgpPart(g, MGP.net, 0.035, 0.035, W * 2, -D, y, 0); for (const s of [-1, 1]) mgpPart(g, MGP.net, D, 0.03, 0.03, -D / 2, y, s * W); }
+  for (let k = 1; k <= 3; k++) mgpPart(g, MGP.net, 0.03, 0.03, W * 2, -D * k / 4, H - 0.02, 0);
+  mgpPart(g, MGP.back, 0.02, H * 0.72, W * 2, -D - 0.02, H * 0.36, 0); mgpPart(g, MGP.back, D, 0.02, W * 2, -D / 2, H, 0);
+  // goalie gear that follows the goalie: big pads, blocker, glove, white mask with a cage
+  const gear = new THREE.Group(); scene.add(gear); M.meshes.push(gear); M.gear = gear;
+  for (const s of [-1, 1]) mgpPart(gear, MGP.white, 0.16, 0.34, 0.15, 0.06, 0.17, s * 0.1);
+  for (const s of [-1, 1]) mgpPart(gear, MGP.red, 0.17, 0.05, 0.16, 0.07, 0.24, s * 0.1);
+  mgpPart(gear, MGP.white, 0.05, 0.22, 0.15, 0.13, 0.42, 0.24); // blocker
+  mgpPart(gear, MGP.navy, 0.16, 0.16, 0.12, 0.1, 0.46, -0.25); mgpPart(gear, MGP.white, 0.04, 0.12, 0.13, 0.17, 0.48, -0.25); // glove
+  mgpPart(gear, MGP.white, 0.16, 0.15, 0.16, 0.02, 0.73, 0); for (let i = -1; i <= 1; i++) mgpPart(gear, MGP.cage, 0.02, 0.1, 0.012, 0.11, 0.71, i * 0.04); mgpPart(gear, MGP.cage, 0.02, 0.012, 0.13, 0.11, 0.69, 0);
+}
+function mgpFootball() {
+  const M = MG, kit = mgKit('football', null);
+  M.holder = mgFig('player', Object.assign({}, kit, { x: M.from.x, z: M.cz - 0.42, y: -0.08, s: 0.82, ry: 0 }));
+  M.tee = mgMesh(mgpBox, MGP.orange); M.tee.scale.set(0.12, 0.08, 0.12);
+  M.spotLine = mgMesh(mgpBox, MGP.yellow); M.spotLine.scale.set(0.06, 0.012, 7); M.spotLine.castShadow = false;
+  // the pennant: a pole on top of the left upright and a stepped, striped flag in 4 waving pieces
+  const w = M.wind, col = new THREE.MeshBasicMaterial({ color: new THREE.Color(WIND_COL(w.mph)) }), stripe = new THREE.MeshBasicMaterial({ color: 0xffffff });
+  const piv = new THREE.Object3D(); piv.position.set(M.gx, 2.2, M.cz + 1.3); scene.add(piv); M.meshes.push(piv);
+  mgpPart(piv, MGP.white, 0.06, 0.75, 0.06, 0, 0.375, 0);
+  const segs = []; let parent = piv, top = 0.72;
+  const sd = -w.dir; // the flag streams the way the wind blows (dir +1 = screen-right = world -z)
+  for (let i = 0; i < 4; i++) { const n = new THREE.Object3D(); n.position.set(0, i === 0 ? top : 0, i === 0 ? 0 : 0.34 * sd); parent.add(n); const hgt = 0.56 - i * 0.12; mgpPart(n, i % 2 ? stripe : col, 0.04, hgt, 0.34, 0, -hgt / 2, 0.17 * sd); segs.push(n); parent = n; }
+  M.pennant = { piv, segs };
+  // wind streaks: more and faster with stronger wind
+  M.streaks = []; const n = w.mph < 2 ? 0 : 4 + Math.round(w.mph * 0.6);
+  for (let i = 0; i < n; i++) { const m = mgMesh(mgpBox, MGP.streak); m.castShadow = false; m.scale.set(0.02, 0.02, 0.5 + Math.random() * 0.6); M.streaks.push({ m, u: Math.random(), x: Math.random(), y: 1.4 + Math.random() * 3 }); }
+}
+function mgpFrame(dt) {
+  const M = MG; if (!M) return;
+  if (M.gear && M.goalie) M.gear.position.set(M.goalie.x, (M.goalie.y || 0.16) + (M.goalie.bob || 0), M.goalie.z);
+  if (M.sp !== 'football') return;
+  if (M.holder) { M.holder.x = M.from.x - 0.05; M.holder.z = M.cz - 0.42; }
+  if (M.tee) { M.tee.position.set(M.from.x, 0.17, M.cz); M.tee.visible = !M.camFrom; }
+  if (M.spotLine) M.spotLine.position.set(M.from.x, 0.135, M.cz);
+  if (M.pennant) { const w = M.wind, s = w.mph / 20; M.pennant.segs.forEach((n, i) => { n.rotation.x = i === 0 ? -w.dir * (0.25 + (1 - s) * 1.1) : -w.dir * (1 - s) * 0.25 + Math.sin(M.t * (4 + w.mph * 0.4) - i * 0.9) * (0.12 + 0.3 * s); }); }
+  if (M.streaks) { const w = M.wind, span = Math.max(4, M.from.x - M.gx); for (const k of M.streaks) { k.u += dt * (0.25 + w.mph * 0.06); if (k.u > 1) { k.u -= 1; k.x = Math.random(); k.y = 1.4 + Math.random() * 3; } k.m.position.set(M.gx + k.x * span, k.y, M.cz + w.dir * (4 - k.u * 8)); k.m.material.opacity = 0.6 * Math.sin(k.u * Math.PI); } }
 }
 // ---- football: sudden-death field goals ----
 function mgKick(th, L) {
@@ -4133,6 +4209,7 @@ function mgFrame(dt) {
   if (M.goalie && M.phase !== 'res') mgUpdateGoalie(dt);
   if (M.sp === 'baseball') mgUpdateDerby(dt);
   if (M.flag) mgWindUpdate();
+  mgpFrame(dt);
   for (const s of M.shots) { if (s.kind === 'b') mgUpdateB(s, dt); else if (s.kind === 'h') mgUpdateH(s, dt); else if (s.kind === 'y') mgUpdateY(s, dt); else mgUpdateF(s, dt); }
   for (const s of M.shots) if (s.dead) scene.remove(s.mesh);
   M.shots = M.shots.filter(s => !s.dead);
@@ -4782,6 +4859,33 @@ function nameModal(sp) {
   setTimeout(() => { const el = $('#vnIn'); if (el) el.focus(); }, 80);
 }
 
+// ===== LIGHTS DECOR (v1.7.3): the Lights line now dresses up the front of every venue =====
+// lamp posts, then a string of coloured bulbs, then team banners, and at max level two sweeping searchlights at night
+const TEAM_TINT = { hockey: '#e63946', football: '#ff7a1a', basketball: '#6b2fb3', baseball: '#203a74' };
+const BULBS = ['#ff5a5a', '#5ad1ff', '#ffe066', '#7dff7a', '#ff9de2'];
+const beamMat = new THREE.MeshBasicMaterial({ color: 0xfff4c2, transparent: true, opacity: 0.22, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+const beamGeo = new THREE.CylinderGeometry(2.2, 0.25, 26, 10, 1, true); beamGeo.translate(0, 13, 0);
+function addLightsDecor(nv, sp) {
+  const max = TIERS_BY[sp][S[sp].tier].max, f = Math.min(1, (S[sp].lv.lights || 0) / max); if (f <= 0) return;
+  const p = PLOTS[sp], B = new Builder(), GL = new Builder(), z = p.z + p.d / 2 - 0.6, tc = (KIT_OF(sp).home && KIT_OF(sp).home.J) || TEAM_TINT[sp], H = 3.4;
+  const xs = [p.x - p.w / 2 + 0.6, p.x + p.w / 2 - 0.6]; if (f >= 0.4) xs.splice(1, 0, p.x - p.w / 4, p.x + p.w / 4);
+  xs.sort((a, b) => a - b);
+  for (const x of xs) {
+    B.box(0.2, H, 0.2, '#5b6474', x, 0, z); B.box(0.5, 0.12, 0.5, '#3b4252', x, H, z);
+    glowBox(B, GL, 0.4, 0.3, 0.4, '#f4f6f8', '#fff1a8', x, H - 0.3, z);
+    if (f >= 0.7) { B.box(0.06, 1.3, 0.7, tc, x + 0.14, H - 1.9, z); B.box(0.07, 0.16, 0.72, '#ffffff', x + 0.14, H - 1.95, z); }
+  }
+  if (f >= 0.4) for (let i = 0; i + 1 < xs.length; i++) {
+    const x0 = xs[i], x1 = xs[i + 1], n = Math.max(4, Math.round((x1 - x0) / 0.9));
+    for (let k = 1; k < n; k++) { const u = k / n, sag = Math.sin(u * Math.PI) * 0.7; glowBox(B, GL, 0.24, 0.28, 0.24, BULBS[(k + i) % 5], BULBS[(k + i) % 5], x0 + (x1 - x0) * u, H - 0.25 - sag, z); }
+  }
+  nv.group.add(B.build(MAT.venue)); const gl = GL.build(MAT.glow, false); gl.visible = nightOn; nv.group.add(gl); nv.lightGlow = gl;
+  if (f >= 1) { nv.beams = xs.length >= 2 ? [xs[0], xs[xs.length - 1]].map((x, i) => { const m = new THREE.Mesh(beamGeo, beamMat); m.position.set(x, H, z); m.userData.ph = i * 2.1; m.visible = nightOn; nv.group.add(m); return m; }) : []; }
+}
+function updateLightsDecor(t) {
+  for (const sp of SPORTS) { const v = venues[sp]; if (!v) continue; if (v.lightGlow) v.lightGlow.visible = nightOn; for (const m of v.beams || []) { m.visible = nightOn; m.rotation.set(-0.45 + Math.sin(t * 0.5 + m.userData.ph) * 0.15, 0, Math.sin(t * 0.37 + m.userData.ph) * 0.55); } }
+}
+
 // ===== VENUES + UI =====
 const body = document.body;
 const venues = { hockey: null, football: null, basketball: null, baseball: null };
@@ -5026,7 +5130,7 @@ function rebuildVenue(sp, anim, reset) {
   if (!owns(sp)) return;
   const old = venues[sp], tierChanged = !old || old.t !== S[sp].tier;
   if (old) { scene.remove(old.group); old.group.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
-  const nv = SPORT[sp].build(S[sp].tier, clampLv(sp, S[sp].tier, S[sp].lv)); nv.sp = sp; nv.group.matrixAutoUpdate = true; addLegacyDecor(nv, sp); scene.add(nv.group);
+  const nv = SPORT[sp].build(S[sp].tier, clampLv(sp, S[sp].tier, S[sp].lv)); nv.sp = sp; nv.group.matrixAutoUpdate = true; addLegacyDecor(nv, sp); addLightsDecor(nv, sp); scene.add(nv.group);
   if (old && !tierChanged) { for (const k of ['fans', 'walkers', 'queue', 'qPts', 'spawnAcc', 'gateAcc', 'players', 'balls', 'zam', 'zamS', 'drill', 'staffFigs']) nv[k] = old[k]; }
   else if (old) clearVenuePeople(old);
   nv.fans = nv.fans || []; nv.balls = nv.balls || [];
@@ -5587,7 +5691,7 @@ function frameBody(now) {
     CAM.tx += CAM.vx * dt; CAM.tz += CAM.vz * dt; const f = Math.pow(0.03, dt); CAM.vx *= f; CAM.vz *= f; clampCam(); updateCam();
   }
   cheerT = Math.max(0, cheerT - dt);
-  updateVenueAnims(dt); updateTraffic(dt);
+  updateVenueAnims(dt); updateTraffic(dt); updateLightsDecor(performance.now() / 1000);
   for (const sp of SPORTS) { const v = venues[sp]; if (!v) continue; updateFans(v, dt, T); updateWalkers(v, dt); SPORT[sp].update(v, dt, T); updateStaff(v, dt, T); }
   updateSmoke(dt); updateShirts(dt); updateHotdogs(dt); updateEmos(dt); renderPeople(); updateOverlays(dt); updateHall(dt); updateDistrict(dt); tutUpdate();
   if ((lgAcc += dt) > 1) { lgAcc = 0; lgCheckHall(); runChCheck(); }

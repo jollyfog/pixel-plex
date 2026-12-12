@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Pixel Plex</title>
-<meta name="claude:search" content="Pixel Plex is a retro pixelated 3D idle tycoon game for phones where you grow a backyard hockey rink into a pro arena. Collect cash from fans, buy upgrades, hire staff, open draft packs of athletes and complete missions and a season pass. Chunky low-poly pixel art with crowds, skaters, a Zamboni and a day and night cycle, in the style of mobile sports idle games.">
+<meta name="claude:search" content="Pixel Plex is a retro pixelated 3D idle tycoon game for phones where you grow a backyard hockey rink into a pro arena. Collect cash from fans, buy upgrades, hire staff, open draft packs of athletes and complete objectives and a season pass. Chunky low-poly pixel art with crowds, skaters, a Zamboni and a day and night cycle, in the style of mobile sports idle games.">
 <meta name="theme-color" content="#1c2541">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -88,7 +88,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
   <button id="gear" class="board" aria-label="Settings"><span class="ico" data-i="gear" data-s="28"></span></button>
 </div>
 <div id="sideL" class="side"><div class="sw"><button id="passBtn" class="sbtn board stub"><span class="ico" data-i="ticket" data-s="34"></span>PASS<small id="passLv">Lv 1</small></button><span class="dot" id="passDot">!</span></div></div>
-<div id="sideR" class="side"><div class="sw"><button id="misBtn" class="sbtn board"><span class="ico" data-i="clip" data-s="30"></span>MISSIONS</button><span class="dot" id="misDot">!</span></div></div>
+<div id="sideR" class="side"><div class="sw"><button id="misBtn" class="sbtn board"><span class="ico" data-i="clip" data-s="30"></span>OBJECTIVES</button><span class="dot" id="misDot">!</span></div></div>
 
 <style>
 #tabs{position:fixed;left:6px;right:6px;bottom:calc(var(--sab) + 6px);z-index:30;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;padding:6px 4px 11px;overflow:visible}
@@ -619,13 +619,21 @@ function passReward(i) { // i = 0-based level index (packs rotate through the sp
   return { type: 'cash', mins: 2 + i * 0.25 };
 }
 const PATCH_NOTES = [
+  { v: '1.7.2', date: 'Dec 11, 2026', items: [
+    ['fix', 'Owner level no longer walls you in. Levels come faster, so you stay ahead of the venue unlock levels all the way through baseball. Your current level goes up a bit and nothing is lost.'],
+    ['tweak', 'Building a new venue tier is worth twice the XP.'],
+    ['tweak', 'Missions are now called Objectives.'],
+    ['tweak', 'Basketball Shootaround is harder: 3 stars takes a better run.'],
+    ['fix', 'Run challenges start fresh on saves from before they existed.'],
+    ['fix', 'Patch notes only mention what you can play.'],
+  ] },
   { v: '1.7.1', date: 'Dec 10, 2026', items: [
-    ['update', 'A new district around the pond, across the footbridge. Its plots open by rank: volleyball after your first retire, track at Silver, swimming at Gold and soccer at Platinum. Each one is a construction site until its sport arrives.'],
+    ['update', 'A new district around the pond, across the footbridge. It has construction sites for sports that are on the way, and its plots open by rank.'],
     ['update', 'Upgrades past max: at a sport\u2019s top venue, every upgrade gets +5 extra levels once your rank opens it (Silver hockey, Gold football, Platinum basketball, Diamond baseball), and +5 more with each rank after.'],
     ['update', 'Weekly challenges: 3 bigger goals each week, plus a free All-Star pack for finishing all 3.'],
     ['update', 'Run challenges: from your second run on, each run has 3 challenges. Every one you finish adds bonus Legacy when you retire.'],
     ['update', 'Trophies: lifetime achievements for retires, ranks, mini game records, upgrades and your collection.'],
-    ['update', 'New daily missions: build a venue, pull a Rare, catch fire, claim Season Pass rewards and buy Hall of Fame nodes.'],
+    ['update', 'New daily objectives: build a venue, pull a Rare, catch fire, claim Season Pass rewards and buy Hall of Fame nodes.'],
     ['update', 'After your first retire, give each team new colours and rename your venues from the venue screen.'],
   ] },
   { v: '1.7.0', date: 'Dec 10, 2026', items: [
@@ -637,7 +645,7 @@ const PATCH_NOTES = [
     ['update', 'Retiring shows a season recap of your run, then your best athlete\u2019s jersey goes up to the rafters.'],
   ] },
   { v: '1.6.2', date: 'Dec 10, 2026', items: [
-    ['update', 'Missions: a Ready to claim section at the top gathers everything you can collect. Once all 5 daily missions are claimed, the daily list folds to one line until tomorrow (tap it to open).'],
+    ['update', 'Objectives: a Ready to claim section at the top gathers everything you can collect. Once all 5 daily objectives are claimed, the daily list folds to one line until tomorrow (tap it to open).'],
     ['update', 'Field Goals has wind! Each run gets one wind from calm to 20 mph. A flag on the far upright shows which way it blows, green, yellow or red by strength, and it pushes long kicks the most.'],
     ['update', 'Empty lots now show a floating lock with what you still need, and turn green with the price once you can buy them, with a glowing border.'],
     ['tweak', 'Venues glow softly at night: playing surfaces, stands, concourses and signs. Days are a touch brighter too.'],
@@ -659,7 +667,7 @@ const PATCH_NOTES = [
     ['update', 'Little League has dugouts full of kids, a snack shack and parents in lawn chairs. The Minor League Park has a hand-turned scoreboard and a bullpen. The Waterfront Park has a giant video board, a bridge over the river and fans in kayaks.'],
     ['update', 'Home Run Derby mini game: 30 seconds of tap-timing swings against mixed fastballs and changeups. Every 5th pitch is gold and worth 2, and 3 homers in a row sets you on fire.'],
     ['update', 'Hootie the owl dances on the dugout and fires hot dogs into the crowd. Night homers set off fireworks over the river.'],
-    ['update', '30 Owls athletes with retro nicknames (P, C, 1B, 2B, 3B, SS, LF, CF, RF) and full-body card art in navy and gold, plus baseball packs, staff, missions and a milestone chain.'],
+    ['update', '30 Owls athletes with retro nicknames (P, C, 1B, 2B, 3B, SS, LF, CF, RF) and full-body card art in navy and gold, plus baseball packs, staff, objectives and a milestone chain.'],
     ['tweak', 'Past trillions, numbers now use letters: aa, ab, ac and so on.'],
     ['tweak', 'New Owner and Mini game milestones, including Own 4 venues and Reach owner level 30.'],
     ['fix', 'With four venues open, the town could run out of room for people, so new players and staff stopped appearing. The town now holds many more.'],
@@ -678,7 +686,7 @@ const PATCH_NOTES = [
     ['update', 'Save codes: copy your game as a code from Settings, then Save. Load it on another phone, another browser or your Home Screen app.'],
     ['update', 'Automatic backups: your last 5 saves are kept, made every hour and right before each update. Restore any of them from Settings.'],
     ['update', 'Add Pixel Plex to your Home Screen: it gets its own icon, opens full screen and works without internet. A small banner in Safari shows you how.'],
-    ['update', 'Lifetime stats: play time, total earned, packs, big pulls, missions and mini game bests, all in Settings.'],
+    ['update', 'Lifetime stats: play time, total earned, packs, big pulls, objectives and mini game bests, all in Settings.'],
     ['update', 'What\'s new: after each update, the new patch notes pop up once, like this.'],
     ['tweak', 'Buying, opening packs and claiming rewards now save instantly instead of waiting for the next auto-save.'],
     ['tweak', 'Resetting your progress keeps a backup first, just in case.'],
@@ -693,7 +701,7 @@ const PATCH_NOTES = [
     ['update', 'Hold and drag the top of any sheet: drag up for full screen, drag down to shrink it back or close it.'],
     ['update', 'The Pro Arena is now a real indoor arena: walls with a roof rim and steel trusses, a rooftop PIXEL PLEX ARENA sign, luxury suites, championship banners, roof lights and a glass entrance.'],
     ['update', 'Season Pass now has 50 levels, with a new All-Star pack at level 50 and big gem drops at 25, 35 and 45.'],
-    ['update', '5 daily missions a day (up from 4), with new sport and mini game missions, plus a Daily sweep bonus for clearing them all.'],
+    ['update', '5 daily objectives a day (up from 4), with new sport and mini game objectives, plus a Daily sweep bonus for clearing them all.'],
     ['update', 'New Owner milestones chain (26 goals), and 4 more milestones in each sport\'s chain.'],
   ] },
   { v: '1.3.5', date: 'Dec 10, 2026', items: [
@@ -703,7 +711,7 @@ const PATCH_NOTES = [
     ['update', 'Basketball Shootaround: 30 seconds of swipe shooting. Every 5th ball is a gold money ball worth 2, and 3 in a row sets you on fire.'],
     ['update', 'Your best athlete takes the shot. Rarer athletes get a slightly bigger sweet spot.'],
     ['update', 'Each run is rated 1 to 3 stars and pays up to about 5 minutes of that venue\'s income. 3 stars also pays 3 gems (up to 5 times a day) and extra Season Pass points.'],
-    ['update', 'Personal bests for every mini game, 2 new daily missions and a Mini game milestones chain.'],
+    ['update', 'Personal bests for every mini game, 2 new daily objectives and a Mini game milestones chain.'],
     ['tweak', 'Mini games unlock once you build a sport\'s second venue, and return a couple of minutes after each run.'],
   ] },
   { v: '1.3.1', date: 'Dec 10, 2026', items: [
@@ -728,7 +736,7 @@ const PATCH_NOTES = [
     ['update', 'On the field: QB route drills with spirals, cheerleaders, a ride-on mower and line painter, tailgaters grilling next door and a tiger mascot.'],
     ['update', '30 Tigers athletes (QB, RB, WR, TE, linemen, defence and kickers) with full-body card art in orange and black, plus separate football draft packs.'],
     ['update', 'The football stadium has its own staff: Manager, Vendors, Coaches and Night Watchman. Roster, Collection and Staff now have Hockey and Football tabs.'],
-    ['update', 'A new football milestone chain. Daily missions count progress from both sports, and Season Pass packs alternate sports once you own the lot.'],
+    ['update', 'A new football milestone chain. Daily objectives count progress from both sports, and Season Pass packs alternate sports once you own the lot.'],
     ['tweak', 'Pacing is about 15% slower overall. Football is scaled to your hockey income when you buy the lot, so it pulls its weight without letting either venue race through upgrades.'],
   ] },
   { v: '1.1.0', date: 'Dec 10, 2026', items: [
@@ -737,7 +745,7 @@ const PATCH_NOTES = [
     ['update', 'Rarity reveals: card backs glow before you flip. Rare cards burst, Epic cards flash and Legendary cards charge up with spinning gold rays.'],
     ['update', 'Epic and Legendary cards shimmer with holo foil. Tap any card in your Collection or Roster to see it big.'],
     ['tweak', 'New jersey-style pixel font. Numbers, especially 5 and 8, are much easier to read.'],
-    ['tweak', 'Season Pass slowed down. It now runs on pass points from daily missions (+30), milestones (+20), new venues (+60) and a little from upgrades and hires, so it lasts the month. Rewards you already claimed stay claimed.'],
+    ['tweak', 'Season Pass slowed down. It now runs on pass points from daily objectives (+30), milestones (+20), new venues (+60) and a little from upgrades and hires, so it lasts the month. Rewards you already claimed stay claimed.'],
     ['tweak', 'The music is now a longer 16-bar song.'],
     ['tweak', 'The welcome back popup only shows after 3+ minutes away. Secondary text is darker so it is easier to read, and the Pass button shows your level out of 30.'],
     ['fix', 'Music now loops forever instead of dying off.'],
@@ -750,7 +758,7 @@ const PATCH_NOTES = [
     ['update', 'Cash piles up over your venue: tap to collect. Hire a Manager to collect for you.'],
     ['update', 'Staff: Vendors, Coaches, a Manager and a Night Watchman for longer offline earnings.'],
     ['update', 'Draft packs (gems only) with 30 hockey athletes in 4 rarities. Duplicates level athletes up.'],
-    ['update', 'Collection book, daily missions, milestone missions and a free monthly Season Pass.'],
+    ['update', 'Collection book, daily objectives, milestone objectives and a free monthly Season Pass.'],
     ['update', 'Offline earnings with a x2 gem boost, chiptune music, retro sound effects and a guided tutorial.'],
     ['update', 'Football, baseball and basketball lots are For Sale signs for now. They open in future updates.'],
   ] },
@@ -1183,18 +1191,23 @@ function venueIncome(sp, t, lv, star = 1, vend = 1, mgr = 1) {
 }
 // v1.7.1: upgrades past max (opened by rank): each extra level adds a little more and costs a lot more
 const EXTRA_G = 1.22, EXTRA_C = 1.6;
+// v1.7.2: older sports get steeper past-max prices, since your later sports earn far more and made them nearly free
+const EXTRA_C_BY = { hockey: 2.2, football: 1.9, basketball: 1.7, baseball: 1.6 };
 function gainAt(sp, t, k, l) { const g = ECON[sp].gain[t][k], m = g.length; return l < m ? g[l] : g[m - 1] * Math.pow(EXTRA_G, l - m + 1); }
 function cumAt(sp, t, k, l) { const c = ECON[sp].cum[t][k], m = c.length - 1; if (l <= m) return c[l]; let v = c[m]; for (let j = m; j < l; j++) v += gainAt(sp, t, k, j); return v; }
-function costAt(sp, t, k, l) { const c = ECON[sp].cost[t][k], m = c.length; return l < m ? c[l] : nice(c[m - 1] * Math.pow(EXTRA_C, l - m + 1)); }
+function costAt(sp, t, k, l) { const c = ECON[sp].cost[t][k], m = c.length; return l < m ? c[l] : nice(c[m - 1] * Math.pow(EXTRA_C_BY[sp] || EXTRA_C, l - m + 1)); }
 function upgradeGainS(sp, t, key, lvl) { return gainAt(sp, t, key, lvl) || 0; }
 function hookCost(sp, c) { const m = COST_HOOK ? COST_HOOK(sp) : 1; return m === 1 || !isFinite(c) ? c : nice(c * m); }
 function upgradeCostS(sp, t, key, lvl) { return hookCost(sp, costAt(sp, t, key, lvl)); }
 function transformCostS(sp, t) { return hookCost(sp, ECON[sp].xf[t]); }
 function lotCost(sp) { return LOT_PRICE[sp]; }
-function xpForLevel(L) { return Math.round(70 * Math.pow(L, 1.4)); }
+// v1.7.2: flatter curve (was 70 * L^1.4): the old one left zero spare levels at every late gate
+function xpForLevel(L) { return Math.round(64 * Math.pow(L, 1.36)); }
 function levelFromXp(xp) { let L = 1, need = xpForLevel(1); while (xp >= need) { xp -= need; L++; need = xpForLevel(L); } return { level: L, into: xp, need }; }
 const XP_OFF = { hockey: 0, football: 2, basketball: 3, baseball: 4 };
 function upgradeXp(t, sp = 'hockey') { return 15 + 12 * (t + (XP_OFF[sp] || 0)); }
+// v1.7.2: XP for building the next venue tier (nt = the new tier number, 1 = second venue); doubled from 150 per step
+function tierXp(sp, nt) { return 300 * (nt + (XP_OFF[sp] || 0)); }
 // ===== v1.5.0 STAFF: rarity, traits and perks =====
 // Every hire is picked from 3 candidates. Rarity (same colours as athletes) sets max level and trait strength.
 // Each training level offers 2 random perks; the pick is final.
@@ -1482,11 +1495,11 @@ function trainCost(sp, role, s) { const tc = Math.min(0.5, staffFxOf(role, s).tc
 function nextName() { const n = FIRST_NAMES[S.nameIdx % FIRST_NAMES.length]; S.nameIdx++; return n; }
 function staffSlots(sp) { const T = tierOf(sp); return { vendor: T.vendors, coach: T.coaches, manager: 1, watchman: 1 }; }
 
-// ===== MISSIONS =====
+// ===== OBJECTIVES =====
 function ensureDaily() {
   const day = localDay();
   if (S.missions.day === day && S.missions.daily.length) {
-    // top up older saves that were made when there were fewer daily missions
+    // top up older saves that were made when there were fewer daily objectives
     if (S.missions.daily.length < DAILY_COUNT) {
       const R2 = rng(hashStr(day + 'pp2')), have = new Set(S.missions.daily.map(d => d.id)), extra = DAILY_POOL.filter(p => !have.has(p.id) && (!p.req || p.req()));
       while (S.missions.daily.length < DAILY_COUNT && extra.length) { const p = extra.splice(Math.floor(R2() * extra.length), 1)[0]; calc(); S.missions.daily.push({ id: p.id, stat: p.stat, target: p.dyn ? Math.max(200, Math.ceil(C.inc * 900)) : Math.round(lerp(p.n[0], p.n[1], R2())) * (p.mul || 1), base: S.stats[p.stat] || 0, gems: p.gems, xp: p.xp, claimed: false }); }
@@ -1614,30 +1627,30 @@ const MILESTONES_M = [
 ];
 const allAth = () => SPORTS.reduce((a, sp) => a + ownedCount(sp), 0);
 const MILESTONES_O = [
-  ['Complete 3 daily missions', s => [s.stats.dailyDone || 0, 3], 15],
+  ['Complete 3 daily objectives', s => [s.stats.dailyDone || 0, 3], 15],
   ['Claim 5 Season Pass rewards', s => [s.stats.passClaims || 0, 5], 20],
   ['Reach owner level 4', () => [lvlInfo().level, 4], 20],
   ['Get a daily sweep', s => [s.missions.sweep ? 1 : 0, 1], 25],
   ['Open 5 draft packs', s => [s.stats.packs, 5], 25],
-  ['Complete 10 daily missions', s => [s.stats.dailyDone || 0, 10], 30],
+  ['Complete 10 daily objectives', s => [s.stats.dailyDone || 0, 10], 30],
   ['Own 2 venues', () => [ownedSports().length, 2], 40],
   ['Reach owner level 12', () => [lvlInfo().level, 12], 40],
   ['Claim 15 Season Pass rewards', s => [s.stats.passClaims || 0, 15], 30],
   [`Earn ${money(1e9)} in total`, s => [s.stats.earned, 1e9], 50],
   ['Open 15 draft packs', s => [s.stats.packs, 15], 40],
-  ['Complete 25 daily missions', s => [s.stats.dailyDone || 0, 25], 40],
+  ['Complete 25 daily objectives', s => [s.stats.dailyDone || 0, 25], 40],
   ['Own 3 venues', () => [ownedSports().length, 3], 60],
   ['Reach owner level 15', () => [lvlInfo().level, 15], 60],
   ['Collect 25 athletes across all sports', () => [allAth(), 25], 50],
   [`Earn ${money(1e12)} in total`, s => [s.stats.earned, 1e12], 80],
   ['Open 30 draft packs', s => [s.stats.packs, 30], 60],
   ['Reach owner level 18', () => [lvlInfo().level, 18], 80],
-  ['Complete 50 daily missions', s => [s.stats.dailyDone || 0, 50], 60],
+  ['Complete 50 daily objectives', s => [s.stats.dailyDone || 0, 50], 60],
   ['Claim 50 Season Pass rewards', s => [s.stats.passClaims || 0, 50], 80],
   ['Collect 50 athletes across all sports', () => [allAth(), 50], 100],
   ['Reach owner level 20', () => [lvlInfo().level, 20], 100],
   [`Earn ${money(1e15)} in total`, s => [s.stats.earned, 1e15], 120],
-  ['Complete 100 daily missions', s => [s.stats.dailyDone || 0, 100], 120],
+  ['Complete 100 daily objectives', s => [s.stats.dailyDone || 0, 100], 120],
   ['Reach owner level 23', () => [lvlInfo().level, 23], 150],
   ['Collect all 120 athletes', () => [allAth(), 120], 500],
   ['Own 4 venues', () => [ownedSports().length, 4], 80],
@@ -3013,7 +3026,8 @@ function glassRun(B, GB, x0, z0, x1, z1, h, frame) { // a run of glass panels wi
 function lightTower(B, GL, x, z, h, tx, tz) { // tall stadium tower with a big lamp bank
   const ry = Math.atan2(tx - x, tz - z), fx = Math.sin(ry), fz = Math.cos(ry);
   B.box(0.75, h, 0.75, '#7d8796', x, 0, z); for (let y = 2; y < h - 1; y += 2.4) B.box(0.95, 0.15, 0.95, '#6b7484', x, y, z);
-  B.box(4.2, 2.4, 0.45, '#3b4252', x + fx * 0.4, h, z + fz * 0.4, ry);
+  B.box(4.2, 2.4, 0.45, '#6a7488', x + fx * 0.4, h, z + fz * 0.4, ry);
+  glowBox(B, GL, 3.6, 1.7, 0.06, '#8d97aa', '#a9b6cc', x + fx * 0.1, h + 0.3, z + fz * 0.1, ry + Math.PI); // v1.7.2: a soft glow on the back so the towers do not go black at night
   for (let r = 0; r < 2; r++) for (let c = 0; c < 4; c++) { const o = -1.5 + c, y = h + 0.35 + r * 1.05; glowBox(B, GL, 0.8, 0.75, 0.06, '#e8eef3', '#fffbe0', x + fx * 0.66 + Math.cos(ry) * o, y, z + fz * 0.66 - Math.sin(ry) * o, ry); }
 }
 function foodTruck(B, GL, x, z, ry, col) {
@@ -3668,7 +3682,7 @@ function updateEmos(dt) {
 const MG_DEF = {
   hockey: { key: 'so', name: 'Shootout', unit: 'goals', stars: [5, 10, 15], timed: 30, fov: 44, how: 'Swipe up to shoot past the goalie. A longer swipe shoots higher. Score 3 in a row to catch fire!' },
   football: { key: 'fg', name: 'Field Goals', unit: 'makes', stars: [3, 6, 9], timed: 0, fov: 50, how: 'Swipe up to kick. Watch the flag on the posts: wind pushes long kicks. Every make moves you 5 yards back. One miss and it’s over!' },
-  basketball: { key: 'bb', name: 'Shootaround', unit: 'points', stars: [8, 15, 22], timed: 30, fov: 50, how: 'Swipe up to shoot. Every 5th ball is gold and worth 2. Hit 3 in a row to catch fire!' },
+  basketball: { key: 'bb', name: 'Shootaround', unit: 'points', stars: [10, 20, 30], timed: 30, fov: 50, how: 'Swipe up to shoot. Every 5th ball is gold and worth 2. Hit 3 in a row to catch fire!' },
   baseball: { key: 'hr', name: 'Home Run Derby', unit: 'homers', stars: [3, 5, 8], timed: 30, fov: 62, how: 'Tap to swing as the pitch reaches the plate. Watch for slow changeups! Every 5th pitch is gold and worth 2.' },
 };
 const MG_COOLDOWN = 70, MG_GEM_CAP = 5, MG_GEMS = 3;
@@ -4230,7 +4244,7 @@ function statsHTML() {
     + sec('Building', [['Upgrades bought', n(st.upgrades)], ['Times collected', n(st.collects)], ['Venues built', venues], ['Staff hires + training', n(st.staffActions)]])
     + (S.legacy && (S.legacy.retires || S.legacy.seen) ? sec('Legacy', [['Retires', n(S.legacy.retires)], ['Legacy earned', n(S.legacy.earned)], ['Rank', RANKS[lgRank()].name], ['This run', money(lgRunEarned())]]) : '')
     + sec('Draft', [['Packs opened', n(st.packs)], ['Athletes', `${have} / ${all}`], ['Rare pulls', n(st.rare)], ['Epic pulls', n(st.epic)], ['Legendary pulls', n(st.legend)]])
-    + sec('Missions', [['Daily missions', n(st.dailyDone)], ['Pass rewards', n(st.passClaims)], ['Milestones', n(ms)]])
+    + sec('Objectives', [['Daily objectives', n(st.dailyDone)], ['Pass rewards', n(st.passClaims)], ['Milestones', n(ms)]])
     + sec('Mini games', [['Games played', n(st.mgPlays)], ['Stars earned', n(st.mgStars)], ['Best Shootout', `${S.mg.best.so || 0} goals`], ['Longest field goal', `${S.mg.fgLong || 0} yd`], ['Field goal streak', S.mg.best.fg || 0], ['Best Shootaround', `${S.mg.best.bb || 0} pts`], ['Best Home Run Derby', `${S.mg.best.hr || 0} homers`], ['Derby homers', n(st.mgHomers)]]);
 }
 
@@ -4512,7 +4526,7 @@ function addLegacyDecor(nv, sp) {
   }
   if (any) { nv.group.add(B.build(MAT.venue)); const gl = GL.build(MAT.glow, false); nv.group.add(gl); }
 }
-// ===== MORE MISSIONS (v1.7.1): weekly challenges, new daily types, run challenges, lifetime achievements =====
+// ===== MORE OBJECTIVES (v1.7.1): weekly challenges, new daily types, run challenges, lifetime achievements =====
 // new daily mission types
 DAILY_POOL.push(
   { id: 'builds', stat: 'builds', n: [1, 1], gems: 18, xp: 60, text: () => `Build a new venue or buy a lot` },
@@ -4530,7 +4544,7 @@ const WEEKLY_POOL = [
   { id: 'wMg3', stat: 'mg3', n: [6, 10], gems: 55, req: () => mgAnyUnlocked(), text: n => `Get 3 stars in a mini game ${n} times` },
   { id: 'wPacks', stat: 'packs', n: [5, 7], gems: 45, text: n => `Open ${n} draft packs` },
   { id: 'wStaff', stat: 'staffActions', n: [25, 35], gems: 40, text: n => `Hire or train staff ${n} times` },
-  { id: 'wDaily', stat: 'dailyDone', n: [18, 25], gems: 50, text: n => `Finish ${n} daily missions` },
+  { id: 'wDaily', stat: 'dailyDone', n: [18, 25], gems: 50, text: n => `Finish ${n} daily objectives` },
   { id: 'wBuilds', stat: 'builds', n: [3, 5], gems: 50, text: n => `Build ${n} new venues or lots` },
   { id: 'wFire', stat: 'mgFire', n: [6, 10], gems: 45, req: () => mgAnyUnlocked(), text: n => `Catch fire ${n} times in mini games` },
   { id: 'wRetire', stat: 'retires', n: [1, 1], gems: 60, req: () => lgHallOpen(), text: () => `Retire a run` },
@@ -4565,9 +4579,11 @@ function runChPool() {
   return out;
 }
 function lgNewRunCh() {
-  const L = lgState(), R = rng(hashStr('rc' + (L.retires || 0) + (S.created || 0))), pool = runChPool(), picks = [];
-  const tiers = pool.filter(c => c.k === 'tier'); picks.push(tiers.splice(Math.floor(R() * tiers.length), 1)[0]);
-  const rest = pool.filter(c => c.k !== 'tier'); while (picks.length < 3) picks.push(rest.splice(Math.floor(R() * rest.length), 1)[0]);
+  const L = lgState(), R = rng(hashStr('rc' + (L.retires || 0) + (S.created || 0))), picks = [];
+  // v1.7.2: never hand out a challenge that is already finished (saves from before run challenges existed start mid-run)
+  const pool = runChPool().filter(c => { try { const [cur, tgt] = runChProg(c); return cur < tgt; } catch (e) { return true; } });
+  const tiers = pool.filter(c => c.k === 'tier'); if (tiers.length) picks.push(tiers.splice(Math.floor(R() * tiers.length), 1)[0]);
+  const rest = pool.filter(c => c.k !== 'tier'); while (picks.length < 3 && rest.length) picks.push(rest.splice(Math.floor(R() * rest.length), 1)[0]);
   L.runCh = picks.map(c => Object.assign({ done: false }, c)); L.runMg3 = {};
 }
 function runChProg(c) {
@@ -4917,7 +4933,7 @@ function doTransform(sp, btn) {
   if (lvlInfo().level < tiers[t + 1].req) { deny(btn); toast(`Reach owner level ${tiers[t + 1].req} first`); return; }
   const c = transformCostS(sp, t); if (S.cash < c) { deny(btn); toast('Not enough cash yet'); return; }
   S.cash -= c; V.tier++; V.lv = emptyLv(); V.pile = 0; S.stats.builds = (S.stats.builds || 0) + 1; if (V.tier === 5) { lgState().t6seen = lgState().t6seen || {}; S.legacy.t6seen[sp] = true; }
-  const g = SPORT[sp].gems[t + 1]; S.gems += g; addXp(150 * (t + 1 + SPORT[sp].xpOff)); addPass(60); calc();
+  const g = SPORT[sp].gems[t + 1]; S.gems += g; addXp(tierXp(sp, t + 1)); addPass(60); calc();
   closeSheet(); rebuildVenue(sp, 'build', true); focusVenue(sp, true);
   sfx('horn'); setTimeout(() => sfx('cheer'), 350); spawnConfetti(90);
   setTimeout(() => modal(tiers[t + 1].name + '!', `<p>The ${SPORT[sp].team} just leveled up. New upgrades, more roster spots and more staff slots are ready.</p><div class="big">${icon('gem', 30)} +${g}</div>`, [{ label: "Let's go" }]), 1100);
@@ -4968,7 +4984,7 @@ function hireCand(sp, role, k, btn) {
   calc(); if (venues[sp]) setupStaff(venues[sp]); renderSheet(); tutEvent('hire'); save();
 }
 function rerollCands(sp, role, btn) {
-  if (S.gems < REROLL_GEMS) { deny(btn); toast('Not enough gems. Missions and the Season Pass pay gems.'); return; }
+  if (S.gems < REROLL_GEMS) { deny(btn); toast('Not enough gems. Objectives and the Season Pass pay gems.'); return; }
   S.gems -= REROLL_GEMS; candidatesFor(sp, role, true); sfx('pack'); renderSheet(); save();
 }
 function train(sp, role, i, btn) {
@@ -5179,7 +5195,7 @@ function staffHTML() {
   return h + `<div class="note">Each venue hires its own staff. Rarer staff train higher and have stronger traits. Staff stay when you upgrade.</div>`;
 }
 function draftHTML() {
-  let h = `<div class="note">Packs cost gems. Earn gems from missions, the Season Pass and building new venues.</div>`;
+  let h = `<div class="note">Packs cost gems. Earn gems from objectives, the Season Pass and building new venues.</div>`;
   for (const sp of SPORTS) {
     h += `<div class="sec">${SPORT[sp].name} packs <span>${ownedCount(sp)}/30 collected</span></div>`;
     if (!owns(sp)) { h += lockedNote(sp, `${SPORT[sp].team} packs`); continue; }
@@ -5196,7 +5212,7 @@ function bookHTML() {
 function passFocus(L) { for (let i = 0; i < Math.min(L, PASS_LEVELS); i++) if (!S.pass.claimed.includes(i)) return i; return Math.min(L, PASS_LEVELS - 1); }
 function passHTML() {
   ensurePass(); const L = passLevel(), into = S.pass.xp - L * PASS_XP;
-  let h = `<div class="row" style="background:var(--navy);color:#fff"><div class="tile" style="background:var(--kick)">${icon('ticket', 34)}</div><div class="mid"><div class="nm">${seasonName()}</div><div class="sub" style="color:#c6d4f5">Free pass · ends in ${seasonDaysLeft()} days</div>${L < PASS_LEVELS ? `<div class="prog"><i style="width:${into / PASS_XP * 100}%"></i></div><div class="sub" style="color:#c6d4f5">Level ${L} · ${Math.floor(into)}/${PASS_XP} points to level ${L + 1}</div>` : '<div class="sub" style="color:#c6d4f5">Pass complete!</div>'}</div></div><div class="note">Pass points come from daily missions (+30), the daily sweep (+40), milestones (+20), new venues (+60) and mini games, plus a little from upgrades, hires and packs. A new season starts each month.</div>`;
+  let h = `<div class="row" style="background:var(--navy);color:#fff"><div class="tile" style="background:var(--kick)">${icon('ticket', 34)}</div><div class="mid"><div class="nm">${seasonName()}</div><div class="sub" style="color:#c6d4f5">Free pass · ends in ${seasonDaysLeft()} days</div>${L < PASS_LEVELS ? `<div class="prog"><i style="width:${into / PASS_XP * 100}%"></i></div><div class="sub" style="color:#c6d4f5">Level ${L} · ${Math.floor(into)}/${PASS_XP} points to level ${L + 1}</div>` : '<div class="sub" style="color:#c6d4f5">Pass complete!</div>'}</div></div><div class="note">Pass points come from daily objectives (+30), the daily sweep (+40), milestones (+20), new venues (+60) and mini games, plus a little from upgrades, hires and packs. A new season starts each month.</div>`;
   for (let i = 0; i < PASS_LEVELS; i++) {
     const r = passReward(i), got = S.pass.claimed.includes(i), open = i < L, ic = r.type === 'gems' ? 'gem' : r.type === 'pack' ? 'pack' : 'cash';
     h += `<div class="row ${open && !got ? 'hl' : ''} ${!open ? 'dim' : ''}" ${i === passFocus(L) ? 'id="passNow"' : ''}><div class="tile">${icon(ic, 28)}</div><div class="mid"><div class="nm">Level ${i + 1}</div><div class="sub">${rewardText(r, i)}</div></div>${got ? `<button class="btn max" disabled>${ico('check', 16)} Got it</button>` : open ? `<button class="btn" data-act="pass" data-i="${i}">Claim</button>` : `<button class="btn no" disabled>${ico('lock', 16)}</button>`}</div>`;
@@ -5207,11 +5223,11 @@ let dailyOpen = false; // v1.6.2: the daily list folds once all 5 are claimed; t
 function dailyRow(d, i, compact) {
   const p = Math.max(0, dailyProg(d)), done = p >= d.target;
   const prog = d.id === 'earn' ? money(p) + ' / ' + money(d.target) : d.id === 'play' ? Math.floor(p / 60) + ' / ' + Math.round(d.target / 60) + ' min' : fmt(p) + ' / ' + fmt(d.target);
-  return `<div class="row ${d.claimed ? 'dim' : done ? 'hl' : ''}"><div class="tile">${icon('clip', 28)}</div><div class="mid">${compact ? '<div class="sub">Daily mission</div>' : ''}<div class="nm">${dailyText(d)}</div>${compact ? '' : `<div class="prog"><i style="width:${p / d.target * 100}%"></i></div><div class="sub">${prog}</div>`}</div>${d.claimed ? `<button class="btn max" disabled>${ico('check', 16)}</button>` : `<button class="btn ${done ? '' : 'no'}" ${done ? `data-act="daily" data-i="${i}"` : 'disabled'}>${ico('gem', 16)}${d.gems}</button>`}</div>`;
+  return `<div class="row ${d.claimed ? 'dim' : done ? 'hl' : ''}"><div class="tile">${icon('clip', 28)}</div><div class="mid">${compact ? '<div class="sub">Daily objective</div>' : ''}<div class="nm">${dailyText(d)}</div>${compact ? '' : `<div class="prog"><i style="width:${p / d.target * 100}%"></i></div><div class="sub">${prog}</div>`}</div>${d.claimed ? `<button class="btn max" disabled>${ico('check', 16)}</button>` : `<button class="btn ${done ? '' : 'no'}" ${done ? `data-act="daily" data-i="${i}"` : 'disabled'}>${ico('gem', 16)}${d.gems}</button>`}</div>`;
 }
 function sweepRow() {
   const swept = S.missions.sweep === S.missions.day, ready = sweepReady();
-  return `<div class="row ${swept ? 'dim' : ready ? 'hl' : ''}"><div class="tile" style="background:var(--kick)">${icon('star', 28)}</div><div class="mid"><div class="nm">Daily sweep</div><div class="sub">${swept ? 'Swept! Come back tomorrow' : `Claim all ${S.missions.daily.length} daily missions for a bonus (+${SWEEP_PASS} pass points)`}</div></div>${swept ? `<button class="btn max" disabled>${ico('check', 16)}</button>` : `<button class="btn ${ready ? '' : 'no'}" ${ready ? 'data-act="sweep"' : 'disabled'}>${ico('gem', 16)}${SWEEP_GEMS}</button>`}</div>`;
+  return `<div class="row ${swept ? 'dim' : ready ? 'hl' : ''}"><div class="tile" style="background:var(--kick)">${icon('star', 28)}</div><div class="mid"><div class="nm">Daily sweep</div><div class="sub">${swept ? 'Swept! Come back tomorrow' : `Claim all ${S.missions.daily.length} daily objectives for a bonus (+${SWEEP_PASS} pass points)`}</div></div>${swept ? `<button class="btn max" disabled>${ico('check', 16)}</button>` : `<button class="btn ${ready ? '' : 'no'}" ${ready ? 'data-act="sweep"' : 'disabled'}>${ico('gem', 16)}${SWEEP_GEMS}</button>`}</div>`;
 }
 const MS_TITLE = { O: 'Owner milestones', H: 'Hockey milestones', F: 'Football milestones', B: 'Basketball milestones', D: 'Baseball milestones', M: 'Mini game milestones' };
 const MS_ICON = { O: 'cash', H: 'star', F: 'ball', B: 'bball', D: 'baseball', M: 'whistle' };
@@ -5254,9 +5270,9 @@ function missionsHTML() {
   let h = ready ? `<div class="sec rdy">Ready to claim <span>${claimableCount()} waiting</span></div>${ready}` : '';
   const all = S.missions.daily.length > 0 && S.missions.daily.every(d => d.claimed), swept = S.missions.sweep === S.missions.day;
   if (all && !dailyOpen) {
-    h += `<div class="row dim fold" data-act="dailyfold"><div class="tile">${icon('check', 26)}</div><div class="mid"><div class="nm">Daily missions</div><div class="sub">All ${S.missions.daily.length} claimed${swept ? ' and swept' : ''} · new in ${left}</div></div><div class="chev">▾</div></div>`;
+    h += `<div class="row dim fold" data-act="dailyfold"><div class="tile">${icon('check', 26)}</div><div class="mid"><div class="nm">Daily objectives</div><div class="sub">All ${S.missions.daily.length} claimed${swept ? ' and swept' : ''} · new in ${left}</div></div><div class="chev">▾</div></div>`;
   } else {
-    h += `<div class="sec">Daily missions <span>${all ? '<b data-act="dailyfold" class="foldlink">Fold ▴</b> · ' : ''}new in ${left}</span></div>`;
+    h += `<div class="sec">Daily objectives <span>${all ? '<b data-act="dailyfold" class="foldlink">Fold ▴</b> · ' : ''}new in ${left}</span></div>`;
     S.missions.daily.forEach((d, i) => { if (d.claimed || dailyProg(d) < d.target) h += dailyRow(d, i); });
     if (!sweepReady()) h += sweepRow();
   }
@@ -5300,7 +5316,7 @@ const SHEETS = {
   draft: () => ['Draft', 'Sign new athletes with gems', draftHTML],
   book: () => ['Collection', 'Every athlete', bookHTML],
   pass: () => ['Season Pass', seasonName(), passHTML],
-  missions: () => ['Missions', 'Finish goals, earn gems', missionsHTML],
+  missions: () => ['Objectives', 'Finish goals, earn gems', missionsHTML],
   settings: () => ['Settings', '', settingsHTML],
   notes: () => ['Patch Notes', 'Every update, big and small', notesHTML],
   stats: () => ['Lifetime stats', 'Everything you\'ve done so far', statsHTML],
@@ -5378,7 +5394,7 @@ const TUT = [
   { txt: 'Buy a <strong>Hot Cocoa Stand</strong>. Every fan grabs a cup!', target: '[data-k="food"]', sheet: 'venue', alt: '#bubble' },
   { txt: 'Now hire some help. Close this and open the <strong>Staff</strong> tab.', target: '[data-tab="staff"]' },
   { txt: 'Hire a <strong>Vendor</strong> to run the cocoa stand. Your first hire is on the house!', target: '#hireVendor', sheet: 'staff', alt: '[data-tab="staff"]' },
-  { txt: 'Missions pay gems, and gems open draft packs full of athletes. The rest is up to you. Have fun!', target: '#misBtn', btn: 'Got it' },
+  { txt: 'Objectives pay gems, and gems open draft packs full of athletes. The rest is up to you. Have fun!', target: '#misBtn', btn: 'Got it' },
 ];
 let coachStep = -1, tutScrolled = -1;
 function renderCoach() {
@@ -5464,7 +5480,7 @@ $('#gear').addEventListener('click', () => { auInit(); openSheet('settings'); })
 $('#lvl').addEventListener('click', () => {
   auInit(); const L = lvlInfo(), lines = [];
   for (const sp of SPORTS) { const t = S[sp].tier, nx = tiersOf(sp)[t + 1]; if (sp !== 'hockey' && !S[sp].owned) { lines.push(lotEligible(sp) ? `The ${sp} lot needs owner level ${TIERS_BY[sp][0].req}.` : `The ${sp} lot opens after ${LOTS[sp].after}.`); break; } else if (nx) lines.push(`The ${nx.name} needs owner level ${nx.req}.`); }
-  modal(`Owner level ${L.level}`, `<p>${Math.floor(L.into)} / ${L.need} XP to level ${L.level + 1}.</p><p class="sub">${lines.join(' ')} Earn XP from upgrades, hires, collecting and missions.</p>`, [{ label: 'OK' }]);
+  modal(`Owner level ${L.level}`, `<p>${Math.floor(L.into)} / ${L.need} XP to level ${L.level + 1}.</p><p class="sub">${lines.join(' ')} Earn XP from upgrades, hires, collecting and objectives.</p>`, [{ label: 'OK' }]);
 });
 $('#shBody').addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return; auInit(); const sp = b.dataset.sp || sheetSport;
@@ -5480,7 +5496,7 @@ $('#shBody').addEventListener('click', e => {
     case 'perk': openPerkPick(sp, b.dataset.role, +b.dataset.i); break;
     case 'scard': staffCard(sp, b.dataset.role, +b.dataset.i); break;
     case 'seg': sheetSport = b.dataset.sp; resetScroll = true; renderSheet(); sfx('click'); break;
-    case 'pack': { const p = PACKS.find(q => q.id === b.dataset.p); if (S.gems < p.cost) { deny(b); toast('Not enough gems. Missions and the Season Pass pay gems.'); break; } openPackFlow(p); renderSheet(); break; }
+    case 'pack': { const p = PACKS.find(q => q.id === b.dataset.p); if (S.gems < p.cost) { deny(b); toast('Not enough gems. Objectives and the Season Pass pay gems.'); break; } openPackFlow(p); renderSheet(); break; }
     case 'pass': claimPass(+b.dataset.i); renderSheet(); break;
     case 'daily': claimDaily(+b.dataset.i); renderSheet(); break;
     case 'sweep': claimSweep(); renderSheet(); break;

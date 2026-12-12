@@ -623,6 +623,9 @@ function passReward(i) { // i = 0-based level index (packs rotate through the sp
   return { type: 'cash', mins: 2 + i * 0.25 };
 }
 const PATCH_NOTES = [
+  { v: '1.7.5', date: 'Dec 12, 2026', items: [
+    ['tweak', 'Curved corner seats now wrap around the football stadiums and basketball arenas too (tiers 4 and up, from Seats level 3), so every big venue has a full bowl of fans.'],
+  ] },
   { v: '1.7.4', date: 'Dec 12, 2026', items: [
     ['tweak', 'Corner seats in the bigger hockey arenas now curve around the rink in a quarter circle and join the side and end stands.'],
   ] },
@@ -2290,6 +2293,12 @@ function arcStand(B, GL, seats, o) {
   }
   return { top };
 }
+// v1.7.5: shared helpers so every arena can curve its corners
+function standFoot(o, r) { const d = r.back, L2 = o.len / 2; return o.face === 'n' ? [o.x - L2, o.x + L2, o.z - d, o.z] : o.face === 's' ? [o.x - L2, o.x + L2, o.z, o.z + d] : o.face === 'w' ? [o.x - d, o.x, o.z - L2, o.z + L2] : [o.x, o.x + d, o.z - L2, o.z + L2]; }
+function cornerBowl(B, GL, seats, fr, r0, nRows, sRows, A, foot) {
+  const P2 = Math.PI / 2, C = [[fr.fE - r0, fr.fN + r0, -P2, 0, nRows], [fr.fW + r0, fr.fN + r0, -Math.PI, -P2, nRows], [fr.fW + r0, fr.fS - r0, P2, Math.PI, sRows], [fr.fE - r0, fr.fS - r0, 0, P2, sRows]];
+  for (const [cx, cz, a0, a1, rows] of C) if (rows > 0) arcStand(B, GL, seats, { cx, cz, a0, a1, r0, rows, seat: A.seat, struct: A.struct, ads: A.ads, skip: foot });
+}
 function stall(B, GL, x, z, kind, tier, big) {
   const cols = { food: ['#ffd23f', '#e63946'], merch: ['#3a7bd5', '#ffffff'], ticket: ['#e63946', '#ffffff'] }[kind];
   const w = big ? 4.4 : 3.2, d = big ? 3 : 2.4, h = big ? 3 : 2.4;
@@ -2451,7 +2460,7 @@ function buildHockey(t, lv) {
     boards(B, GL, t >= 2 ? GB : null, R, 'pro');
     const s = lv.seats, ribbon = t >= 3 && lv.lights >= 3;
     const fN = R.cz - hd - (t <= 2 ? 1.8 : 0.75), fS = R.cz + hd + 0.75, fW = R.cx - hw - 0.75, fE = R.cx + hw + 0.75;
-    const st = [], foot = []; const mk = (o) => { const r = stand(B, GL, seats, Object.assign({ seat: A.seat, struct: A.struct, ads: A.ads, ribbon }, o)); st.push(r); const d = r.back, L2 = o.len / 2; foot.push(o.face === 'n' ? [o.x - L2, o.x + L2, o.z - d, o.z] : o.face === 's' ? [o.x - L2, o.x + L2, o.z, o.z + d] : o.face === 'w' ? [o.x - d, o.x, o.z - L2, o.z + L2] : [o.x, o.x + d, o.z - L2, o.z + L2]); return r; };
+    const st = [], foot = []; const mk = (o) => { const r = stand(B, GL, seats, Object.assign({ seat: A.seat, struct: A.struct, ads: A.ads, ribbon }, o)); st.push(r); foot.push(standFoot(o, r)); return r; };
     if (t <= 2) for (const sx of [-3.2, 3.2]) { B.box(5, 0.5, 0.9, '#1c2541', R.cx + sx, 0, R.cz - hd - 0.75); B.box(5, 0.9, 0.12, '#2b3a67', R.cx + sx, 0, R.cz - hd - 1.25); }
     if (t === 1) {
       mk({ face: 'n', x: R.cx, z: fN, len: 14, rows: 2 + Math.floor(s / 2), rowH: 0.4, rowD: 0.75 });
@@ -2480,9 +2489,7 @@ function buildHockey(t, lv) {
     }
     // v1.7.4: corner seats curve around the rounded rink corners and join the end and side stands (from Seats level 3)
     if (t >= 3 && s >= 3) {
-      const rr = R.r || 3, r0 = rr + 0.75, nRows = Math.min(5, 3 + Math.floor(s / 3)), sRows = Math.min(4, 2 + Math.floor(s / 4)), P2 = Math.PI / 2;
-      const C = [[R.cx + hw - rr, R.cz - hd + rr, -P2, 0, nRows], [R.cx - hw + rr, R.cz - hd + rr, -Math.PI, -P2, nRows], [R.cx - hw + rr, R.cz + hd - rr, P2, Math.PI, sRows], [R.cx + hw - rr, R.cz + hd - rr, 0, P2, sRows]];
-      for (const [cx, cz, a0, a1, rows] of C) arcStand(B, GL, seats, { cx, cz, a0, a1, r0, rows, seat: A.seat, struct: A.struct, ads: A.ads, skip: foot });
+      cornerBowl(B, GL, seats, { fN, fS, fW, fE }, (R.r || 3) + 0.75, Math.min(5, 3 + Math.floor(s / 3)), Math.min(4, 2 + Math.floor(s / 4)), A, foot);
     }
     // lights line
     const L = lv.lights;
@@ -2630,7 +2637,7 @@ function buildFootball(t, lv) {
       for (const off of [0.75, 1.5]) { const lp = rrPoints(F.w + 5 - off * 2, F.d + 4.6 - off * 2, Math.max(0.4, 2.6 - off), 6); for (let i = 0; i < lp.length; i++) { const [x0, z0] = lp[i], [x1, z1] = lp[(i + 1) % lp.length]; B.box(Math.hypot(x1 - x0, z1 - z0) + 0.05, 0.012, 0.07, '#f4f6f8', F.cx + (x0 + x1) / 2, 0.11, F.cz + (z0 + z1) / 2, Math.atan2(-(z1 - z0), x1 - x0)); } }
     }
     for (const sx of [-4, 4]) { B.box(6, 0.45, 0.8, BLACK, F.cx + sx, 0, F.cz - hd - 0.95); B.box(0.6, 0.7, 0.6, ORANGE, F.cx + sx + 3.4, 0, F.cz - hd - 0.95); }
-    const ribbon = t >= 3 && L >= 3, mk = o => stand(B, GL, seats, Object.assign({ seat: A.seat, struct: A.struct, ads: A.ads, ribbon }, o));
+    const ribbon = t >= 3 && L >= 3, foot = [], mk = o => { const r = stand(B, GL, seats, Object.assign({ seat: A.seat, struct: A.struct, ads: A.ads, ribbon }, o)); foot.push(standFoot(o, r)); return r; };
     const trackPad = t === 1 ? 1.4 : 0;
     if (t === 1) {
       const n = mk({ face: 'n', x: F.cx, z: fN - trackPad, len: 20, rows: 3 + Math.floor(s / 2), rowH: 0.4, rowD: 0.75 });
@@ -2653,6 +2660,8 @@ function buildFootball(t, lv) {
       if (s >= 2) mk({ face: 'n', x: F.cx, z: lz - 0.4, len: 30, rows: 2 + Math.floor(s / 3), base: n.top + 1.3, floor: n.top, rowD: 0.7, seat: BLACK });
       if (s >= 6) mk({ face: 'w', x: fW - w.back + 1, z: F.cz, len: 11, rows: 2 + Math.floor((s - 6) / 2), base: w.top + 0.8, floor: w.top, rowD: 0.7, seat: BLACK });
     }
+    // v1.7.5: curved corner seats join the end and side stands (from Seats level 3)
+    if (t >= 3 && s >= 3) cornerBowl(B, GL, seats, { fN, fS, fW, fE }, 2.6, Math.min(5, 3 + Math.floor(s / 3)), Math.min(4, 2 + Math.floor(s / 4)), A, foot);
     // lights line
     const board = (x, z, wdt, h, y, ry, col, glow) => { for (const o of [-wdt * 0.38, wdt * 0.38]) B.box(0.5, y, 0.5, '#6b7484', x + Math.sin(ry + Math.PI / 2) * o, 0, z + Math.cos(ry + Math.PI / 2) * o); B.box(wdt + 0.6, h + 0.6, 0.5, BLACK, x, y, z, ry); glowBox(B, GL, wdt, h, 0.06, col, glow, x + Math.sin(ry) * 0.28, y + 0.3, z + Math.cos(ry) * 0.28, ry); B.box(wdt * 0.4, 0.7, 0.1, ORANGE, x + Math.sin(ry) * 0.3, y + h + 0.3, z + Math.cos(ry) * 0.3, ry); };
     if (t === 1) { [[-1, -1], [1, -1], [-1, 1], [1, 1], [0, -1], [0, 1]].slice(0, [0, 2, 2, 4, 4, 6, 6][L]).forEach(([a, b]) => floodPole(B, GL, F.cx + a * (hw + 3.6), F.cz + b * (hd + (b < 0 ? 8.5 : 4.6)), 9, F.cx, F.cz)); if (L >= 4) board(F.cx - hw - 4.2, F.cz, 6, 2.4, 3, Math.PI / 2, '#2b3a67', '#ffb36b'); }
@@ -2781,7 +2790,7 @@ function buildBasketball(t, lv) {
     for (const sx of [-1, 1]) { const rx = Cc.cx + sx * (hw - 1.1); hoop(B, rx, Cc.cz, -sx, 0, t >= 3); hoops.push({ x: rx, z: Cc.cz, ix: -sx, iz: 0 }); }
     for (const sx of [-3, 3]) { B.box(4.4, 0.45, 0.7, t >= 2 ? PURPLE : '#3b4252', Cc.cx + sx, 0, Cc.cz - hd - 1.1); }
     const fN = Cc.cz - hd - 1.9, fS = Cc.cz + hd + 1.4, fW = Cc.cx - hw - 1.6, fE = Cc.cx + hw + 1.6;
-    const ribbon = t >= 3 && L >= 3, mk = o => stand(B, GL, seats, Object.assign({ seat: A.seat, struct: A.struct, ads: A.ads, ribbon }, o));
+    const ribbon = t >= 3 && L >= 3, foot = [], mk = o => { const r = stand(B, GL, seats, Object.assign({ seat: A.seat, struct: A.struct, ads: A.ads, ribbon }, o)); foot.push(standFoot(o, r)); return r; };
     if (t === 1) {
       for (const [x, z] of [[-18, -60], [18, -60], [-18, -40], [18, -41], [-10, -63], [10, -63]]) roundTree(B, x, z, rr(0.9, 1.2), pick2(['#4fae4a', '#5cbf55', '#3e9a46'], RR));
       const fx0 = Cc.cx - hw - 2.4, fx1 = Cc.cx + hw + 2.4, fz0 = Cc.cz - hd - 4.6, fz1 = Cc.cz + hd + 2.3;
@@ -2826,6 +2835,7 @@ function buildBasketball(t, lv) {
         for (let k = 0; k < (L >= 5 ? 10 : 5); k++) glowBox(B, GL, 2, 0.5, 0.5, '#e9edf2', '#fffbe0', BLD.x0 + 4 + k * (bw - 8) / 9, BLD.h + 0.4, BLD.z0 + 0.6);
         if (L >= 10) for (let k = 0; k < 14; k++) glowBox(B, GL, 1.8, 0.25, 0.25, GOLD, '#fff1a8', BLD.x0 + 2 + k * 3, BLD.h + 0.6, BLD.z0 - 0.2);
       }
+      if (s >= 3) cornerBowl(B, GL, seats, { fN, fS, fW, fE }, 2.6, Math.min(5, 3 + Math.floor(s / 3)), Math.min(4, 2 + Math.floor(s / 4)), A, foot); // v1.7.5: curved corner seats
       if (lv.ice >= 3) { B.box(5, 2.6, 3.4, '#cfd8e3', 17.6, 0, -61.4); B.box(5.2, 0.3, 3.6, PURPLE, 17.6, 2.6, -61.4); }
     }
     for (let i = 0; i < nStalls(lv.food); i++) counters.food.push(stall(B, GL, -18.5 + i * (t >= 3 ? 5 : 4.6), -34.6, 'food', t, t >= 3));

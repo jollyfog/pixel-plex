@@ -29,6 +29,17 @@ html,body{margin:0;height:100%;overflow:hidden;background:#6fb85e;font-family:'J
 body{position:fixed;inset:0}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* v1.7.6 onboarding: locked buttons until the tutorial unlocks them, next goal pill, complex name input */
+body.lk-draft [data-tab="draft"],body.lk-roster [data-tab="roster"],body.lk-staff [data-tab="staff"],body.lk-book [data-tab="book"]{opacity:.28;pointer-events:none;filter:grayscale(1)}
+body.lk-mis #sideR,body.lk-pass #sideL{opacity:0;pointer-events:none}
+#goal{position:fixed;left:50%;transform:translateX(-50%);top:calc(var(--sat) + 74px);z-index:40;display:none;flex-direction:column;align-items:center;background:#fff;border:3px solid var(--navy);border-radius:12px;padding:4px 12px 5px;box-shadow:0 3px 0 var(--navy);max-width:50vw;text-align:center;line-height:1.1;pointer-events:auto}
+#goal.on{display:flex}
+#goal small{font-size:10px;color:var(--red);letter-spacing:.06em}
+#goal b{font-size:13px;color:var(--navy)}
+#goal i{font-style:normal;font-size:12px;color:#2fbf63}
+body.mg #goal,body.sheet-open #goal{display:none!important}
+input.cname{width:100%;font:inherit;font-size:20px;padding:10px 12px;border:3px solid var(--navy);border-radius:10px;margin:8px 0 4px;text-align:center}
 </style>
 </head>
 <body>
@@ -421,7 +432,7 @@ textarea.code{width:100%;height:92px;resize:none;border:3px solid var(--navy);bo
 <div id="modal"><div class="box"><header class="sh-hd"><h2 id="mTitle"></h2></header><div class="mb" id="mBody"></div></div></div>
 <div id="packOv"></div>
 <div id="hand"><span class="ico" data-i="hand" data-s="46"></span></div>
-<div id="coach"><div class="face" id="coachFace"></div><div class="ct" id="coachTxt"></div></div>
+<div id="goal"></div><div id="coach"><div class="face" id="coachFace"></div><div class="ct" id="coachTxt"></div></div>
 <script>setTimeout(function(){if(!window.__ppStarted){var m=document.getElementById('loadMsg');if(m)m.textContent="Couldn't load the 3D engine. Check your connection and reopen the game.";}},20000);</script>
 <script type="module">
 // ===== Pixel Plex v1.0.0 =====
@@ -623,6 +634,16 @@ function passReward(i) { // i = 0-based level index (packs rotate through the sp
   return { type: 'cash', mins: 2 + i * 0.25 };
 }
 const PATCH_NOTES = [
+  { v: '1.7.6', date: 'Dec 12, 2026', items: [
+    ['update', 'Meet Max Deals, your new agent. A brand new tutorial (about 90 seconds, skippable) walks new owners from the backyard rink to their first star.'],
+    ['update', 'Name your complex. New players pick a name after their first upgrade, and anyone can rename it in Settings.'],
+    ['update', 'Your first draft pack is free and holds a guaranteed Rare.'],
+    ['update', 'A Next Goal pointer at the top of the screen for your first half hour.'],
+    ['update', 'Max calls with a quick word at the big moments: a new sport, your first retire and every new rank.'],
+    ['tweak', 'New players unlock the Draft, Roster, Staff, Objectives and Season Pass buttons one at a time as the tutorial goes.'],
+    ['tweak', 'First-time tips for mini games, coming back after time away, and running short on cash.'],
+    ['tweak', 'The Add to Home Screen prompt now waits until the tutorial is finished.'],
+  ] },
   { v: '1.7.5', date: 'Dec 12, 2026', items: [
     ['tweak', 'Curved corner seats now wrap around the football stadiums and basketball arenas too (tiers 4 and up, from Seats level 3), so every big venue has a full bowl of fans.'],
   ] },
@@ -1344,7 +1365,7 @@ function newState() {
     stats: { mgPlays: 0, mgStars: 0, collects: 0, upgrades: 0, packs: 0, staffActions: 0, playSec: 0, earned: 0, rare: 0, epic: 0, legend: 0 },
     missions: { day: '', daily: [], ms: 0, msF: 0, msB: 0 },
     pass: { month: '', xp: 0, claimed: [], v: 2 },
-    tut: 0, nameIdx: 0,
+    tut: 0, nameIdx: 0, tutV: 2, cname: '', hints: {},
     ach: {}, custom: { colors: {}, names: {} },
     legacy: { pts: 0, earned: 0, retires: 0, nodes: {}, moment: {}, runMg: {}, seen: false, run0: null },
     settings: { music: 0.45, sfx: 0.8 },
@@ -1359,6 +1380,8 @@ function mergeState(base, saved) {
 }
 function migrate(o) {
   if (!o) return o;
+  // v1.7.6: the tutorial was rebuilt; anyone part way through the old one skips ahead
+  if (o.tutV !== 2) { if (o.tut > 0 && o.tut < 99) o.tut = 99; o.tutV = 2; }
   // v1.1.0: the Season Pass runs on pass points; keep claimed rewards, re-base progress on them
   if (o.pass && o.pass.v !== 2) { o.pass.xp = (o.pass.claimed || []).length * PASS_XP; o.pass.v = 2; }
   // v1.2.0: staff now belongs to a venue
@@ -1738,7 +1761,8 @@ function drawPack(pack) {
   const out = [];
   for (let i = 0; i < pack.cards; i++) {
     const mom = i === 0 && S.legacy && S.legacy.moment && S.legacy.moment[pack.sport]; if (mom) delete S.legacy.moment[pack.sport]; // Signature Moment: an Epic or better
-    const r = rollRarity(lgOdds(pack.odds, pack.sport), mom ? Math.max(2, pack.guar) : i === 0 ? pack.guar : 0);
+    const tr = i === 0 && S.tutRare; if (tr) delete S.tutRare; // v1.7.6: the tutorial pack holds a Rare
+    const r = tr ? 1 : rollRarity(lgOdds(pack.odds, pack.sport), mom ? Math.max(2, pack.guar) : i === 0 ? pack.guar : 0);
     out.push(addCopy(pick(ATHLETES.filter(a => a.r === r && a.sport === pack.sport)).id));
   }
   S.stats.packs++; addXp(10); addPass(5);
@@ -3799,6 +3823,7 @@ function mgCallUpdate(dt) {
   el.style.display = show ? 'flex' : 'none';
   if (show) el.style.transform = `translate(${sc.x}px, ${sc.y}px) translate(-50%, -100%)`;
   const hand = $('#hand');
+  if (show && !S.mg.seen) hintOnce('mg', 'See that <strong>MINI GAME</strong> bubble? Tap it and play a quick round. Good scores pay big cash, and it is the fastest money in town.');
   if (!S.mg.seen && S.tut >= 99) { hand.style.display = show ? 'block' : 'none'; if (show) { hand.style.left = (sc.x + 4) + 'px'; hand.style.top = (sc.y + 6) + 'px'; } }
 }
 
@@ -4387,7 +4412,7 @@ function installInit() {
   if (isIOS) showInstallBanner();
 }
 function showInstallBanner() {
-  if ($('#inst') || sessionStorage.getItem('pp_inst_x')) return;
+  if ($('#inst') || sessionStorage.getItem('pp_inst_x') || S.tut < 99) return; // v1.7.6: wait until the tutorial is done
   const el = document.createElement('div'); el.id = 'inst';
   el.innerHTML = `<img src="${ICON_URL}" alt=""><span>Add Pixel Plex to your Home Screen</span><button class="btn" id="instGo">How</button><button class="inst-x" id="instX" aria-label="Dismiss">✕</button>`;
   document.body.appendChild(el);
@@ -4542,7 +4567,7 @@ function lgCeremony(R) {
   $('#cerGo').onclick = () => { ov.classList.remove('on'); ov.innerHTML = ''; lgRetireNow(R.gain); };
 }
 function lgRetireNow(gain) {
-  const L = lgState(), fresh = newState();
+  const L = lgState(), fresh = newState(), rk0 = lgRank();
   addBackup('Before retiring', JSON.stringify(S));
   L.pts = (L.pts || 0) + gain; L.earned = (L.earned || 0) + gain; L.retires = (L.retires || 0) + 1; L.seen = true;
   for (const sp of SPORTS) if (lgLv(sp + '.moment')) L.moment[sp] = true;
@@ -4553,6 +4578,9 @@ function lgRetireNow(gain) {
   S.stats.retires = L.retires;
   save(); onStateReplaced(); buildHall();
   toast(`Run ${L.retires + 1} starts now. Spend your Legacy points in the Hall of Fame!`);
+  const rk1 = lgRank(); // v1.7.6: Max calls at the big moments
+  if (rk1 > rk0) setTimeout(() => maxSay(`<strong>${RANKS[rk1].name}</strong> rank! Do you know what that does to your market value? Me neither, but it is huge.`, 'Nice'), 1800);
+  else if (L.retires === 1) setTimeout(() => maxSay('Retiring on top. Classy move. Spend those Legacy points in the Hall of Fame and every run gets faster.', 'Nice'), 1800);
 }
 
 // ---- the Hall of Fame building, on the plaza by the hockey arena ----
@@ -4947,7 +4975,7 @@ function flyCoins(x, y, n = 7, target = '#cashB', ic = 'cash') {
   setTimeout(() => $(target).animate([{ transform: 'scale(1)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 220 }), 760);
 }
 function spawnConfetti(n = 60) { const cols = ['#e63946', '#ffc93c', '#3a7bd5', '#2fbf63', '#ffffff', '#8b5cf6', '#ff7a1a']; for (let i = 0; i < n; i++) { const el = document.createElement('div'); el.className = 'confetti'; el.style.left = rand(0, 100) + 'vw'; el.style.background = pick(cols); el.style.animationDuration = rand(1.6, 3) + 's'; el.style.animationDelay = rand(0, 0.4) + 's'; body.appendChild(el); setTimeout(() => el.remove(), 3600); } }
-function deny(btn) { sfx('err'); if (btn && btn.animate) btn.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 240 }); }
+function deny(btn) { hintOnce('broke', 'Short on cash? Your complex earns every second, even while you are away. Collect, wait a bit, and come back. Upgrades always pay for themselves.'); sfx('err'); if (btn && btn.animate) btn.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 240 }); }
 const modalQ = [];
 function modal(title, html, buttons) {
   if ($('#modal').classList.contains('on')) { modalQ.push([title, html, buttons]); return; }
@@ -5095,6 +5123,7 @@ function buyLot(sp) {
   S.gems += 25; addXp(200); addPass(60);
   rebuildVenue(sp, 'build', true); focusVenue(sp, true);
   sfx('horn'); setTimeout(() => sfx('cheer'), 350); spawnConfetti(110);
+  setTimeout(() => maxSay(`${SPORT_NAME(sp)[0].toUpperCase() + SPORT_NAME(sp).slice(1)}? Now we're talking. New fans, new money, same agent. Build it up, kid.`, 'Nice'), 2600);
   const [wt, wb] = LOT_COPY[sp].welcome;
   setTimeout(() => modal(wt, `<p>${wb}</p><div class="big">${icon('gem', 30)} +25</div>`, [{ label: "Let's go" }]), 1100);
   save();
@@ -5103,7 +5132,7 @@ function buyLot(sp) {
 let hirePick = null;
 const staffAt = (sp, role, i) => { const st = S[sp].staff; return role === 'vendor' ? st.vendors[i] : role === 'coach' ? st.coaches[i] : st[role]; };
 function slotFree(sp, role) { const st = S[sp].staff, sl = staffSlots(sp); return role === 'vendor' ? st.vendors.length < sl.vendor : role === 'coach' ? st.coaches.length < sl.coach : !st[role]; }
-const hireIsFree = (sp, role) => sp === 'hockey' && role === 'vendor' && S.tut === 4 && S[sp].staff.vendors.length === 0;
+const hireIsFree = (sp, role) => sp === 'hockey' && role === 'vendor' && S.tut === 8 && S[sp].staff.vendors.length === 0;
 function hireCostNow(sp, role) { const st = S[sp].staff, n = role === 'vendor' ? st.vendors.length : role === 'coach' ? st.coaches.length : 0; return hireIsFree(sp, role) ? 0 : staffCost(sp, role, n); }
 function hire(sp, role) {
   if (!slotFree(sp, role)) return;
@@ -5337,7 +5366,7 @@ function draftHTML() {
   for (const sp of SPORTS) {
     h += `<div class="sec">${SPORT[sp].name} packs <span>${ownedCount(sp)}/30 collected</span></div>`;
     if (!owns(sp)) { h += lockedNote(sp, `${SPORT[sp].team} packs`); continue; }
-    for (const p of PACKS.filter(q => q.sport === sp)) h += `<div class="row"><div class="tile" style="background:${p.col}">${icon(sp === 'hockey' ? 'pack' : SPORT[sp].icon, 34)}</div><div class="mid"><div class="nm">${p.name}</div><div class="sub">${p.blurb}</div><div class="sub">${p.odds.map((o, i) => `${RARITY[i].name} ${o}%`).join(' · ')}</div></div><button class="btn tk" data-act="pack" data-p="${p.id}" data-cost="${p.cost}" data-cur="gems">${ico('gem', 18)}${p.cost}</button></div>`;
+    for (const p of PACKS.filter(q => q.sport === sp)) h += `<div class="row"><div class="tile" style="background:${p.col}">${icon(sp === 'hockey' ? 'pack' : SPORT[sp].icon, 34)}</div><div class="mid"><div class="nm">${p.name}</div><div class="sub">${p.blurb}</div><div class="sub">${p.odds.map((o, i) => `${RARITY[i].name} ${o}%`).join(' · ')}</div></div>${S.tut === 6 && p.id === 'rookie' ? `<button class="btn tk" id="tutPack" data-act="pack" data-p="${p.id}">FREE</button>` : `<button class="btn tk" data-act="pack" data-p="${p.id}" data-cost="${p.cost}" data-cur="gems">${ico('gem', 18)}${p.cost}</button>`}</div>`;
   }
   return h + `<div class="note">Duplicates level athletes up and raise their star power.</div>`;
 }
@@ -5442,7 +5471,7 @@ function settingsHTML() {
   <button class="btn wide blue" data-act="stats">${ico('star', 20)} Lifetime stats</button><div style="height:10px"></div>
   ${saveSectionHTML()}
   <div class="sec">Other</div>
-  <button class="btn wide navy" data-act="retut">Replay tutorial</button><div style="height:10px"></div>
+  <div class="row"><div class="mid"><div class="sub">Your complex</div><div class="nm" id="cnameTop">${complexName()}</div></div><button class="btn tk" data-act="rename">Rename</button></div><div style="height:10px"></div><button class="btn wide navy" data-act="retut">Replay tutorial</button><div style="height:10px"></div>
   <button class="btn wide red" data-act="reset">Reset progress</button>
   <div class="note">Pixel Plex v${PATCH_NOTES[0].v}</div>`;
 }
@@ -5522,51 +5551,119 @@ function revealCards(pack, cards) {
   };
   flips.forEach(f => f.onclick = () => show(f));
   $('#revealAll').onclick = async () => { if (busy) return; busy = true; for (const f of flips) { if (f.classList.contains('shown') || f.dataset.busy) continue; await show(f); await wait([170, 380, 750, 1400][+f.dataset.r]); } busy = false; };
-  $('#packDone').onclick = () => { ov.classList.remove('on'); ov.innerHTML = ''; saveSoon(); calc(); if (venues[pack.sport]) SPORT[pack.sport].setup(venues[pack.sport]); if (sheetId) renderSheet(); updateHUD(); };
+  $('#packDone').onclick = () => { ov.classList.remove('on'); ov.innerHTML = ''; saveSoon(); calc(); tutEvent('pack'); if (venues[pack.sport]) SPORT[pack.sport].setup(venues[pack.sport]); if (sheetId) renderSheet(); updateHUD(); };
 }
 
-// ---- tutorial ----
+// ---- tutorial (v1.7.6): your agent Max Deals walks you through the backyard rink ----
+const MAX_NAME = 'Max Deals';
+function maxPortrait(size = 48) {
+  const rows = ['............', '...AAAAAA...', '..AAAAAAAAA.', '.AAAAAAAAAA.', '.ASSSSSSSSA.', '.SKKKSSKKKS.', '.SKKKKKKKKS.', '.SSSSNSSSSS.', '..SSMMMMSS..', '...SSSSSS...', '.JJwwRRwwJJ.', 'JJJJwRRwJJJJ'];
+  return gridSvg(rows.map(r => [...r]), size, { A: '#2b2118', S: '#e9b48a', K: '#141820', N: '#d39b72', M: '#ffffff', J: '#2b3a67', w: '#f4f6f8', R: '#e63946' });
+}
 const TUT = [
-  { txt: `Welcome to <strong>Pixel Plex</strong>! You just flooded a hockey rink in your backyard. Let's grow it into a pro arena.`, btn: "Let's go" },
-  { txt: 'Neighbours pay to watch practice. Tap the cash bubble over your rink to collect it.', target: '#bubble' },
-  { txt: 'Buy a <strong>Hot Cocoa Stand</strong>. Every fan grabs a cup!', target: '[data-k="food"]', sheet: 'venue', alt: '#bubble' },
-  { txt: 'Now hire some help. Close this and open the <strong>Staff</strong> tab.', target: '[data-tab="staff"]' },
-  { txt: 'Hire a <strong>Vendor</strong> to run the cocoa stand. Your first hire is on the house!', target: '#hireVendor', sheet: 'staff', alt: '[data-tab="staff"]' },
-  { txt: 'Objectives pay gems, and gems open draft packs full of athletes. The rest is up to you. Have fun!', target: '#misBtn', btn: 'Got it' },
+  { txt: `Kid! I've seen your backyard rink and I like what I see. I'm <strong>${MAX_NAME}</strong>, your new agent. Stick with me and we'll turn this into the greatest sports complex around.`, btn: "Let's make a deal" },
+  { txt: 'First rule of business: get paid. Neighbours pay to watch practice. Tap the <strong>cash bubble</strong> over your rink.', target: '#bubble' },
+  { txt: 'Now spend it. Open the rink and buy a <strong>Hot Cocoa Stand</strong>. Every fan grabs a cup.', target: '[data-k="food"]', sheet: 'venue', alt: '#bubble' },
+  { txt: 'Every great empire needs a name. What are we calling yours?', name: true },
+  { txt: 'See the <strong>+$/s</strong>? Every upgrade earns forever, even while you sleep. Buy one more upgrade.', target: '#shBody [data-act="up"]', sheet: 'venue', alt: '#bubble' },
+  { txt: 'Talent sells tickets. Open the <strong>Draft</strong> tab. Your first pack is on me.', target: '[data-tab="draft"]', unlock: 'draft' },
+  { txt: 'Tap the <strong>Rookie Pack</strong>. I pulled some strings: there is a <strong>Rare</strong> in there.', target: '#tutPack', sheet: 'draft', alt: '[data-tab="draft"]' },
+  { txt: 'Your best athletes play automatically and their star power boosts income. Take a look in the <strong>Roster</strong>.', target: '[data-tab="roster"]', unlock: 'roster' },
+  { txt: 'You cannot run this alone. Open <strong>Staff</strong> and hire a <strong>Vendor</strong>. First hire is on the house.', target: '#hireVendor', sheet: 'staff', alt: '[data-tab="staff"]', unlock: 'staff' },
+  { txt: '<strong>Objectives</strong> pay gems, and gems buy packs. Open them up and see what is waiting.', target: '#misBtn', unlock: 'mis' },
+  { txt: 'That is the business. I will be watching the numbers, and I will call you when something big happens. Your next goal is always at the top. Go get rich, kid.', btn: 'Deal' },
 ];
-let coachStep = -1, tutScrolled = -1;
-function renderCoach() {
+const TUT_DONE = 99, TUT_LOCKS = { draft: 5, roster: 7, staff: 8, mis: 9 };
+let coachStep = -1, tutScrolled = -1, maxQ = [], maxShowing = false;
+function tutLocks() {
+  const t = S.tut >= TUT_DONE ? TUT_DONE : S.tut;
+  for (const k in TUT_LOCKS) { const was = body.classList.contains('lk-' + k); body.classList.toggle('lk-' + k, t < TUT_LOCKS[k]); if (was && t >= TUT_LOCKS[k]) { const el = k === 'mis' ? $('#misBtn') : $(`[data-tab="${k === 'draft' ? 'draft' : k}"]`); if (el && el.animate) el.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.35)' }, { transform: 'scale(1)' }], { duration: 600, easing: 'cubic-bezier(.2,1.6,.4,1)' }); } }
+  body.classList.toggle('lk-book', t < 6); body.classList.toggle('lk-pass', t < 9);
+}
+function coachShow(name, txt, btn, onBtn) {
   const c = $('#coach');
-  if (S.tut >= TUT.length) { c.classList.remove('on'); $('#hand').style.display = 'none'; coachStep = -1; return; }
+  $('#coachTxt').innerHTML = `<b>${name}</b>${txt}${btn ? `<div><button class="btn" id="coachBtn">${btn}</button></div>` : ''}`;
+  c.classList.add('on');
+  const b = $('#coachBtn'); if (b) b.onclick = () => { auInit(); sfx('click'); onBtn && onBtn(); };
+}
+function renderCoach() {
+  tutLocks();
+  const c = $('#coach');
+  if (S.tut >= TUT.length) { $('#hand').style.display = 'none'; coachStep = -1; if (!maxShowing) c.classList.remove('on'); return; }
   if (coachStep === S.tut) return; coachStep = S.tut;
   const st = TUT[S.tut];
-  $('#coachTxt').innerHTML = `<b>Coach Gus</b>${st.txt}${st.btn ? `<div><button class="btn" id="coachBtn">${st.btn}</button></div>` : ''}`;
-  c.classList.add('on');
-  const b = $('#coachBtn'); if (b) b.onclick = () => { auInit(); sfx('click'); S.tut = S.tut === 0 ? 1 : 99; renderCoach(); save(); };
+  coachShow(MAX_NAME, st.txt, st.btn, () => { if (S.tut === 0) S.tut = 1; else { S.tut = TUT_DONE; tutFinish(); } renderCoach(); save(); });
+  if (st.name) setTimeout(nameComplexModal, 500);
 }
+function tutAdvance(to) { S.tut = to; renderCoach(); if (sheetId) renderSheet(); save(); }
 function tutEvent(ev) {
   if (S.tut >= TUT.length) return;
-  const s0 = S.tut;
-  if (S.tut === 1 && (ev === 'collect' || ev === 'sheet:venue')) S.tut = 2;
-  else if (S.tut === 2 && ev === 'buy:food') S.tut = 3;
-  else if (S.tut === 3 && ev === 'sheet:staff') S.tut = 4;
-  else if (S.tut === 4 && ev === 'hire') S.tut = 5;
-  else if (S.tut === 5 && ev === 'sheet:missions') S.tut = 99;
-  if (s0 !== S.tut) { renderCoach(); save(); }
+  const t = S.tut;
+  if (t === 1 && (ev === 'collect' || ev === 'sheet:venue')) tutAdvance(2);
+  else if (t === 2 && ev === 'buy:food') { closeSheet(); tutAdvance(3); }
+  else if (t === 3 && ev === 'named') tutAdvance(4);
+  else if (t === 4 && ev.startsWith('buy:')) { closeSheet(); tutAdvance(5); }
+  else if (t === 5 && ev === 'sheet:draft') tutAdvance(6);
+  else if (t === 6 && ev === 'pack') tutAdvance(7);
+  else if (t === 7 && ev === 'sheet:roster') tutAdvance(8);
+  else if (t === 8 && ev === 'hire') { closeSheet(); tutAdvance(9); }
+  else if (t === 9 && ev === 'sheet:missions') tutAdvance(10);
+}
+function tutFinish() {
+  S.goalT0 = S.stats.playSec || 0;
+  setTimeout(() => { if (typeof showInstallBanner === 'function' && !inFrame && !isStandalone() && (isIOS || installEvt)) showInstallBanner(); }, 1500);
 }
 function tutUpdate() {
   const hand = $('#hand');
-  if (S.tut >= TUT.length || $('#modal').classList.contains('on') || $('#packOv').classList.contains('on')) { hand.style.display = 'none'; $('#coach').style.visibility = S.tut >= TUT.length ? '' : 'hidden'; return; }
+  const busy = $('#modal').classList.contains('on') || $('#packOv').classList.contains('on');
+  if (S.tut >= TUT.length || busy) { hand.style.display = 'none'; $('#coach').style.visibility = busy ? 'hidden' : ''; return; }
   $('#coach').style.visibility = '';
   const st = TUT[S.tut]; $('#coach').classList.toggle('top', body.classList.contains('sheet-open'));
   let sel = st.target; if (st.sheet && sheetId !== st.sheet) sel = st.alt;
-  if (S.tut === 3 && sheetId && sheetId !== 'staff') sel = '#shX';
-  if (S.tut === 5 && sheetId) sel = null;
+  if (!st.sheet && sheetId && st.target && st.target.startsWith('[data-tab')) sel = '#shX';
+  if (S.tut === 9 && sheetId) sel = '#shX';
   const el = sel && $(sel); if (!el) { hand.style.display = 'none'; return; }
   if (el.closest('#shBody') && tutScrolled !== S.tut) { tutScrolled = S.tut; el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
   const r = el.getBoundingClientRect(); if (!r.width || r.top > innerHeight || r.bottom < 0) { hand.style.display = 'none'; return; }
   hand.style.display = 'block'; hand.style.transform = `translate(${(r.left + r.width * 0.55).toFixed(0)}px,${(r.top + r.height * 0.5).toFixed(0)}px)`;
 }
+// ---- name your complex ----
+const complexName = () => (S.cname && S.cname.trim()) || 'Pixel Plex';
+function nameComplexModal(rename) {
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  modal(rename ? 'Rename your complex' : 'Name your complex', `<p class="sub">${rename ? 'Pick a new name. It shows in your Hall of Fame and the welcome screen.' : 'Max needs a name for the contract. You can change it later in Settings.'}</p><input id="cnameIn" class="cname" maxlength="22" value="${esc(complexName())}" autocomplete="off" spellcheck="false">`, [
+    { label: rename ? 'Save' : 'Sign it', cls: 'blue', fn: () => { const v = ($('#cnameIn') ? $('#cnameIn').value : '').replace(/\s+/g, ' ').trim().slice(0, 22); S.cname = v || 'Pixel Plex'; toast(`Welcome to ${complexName()}!`); spawnConfetti(40); tutEvent('named'); renderTopName(); } },
+  ]);
+  setTimeout(() => { const i = $('#cnameIn'); if (i) { i.focus(); i.select(); } }, 80);
+}
+function renderTopName() { const el = $('#cnameTop'); if (el) el.textContent = complexName(); }
+// ---- next goal pointer (first half hour after the tutorial) ----
+function nextGoal() {
+  for (const sp of ownedSports()) {
+    const t = S[sp].tier, T = TIERS_BY[sp], max = T[t].max, done = LINE_KEYS.reduce((a, k) => a + Math.min(max, S[sp].lv[k] || 0), 0), tot = LINE_KEYS.length * max;
+    if (t < 4) { if (done < tot) return { sp, txt: `Max out the ${T[t].name}`, prog: `${done}/${tot}` }; return { sp, txt: `Build the ${T[t + 1].name}`, prog: lvlInfo().level < T[t + 1].req ? `Owner level ${T[t + 1].req}` : 'Ready!' }; }
+  }
+  for (const sp of SPORTS) if (!owns(sp)) return { sp: null, txt: `Open the ${SPORT_NAME(sp)} lot`, prog: `Owner level ${TIERS_BY[sp][0].req}` };
+  return null;
+}
+let goalT = 0;
+function updateGoal(dt) {
+  const el = $('#goal'); if (!el) return;
+  goalT -= dt; if (goalT > 0) return; goalT = 0.5;
+  const on = S.tut >= TUT_DONE && S.goalT0 !== undefined && (S.stats.playSec || 0) - S.goalT0 < 1800 && !sheetId;
+  const g = on && nextGoal();
+  el.classList.toggle('on', !!g); if (!g) return;
+  el.innerHTML = `<small>NEXT GOAL</small><b>${g.txt}</b><i>${g.prog}</i>`; el.dataset.sp = g.sp || '';
+}
+// ---- Max at big moments, and first-time hints ----
+function maxSay(txt, btn = 'Got it') {
+  if (S.tut < TUT_DONE) return;
+  if (maxShowing) { maxQ.push([txt, btn]); return; }
+  if ($('#modal').classList.contains('on') || $('#packOv').classList.contains('on') || body.classList.contains('mg')) { setTimeout(() => maxSay(txt, btn), 1000); return; }
+  maxShowing = true; sfx('click');
+  coachShow(MAX_NAME, txt, btn, () => { maxShowing = false; $('#coach').classList.remove('on'); if (maxQ.length) setTimeout(() => maxSay(...maxQ.shift()), 300); });
+}
+function hintOnce(key, txt) { S.hints = S.hints || {}; if (S.hints[key] || S.tut < TUT_DONE) return; S.hints[key] = 1; saveSoon(); maxSay(txt); }
 
 // ---- input ----
 const ptrs = new Map(); let pinch = null;
@@ -5613,6 +5710,7 @@ $('#shX').addEventListener('click', () => { sfx('click'); closeSheet(); });
 $('#sheetBack').addEventListener('pointerdown', () => closeSheet());
 $('#passBtn').addEventListener('click', () => { auInit(); openSheet('pass'); });
 $('#misBtn').addEventListener('click', () => { auInit(); openSheet('missions'); });
+$('#goal').addEventListener('click', () => { auInit(); sfx('click'); const sp = $('#goal').dataset.sp; if (sp) openSheet('venue', sp); else openSheet('venue', 'hockey'); });
 $('#gemB').addEventListener('click', () => { auInit(); openSheet('missions'); });
 $('#gear').addEventListener('click', () => { auInit(); openSheet('settings'); });
 $('#lvl').addEventListener('click', () => {
@@ -5634,7 +5732,7 @@ $('#shBody').addEventListener('click', e => {
     case 'perk': openPerkPick(sp, b.dataset.role, +b.dataset.i); break;
     case 'scard': staffCard(sp, b.dataset.role, +b.dataset.i); break;
     case 'seg': sheetSport = b.dataset.sp; resetScroll = true; renderSheet(); sfx('click'); break;
-    case 'pack': { const p = PACKS.find(q => q.id === b.dataset.p); if (S.gems < p.cost) { deny(b); toast('Not enough gems. Objectives and the Season Pass pay gems.'); break; } openPackFlow(p); renderSheet(); break; }
+    case 'pack': { const p = PACKS.find(q => q.id === b.dataset.p); if (S.tut === 6 && p.id === 'rookie') { S.tutRare = 1; openPackFlow(p, true); renderSheet(); break; } if (S.gems < p.cost) { deny(b); toast('Not enough gems. Objectives and the Season Pass pay gems.'); break; } openPackFlow(p); renderSheet(); break; }
     case 'pass': claimPass(+b.dataset.i); renderSheet(); break;
     case 'daily': claimDaily(+b.dataset.i); renderSheet(); break;
     case 'sweep': claimSweep(); renderSheet(); break;
@@ -5654,6 +5752,7 @@ $('#shBody').addEventListener('click', e => {
     case 'notes': openSheet('notes'); break;
     case 'daymode': { const m = ['real', 'day', 'night'], cur = S.settings.day || 'real'; S.settings.day = m[(m.indexOf(cur) + 1) % 3]; dayMode = S.settings.day; applyDayNight(); renderSheet(); sfx('click'); break; }
     case 'retut': S.tut = 0; coachStep = -1; closeSheet(); renderCoach(); break;
+    case 'rename': nameComplexModal(true); break;
     case 'reset': modal('Reset progress?', '<p>This wipes your venues, cash, gems, athletes and staff.</p><p class="sub">A backup of your current game is kept in Settings, under Backups, in case you change your mind.</p>', [{ label: 'Reset everything', cls: 'red', fn: () => { save(); addBackup('Before reset'); S = newState(); save(); onStateReplaced(); toast('Fresh start!'); } }, { label: 'Cancel', cls: 'navy' }]); break;
     case 'export': exportFlow(b); break;
     case 'import': importFlow(); break;
@@ -5676,8 +5775,9 @@ function welcomeBack() {
   const rate = full > 0 ? amt / full : OFFLINE_RATE;
   if (amt < 1) return;
   const give = a => { S.cash += a; S.stats.earned += a; sfx('coin'); flyCoins(innerWidth / 2, innerHeight / 2, 9); save(); };
-  modal('Welcome back!', `<p>You were away for ${fmtTime(away)}. Your complex earned:</p><div class="big">${icon('cash', 34)} ${money(amt)}</div><p class="sub">Offline pay was ${Math.round(rate * 100)}% of your normal income${rate < 1 ? '. Night Watchman and Manager perks raise it' : ''}.</p>${capped ? `<p class="sub">Offline earnings stop after a few hours. A Night Watchman at each venue keeps them going longer.</p>` : ''}`,
+  modal(`Welcome back to ${complexName()}!`, `<p>You were away for ${fmtTime(away)}. Your complex earned:</p><div class="big">${icon('cash', 34)} ${money(amt)}</div><p class="sub">Offline pay was ${Math.round(rate * 100)}% of your normal income${rate < 1 ? '. Night Watchman and Manager perks raise it' : ''}.</p>${capped ? `<p class="sub">Offline earnings stop after a few hours. A Night Watchman at each venue keeps them going longer.</p>` : ''}`,
     [{ label: `${ico('gem', 18)} Double it · 15 gems`, cls: 'blue', fn: () => { if (S.gems >= 15) { S.gems -= 15; give(amt * 2); toast('Doubled!'); } else { toast('Not enough gems'); give(amt); } } }, { label: 'Collect', fn: () => give(amt) }]);
+  setTimeout(() => hintOnce('away', 'Welcome back! A <strong>Manager</strong> keeps your complex earning more while you are gone. Hire one in Staff when you can.'), 400);
 }
 let hiddenAt = 0;
 addEventListener('pagehide', () => save());
@@ -5725,7 +5825,7 @@ function frameBody(now) {
     CAM.tx += CAM.vx * dt; CAM.tz += CAM.vz * dt; const f = Math.pow(0.03, dt); CAM.vx *= f; CAM.vz *= f; clampCam(); updateCam();
   }
   cheerT = Math.max(0, cheerT - dt);
-  updateVenueAnims(dt); updateTraffic(dt); updateLightsDecor(performance.now() / 1000);
+  updateVenueAnims(dt); updateTraffic(dt); updateGoal(dt); updateLightsDecor(performance.now() / 1000);
   for (const sp of SPORTS) { const v = venues[sp]; if (!v) continue; updateFans(v, dt, T); updateWalkers(v, dt); SPORT[sp].update(v, dt, T); updateStaff(v, dt, T); }
   updateSmoke(dt); updateShirts(dt); updateHotdogs(dt); updateEmos(dt); renderPeople(); updateOverlays(dt); updateHall(dt); updateDistrict(dt); tutUpdate();
   if ((lgAcc += dt) > 1) { lgAcc = 0; lgCheckHall(); runChCheck(); }
@@ -5748,7 +5848,7 @@ function boot() {
   for (const sp of ownedSports()) rebuildVenue(sp, null, true);
   buildHall(); buildDistrict();
   applyDayNight(); updateHUD();
-  $('#coachFace').innerHTML = portrait(4242, { staff: true, jersey: '#1c2541', size: 48 });
+  $('#coachFace').innerHTML = maxPortrait(48); renderTopName();
   renderCoach();
   focusVenue('hockey', true); if (CAM.goal) { CAM.tx = CAM.goal.x; CAM.tz = CAM.goal.z; CAM.zoom = CAM.goal.zoom; CAM.goal = null; } updateCam();
   window.__ppStarted = true;

@@ -623,6 +623,9 @@ function passReward(i) { // i = 0-based level index (packs rotate through the sp
   return { type: 'cash', mins: 2 + i * 0.25 };
 }
 const PATCH_NOTES = [
+  { v: '1.7.4', date: 'Dec 12, 2026', items: [
+    ['tweak', 'Corner seats in the bigger hockey arenas now curve around the rink in a quarter circle and join the side and end stands.'],
+  ] },
   { v: '1.7.3', date: 'Dec 12, 2026', items: [
     ['update', 'Your owner level is now a shiny gold badge that pops when you level up.'],
     ['update', 'Lights upgrades dress up the front of every venue: lamp posts, a string of coloured bulbs, team banners, and two sweeping searchlights at night once Lights is maxed.'],
@@ -2263,6 +2266,30 @@ function stand(B, GL, seats, o) {
   if (o.ribbon) { const [rx, rz] = W(0, -0.16); glowBox(B, GL, o.len, 0.22, 0.06, '#2a3a6a', '#7fd3ff', rx, base + 0.52, rz, ry); }
   return { top, back: o.rows * rowD, W };
 }
+// v1.7.4: curved corner stands, a quarter circle of rows around a rounded rink corner (c = arc centre, a0..a1 in radians, x = cos, z = sin)
+// segments that land inside an existing stand (skip = list of footprints) are left out, so the curve joins the straight stands
+function arcStand(B, GL, seats, o) {
+  const rowH = o.rowH || 0.45, rowD = o.rowD || 0.8, base = o.base || 0, floor = o.floor || 0, skip = o.skip || [];
+  const inside = (x, z) => skip.some(f => x > f[0] - 0.3 && x < f[1] + 0.3 && z > f[2] - 0.3 && z < f[3] + 0.3);
+  const P = (rad, th) => [o.cx + rad * Math.cos(th), o.cz + rad * Math.sin(th)];
+  let top = base;
+  for (let i = 0; i < o.rows; i++) {
+    top = base + (i + 1) * rowH; const rm = o.r0 + (i + 0.5) * rowD, rs = o.r0 + i * rowD + 0.52;
+    const n = Math.max(3, Math.ceil(rm * Math.abs(o.a1 - o.a0) / 0.6)), dth = (o.a1 - o.a0) / n;
+    for (let k = 0; k < n; k++) {
+      const th = o.a0 + (k + 0.5) * dth, ry = -th - Math.PI / 2;
+      let [x, z] = P(rm, th); if (inside(x, z)) continue;
+      const segL = 2 * rm * Math.sin(Math.abs(dth) / 2) + 0.08;
+      B.box(segL, top - floor, rowD + 0.02, i % 2 ? o.struct : shade(o.struct, 0.94), x, floor, z, ry);
+      const sl = 2 * rs * Math.sin(Math.abs(dth) / 2) + 0.06; [x, z] = P(rs, th);
+      B.box(sl, 0.2, 0.34, i % 2 ? o.seat : shade(o.seat, 0.88), x, top, z, ry);
+      if (k % Math.max(1, Math.round(0.72 / (rs * Math.abs(dth)))) === 0) { [x, z] = P(rs + 0.03, th); seats.push({ x, y: top + 0.05, z, ry: Math.atan2(-Math.cos(th), -Math.sin(th)), row: i }); }
+      if (i === o.rows - 1) { const rb = o.r0 + o.rows * rowD + 0.12; [x, z] = P(rb, th); B.box(2 * rb * Math.sin(Math.abs(dth) / 2) + 0.1, top + 0.7 - floor, 0.24, shade(o.struct, 0.85), x, floor, z, ry); }
+      if (i === 0) { [x, z] = P(o.r0 - 0.08, th); B.box(2 * o.r0 * Math.sin(Math.abs(dth) / 2) + 0.05, 0.5, 0.14, (o.ads || ['#1c2541'])[k % (o.ads || ['#1c2541']).length], x, base, z, ry); }
+    }
+  }
+  return { top };
+}
 function stall(B, GL, x, z, kind, tier, big) {
   const cols = { food: ['#ffd23f', '#e63946'], merch: ['#3a7bd5', '#ffffff'], ticket: ['#e63946', '#ffffff'] }[kind];
   const w = big ? 4.4 : 3.2, d = big ? 3 : 2.4, h = big ? 3 : 2.4;
@@ -2424,7 +2451,7 @@ function buildHockey(t, lv) {
     boards(B, GL, t >= 2 ? GB : null, R, 'pro');
     const s = lv.seats, ribbon = t >= 3 && lv.lights >= 3;
     const fN = R.cz - hd - (t <= 2 ? 1.8 : 0.75), fS = R.cz + hd + 0.75, fW = R.cx - hw - 0.75, fE = R.cx + hw + 0.75;
-    const st = []; const mk = (o) => { const r = stand(B, GL, seats, Object.assign({ seat: A.seat, struct: A.struct, ads: A.ads, ribbon }, o)); st.push(r); return r; };
+    const st = [], foot = []; const mk = (o) => { const r = stand(B, GL, seats, Object.assign({ seat: A.seat, struct: A.struct, ads: A.ads, ribbon }, o)); st.push(r); const d = r.back, L2 = o.len / 2; foot.push(o.face === 'n' ? [o.x - L2, o.x + L2, o.z - d, o.z] : o.face === 's' ? [o.x - L2, o.x + L2, o.z, o.z + d] : o.face === 'w' ? [o.x - d, o.x, o.z - L2, o.z + L2] : [o.x, o.x + d, o.z - L2, o.z + L2]); return r; };
     if (t <= 2) for (const sx of [-3.2, 3.2]) { B.box(5, 0.5, 0.9, '#1c2541', R.cx + sx, 0, R.cz - hd - 0.75); B.box(5, 0.9, 0.12, '#2b3a67', R.cx + sx, 0, R.cz - hd - 1.25); }
     if (t === 1) {
       mk({ face: 'n', x: R.cx, z: fN, len: 14, rows: 2 + Math.floor(s / 2), rowH: 0.4, rowD: 0.75 });
@@ -2451,14 +2478,11 @@ function buildHockey(t, lv) {
       if (s >= 3) mk({ face: 'n', x: -16.8, z: fN, len: 8.4, rows: 5 + Math.floor(s / 3) });
       arenaShell(SH, GL, GB, lv, extras);
     }
-    // v1.7.3: corner seats close the gaps between the end and side stands (from Seats level 3)
+    // v1.7.4: corner seats curve around the rounded rink corners and join the end and side stands (from Seats level 3)
     if (t >= 3 && s >= 3) {
-      const nL = t === 3 ? 21 : 24, sL = t === 3 ? 17 : 21, edge = hw + 3, cr = r => Math.min(4, Math.max(2, r));
-      const corner = (face, x0, x1, z, rows) => { if (x1 - x0 > 1.2) mk({ face, x: (x0 + x1) / 2, z, len: x1 - x0, rows: cr(rows) }); };
-      corner('n', R.cx + nL / 2 + 0.15, R.cx + edge, fN, 2 + Math.floor(s / 3));
-      if (t === 3) corner('n', R.cx - edge, R.cx - nL / 2 - 0.15, fN, 2 + Math.floor(s / 3));
-      corner('s', R.cx - 1 + sL / 2 + 0.15, R.cx + edge, fS, 1 + Math.floor(s / 4));
-      corner('s', R.cx - edge, R.cx - 1 - sL / 2 - 0.15, fS, 1 + Math.floor(s / 4));
+      const rr = R.r || 3, r0 = rr + 0.75, nRows = Math.min(5, 3 + Math.floor(s / 3)), sRows = Math.min(4, 2 + Math.floor(s / 4)), P2 = Math.PI / 2;
+      const C = [[R.cx + hw - rr, R.cz - hd + rr, -P2, 0, nRows], [R.cx - hw + rr, R.cz - hd + rr, -Math.PI, -P2, nRows], [R.cx - hw + rr, R.cz + hd - rr, P2, Math.PI, sRows], [R.cx + hw - rr, R.cz + hd - rr, 0, P2, sRows]];
+      for (const [cx, cz, a0, a1, rows] of C) arcStand(B, GL, seats, { cx, cz, a0, a1, r0, rows, seat: A.seat, struct: A.struct, ads: A.ads, skip: foot });
     }
     // lights line
     const L = lv.lights;

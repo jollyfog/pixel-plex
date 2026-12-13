@@ -649,6 +649,11 @@ function passReward(i) { // i = 0-based level index (packs rotate through the sp
   return { type: 'cash', mins: 2 + i * 0.25 };
 }
 const PATCH_NOTES = [
+  { v: '1.8.1', date: 'Dec 12, 2026', items: [
+    ['update', 'The pond is now a city park lake: a wavy shoreline with a stone edge, three beaches with umbrellas and towels, a fountain island, swan paddle boats, ducks, and lamps and benches all along the path.'],
+    ['fix', 'The beach court and the volleyball gym no longer overlap: the beach stand stops before the gym and a boardwalk runs between them.'],
+    ['tweak', 'The volleyball lot is sand all the way to the lake path, and the bus at the Tidewater Dome parks clear of the dome.'],
+  ] },
   { v: '1.8', date: 'Dec 12, 2026', items: [
     ['update', 'Volleyball and the Sharks! After your first retire, a beach lot opens by the pond once you build the Little League Field. Six venues: Sandbar Court, Reef Beach Club, Fin Pavilion (adds an indoor gym), Shoreline Arena, Tidewater Dome and Sharks Bay (tier 6, from the Hall of Fame).'],
     ['update', '30 Sharks athletes who play in duos. Own both partners for a pair bonus: +10% for a Common pair up to +40% for a Legendary pair.'],
@@ -2140,10 +2145,15 @@ function blocked(x, z, pad = 0) {
   if (inBox(x, z, 35, 64, -16, 22)) return true;                        // parking
   if (inBox(x, z, -34 - pad, -22 + pad, -66, 24)) return true;           // paths
   if (inBox(x, z, -90, 24, -30 - pad, -18 + pad)) return true;
-  if (((x + 20) / 29) ** 2 + ((z + 96) / 16) ** 2 < 1) return true;     // pond
+  if (lakeD(x, z) < 1.25) return true;                                   // lake, its shore and path (v1.8.1)
   if (onRiver(x, z, pad + 1.5)) return true;                              // river (v1.6.0)
   return false;
 }
+// v1.8.1: the pond is now a city park lake with a wavy shoreline. lakeD(x, z) < 1 is water; 1 to 1.05 stone edge or 1.13 beach; the path runs at 1.17
+const LAKE = { x: -20, z: -97, rx: 29, rz: 16 };
+const lakeR = a => 1 + 0.10 * Math.sin(3 * a + 0.7) + 0.06 * Math.sin(5 * a + 2.1) + 0.04 * Math.cos(7 * a + 0.4);
+function lakeD(x, z) { const nx = (x - LAKE.x) / LAKE.rx, nz = (z - LAKE.z) / LAKE.rz; return Math.hypot(nx, nz) / lakeR(Math.atan2(nz, nx)); }
+function lakePt(a, k) { const r = lakeR(a) * k; return [LAKE.x + Math.cos(a) * LAKE.rx * r, LAKE.z + Math.sin(a) * LAKE.rz * r]; }
 // v1.6.0: a river runs behind the baseball lot and bends into the pond
 const RIVER = { z: -70.8, w: 6, x0: -170, x1: -38, cx: -38, cz: -83.8, r: 13 };
 function onRiver(x, z, pad = 0) {
@@ -2216,13 +2226,7 @@ function buildWorld() {
   for (let z = -100; z < 18; z += 12) { if (R() < 0.25) continue; house(B, GL, 76 + rand(0, 3), z, rand(6, 8), rand(5, 6.5), rand(2.8, 3.6), pick2(walls, R), pick2(roofs, R), -Math.PI / 2); }
   for (let x = -150; x < -95; x += 14) for (let z = -60; z < 15; z += 13) if (R() < 0.5) house(B, GL, x, z, rand(6, 8), rand(5, 6.5), rand(2.8, 3.6), pick2(walls, R), pick2(roofs, R), R() < 0.5 ? 0 : Math.PI / 2);
   buildRiver(B);
-  // pond + dock
-  B.add(G.cyl, '#e8d9a8', -20, 0.05, -96, 0, 60, 0.1, 33);
-  B.add(G.cyl, '#4fa8dc', -20, 0.1, -96, 0, 56, 0.1, 29);
-  B.add(G.cyl, '#6cc3ee', -21, 0.12, -95, 0, 40, 0.1, 18);
-  for (let i = 0; i < 9; i++) B.add(G.disc, '#3f9f4a', -20 + rand(-20, 20), 0.2, -96 + rand(-8, 8), 0, rand(0.8, 1.5), rand(0.8, 1.5), 1, -Math.PI / 2);
-  for (let i = 0; i < 6; i++) B.box(1.6, 0.18, 0.5, '#a0703f', -6, 0.3, -82.5 - i * 0.6);
-  for (const s of [-0.7, 0.7]) for (const z of [-82.5, -85.5]) B.box(0.2, 0.6, 0.2, '#6b4226', -6 + s, 0, z);
+  // the lake is built with the pond district (district.js)
   // water tower
   for (const a of [-1.6, 1.6]) for (const b of [-1.6, 1.6]) B.box(0.35, 10, 0.35, '#8c96a5', 52 + a, 0, -58 + b);
   B.box(3.6, 0.2, 0.2, '#8c96a5', 52, 5, -56.4); B.box(3.6, 0.2, 0.2, '#8c96a5', 52, 5, -59.6); B.box(0.2, 0.2, 3.6, '#8c96a5', 50.4, 5, -58); B.box(0.2, 0.2, 3.6, '#8c96a5', 53.6, 5, -58);
@@ -3201,9 +3205,10 @@ function buildVolleyball(t, lv) {
   const sx0 = t === 0 ? -82 : t === 1 ? -86 : x0 + 1, sz0 = t >= 2 ? -100 : -98;
   T.box(lag.x0 - sx0, 0.06, z1 - sz0, SH_SAND, (sx0 + lag.x0) / 2, 0.03, (sz0 + z1) / 2);
   for (let i = 0; i < 40; i++) T.box(rr(0.3, 0.9), 0.02, rr(0.2, 0.5), SH_SAND2, rr(sx0 + 1, lag.x0 - 1), 0.09, rr(sz0 + 1, z1 - 1), rr(0, 3));
-  B.box(lag.x1 - lag.x0, 0.07, lag.z1 - lag.z0, '#4fa8dc', (lag.x0 + lag.x1) / 2, 0.02, (lag.z0 + lag.z1) / 2);
-  B.box(0.6, 0.075, lag.z1 - lag.z0, '#9fe0ff', lag.x0 + 0.3, 0.025, (lag.z0 + lag.z1) / 2);
-  for (let i = 0; i < 6; i++) B.box(0.5, 0.02, rr(1, 2), '#ffffff', lag.x0 + 0.5, 0.1, lag.z0 + 1 + i * 1.6);
+  // v1.8.1: the beach runs right to the lot's edge (the lake beach is just across the path) with a little dune and a shower
+  T.box(lag.x1 - lag.x0, 0.06, lag.z1 - lag.z0, SH_SAND, (lag.x0 + lag.x1) / 2, 0.03, (lag.z0 + lag.z1) / 2);
+  for (let i = 0; i < 5; i++) T.box(rr(1, 2.2), 0.25, rr(0.8, 1.6), SH_SAND2, rr(lag.x0 + 0.8, lag.x1 - 0.8), 0.03, rr(lag.z0 + 1, lag.z1 - 1), rr(0, 3));
+  B.box(0.12, 2.2, 0.12, '#c9d1da', lag.x0 + 2.2, 0, lag.z0 + 1.2); B.box(0.6, 0.1, 0.12, '#c9d1da', lag.x0 + 2.4, 2.1, lag.z0 + 1.2);
   // the court: raked sand (ice line), lines and a net
   T.box(cL + 1.2, 0.07, cW + 1.2, lv.ice >= 2 ? '#f7dc98' : SH_SAND, bx, 0.04, bz);
   if (lv.ice >= 1) for (let i = 0; i < 6; i++) T.box(cL + 0.8, 0.012, 0.05, SH_SAND2, bx, 0.115, bz - cW / 2 + 0.3 + i * (cW - 0.6) / 5);
@@ -3232,11 +3237,11 @@ function buildVolleyball(t, lv) {
     spots.coach = { x: bx + 6.4, z: bz + 2.6 };
   } else {
     // stands around the beach court
-    const nr = Math.min(5, 2 + Math.floor(s / 2) + (t >= 3 ? 1 : 0)), er = Math.min(4, 1 + Math.floor(s / 3) + (t >= 3 ? 1 : 0));
+    // v1.8.1: once the gym exists the beach's back stand stops at 3 rows, leaving a walkway so the two venues never overlap
+    const nr = Math.min(t >= 2 ? 3 : 5, 2 + Math.floor(s / 2)), er = Math.min(4, 1 + Math.floor(s / 3) + (t >= 3 ? 1 : 0));
     const n = mk({ face: 'n', x: bx, z: bz - cW / 2 - 0.9, len: cL + 1, rows: nr, rowH: 0.42, rowD: 0.75 });
     if (s >= 2 || t >= 2) mk({ face: 'e', x: bx + cL / 2 + 0.9, z: bz, len: cW + 1, rows: er, rowH: 0.42, rowD: 0.75 });
     if (s >= 4 || t >= 3) mk({ face: 'w', x: bx - cL / 2 - 4.2, z: bz, len: cW + 1, rows: er, rowH: 0.42, rowD: 0.75 });
-    if (t >= 3 && s >= 3) mk({ face: 'n', x: bx, z: bz - cW / 2 - 0.9 - n.back - 0.3, len: cL + 1, rows: 2 + Math.floor((s - 3) / 3), base: n.top + 0.8, floor: n.top, rowD: 0.7, seat: SH_DEEP });
     // lifeguard chair, surfboards, wooden fence, string lights over the court
     B.box(0.12, 2.2, 0.12, SH_WHITE, -62.5, 0, -96); B.box(0.12, 2.2, 0.12, SH_WHITE, -61.7, 0, -96); B.box(1.1, 0.12, 0.9, '#e63946', -62.1, 2.2, -96); B.box(1.1, 0.8, 0.1, '#e63946', -62.1, 2.3, -96.4);
     for (let k = 0; k < Math.min(5, 1 + Math.floor(lv.merch / 2)); k++) B.add(G.box, ['#ff7a1a', SH_TEAL, '#ffd23f', '#e63946', '#3a7bd5'][k], -60.8, 0.9, -96.5 + k * 0.55, Math.PI / 2, 0.35, 1.9, 0.1, 0, 0.12);
@@ -3248,11 +3253,11 @@ function buildVolleyball(t, lv) {
   // the gym: an open pavilion at tier 3, a glass-roofed arena at tier 4, the dome at tier 5
   if (t >= 2) {
     const g = { x0: -87, x1: -60.5, z0: -111.4, z1: -100.6 }, gw = g.x1 - g.x0, gd = g.z1 - g.z0, gcx = (g.x0 + g.x1) / 2, gcz = (g.z0 + g.z1) / 2, { gx, gz, gL, gW } = VB;
-    B.box(gw, 0.1, gd, '#c9d1da', gcx, 0.01, gcz);
+    B.box(gw, 0.1, gd, '#c9d1da', gcx, 0.01, gcz); B.box(gw - 2, 0.07, 2.4, '#c9a06a', gcx, 0.02, g.z1 + 1.3); // boardwalk between the beach and the gym
     T.box(gL + 1, 0.06, gW + 1, lv.ice >= 4 ? '#e2a86a' : '#d79a5e', gx, 0.06, gz); courtLines(B, gx, gz, gL, gW, SH_DEEP); beachNet(B, gx, gz, gW, true);
     const gr = Math.min(4, 2 + Math.floor(s / 3));
     mk({ face: 'n', x: gx, z: gz - gW / 2 - 0.9, len: gL + 2, rows: gr, rowH: 0.42, rowD: 0.7 });
-    mk({ face: 's', x: gx, z: gz + gW / 2 + 0.9, len: gL, rows: Math.min(3, 1 + Math.floor(s / 4)), rowH: 0.42, rowD: 0.7, seat: SH_DEEP });
+    mk({ face: 's', x: gx, z: gz + gW / 2 + 0.9, len: gL, rows: Math.min(2, 1 + Math.floor(s / 5)), rowH: 0.42, rowD: 0.7, seat: SH_DEEP });
     if (t >= 3) { mk({ face: 'w', x: gx - gL / 2 - 1, z: gz, len: gW + 1, rows: gr, rowH: 0.42, rowD: 0.7 }); mk({ face: 'e', x: gx + gL / 2 + 1, z: gz, len: gW + 1, rows: gr, rowH: 0.42, rowD: 0.7 }); }
     if (t === 2) { // Fin Pavilion: a roof on posts, open to the breeze
       for (let x = g.x0; x <= g.x1 + 0.01; x += gw / 6) for (const z of [g.z0, g.z1]) B.box(0.35, 4.6, 0.35, SH_WHITE, x, 0, z);
@@ -3297,7 +3302,7 @@ function buildVolleyball(t, lv) {
     B.box(4.6, 0.05, 13, '#5a5f6b', -88.6, 0.01, -93.5);
     const cc = ['#e63946', '#3a7bd5', SH_WHITE, '#ffd23f', SH_TEAL, '#2fbf63'];
     for (let i = 0; i < 8; i++) car(B, -89.4 + (i % 2) * 1.8, -99 + Math.floor(i / 2) * 2.4, Math.PI / 2, cc[i % cc.length]);
-    if (t >= 4) { B.box(2, 1.9, 6, SH_TEAL, -86.8, 0.25, -101.8); B.box(2.05, 0.6, 5.6, '#bfe8ff', -86.8, 1.2, -101.8); }
+    if (t >= 4) { B.box(2, 1.9, 6, SH_TEAL, -89.6, 0.25, -103.4); B.box(2.05, 0.6, 5.6, '#bfe8ff', -89.6, 1.2, -103.4); }
   }
   // food, gear and ticket stands along the beach boardwalk
   B.box(lag.x0 - x0 - 2, 0.06, 2.2, '#c9a06a', (x0 + 2 + lag.x0) / 2, 0.02, -84.9);
@@ -5148,14 +5153,16 @@ const DPLOTS = {
   swimming: { x: 54, z: -100, w: 30, d: 26, name: 'Swimming', rank: 2, gate: 'w' },
   soccer: { x: -75, z: -136, w: 38, d: 26, name: 'Soccer', rank: 3, gate: 'e' },
 };
-const POND = { x: -20, z: -96, rx: 34, rz: 19 };
+const POND = LAKE; // v1.8.1: the city park lake (shape in js3.js)
 const dOpen = k => { const L = S.legacy || {}; return (L.retires || 0) >= 1 && lgRank() >= DPLOTS[k].rank; };
 function districtBlocked(x, z) {
   for (const k in DPLOTS) { const p = DPLOTS[k]; if (Math.abs(x - p.x) < p.w / 2 + 2 && Math.abs(z - p.z) < p.d / 2 + 2) return true; }
   for (const [x0, z0, x1, z1] of SPOKES) { const dx = x1 - x0, dz = z1 - z0, t = Math.max(0, Math.min(1, ((x - x0) * dx + (z - z0) * dz) / (dx * dx + dz * dz))); if (Math.hypot(x - x0 - dx * t, z - z0 - dz * t) < 2.2) return true; }
-  const e = ((x - POND.x) / POND.rx) ** 2 + ((z - POND.z) / POND.rz) ** 2; return e > 0.82 && e < 1.2;
+  return lakeD(x, z) < 1.3;
 }
-const SPOKES = [[POND.x - POND.rx, POND.z, -55, -95], [POND.x, POND.z - POND.rz, -20, -124], [-44, -110, -56, -123], [POND.x + POND.rx, POND.z, 39, -100]];
+// paths from the lake path out to each plot (start points sit on the path ring, aimed at the target)
+const spokeFrom = (tx, tz) => { const a = Math.atan2((tz - LAKE.z) / LAKE.rz, (tx - LAKE.x) / LAKE.rx); return [...lakePt(a, 1.17), tx, tz]; };
+const SPOKES = [spokeFrom(-55, -95), spokeFrom(-20, -124), [...spokeFrom(-44, -112).slice(0, 2), -56, -123], spokeFrom(39, -100)];
 const DIST = { group: null, anim: [], labels: {} };
 const _dGeo = new THREE.BoxGeometry(1, 1, 1), _dMats = {};
 const dMat = c => _dMats[c] || (_dMats[c] = new THREE.MeshLambertMaterial({ color: c }));
@@ -5166,9 +5173,7 @@ function buildDistrict() {
   if (DIST.group) { scene.remove(DIST.group); DIST.group.traverse(o => { if (o.geometry && o.geometry !== _dGeo) o.geometry.dispose(); }); }
   DIST.anim = [];
   const g = new THREE.Group(), B = new Builder(), GL = new Builder(), GB = new Builder();
-  // stone path around the pond (it stops where the river comes in), and paths out to each plot
-  const N = 48; let prev = null;
-  for (let i = 0; i <= N; i++) { const a = i / N * Math.PI * 2, x = POND.x + Math.cos(a) * POND.rx, z = POND.z + Math.sin(a) * POND.rz, wet = onRiver(x, z, 1.6); if (prev && !wet && !prev.wet) pathSeg(B, prev.x, prev.z, x, z); prev = { x, z, wet }; }
+  buildLake(g, B, GL);
   for (const sg of SPOKES) pathSeg(B, ...sg);
   for (let i = 0; i < 6; i++) B.box(0.6, 0.02, 4, '#f4f6f8', 26.8 + i * 1.3, 0.07, -100);   // crosswalk over Plex Avenue
   for (const k in DPLOTS) {
@@ -5224,14 +5229,18 @@ function buildDistrict() {
   }
   g.add(B.build(MAT.std)); if (GL.p.length) g.add(GL.build(MAT.glow, false));
   if (GB.p.length) { const gm = GB.build(MAT.glass, false); gm.castShadow = false; g.add(gm); }
+  if (DIST.lampGL && DIST.lampGL.p.length) { DIST.lamps = DIST.lampGL.build(MAT.glow, false); DIST.lamps.visible = nightOn; g.add(DIST.lamps); }
   scene.add(g); DIST.group = g;
   for (const k in DPLOTS) if (!DIST.labels[k]) { const el = document.createElement('div'); el.className = 'plabel'; $('#labels').appendChild(el); DIST.labels[k] = { el, txt: '' }; }
 }
 let distAcc = 1;
 function updateDistrict(dt) {
+  if (DIST.lamps) DIST.lamps.visible = nightOn;
   for (const a of DIST.anim) {
     if (a.kind === 'bob') { a.t += dt; const span = a.x1 - a.x0, per = span / a.sp, u = (a.t % (2 * per)) / per, fwd = u < 1, x = fwd ? a.x0 + span * u : a.x1 - span * (u - 1); a.m.position.set(x, 0, a.z); a.m.rotation.y = fwd ? 0 : Math.PI; }
     else if (a.kind === 'crew') { a.ph += dt * 3; a.m.position.y = Math.max(0, Math.sin(a.ph)) * 0.06; a.tool.rotation.z = 0.4 + Math.sin(a.ph) * 0.5; }
+    else if (a.kind === 'boat') { a.u += dt * a.sp; const [x, z] = lakePt(a.u, a.k), [x2, z2] = lakePt(a.u + 0.02, a.k); a.m.position.set(x, 0.08 + Math.sin(a.u * 40) * 0.03, z); a.m.rotation.y = Math.atan2(-(z2 - z), x2 - x); }
+    else if (a.kind === 'jet') { a.ph += dt * 3; a.m.scale.y = 1 + Math.sin(a.ph) * 0.35; }
     else if (a.kind === 'arm') { a.ph += dt * 0.9; a.m.rotation.z = -0.15 + Math.sin(a.ph) * 0.22; a.m.rotation.y = Math.sin(a.ph * 0.5) * 0.5; }
   }
   const open = body.classList.contains('sheet-open'), upd = (distAcc += dt) > 1; if (upd) distAcc = 0;
@@ -5246,6 +5255,71 @@ function updateDistrict(dt) {
     const owned = S[k] && S[k].owned;
     if (!o) lotBorder(k, false, false, p);
     place(L.el, sc, sc.vis && !open && !owned && CAM.zoom < 104);
+  }
+}
+
+// ===== THE CITY PARK LAKE (v1.8.1) =====
+// Pixel tiles (run-length merged per row) for water, stone edge and beaches; a fountain island, swan boats, ducks,
+// lamps and benches along the path, umbrellas and towels on three beaches (south shore, west by volleyball, northeast cove).
+const LAKE_BEACH = [[1.0, 2.1], [2.7, 3.6], [5.15, 5.8]];
+const onBeach = a => { const t = (a + Math.PI * 2) % (Math.PI * 2); return LAKE_BEACH.some(([a0, a1]) => t >= a0 && t <= a1); };
+function lakeTile(x, z) {
+  if (onRiver(x, z, 0.4)) return null;
+  const nx = (x - LAKE.x) / LAKE.rx, nz = (z - LAKE.z) / LAKE.rz, a = Math.atan2(nz, nx), d = Math.hypot(nx, nz) / lakeR(a);
+  const ri = Math.hypot(x - LAKE.x, z - LAKE.z); if (ri < 4.2) return ri < 3.4 ? '#c9d1da' : '#b3bcc7';   // the fountain island
+  if (d < 0.5) return '#3f97d1'; if (d < 0.82) return '#4fa8dc'; if (d < 1) return '#79c9ef';
+  if (onBeach(a)) return d < 1.13 ? (d < 1.02 ? '#f6e0a4' : '#f2d38a') : null;
+  if (d < 1.05) return ((Math.round(x) + Math.round(z)) & 1) ? '#b8bec6' : '#a9b0b9';
+  return null;
+}
+function buildLake(g, B, GL) {
+  const LG = DIST.lampGL = new Builder();
+  for (let z = Math.floor(LAKE.z - LAKE.rz * 1.4); z <= Math.ceil(LAKE.z + LAKE.rz * 1.4); z++) {
+    let run = null;
+    const flush = () => { if (!run) return; const water = run.c !== '#f6e0a4' && run.c !== '#f2d38a' && !run.c.startsWith('#b') && !run.c.startsWith('#a') && run.c !== '#c9d1da'; B.box(run.n, water ? 0.07 : 0.09, 1.02, run.c, run.x0 + run.n / 2 - 0.5, water ? 0.04 : 0.03, z); run = null; };
+    for (let x = Math.floor(LAKE.x - LAKE.rx * 1.4); x <= Math.ceil(LAKE.x + LAKE.rx * 1.4); x++) {
+      const c = lakeTile(x, z);
+      if (run && c === run.c) { run.n++; continue; }
+      flush(); if (c) run = { c, x0: x, n: 1 };
+    }
+    flush();
+  }
+  // ripples and lily pads on the water
+  const R = rng(4242);
+  for (let i = 0; i < 26; i++) { const a = R() * Math.PI * 2, k = 0.25 + R() * 0.65, [x, z] = lakePt(a, k); B.box(1.2 + R(), 0.02, 0.12, '#b8e6fb', x, 0.12, z); }
+  for (let i = 0; i < 14; i++) { const a = R() * Math.PI * 2, [x, z] = lakePt(a, 0.86 + R() * 0.1); if (!onRiver(x, z, 1)) B.add(G.disc, '#3f9f4a', x, 0.13, z, 0, 0.6 + R() * 0.5, 0.6 + R() * 0.5, 1, -Math.PI / 2); }
+  // the path ring, lamps and benches
+  const N = 72; let prev = null;
+  for (let i = 0; i <= N; i++) {
+    const a = i / N * Math.PI * 2, [x, z] = lakePt(a, 1.17), wet = onRiver(x, z, 1.6);
+    if (prev && !wet && !prev.wet) pathSeg(B, prev.x, prev.z, x, z, 2.1);
+    if (!wet && i % 6 === 0 && i < N) { const [lx, lz] = lakePt(a, 1.245); B.box(0.16, 2.6, 0.16, '#3b4252', lx, 0, lz); B.box(0.5, 0.1, 0.5, '#3b4252', lx, 2.6, lz); glowBox(B, LG, 0.36, 0.34, 0.36, '#f4f6f8', '#fff1a8', lx, 2.25, lz); }
+    if (!wet && i % 6 === 3) { const [bx, bz] = lakePt(a, 1.25), ry = -a + Math.PI / 2; B.box(1.6, 0.12, 0.5, '#a0703f', bx, 0.42, bz, ry); B.box(1.6, 0.45, 0.1, '#8a5a32', bx + Math.cos(a) * 0.25, 0.5, bz + Math.sin(a) * 0.25, ry); for (const s of [-0.6, 0.6]) B.box(0.1, 0.42, 0.4, '#3b4252', bx - Math.sin(a) * s, 0, bz + Math.cos(a) * s, ry); }
+    prev = { x, z, wet };
+  }
+  // beaches: umbrellas, towels and a lifeguard chair on the south shore
+  const tc = ['#e63946', '#ffd23f', '#1fa3a3', '#3a7bd5', '#ff9de2', '#2fbf63'];
+  for (const [a0, a1] of LAKE_BEACH) for (let a = a0 + 0.12; a < a1 - 0.08; a += 0.16) {
+    const [x, z] = lakePt(a, 1.075); if (onRiver(x, z, 1.5)) continue; const c = tc[Math.floor(a * 7) % tc.length];
+    B.box(0.7, 0.02, 1.1, c, x, 0.11, z, -a);
+    if (Math.floor(a * 10) % 3 === 0) { B.box(0.07, 1.6, 0.07, '#eeeeee', x + 0.4, 0, z); B.add(G.cone, tc[(Math.floor(a * 7) + 2) % tc.length], x + 0.4, 1.75, z, 0, 1.5, 0.45, 1.5); }
+  }
+  { const [x, z] = lakePt(1.3, 1.08); for (const s of [-0.4, 0.4]) B.box(0.12, 2.2, 0.12, '#f4f6f8', x + s, 0, z); B.box(1.1, 0.12, 0.9, '#e63946', x, 2.2, z); B.box(1.1, 0.8, 0.1, '#e63946', x, 2.3, z + 0.4); }
+  // swan boat dock and kiosk on the south beach
+  { const [x, z] = lakePt(1.55, 1.0); for (let i = 0; i < 6; i++) B.box(1.8, 0.14, 0.55, '#a0703f', x, 0.2, z - i * 0.58); B.box(2.2, 2, 1.6, '#f4f6f8', x + 2.4, 0, z + 1.6); B.box(2.5, 0.4, 1.9, '#1fa3a3', x + 2.4, 2, z + 1.6); }
+  // fountain on the island: a wide basin, a tall centre jet and a ring of smaller ones
+  { const fx = LAKE.x, fz = LAKE.z; B.add(G.cyl, '#c9d1da', fx, 0.05, fz, 0, 5.4, 0.6, 5.4); B.add(G.cyl, '#6cc3ee', fx, 0.6, fz, 0, 4.7, 0.1, 4.7); B.add(G.cyl, '#c9d1da', fx, 0.6, fz, 0, 1.4, 1.4, 1.4); B.add(G.cyl, '#c9d1da', fx, 2.0, fz, 0, 2.2, 0.25, 2.2);
+    const jets = [[0, 0, 4.2, 2.25]]; for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2; jets.push([Math.cos(a) * 1.8, Math.sin(a) * 1.8, 1.6, 0.65]); }
+    for (const [ox, oz, h, y] of jets) { const jet = part(b => { b.box(0.26, h, 0.26, '#e6f7ff', 0, 0, 0); b.box(0.5, 0.18, 0.5, '#ffffff', 0, h, 0); }); jet.position.set(fx + ox, y, fz + oz); g.add(jet); DIST.anim.push({ kind: 'jet', m: jet, ph: ox * 3 + oz * 5 }); }
+    glowBox(B, LG, 4.6, 0.12, 4.6, '#6cc3ee', '#bff4ff', fx, 0.65, fz); for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2; glowBox(B, LG, 0.3, 0.2, 0.3, '#f4f6f8', '#fff1a8', fx + Math.cos(a) * 2.6, 0.62, fz + Math.sin(a) * 2.6); } }
+  // swan paddle boats and ducks going round
+  for (let i = 0; i < 4; i++) {
+    const boat = part(b => { b.box(1.3, 0.45, 0.8, '#f4f6f8', 0, 0, 0); b.box(0.22, 0.75, 0.22, '#f4f6f8', 0.55, 0.4, 0); b.box(0.32, 0.2, 0.22, '#f4f6f8', 0.68, 1.1, 0); b.box(0.14, 0.08, 0.1, '#ff8c1a', 0.86, 1.12, 0); b.box(0.5, 0.25, 0.7, i % 2 ? '#1fa3a3' : '#e63946', -0.2, 0.45, 0); });
+    g.add(boat); DIST.anim.push({ kind: 'boat', m: boat, u: i * 1.6, k: 0.5 + (i % 2) * 0.18, sp: (i % 2 ? -1 : 1) * (0.05 + i * 0.008) });
+  }
+  for (let i = 0; i < 6; i++) {
+    const duck = part(b => { b.box(0.32, 0.18, 0.22, i === 0 ? '#ffd23f' : '#f4f6f8', 0, 0, 0); b.box(0.14, 0.16, 0.14, i === 0 ? '#ffd23f' : '#2f7d4a', 0.14, 0.16, 0); b.box(0.08, 0.04, 0.06, '#ff8c1a', 0.24, 0.2, 0); });
+    g.add(duck); DIST.anim.push({ kind: 'boat', m: duck, u: i * 1.05, k: 0.88 - (i % 3) * 0.04, sp: 0.03 + (i % 2) * 0.012 });
   }
 }
 // ===== CUSTOMIZATION (v1.7.1): team colours and venue names, unlocked after your first retire =====

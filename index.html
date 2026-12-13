@@ -479,6 +479,52 @@ textarea.code{width:100%;height:92px;resize:none;border:3px solid var(--navy);bo
 #coach .btn{margin-top:8px}
 .confetti{position:fixed;top:-12px;z-index:75;width:9px;height:9px;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+/* v1.9.5 dev tools */
+#devBtn{position:fixed;z-index:69;width:56px;height:40px;border-radius:12px;border:3px solid #fff;background:#d7263d;color:#fff;font:700 16px 'Pixelify Sans',sans-serif;display:flex;align-items:center;justify-content:center;letter-spacing:1px;box-shadow:0 3px 0 rgba(0,0,0,.35);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+#devBtn.on{background:#1c2541}
+#devMenu{position:fixed;z-index:69;display:none;max-height:min(440px,70vh);flex-direction:column;background:#fffdf6;border:3px solid #1c2541;border-radius:14px;box-shadow:0 6px 0 rgba(28,37,65,.35);overflow:hidden;font-size:14px}
+#devMenu.on{display:flex}
+#devMenu .dvhead{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 8px;background:#1c2541;color:#fff;font-weight:700;font-size:13px}
+#devMenu .dvhead span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#devMenu .dvhead button{background:#d7263d;color:#fff;border:2px solid #fff;border-radius:8px;padding:3px 9px;font-weight:700;font-size:13px}
+#devMenu .dvtabs{display:flex;gap:4px;padding:6px 6px 0}
+#devMenu .dvtabs button{flex:1;padding:6px 0;border:2px solid #1c2541;border-radius:8px;background:#fff;font-weight:700;font-size:13px}
+#devMenu .dvtabs button.on{background:#1c2541;color:#fff}
+#devMenu .dvbody{overflow-y:auto;padding:4px 8px 8px;-webkit-overflow-scrolling:touch}
+#devMenu .dvr{padding:6px 0;border-bottom:2px dashed rgba(28,37,65,.14)}
+#devMenu .dvr>b{display:block;font-size:12px;color:#47507a;margin-bottom:4px}
+#devMenu .dvr>b i{font-style:normal;font-weight:400}
+#devMenu .dvr>div{display:flex;flex-wrap:wrap;gap:4px}
+#devMenu .dvr button{padding:5px 8px;border:2px solid #1c2541;border-radius:8px;background:#fff;font-weight:700;font-size:13px;box-shadow:0 2px 0 rgba(28,37,65,.25)}
+#devMenu .dvr button.on{background:#2a9d8f;color:#fff;border-color:#1d6f65}
+#devMenu .dvr button:active{transform:translateY(2px);box-shadow:none}
+#devMenu .dvn{margin:0 0 2px;font-size:12px;color:#6b7393}
+#devStat{position:fixed;z-index:69;white-space:nowrap;left:50%;transform:translateX(-50%);bottom:calc(var(--sab) + 90px);display:none;background:rgba(13,19,38,.82);color:#7dff9b;font:700 13px monospace;padding:3px 9px;border-radius:8px;pointer-events:none}
+#devStat.on{display:block}
+.devnohud #top,.devnohud .side,.devnohud #tabs,.devnohud #goal,.devnohud .bubble,.devnohud .vlabel,.devnohud .plabel,.devnohud .hlabel,.devnohud #toasts,.devnohud #inst{display:none!important}
+ul.devlog{text-align:left;margin:6px 0 8px;padding:8px 10px 8px 26px;max-height:190px;overflow-y:auto;background:#f3efe3;border-radius:10px;font-size:14px;line-height:1.35}
+/* v1.9.5 income breakdown */
+#cashB{cursor:pointer}
+#incCard{position:fixed;z-index:23;display:none;background:#fffdf6;border:3px solid var(--navy);border-radius:14px;box-shadow:0 5px 0 rgba(28,37,65,.35);padding:8px 10px 6px;font-size:14px}
+#incCard.on{display:block;animation:popIn .16s ease-out}
+@keyframes popIn{from{transform:translateY(-6px);opacity:0}to{transform:none;opacity:1}}
+#incCard .ichead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+#incCard .ichead b{font-size:14px}
+#incCard .ichead span{font-weight:700;color:#1b9e4b;font-size:15px;white-space:nowrap}
+#incCard .icrow{display:flex;align-items:center;gap:8px;padding:3px 0}
+#incCard .ici{width:28px;height:28px;border-radius:8px;background:#eef3ff;display:flex;align-items:center;justify-content:center;flex:none}
+#incCard .icmid{flex:1;min-width:0}
+#incCard .icn{display:flex;justify-content:space-between;gap:6px;font-size:13px}
+#incCard .icn span{color:#1b9e4b;font-weight:700;white-space:nowrap}
+#incCard .icbar{height:8px;border-radius:4px;background:#e6e2d6;overflow:hidden;margin-top:2px;border:1px solid rgba(28,37,65,.25)}
+#incCard .icbar i{display:block;height:100%}
+#incCard em{font-style:normal;font-weight:700;width:38px;text-align:right;font-size:13px;color:#47507a}
+#incCard .icsec{margin:7px 0 2px;padding-top:6px;border-top:2px dashed rgba(28,37,65,.15);font-size:12px;font-weight:700;color:#47507a}
+#incCard .icb{display:grid;grid-template-columns:1fr auto;column-gap:8px;padding:2px 0}
+#incCard .icb span{font-size:13px;font-weight:700}
+#incCard .icb b{font-size:13px;color:#1b9e4b;text-align:right}
+#incCard .icb small{grid-column:1/3;font-size:11px;color:#6b7393;margin-top:-1px}
+.sheet-open #incCard{display:none}
 </style>
 <div id="modal"><div class="box"><header class="sh-hd"><h2 id="mTitle"></h2></header><div class="mb" id="mBody"></div></div></div>
 <div id="packOv"></div>
@@ -701,6 +747,10 @@ function passReward(i) { // i = 0-based level index (packs rotate through the sp
   return { type: 'cash', mins: 2 + i * 0.15 };
 }
 const PATCH_NOTES = [
+  { v: '1.9.5', date: 'Dec 13, 2026', items: [
+    ['update', 'Tap your money at the top to see where it comes from: how much each sport earns per second and its share, plus every boost on top (athletes, staff, complex rating, Legacy and chemistry). Tap again or anywhere else to close it.'],
+    ['tweak', 'New behind-the-scenes tools so updates can be tested faster and more carefully.'],
+  ] },
   { v: '1.9.1', date: 'Dec 13, 2026', items: [
     ['fix', 'Rally now opens every time. Once you have played a mini game, every sport you own has its game from its very first venue, so Rally no longer stays locked after you retire.'],
     ['fix', 'A mini game that ever fails to start now closes cleanly and keeps your banked play, and a play is only used once the game has really started.'],
@@ -1589,13 +1639,21 @@ function addBackup(why, json) {
     for (;;) { try { localStorage.setItem(BACKUP_KEY, JSON.stringify(backups)); break; } catch (e) { if (backups.length <= 1) break; backups.pop(); } }
   } catch (e) { }
 }
+// v1.9.5: dev mode plays on a test copy kept under its own key, so the real save is never touched while testing.
+// The App Store build sets DEV_ALLOWED to false (build.sh with STORE=1), which switches dev mode off for good.
+const DEV_ALLOWED = true;
+const DEV_KEY = 'pixelplex_dev_v1', DEVSAVE_KEY = 'pixelplex_devsave_v1';
+let DEV = { on: false, log: [], spd: 1, three: false, light: '', hud: true, stats: false };
+try { const d = JSON.parse(localStorage.getItem(DEV_KEY) || 'null'); if (d && DEV_ALLOWED) { DEV.on = !!d.on; DEV.log = Array.isArray(d.log) ? d.log : []; } } catch (e) { }
+if (DEV.on && !localStorage.getItem(DEVSAVE_KEY)) DEV.on = false;
+const saveKey = () => DEV.on ? DEVSAVE_KEY : SAVE_KEY;
 let S = newState();
 let offlineSecs = 0;
 try {
-  const raw = localStorage.getItem(SAVE_KEY);
+  const raw = localStorage.getItem(saveKey());
   if (raw) {
     const o = JSON.parse(raw);
-    if (o.gameV !== GAME_V) addBackup(`Before the v${GAME_V} update`, raw);
+    if (o.gameV !== GAME_V && !DEV.on) addBackup(`Before the v${GAME_V} update`, raw);
     S = mergeState(newState(), migrate(o)); offlineSecs = (Date.now() - S.lastSeen) / 1000;
   }
 } catch (e) { }
@@ -1603,11 +1661,13 @@ let lastSavedAt = 0, saveTimer = 0;
 function save() {
   S.lastSeen = Date.now(); S.t = Date.now(); S.gameV = GAME_V;
   let ok = false;
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); ok = true; } catch (e) {
+  const key = saveKey();
+  try { localStorage.setItem(key, JSON.stringify(S)); ok = true; } catch (e) {
     // storage full: drop the oldest backups and try again
-    while (!ok && backups.length) { backups.pop(); try { localStorage.setItem(BACKUP_KEY, JSON.stringify(backups)); localStorage.setItem(SAVE_KEY, JSON.stringify(S)); ok = true; } catch (e2) { } }
+    while (!ok && backups.length) { backups.pop(); try { localStorage.setItem(BACKUP_KEY, JSON.stringify(backups)); localStorage.setItem(key, JSON.stringify(S)); ok = true; } catch (e2) { } }
   }
   if (ok) lastSavedAt = Date.now();
+  if (DEV.on) return; // test saves make no backups and never reach the cloud
   if (ok && S.stats.collects > 0 && (!backups.length || Date.now() - backups[0].t > BACKUP_EVERY)) addBackup('Hourly backup');
   cloudSave();
 }
@@ -1615,6 +1675,7 @@ function save() {
 function saveSoon() { clearTimeout(saveTimer); saveTimer = setTimeout(save, 250); }
 let cloudRef = null, cloudBusy = false, cloudLast = 0;
 async function cloudInit() {
+  if (DEV.on) return; // v1.9.5: no cloud while playing a dev test save
   try {
     if (!window.claude || typeof window.claude.use !== 'function') return;
     const db = await window.claude.use('db'); const user = await window.claude.use('user');
@@ -1630,7 +1691,7 @@ async function cloudInit() {
   } catch (e) { }
 }
 async function cloudSave(force) {
-  if (!cloudRef || cloudBusy) return;
+  if (!cloudRef || cloudBusy || DEV.on) return;
   if (!force && Date.now() - cloudLast < 25000) return;
   cloudBusy = true; cloudLast = Date.now();
   try { await cloudRef.set({ t: S.t, json: JSON.stringify(S) }); } catch (e) { }
@@ -2382,7 +2443,7 @@ function sunTimes(d = new Date()) {
   const noon = 12.3 + dst; return { rise: noon - dl / 2, set: noon + dl / 2 };
 }
 function computeDayK() {
-  if (dayMode === 'day') return 1; if (dayMode === 'night') return 0;
+  if (dayMode === 'day') return 1; if (dayMode === 'night') return 0; if (dayMode === 'dusk') return 0.55; // dusk: dev tools' sunset switch
   const d = new Date(), h = d.getHours() + d.getMinutes() / 60, { rise, set } = sunTimes(d);
   return clamp(Math.min((h - (rise - 0.6)) / 1.2, ((set + 0.6) - h) / 1.2), 0, 1);
 }
@@ -4379,6 +4440,7 @@ function mgTeardown() {
   updateHUD(); save();
 }
 function mgFinish() {
+  if (DEV.on && DEV.three && MG.score < MG.def.stars[2]) MG.score = MG.def.stars[2]; // v1.9.5: dev "force 3 stars"
   const M = MG, def = M.def, sp = M.sp, key = def.key, score = M.score;
   const stars = def.stars.filter(s => score >= s).length; M.stars = stars; M.phase = 'res'; $('#mgHow').classList.remove('on');
   const best0 = S.mg.best[key] || 0, pb = score > best0; if (pb) S.mg.best[key] = score;
@@ -4388,7 +4450,7 @@ function mgFinish() {
   if (S.legacy) { const rm = S.legacy.runMg || (S.legacy.runMg = {}); rm[key] = Math.max(rm[key] || 0, score); if (stars === 3) (S.legacy.runMg3 || (S.legacy.runMg3 = {}))[key] = true; }
   const day = localDay(); if (S.mg.gemDay !== day) { S.mg.gemDay = day; S.mg.gemN = 0; }
   const gems = stars === 3 && S.mg.gemN < MG_GEM_CAP ? MG_GEMS : 0; if (gems) S.mg.gemN++;
-  S.cash += cash; S.stats.earned += cash; S.gems += gems; addPass(stars === 3 ? 20 : 12); addXp(30 + stars * 15);
+  S.cash += cash; S.stats.earned += cash; S.gems += gems; addPass(stars === 3 ? 20 : 12); addXp(30 + stars * 15); S.mg.lastPay = cash; S.mg.lastPayT = Date.now(); // v1.9.5: shown in the income card
   S.mg.plays++; S.stats.mgPlays = (S.stats.mgPlays || 0) + 1; S.stats.mgStars = (S.stats.mgStars || 0) + stars;
   const sk = { hockey: 'mgGoals', football: 'mgFG', basketball: 'mgBuckets', baseball: 'mgHomers', volleyball: 'mgRally' }[sp]; S.stats[sk] = (S.stats[sk] || 0) + score;
   if (stars === 3) S.stats.mg3 = (S.stats.mg3 || 0) + 1;
@@ -5178,7 +5240,7 @@ async function exportFlow() {
 }
 function importFlow() {
   modal('Load a save code', `<p>Paste your save code below.</p><textarea class="code" id="impBox" placeholder="PIXELPLEX-…" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea><p class="sub">Your current game is backed up first, so you can always go back.</p>`,
-    [{ label: 'Load code', cls: 'blue', fn: () => { const v = ($('#impBox') || {}).value || ''; readSaveCode(v).then(o => confirmLoad(o, 'Load this save?', 'Before loading a code')).catch(e => { sfx('err'); modal('That code didn\'t work', `<p>${esc(e.message)}</p>`, [{ label: 'Try again', cls: 'blue', fn: importFlow }, { label: 'Cancel', cls: 'navy' }]); }); } }, { label: 'Cancel', cls: 'navy' }]);
+    [{ label: 'Load code', cls: 'blue', fn: () => { const v = ($('#impBox') || {}).value || ''; if (devCodeTry(v)) return; readSaveCode(v).then(o => confirmLoad(o, 'Load this save?', 'Before loading a code')).catch(e => { sfx('err'); modal('That code didn\'t work', `<p>${esc(e.message)}</p>`, [{ label: 'Try again', cls: 'blue', fn: importFlow }, { label: 'Cancel', cls: 'navy' }]); }); } }, { label: 'Cancel', cls: 'navy' }]);
   setTimeout(() => { const b = $('#impBox'); if (b) b.focus(); }, 60);
 }
 function restoreFlow(i) {
@@ -5265,6 +5327,53 @@ function installHelp() {
     <p class="sub">It opens full screen, works without internet, and your save is safe from Safari clearing old website data.</p>`,
     [{ label: 'Copy save code', cls: 'blue', fn: exportFlow }, { label: 'Got it' }]);
 }
+
+// ---- v1.9.5: income breakdown. Tap the money display to see where the money comes from ----
+let incTimer = 0;
+const incFmt = f => f >= 10 ? `x${f >= 100 ? Math.round(f) : f.toFixed(1)}` : `+${Math.round((f - 1) * 100)}%`;
+function incParts() {
+  calc(); const out = [];
+  let sum = 0, wA = 0, wS = 0, wL = 0;
+  for (const sp of ownedSports()) {
+    const V = S[sp], t = V.tier, inc = (C.v[sp] || {}).inc || 0, b = staffBoosts(sp);
+    const spw = playingIds(sp).reduce((a, id) => a + athleteSP(id), 0) * starMul(sp);
+    const base = venueIncome(sp, t, V.lv, 1, 1, 1) || 1, ath = venueIncome(sp, t, V.lv, 1 + spw / 100, 1, 1) || base;
+    const all = venueIncome(sp, t, V.lv, (1 + spw / 100 * (1 + b.coach)) * (1 + b.tk), 1 + b.vend, 1 + b.mgr) || ath;
+    out.push({ sp, inc }); sum += inc;
+    if (inc > 0) { wA += inc / (ath / base); wS += inc / (all / ath); wL += inc / lgIncMul(sp); }
+  }
+  out.sort((a, b) => b.inc - a.inc);
+  const chem = ownedSports().map(sp => [sp, chemPct(sp)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
+  return { rows: out, sum, ath: sum && wA ? sum / wA : 1, staff: sum && wS ? sum / wS : 1, legacy: sum && wL ? sum / wL : 1, cr: crMul(), crN: crRating(), chem };
+}
+function incCardHTML() {
+  const P = incParts(), tot = P.sum;
+  let h = `<div class="ichead"><b>Where your money comes from</b><span>${money(tot)}/s</span></div>`;
+  for (const r of P.rows) {
+    const pct = tot ? r.inc / tot * 100 : 0, col = (KIT_OF(r.sp).home || {}).J || '#3a86ff';
+    h += `<div class="icrow"><span class="ici">${icon(SPORT[r.sp].icon, 22)}</span><div class="icmid"><div class="icn"><b>${SPORT[r.sp].name}</b><span>${money(r.inc)}/s</span></div><div class="icbar"><i style="width:${Math.max(pct, pct > 0 ? 2 : 0).toFixed(1)}%;background:${col}"></i></div></div><em>${pct > 0 && pct < 1 ? '<1' : Math.round(pct)}%</em></div>`;
+  }
+  const line = (k, v, sub) => `<div class="icb"><span>${k}</span><b>${v}</b>${sub ? `<small>${sub}</small>` : ''}</div>`;
+  h += `<div class="icsec">Boosts on top</div>`;
+  h += line('Athletes', incFmt(P.ath), 'star power of your starters');
+  h += line('Staff', incFmt(P.staff), 'coaches, ticket staff, vendors, managers');
+  h += line('Complex rating', incFmt(P.cr), `${P.crN.toLocaleString()} upgrade levels, every sport`);
+  if (P.legacy > 1.001) h += line('Legacy', incFmt(P.legacy), 'Hall of Fame income perks');
+  if (P.chem.length) h += line('Chemistry', `+${Math.round(P.chem[0][1] * 100)}%`, `star power in ${SPORT[P.chem[0][0]].name}${P.chem.length > 1 ? ` and ${P.chem.length - 1} more` : ''}`);
+  if (S.mg && S.mg.lastPay && Date.now() - (S.mg.lastPayT || 0) < 6 * 3600e3) h += line('Last mini game', money(S.mg.lastPay), tot ? `about ${fmtTime(S.mg.lastPay / tot)} of income` : '');
+  return h;
+}
+function incOpen(on) {
+  let c = $('#incCard');
+  if (!on) { if (c) c.classList.remove('on'); clearInterval(incTimer); return; }
+  if (!c) { c = document.createElement('div'); c.id = 'incCard'; body.appendChild(c); c.addEventListener('click', () => incOpen(false)); }
+  const r = $('#cashB').getBoundingClientRect(), w = Math.min(340, innerWidth - 12);
+  c.style.width = w + 'px'; c.style.left = Math.max(6, Math.min(r.left, innerWidth - w - 6)) + 'px'; c.style.top = (r.bottom + 6) + 'px';
+  c.innerHTML = incCardHTML(); c.classList.add('on');
+  clearInterval(incTimer); incTimer = setInterval(() => { if (!c.classList.contains('on') || MG) return incOpen(false); c.innerHTML = incCardHTML(); }, 1000);
+}
+$('#cashB').addEventListener('click', e => { e.stopPropagation(); auInit(); sfx('click'); const c = $('#incCard'); incOpen(!(c && c.classList.contains('on'))); });
+document.addEventListener('pointerdown', e => { const c = $('#incCard'); if (c && c.classList.contains('on') && !c.contains(e.target) && !$('#cashB').contains(e.target)) incOpen(false); }, true);
 // ===== LEGACY: prestige, the Hall of Fame tree and retiring (v1.7.0) =====
 // A run's earnings turn into Legacy points. Retiring resets the run (venues, cash, staff, lots, owner level)
 // and keeps athlete cards, gems, cosmetics, the tree and rank. Points are spent in the Hall of Fame tree.
@@ -5867,7 +5976,7 @@ function updateLightsDecor(t) {
 let vbSunset = false; const SUNSET_SKY = new THREE.Color('#ffb48a'), SUNSET_SUN = new THREE.Color('#ff8f6b');
 function vbSunsetTint() { if (!vbSunset) return; hemi.color.lerp(SUNSET_SKY, 0.45); hemi.groundColor.lerp(new THREE.Color('#c27a8a'), 0.25); sun.color.copy(SUNSET_SUN); }
 function updateSunset() {
-  const h = new Date().getHours(), evening = dayMode === 'real' ? h >= 17 && h < 21 : false;
+  const h = new Date().getHours(), evening = dayMode === 'dusk' || (dayMode === 'real' ? h >= 17 && h < 21 : false);
   const want = !!venues.volleyball && evening && !MG && Math.hypot(CAM.tx - PLOTS.volleyball.x, CAM.tz - PLOTS.volleyball.z) < 40;
   if (want !== vbSunset) { vbSunset = want; applyDayNight(); }
 }
@@ -6739,8 +6848,9 @@ function frame(now) {
 }
 function frameBody(now) {
   const dt = Math.min(0.1, Math.max(0, (now - last) / 1000)); last = now; T += dt;
+  const dtE = DEV.on && !MG ? dt * DEV.spd : dt; // v1.9.5: dev money speed
   for (const sp of SPORTS) {
-    const cv = C.v[sp]; if (!cv) continue; const V = S[sp], earn = cv.inc * dt;
+    const cv = C.v[sp]; if (!cv) continue; const V = S[sp], earn = cv.inc * dtE;
     if (V.staff.manager) {
       S.cash += earn; S.stats.earned += earn; const m = mgrFx[sp]; m.pop += earn; m.acc += dt;
       if (m.acc > 4) { m.acc = 0; const v = venues[sp]; if (v && !body.classList.contains('sheet-open')) { const sc = toScreen(v.R.cx, SPORT[sp].bubbleY[V.tier], v.R.cz); if (sc.vis) floatText(sc.x, sc.y, '+' + money(m.pop), 'g'); } m.pop = 0; }
@@ -6763,6 +6873,7 @@ function frameBody(now) {
   if ((refAcc += dt) > 0.3) { refAcc = 0; refreshSheet(); }
   if ((dnAcc += dt) > 20) { dnAcc = 0; applyDayNight(); }
   if ((saveAcc += dt) > 10) { saveAcc = 0; save(); }
+  if (DEV.on) devFrame(dt);
   mgFrame(dt); const rc = mgActiveCam(); postMat.uniforms.persp.value = rc === cam ? 0 : 1;
   renderer.setRenderTarget(rt); renderer.render(scene, rc); renderer.setRenderTarget(null); renderer.render(postScene, postCam);
 }
@@ -6790,6 +6901,190 @@ function boot() {
   setTimeout(installInit, 1500);
 }
 try { boot(); } catch (err) { window.__ppStarted = true; $('#loadMsg').textContent = 'Something went wrong starting the game: ' + (err && err.message ? err.message : err); console.error(err); }
+// ===== v1.9.5 DEV TOOLS =====
+// A hidden test panel. Type the code word into Settings > Save > Load a code to turn it on.
+// Dev mode plays on a test copy of the save (see DEV in js2.js); leaving asks whether to keep the test save or go back.
+const DEV_CODE = 'joesheisty';
+const DEV_TABS = [['time', 'Time'], ['money', 'Money'], ['cards', 'Legacy'], ['fun', 'Fun']];
+let devTab = 'time', devOpenNow = false, devFpsN = 0, devFpsT = 0, devFps = 0;
+
+function devStore() { try { localStorage.setItem(DEV_KEY, JSON.stringify({ on: DEV.on, log: DEV.log })); } catch (e) { } }
+function devLog(s) { DEV.log.push(s); if (DEV.log.length > 80) DEV.log.shift(); devStore(); }
+function devCodeTry(v) {
+  if (!DEV_ALLOWED || String(v || '').trim().toLowerCase() !== DEV_CODE) return false;
+  if (DEV.on) { devOpenMenu(true); return true; }
+  save(); // the real save is current under its own key, and stays untouched from here on
+  DEV.on = true; DEV.log = []; DEV.spd = 1; DEV.three = false; devStore(); save(); // from now on saves go to the test copy
+  closeSheet(); devUI(); devOpenMenu(true); sfx('levelup'); toast('Dev mode on: you are playing a test copy');
+  return true;
+}
+
+// ---- leaving: keep the test save, or go back to the real one ----
+function devExit() {
+  const log = DEV.log.length ? `<ul class="devlog">${DEV.log.slice(-25).map(l => `<li>${esc(l)}</li>`).join('')}</ul>${DEV.log.length > 25 ? `<p class="sub">…and ${DEV.log.length - 25} earlier changes</p>` : ''}` : '<p class="sub">You didn\'t change anything.</p>';
+  modal('Leave dev mode?', `<p>What you changed in dev mode:</p>${log}<p class="sub">Go back and your real save comes back exactly as you left it. Keep this and the test save becomes your real game (your real save is backed up first).</p>`,
+    [{ label: 'Back to my real save', cls: 'blue', fn: devRestore }, { label: 'Keep this test save', cls: 'navy', fn: devKeep }, { label: 'Stay in dev mode' }]);
+}
+function devOff() {
+  DEV.on = false; DEV.log = []; DEV.spd = 1; DEV.three = false; DEV.hud = true; DEV.stats = false; DEV.light = '';
+  devStore(); try { localStorage.removeItem(DEVSAVE_KEY); } catch (e) { }
+  body.classList.remove('devnohud'); devOpenNow = false; devUI();
+}
+function devRestore() {
+  let raw = null; try { raw = localStorage.getItem(SAVE_KEY); } catch (e) { }
+  devOff();
+  let o = null; try { o = raw && JSON.parse(raw); } catch (e) { }
+  S = o ? mergeState(newState(), migrate(o)) : newState(); offlineSecs = 0;
+  onStateReplaced(); save(); toast('Back to your real save');
+}
+function devKeep() {
+  let raw = null; try { raw = localStorage.getItem(SAVE_KEY); } catch (e) { }
+  if (raw) addBackup('Before keeping a dev test save', raw);
+  devOff(); save(); cloudSave(true); toast('Test save kept as your game');
+}
+
+// ---- the floating DEV button and its menu ----
+function devUI() {
+  let b = $('#devBtn'), m = $('#devMenu'), st = $('#devStat');
+  if (!DEV.on) { [b, m, st].forEach(e => e && e.remove()); return; }
+  if (!b) {
+    b = document.createElement('div'); b.id = 'devBtn'; b.textContent = 'DEV'; body.appendChild(b);
+    m = document.createElement('div'); m.id = 'devMenu'; body.appendChild(m);
+    st = document.createElement('div'); st.id = 'devStat'; body.appendChild(st);
+    let pos = null; try { pos = JSON.parse(localStorage.getItem('pixelplex_devpos') || 'null'); } catch (e) { }
+    devPlace(pos ? pos.x : 10, pos ? pos.y : innerHeight * 0.42);
+    let drag = null;
+    b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); b.setPointerCapture(e.pointerId); const r = b.getBoundingClientRect(); drag = { x0: e.clientX, y0: e.clientY, ox: r.left, oy: r.top, moved: false }; });
+    b.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0; if (!drag.moved && Math.hypot(dx, dy) < 7) return; drag.moved = true; devPlace(drag.ox + dx, drag.oy + dy); });
+    b.addEventListener('pointerup', e => { if (!drag) return; const moved = drag.moved; drag = null; if (moved) { const r = b.getBoundingClientRect(); try { localStorage.setItem('pixelplex_devpos', JSON.stringify({ x: r.left, y: r.top })); } catch (e2) { } } else { auInit(); sfx('click'); devOpenMenu(!devOpenNow); } });
+    m.addEventListener('click', e => { const el = e.target.closest('[data-dv]'); if (!el) return; e.stopPropagation(); auInit(); devAct(el.dataset.dv, el.dataset.a); });
+    ['pointerdown', 'touchstart', 'wheel'].forEach(ev => m.addEventListener(ev, e => e.stopPropagation(), { passive: true }));
+  }
+  devOpenMenu(devOpenNow);
+}
+function devPlace(x, y) {
+  const b = $('#devBtn'); if (!b) return;
+  x = clamp(x, 4, innerWidth - 60); y = clamp(y, 40, innerHeight - 70); b.style.left = x + 'px'; b.style.top = y + 'px';
+  if (devOpenNow) devPlaceMenu();
+}
+function devPlaceMenu() {
+  const b = $('#devBtn'), m = $('#devMenu'); if (!b || !m) return;
+  const r = b.getBoundingClientRect(), w = Math.min(330, innerWidth - 12), h = m.offsetHeight || 300;
+  m.style.width = w + 'px'; m.style.left = clamp(r.left + r.width / 2 - w / 2, 6, innerWidth - w - 6) + 'px';
+  const below = r.top < innerHeight / 2; m.style.top = (below ? Math.min(r.bottom + 8, innerHeight - h - 8) : Math.max(8, r.top - h - 8)) + 'px';
+}
+function devOpenMenu(on) {
+  devOpenNow = on; const m = $('#devMenu'), b = $('#devBtn'); if (!m) return;
+  m.classList.toggle('on', on); b.classList.toggle('on', on);
+  if (on) { devRender(); devPlaceMenu(); }
+}
+
+// ---- menu contents ----
+const dvB = (a, arg, label, on) => `<button data-dv="${a}" data-a="${arg ?? ''}" class="${on ? 'on' : ''}">${label}</button>`;
+const dvRow = (title, btns) => `<div class="dvr"><b>${title}</b><div>${btns}</div></div>`;
+function devRender() {
+  const m = $('#devMenu'); if (!m || !devOpenNow) return; calc();
+  let h = `<div class="dvhead"><span>Test save · ${money(S.cash)} · Lv ${lvlInfo().level}</span><button data-dv="exit">Leave</button></div>`;
+  h += `<div class="dvtabs">${DEV_TABS.map(([k, n]) => dvB('tab', k, n, devTab === k)).join('')}</div><div class="dvbody">`;
+  const own = ownedSports(), sn = sp => SPORT[sp].short || SPORT[sp].name;
+  if (devTab === 'time') {
+    h += dvRow('Skip time', dvB('skip', 3600, '1 hour') + dvB('skip', 28800, '8 hours') + dvB('skip', 86400, '1 day'));
+    h += `<p class="dvn">Pays the real welcome-back money and charges mini games. A day also brings new daily objectives.</p>`;
+    h += dvRow('Money speed', [1, 2, 5, 10].map(x => dvB('spd', x, 'x' + x, DEV.spd === x)).join(''));
+    h += dvRow('Light', [['', 'Normal'], ['day', 'Day'], ['dusk', 'Sunset'], ['night', 'Night']].map(([k, n]) => dvB('light', k, n, DEV.light === k)).join(''));
+  } else if (devTab === 'money') {
+    h += dvRow('Cash', dvB('cash', 60, '+1 min') + dvB('cash', 3600, '+1 hr') + dvB('cash', 86400, '+1 day'));
+    h += dvRow('Gems', dvB('gems', 100, '+100') + dvB('gems', 1000, '+1,000'));
+    h += dvRow('Season Pass', dvB('pass', 1, '+1 level') + dvB('pass', 10, '+10 levels'));
+    h += dvRow('Owner level', dvB('lvl', 1, '+1') + dvB('lvl', 5, '+5') + dvB('lvl', 10, '+10'));
+    for (const sp of SPORTS.filter(x => TIERS_BY[x])) {
+      if (!owns(sp)) { h += dvRow(sn(sp), dvB('own', sp, 'Own it')); continue; }
+      const t = S[sp].tier, n = tiersOf(sp).length;
+      h += dvRow(`${sn(sp)} <i>stage ${t + 1}/${n}</i>`, dvB('tier', sp + ':-1', 'Stage −') + dvB('tier', sp + ':1', 'Stage +') + dvB('maxup', sp, 'Max ups'));
+    }
+  } else if (devTab === 'cards') {
+    const L = lgState();
+    h += dvRow(`Legacy <i>${L.pts || 0} pts · ${RANKS[lgRank()].name}</i>`, dvB('lgp', 50, '+50') + dvB('lgp', 500, '+500'));
+    h += dvRow('Rank', RANKS.map((r, i) => dvB('rank', i, r.name, lgRank() === i)).join(''));
+    for (const sp of own) {
+      const ps = PACKS.filter(p => p.sport === sp);
+      h += dvRow(`${sn(sp)} cards`, ps.map(p => dvB('pack', p.id, p.name.replace(' Pack', ''))).join('') + dvB('give', sp + ':2', '+Epic') + dvB('give', sp + ':3', '+Legend'));
+    }
+    h += dvRow('All cards', dvB('maxcards', '', 'Max every card I own'));
+  } else {
+    h += dvRow('Play free', own.map(sp => dvB('mg', sp, MG_DEF[sp] ? MG_DEF[sp].name : sn(sp))).join(''));
+    h += dvRow('Mini games', dvB('three', '', DEV.three ? '3 stars: ON' : '3 stars: off', DEV.three) + dvB('bank', '', 'Fill bank'));
+    h += dvRow('Preview', dvB('lvup', '', 'Level up') + dvB('away', '', 'Welcome back') + dvB('news', '', "What's New") + dvB('retire', '', 'Retire'));
+    h += dvRow('Start', dvB('fresh', '', 'New game + tutorial'));
+    h += dvRow('Views', dvB('hud', '', DEV.hud ? 'Hide HUD' : 'Show HUD', !DEV.hud) + dvB('stats', '', 'FPS + people', DEV.stats));
+    h += dvRow('Camera', own.map(sp => dvB('cam', sp, sn(sp))).join('') + dvB('cam', 'hall', 'Hall'));
+  }
+  m.innerHTML = h + '</div>';
+}
+
+// ---- actions ----
+function devRebuild() {
+  const c = { tx: CAM.tx, tz: CAM.tz, zoom: CAM.zoom }, open = devOpenNow;
+  onStateReplaced(); CAM.goal = null; Object.assign(CAM, c); clampCam(); updateCam();
+  if (DEV.light) { dayMode = DEV.light; applyDayNight(); }
+  devOpenMenu(open);
+}
+const xpToLevel = L => { let x = 0; for (let i = 1; i < L; i++) x += xpForLevel(i); return x; };
+function devAct(a, arg) {
+  const sp = (arg || '').split(':')[0], n = +((arg || '').split(':')[1] || arg);
+  let keepOpen = true;
+  switch (a) {
+    case 'tab': devTab = arg; sfx('click'); break;
+    case 'exit': devOpenMenu(false); devExit(); return;
+    // time
+    case 'skip': {
+      const secs = +arg; if (S.mg && S.mg.bank !== undefined && S.mg.bank < BANK_MAX) S.mg.bankT = (S.mg.bankT ?? Date.now()) - secs * 1000;
+      if (secs >= 86400) { S.missions.day = ''; ensureDaily(); }
+      if (!S.stats.collects) S.stats.collects = 1;
+      offlineSecs = secs; devOpenMenu(false); keepOpen = false; welcomeBack(); mgBtnUpdate();
+      devLog(`Skipped ${fmtTime(secs)}`); break;
+    }
+    case 'spd': DEV.spd = +arg; devLog(`Money speed x${arg}`); break;
+    case 'light': DEV.light = arg; dayMode = arg || S.settings.day || 'real'; applyDayNight(); vbSunset = false; updateSunset(); devLog(`Light: ${arg || 'normal'}`); break;
+    // money and progress
+    case 'cash': { const amt = Math.max(100, C.inc * +arg); S.cash += amt; S.stats.earned += amt; flyCoins(innerWidth / 2, innerHeight / 2, 6); sfx('coin'); devLog(`+${money(amt)} cash (${fmtTime(+arg)} of income)`); break; }
+    case 'gems': S.gems += +arg; sfx('coin'); devLog(`+${arg} gems`); break;
+    case 'pass': ensurePass(); S.pass.xp += +arg * PASS_XP; sfx('coin'); devLog(`+${arg} Season Pass level${+arg > 1 ? 's' : ''}`); break;
+    case 'lvl': { const L = lvlInfo().level + +arg; addXp(xpToLevel(L) - S.xp); devLog(`Owner level to ${L}`); break; }
+    case 'own': Object.assign(S[sp], { owned: true, tier: 0, lv: emptyLv(), pile: 0 }); devLog(`Own ${SPORT[sp].name}`); devRebuild(); break;
+    case 'tier': { const T = tiersOf(sp), t = clamp(S[sp].tier + n, 0, T.length - 1); if (t === S[sp].tier) { toast(n > 0 ? 'Already the last stage' + (T.length < 6 ? ' (stage 6 needs its Hall of Fame node)' : '') : 'Already the first stage'); return; } S[sp].tier = t; S[sp].lv = emptyLv(); devLog(`${SPORT[sp].name} to stage ${t + 1} (${T[t].name})`); devRebuild(); break; }
+    case 'maxup': { const T = tiersOf(sp)[S[sp].tier]; for (const k of LINE_KEYS) S[sp].lv[k] = Math.max(S[sp].lv[k] || 0, T.max); devLog(`Maxed ${SPORT[sp].name} upgrades`); devRebuild(); break; }
+    // legacy and cards
+    case 'lgp': { const L = lgState(); L.pts = (L.pts || 0) + +arg; L.earned = (L.earned || 0) + +arg; devLog(`+${arg} Legacy points`); break; }
+    case 'rank': { const L = lgState(); L.earned = RANKS[n].at; L.rankFloor = n; devLog(`Rank to ${RANKS[n].name}`); devRebuild(); break; }
+    case 'pack': { const p = PACKS.find(q => q.id === arg); devOpenMenu(false); keepOpen = false; openPackFlow(p, true); devLog(`Opened a free ${SPORT[p.sport].name} ${p.name}`); break; }
+    case 'give': { const pool = ATHLETES.filter(x => x.sport === sp && x.r === n), fresh = pool.filter(x => !S.athletes[x.id]), a = pick(fresh.length ? fresh : pool); addCopy(a.id); calc(); toast(`${a.name} (${RARITY[n].name}) joined`); devLog(`Gave ${a.name}, ${RARITY[n].name}`); break; }
+    case 'maxcards': { let k = 0; for (const id in S.athletes) if (ATH[id]) { S.athletes[id].level = athMax(id); S.athletes[id].copies = 0; k++; } calc(); toast(`Maxed ${k} cards`); devLog(`Maxed all ${k} cards`); break; }
+    // triggers and views
+    case 'mg': devOpenMenu(false); keepOpen = false; mgStart(arg); devLog(`Played ${MG_DEF[arg].name} free`); break;
+    case 'three': DEV.three = !DEV.three; devLog(`Force 3 stars ${DEV.three ? 'on' : 'off'}`); break;
+    case 'bank': mgBank(); S.mg.bank = BANK_MAX; S.mg.bankT = Date.now(); mgBtnUpdate(); devLog('Filled the mini game bank'); break;
+    case 'lvup': { const L = lvlInfo().level + 1; addXp(xpToLevel(L) - S.xp); devLog(`Level up to ${L}`); break; }
+    case 'away': if (!S.stats.collects) S.stats.collects = 1; offlineSecs = 3 * 3600; devOpenMenu(false); keepOpen = false; welcomeBack(); devLog('Previewed welcome back (3 hours)'); break;
+    case 'news': S.seenV = (PATCH_NOTES[1] || {}).v || ''; devOpenMenu(false); keepOpen = false; whatsNew(); devLog("Previewed What's New"); break;
+    case 'retire': if (!lgCanRetire()) { toast(`Run not worth ${LG_MIN} Legacy yet: add cash a few times`); sfx('err'); return; } devOpenMenu(false); keepOpen = false; lgRetireFlow(); devLog('Opened retire'); break;
+    case 'fresh': S = newState(); offlineSecs = 0; devLog('Started a new game (tutorial)'); devRebuild(); devOpenMenu(false); keepOpen = false; break;
+    case 'hud': DEV.hud = !DEV.hud; body.classList.toggle('devnohud', !DEV.hud); break;
+    case 'stats': DEV.stats = !DEV.stats; $('#devStat').classList.toggle('on', DEV.stats); break;
+    case 'cam': if (arg === 'hall') CAM.goal = { x: HALL.x, z: HALL.z, zoom: 22 }; else focusVenue(arg, true); break;
+  }
+  calc(); updateHUD(); saveSoon();
+  if (keepOpen) devRender();
+}
+function devFrame(dt) {
+  devFpsN++; devFpsT += dt;
+  if (devFpsT >= 0.5) {
+    devFps = Math.round(devFpsN / devFpsT); devFpsN = 0; devFpsT = 0;
+    const st = $('#devStat'); if (st && DEV.stats) { let ppl = 0; for (let i = 0; i < pTop; i++) if (PEOPLE[i].on) ppl++; st.textContent = `${devFps} fps · ${ppl} people · x${DEV.spd}`; }
+  }
+}
+// after a reload in dev mode, bring the button back
+if (DEV.on) devUI();
 </script>
 </body>
 </html>

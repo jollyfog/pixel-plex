@@ -40,6 +40,7 @@ body.lk-mis #sideR,body.lk-pass #sideL{opacity:0;pointer-events:none}
 #goal i{font-style:normal;font-size:12px;color:#2fbf63}
 body.mg #goal,body.sheet-open #goal{display:none!important}
 input.cname{width:100%;font:inherit;font-size:20px;padding:10px 12px;border:3px solid var(--navy);border-radius:10px;margin:8px 0 4px;text-align:center}
+/* v1.8.2 */ .crline{display:block;text-align:center;margin:2px 0 10px;padding:9px 12px;border-radius:12px;background:#fff7dd;border:2px solid #f2d27a;font-size:14px;color:#1c2541}.crline .g{color:#2a8a3e}
 #misBtn{width:82px;font-size:11.5px;letter-spacing:-.02em} /* v1.8: OBJECTIVES fits */
 </style>
 </head>
@@ -639,16 +640,25 @@ const DAILY_POOL = [
   { id: 'play', stat: 'playSec', n: [8, 12], mul: 60, gems: 10, xp: 40, text: n => `Play for ${Math.round(n / 60)} minutes` },
 ];
 const SEASONS = ['New Year Faceoff', 'Rivalry Month', 'Spring Thaw', 'Playoff Push', 'Cup Chase', 'Summer League', 'Heatwave Classic', 'Training Camp', 'Preseason Hype', 'Opening Night', 'Frost Fest', 'Winter Classic'];
-const PASS_XP = 120, PASS_LEVELS = 50, DAILY_COUNT = 5;
+// v1.8.2: 100 levels at 250 points; a player who plays every day and clears the dailies finishes in about a month
+const PASS_XP = 250, PASS_LEVELS = 100, DAILY_COUNT = 5;
 function passReward(i) { // i = 0-based level index (packs rotate through the sports you own)
-  if (i === 29 || i === 49) return { type: 'pack', pack: 'allstar' };
-  if (i === 9 || i === 19 || i === 39) return { type: 'pack', pack: 'pro' };
-  if (i === 24 || i === 34 || i === 44) return { type: 'gems', n: 60 + i };
+  if (i === 99) return { type: 'allpacks', pack: 'allstar' };          // the finale: an All-Star pack for every sport you own
+  if (i % 25 === 24) return { type: 'pack', pack: 'allstar' };          // levels 25, 50, 75
+  if (i % 10 === 9) return { type: 'pack', pack: 'pro' };
+  if (i % 25 === 12) return { type: 'gems', n: 75 + Math.round(i / 2) }; // big gem levels 13, 38, 63, 88
   if (i % 5 === 4) return { type: 'pack', pack: 'rookie' };
-  if (i % 3 === 2) return { type: 'gems', n: 10 + i };
-  return { type: 'cash', mins: 2 + i * 0.25 };
+  if (i % 3 === 2) return { type: 'gems', n: 10 + Math.round(i * 0.6) };
+  return { type: 'cash', mins: 2 + i * 0.15 };
 }
 const PATCH_NOTES = [
+  { v: '1.8.2', date: 'Dec 13, 2026', items: [
+    ['update', 'Complex rating: every upgrade level you build in any sport adds 1 point, and every 15 points add +1% income to the whole complex (about double once five sports are fully built with tier 6). Prices were adjusted so normal pacing stays the same, which means upgrades past max now pay off everywhere.'],
+    ['update', 'Chemistry: each Epic athlete you own in an older sport gives every newer sport +2% star power, and each Legendary gives +5%. See it on the Roster tab.'],
+    ['update', 'The Season Pass has 100 levels of gems, packs and cash, and level 100 opens an All-Star Pack for every sport you own. Points now come mostly from daily objectives (+40), the daily sweep (+60), weekly challenges (+60), new venues (+20) and mini games; upgrades no longer give pass points. Play every day to finish it. The level you reached this month is kept.'],
+    ['tweak', 'Mini games now pay on your whole complex\'s income, so the Shootout pays as much as Rally.'],
+    ['tweak', 'Legacy ranks take longer to reach: Silver at 500, Gold at 2,500, Platinum at 7,000, Diamond at 15,000 and Legend at 30,000. Each new sport now doubles a run\'s Legacy points instead of quadrupling them. Any rank you already reached is kept.'],
+  ] },
   { v: '1.8.1', date: 'Dec 12, 2026', items: [
     ['update', 'The pond is now a city park lake: a wavy shoreline with a stone edge, three beaches with umbrellas and towels, a fountain island, swan paddle boats, ducks, and lamps and benches all along the path.'],
     ['fix', 'The beach court and the volleyball gym no longer overlap: the beach stand stops before the gym and a boardwalk runs between them.'],
@@ -1263,6 +1273,18 @@ const OTHER = {
   baseball: [1.3e11, 8.1e11, 1.3e12, 1.3e12, 1.3e12, 5e15],
   volleyball: [1.3e14, 8.1e14, 1.3e15, 1.3e15, 1.3e15, 5e18],
 };
+// v1.8.2: complex rating. Every upgrade level you have built in any sport adds 1 point, and each point is +1/1500 income
+// everywhere (about 2x once five sports are fully built with tier 6). Prices are raised by the rating you would
+// normally have while building each tier, so the normal path keeps its pacing; extra levels (past max) are the bonus.
+const CR_K = 1 / 1500;
+const CRX = {
+  hockey: [1.01, 1.03, 1.07, 1.12, 1.17, 1.3],
+  football: [1.07, 1.15, 1.22, 1.28, 1.35, 1.5],
+  basketball: [1.22, 1.32, 1.38, 1.44, 1.52, 1.69],
+  baseball: [1.43, 1.51, 1.56, 1.62, 1.68, 1.86],
+  volleyball: [1.61, 1.69, 1.74, 1.79, 1.84, 1.98],
+};
+const crx = (sp, t) => (CRX[sp] || [])[Math.min(t, 5)] || 1;
 const LOT_PRICE = { football: 370000, basketball: 1.4e9, baseball: 1.8e13, volleyball: 1.8e16 };
 function nice(c) { if (!isFinite(c)) return c; if (c < 100) return Math.ceil(c); const p = Math.pow(10, Math.floor(Math.log10(c)) - 2); return Math.ceil(c / p) * p; }
 const ECON = {};
@@ -1281,10 +1303,10 @@ for (const sp of Object.keys(TIERS_BY)) {
       E.cost[t][k] = rs.map((r, l) => {
         const own = A + U * SUM_W * (before + 0.5 * r); before += r;
         const gap = P.first[t] * Math.pow(P.last[t] / P.first[t], l / (M - 1));
-        return nice(gap * (own + OTHER[sp][t]) * LINE_W[k] / (SUM_W / 6) * (t === 5 ? T6_PRICE : 1));
+        return nice(gap * (own + OTHER[sp][t]) * LINE_W[k] / (SUM_W / 6) * (t === 5 ? T6_PRICE : 1) * crx(sp, t));
       });
     }
-    E.xf[t] = t + 1 < tiers.length ? nice(P.timeT[t] * (B + OTHER[sp][t]) * (t + 1 === 5 ? T6_PRICE : 1)) : Infinity;
+    E.xf[t] = t + 1 < tiers.length ? nice(P.timeT[t] * (B + OTHER[sp][t]) * (t + 1 === 5 ? T6_PRICE : 1) * (crx(sp, t) + crx(sp, t + 1)) / 2) : Infinity;
     a = B * STEP;
   }
   ECON[sp] = E;
@@ -1306,7 +1328,7 @@ function upgradeGainS(sp, t, key, lvl) { return gainAt(sp, t, key, lvl) || 0; }
 function hookCost(sp, c) { const m = COST_HOOK ? COST_HOOK(sp) : 1; return m === 1 || !isFinite(c) ? c : nice(c * m); }
 function upgradeCostS(sp, t, key, lvl) { return hookCost(sp, costAt(sp, t, key, lvl)); }
 function transformCostS(sp, t) { return hookCost(sp, ECON[sp].xf[t]); }
-function lotCost(sp) { return LOT_PRICE[sp]; }
+function lotCost(sp) { return nice(LOT_PRICE[sp] * crx(sp, 0)); }
 // v1.7.2: flatter curve (was 70 * L^1.4): the old one left zero spare levels at every late gate
 function xpForLevel(L) { return Math.round(64 * Math.pow(L, 1.36)); }
 function levelFromXp(xp) { let L = 1, need = xpForLevel(1); while (xp >= need) { xp -= need; L++; need = xpForLevel(L); } return { level: L, into: xp, need }; }
@@ -1427,7 +1449,7 @@ function newState() {
     mg: { best: { so: 0, fg: 0, bb: 0, hr: 0 }, three: { so: false, fg: false, bb: false, hr: false }, fgLong: 0, plays: 0, next: 0, seen: false, gemDay: '', gemN: 0 },
     stats: { mgPlays: 0, mgStars: 0, collects: 0, upgrades: 0, packs: 0, staffActions: 0, playSec: 0, earned: 0, rare: 0, epic: 0, legend: 0 },
     missions: { day: '', daily: [], ms: 0, msF: 0, msB: 0 },
-    pass: { month: '', xp: 0, claimed: [], v: 2 },
+    pass: { month: '', xp: 0, claimed: [], v: 3 },
     tut: 0, nameIdx: 0, tutV: 2, cname: '', hints: {},
     ach: {}, custom: { colors: {}, names: {} },
     legacy: { pts: 0, earned: 0, retires: 0, nodes: {}, moment: {}, runMg: {}, seen: false, run0: null },
@@ -1445,8 +1467,12 @@ function migrate(o) {
   if (!o) return o;
   // v1.7.6: the tutorial was rebuilt; anyone part way through the old one skips ahead
   if (o.tutV !== 2) { if (o.tut > 0 && o.tut < 99) o.tut = 99; o.tutV = 2; }
+  // v1.8.2: ranks were stretched; keep the rank a player had already earned on the old scale
+  if (o.legacy && o.legacy.rkV !== 2) { const e = o.legacy.earned || 0; o.legacy.rankFloor = [50, 150, 400, 1000, 2500].filter(a => e >= a).length; o.legacy.rkV = 2; }
   // v1.1.0: the Season Pass runs on pass points; keep claimed rewards, re-base progress on them
-  if (o.pass && o.pass.v !== 2) { o.pass.xp = (o.pass.claimed || []).length * PASS_XP; o.pass.v = 2; }
+  if (o.pass && o.pass.v !== 2 && o.pass.v !== 3) { o.pass.xp = (o.pass.claimed || []).length * 120; o.pass.v = 2; }
+  // v1.8.2: 100 levels at 250 points (was 50 at 120); keep the level you had reached this month
+  if (o.pass && o.pass.v === 2) { const l = Math.min(50, Math.floor((o.pass.xp || 0) / 120)), f = ((o.pass.xp || 0) - l * 120) / 120; o.pass.xp = Math.round((l + Math.min(1, f)) * PASS_XP); o.pass.v = 3; }
   // v1.2.0: staff now belongs to a venue
   if (o.staff && o.hockey && !o.hockey.staff) { o.hockey.staff = o.staff; }
   delete o.staff;
@@ -1563,16 +1589,24 @@ function rosterSorted(sp) { return Object.keys(S.athletes).filter(id => ATH[id] 
 function playingIds(sp) { return rosterSorted(sp).slice(0, tierOf(sp).roster); }
 function ownedCount(sp, r) { return Object.keys(S.athletes).filter(id => ATH[id] && ATH[id].sport === sp && (r === undefined || ATH[id].r === r)).length; }
 function staffBoosts(sp) { return staffFx(sp); }
+// v1.8.2: complex rating = every upgrade level built in every sport this run (past-max levels count too)
+function crRating() { let n = 0; for (const sp of SPORTS) { if (!owns(sp)) continue; const V = S[sp], T = tiersOf(sp); for (let i = 0; i < V.tier; i++) n += T[i].max * 6; for (const k of LINE_KEYS) n += V.lv[k] || 0; } return n; }
+const crMul = () => 1 + crRating() * CR_K;
+// v1.8.2: chemistry. Epic (+2%) and Legendary (+5%) athletes you own in older sports raise a newer sport's star power
+const CHEM = [0, 0, 0.02, 0.05];
+function chemPct(sp) { const i = SPORTS.indexOf(sp); let p = 0; for (const id in S.athletes) { const a = ATH[id]; if (a && a.r >= 2 && SPORTS.indexOf(a.sport) < i) p += CHEM[a.r]; } return p; }
+const starMul = sp => lgStarMul(sp) * (1 + chemPct(sp));
 function incomeFor(sp, t, lvIn) {
-  const b = staffBoosts(sp), spw = playingIds(sp).reduce((a, id) => a + athleteSP(id), 0) * lgStarMul(sp);
-  return venueIncome(sp, t, lvIn, (1 + spw / 100 * (1 + b.coach)) * (1 + b.tk), 1 + b.vend, 1 + b.mgr) * lgIncMul(sp);
+  const b = staffBoosts(sp), spw = playingIds(sp).reduce((a, id) => a + athleteSP(id), 0) * starMul(sp);
+  let m = crMul(); if (lvIn !== S[sp].lv) { let d = 0; for (const k of LINE_KEYS) d += (lvIn[k] || 0) - (S[sp].lv[k] || 0); m += d * CR_K; } // previews count the extra level too
+  return venueIncome(sp, t, lvIn, (1 + spw / 100 * (1 + b.coach)) * (1 + b.tk), 1 + b.vend, 1 + b.mgr) * lgIncMul(sp) * m;
 }
 function calc() {
   C = { inc: 0, v: {} };
   for (const sp of SPORTS) {
     if (!owns(sp)) continue;
     const V = S[sp], t = V.tier, T = tiersOf(sp)[t], b = staffBoosts(sp);
-    const spw = playingIds(sp).reduce((a, id) => a + athleteSP(id), 0) * lgStarMul(sp), att = 0.6 + 0.4 * Math.min(1, V.lv.lights / T.max);
+    const spw = playingIds(sp).reduce((a, id) => a + athleteSP(id), 0) * starMul(sp), att = 0.6 + 0.4 * Math.min(1, V.lv.lights / T.max);
     const inc = incomeFor(sp, t, V.lv);
     C.v[sp] = { inc, sp: spw, star: spw * (1 + b.coach), boosts: b, att, fans: Math.round(T.cap * (1 + 0.6 * V.lv.seats) * att), pileCap: Math.max(25, inc * 300), offCap: b.cap, offRate: b.off };
     C.inc += inc;
@@ -1814,8 +1848,8 @@ function claimableCount() {
   for (const w of ['O', 'F', 'B', 'D', 'V', 'M']) if (msOn(w)) { const q = msProg(w, msIdx(w)); if (q && q.done) n++; }
   return n + extraClaimable();
 }
-function claimDaily(i) { const d = S.missions.daily[i]; if (!d || d.claimed || dailyProg(d) < d.target) return; d.claimed = true; S.gems += d.gems; S.stats.dailyDone = (S.stats.dailyDone || 0) + 1; addXp(d.xp); addPass(30); sfx('buy'); toast(`+${d.gems} gems`); }
-const SWEEP_GEMS = 30, SWEEP_PASS = 40;
+function claimDaily(i) { const d = S.missions.daily[i]; if (!d || d.claimed || dailyProg(d) < d.target) return; d.claimed = true; S.gems += d.gems; S.stats.dailyDone = (S.stats.dailyDone || 0) + 1; addXp(d.xp); addPass(40); sfx('buy'); toast(`+${d.gems} gems`); }
+const SWEEP_GEMS = 30, SWEEP_PASS = 60;
 const sweepReady = () => S.missions.daily.length > 0 && S.missions.daily.every(d => d.claimed) && S.missions.sweep !== S.missions.day;
 function claimSweep() { if (!sweepReady()) return; S.missions.sweep = S.missions.day; S.gems += SWEEP_GEMS; addXp(60); addPass(SWEEP_PASS); sfx('levelup'); spawnConfetti(60); toast(`Daily sweep! +${SWEEP_GEMS} gems`); }
 function claimMilestone(which) {
@@ -1826,20 +1860,23 @@ function claimMilestone(which) {
 }
 
 // ===== SEASON PASS =====
-function ensurePass() { const m = localMonth(); if (S.pass.month !== m) { S.pass.month = m; S.pass.xp = 0; S.pass.claimed = []; } }
+function ensurePass() { const m = localMonth(); if (S.pass.month !== m) { S.pass.month = m; S.pass.xp = 0; S.pass.claimed = []; S.pass.v = 3; } }
 function passLevel() { return Math.min(PASS_LEVELS, Math.floor(S.pass.xp / PASS_XP)); }
 function passClaimable() { ensurePass(); const L = passLevel(); let n = 0; for (let i = 0; i < L; i++) if (!S.pass.claimed.includes(i)) n++; return n; }
 function seasonName() { return SEASONS[new Date().getMonth()]; }
 function seasonDaysLeft() { const d = new Date(), end = new Date(d.getFullYear(), d.getMonth() + 1, 1); return Math.max(1, Math.ceil((end - d) / 86400000)); }
-function passPack(r, i) { const os = ownedSports(), sp = os[i % os.length]; return ({ hockey: '', football: 'f_', basketball: 'b_', baseball: 'd_', volleyball: 'v_' })[sp] + r.pack; }
-function rewardText(r, i) { if (r.type === 'gems') return `${r.n} gems`; if (r.type === 'pack') { const p = PACKS.find(q => q.id === passPack(r, i)); return `${p.name} (${p.sport[0].toUpperCase() + p.sport.slice(1)})`; } return `${money(Math.max(100, C.inc * 60 * r.mins))} cash`; }
+const PACK_PRE = { hockey: '', football: 'f_', basketball: 'b_', baseball: 'd_', volleyball: 'v_' };
+function passPack(r, i) { const os = ownedSports(), sp = os[i % os.length]; return PACK_PRE[sp] + r.pack; }
+function rewardText(r, i) { if (r.type === 'gems') return `${r.n} gems`; if (r.type === 'allpacks') return `All-Star Pack for every sport you own (${ownedSports().length})`; if (r.type === 'pack') { const p = PACKS.find(q => q.id === passPack(r, i)); return `${p.name} (${p.sport[0].toUpperCase() + p.sport.slice(1)})`; } return `${money(Math.max(100, C.inc * 60 * r.mins))} cash`; }
 function claimPass(i) {
   if (i >= passLevel() || S.pass.claimed.includes(i)) return;
   const r = passReward(i); S.pass.claimed.push(i); S.stats.passClaims = (S.stats.passClaims || 0) + 1;
   if (r.type === 'gems') { S.gems += r.n; toast(`+${r.n} gems`); sfx('buy'); }
   else if (r.type === 'cash') { const a = Math.max(100, C.inc * 60 * r.mins); S.cash += a; S.stats.earned += a; toast(`+${money(a)}`); sfx('coin'); }
+  else if (r.type === 'allpacks') { const ps = ownedSports().map(sp => PACKS.find(p => p.id === PACK_PRE[sp] + 'allstar')); spawnConfetti(90); sfx('levelup'); packQueue.push(...ps.slice(1)); openPackFlow(ps[0], true); }
   else openPackFlow(PACKS.find(p => p.id === passPack(r, i)), true);
 }
+const packQueue = []; // v1.8.2: packs waiting to open one after another (Season Pass finale)
 
 // ===== DRAFT =====
 function rollRarity(odds, min = 0) {
@@ -4235,11 +4272,11 @@ function mgFinish() {
   const best0 = S.mg.best[key] || 0, pb = score > best0; if (pb) S.mg.best[key] = score;
   if (sp === 'football') S.mg.fgLong = Math.max(S.mg.fgLong || 0, M.long);
   if (stars === 3) S.mg.three[key] = true;
-  const inc = C.v[sp] ? C.v[sp].inc : 0, cash = Math.ceil(inc * 170 * Math.max(0.1, Math.min(1.25, score / def.stars[2])) * lgMgMul(sp));
+  const inc = C.inc || 0, cash = Math.ceil(inc * 170 * Math.max(0.1, Math.min(1.25, score / def.stars[2])) * lgMgMul(sp));
   if (S.legacy) { const rm = S.legacy.runMg || (S.legacy.runMg = {}); rm[key] = Math.max(rm[key] || 0, score); if (stars === 3) (S.legacy.runMg3 || (S.legacy.runMg3 = {}))[key] = true; }
   const day = localDay(); if (S.mg.gemDay !== day) { S.mg.gemDay = day; S.mg.gemN = 0; }
   const gems = stars === 3 && S.mg.gemN < MG_GEM_CAP ? MG_GEMS : 0; if (gems) S.mg.gemN++;
-  S.cash += cash; S.stats.earned += cash; S.gems += gems; addPass(stars === 3 ? 6 : 3); addXp(20 + stars * 10);
+  S.cash += cash; S.stats.earned += cash; S.gems += gems; addPass(stars === 3 ? 8 : 4); addXp(20 + stars * 10);
   S.mg.plays++; S.stats.mgPlays = (S.stats.mgPlays || 0) + 1; S.stats.mgStars = (S.stats.mgStars || 0) + stars;
   const sk = { hockey: 'mgGoals', football: 'mgFG', basketball: 'mgBuckets', baseball: 'mgHomers', volleyball: 'mgRally' }[sp]; S.stats[sk] = (S.stats[sk] || 0) + score;
   if (stars === 3) S.stats.mg3 = (S.stats.mg3 || 0) + 1;
@@ -4249,7 +4286,7 @@ function mgFinish() {
   res.innerHTML = `<h3>${def.name}</h3><div class="mgstars">${[0, 1, 2].map(i => `<span class="st" data-i="${i}">${ico('star', 44)}</span>`).join('')}</div>
     <div class="mgbig">${score}<small>${def.unit}</small></div><div class="mgsub">${sub}</div>
     ${pb ? '<div class="mgpb">NEW BEST!</div>' : `<div class="mgsub">Best: ${best0} ${def.unit}</div>`}
-    <div class="mgrw"><span>${ico('cash', 20)}+${money(cash)}</span>${gems ? `<span>${ico('gem', 18)}+${gems}</span>` : ''}<span>${ico('ticket', 20)}+${stars === 3 ? 6 : 3}</span></div>
+    <div class="mgrw"><span>${ico('cash', 20)}+${money(cash)}</span>${gems ? `<span>${ico('gem', 18)}+${gems}</span>` : ''}<span>${ico('ticket', 20)}+${stars === 3 ? 8 : 4}</span></div>
     <div class="mgsub tiny">Next: ${def.stars.map((s, i) => `${'★'.repeat(i + 1)} ${s}`).join(' · ')}${stars === 3 && !gems ? ' · daily gem limit reached' : ''}</div>
     <button class="btn wide" id="mgDone">Collect</button>`;
   res.classList.add('on'); sfx('buzzer');
@@ -4801,10 +4838,12 @@ function installHelp() {
 // A run's earnings turn into Legacy points. Retiring resets the run (venues, cash, staff, lots, owner level)
 // and keeps athlete cards, gems, cosmetics, the tree and rank. Points are spent in the Hall of Fame tree.
 const LG_MIN = 10;                                   // a run must be worth this many points to retire
-const lgPointsFor = E => Math.floor(10 * Math.pow(Math.max(0, E) / 1e17, 0.2));
+// v1.8.2: softer above a full four-sport run (each new sport doubles a run's points instead of quadrupling them)
+const lgPointsFor = E => { const r = Math.max(0, E) / 1e17; return Math.floor(r <= 1e3 ? 10 * Math.pow(r, 0.2) : 10 * Math.pow(1e3, 0.2) * Math.pow(r / 1e3, 0.1)); };
 const RANKS = [
-  { name: 'Bronze', at: 0, col: '#cd7f32' }, { name: 'Silver', at: 50, col: '#c0c7d0' }, { name: 'Gold', at: 150, col: '#ffc93c' },
-  { name: 'Platinum', at: 400, col: '#9fe3e0' }, { name: 'Diamond', at: 1000, col: '#8be3ff' }, { name: 'Legend', at: 2500, col: '#ff4d8a' },
+  // v1.8.2: stretched so each rank takes an active player about 1 to 2 weeks (was 50 / 150 / 400 / 1000 / 2500)
+  { name: 'Bronze', at: 0, col: '#cd7f32' }, { name: 'Silver', at: 500, col: '#c0c7d0' }, { name: 'Gold', at: 2500, col: '#ffc93c' },
+  { name: 'Platinum', at: 7000, col: '#9fe3e0' }, { name: 'Diamond', at: 15000, col: '#8be3ff' }, { name: 'Legend', at: 30000, col: '#ff4d8a' },
 ];
 const lgCost = (b, g, n) => Array.from({ length: n }, (_, i) => Math.round(b * Math.pow(g, i)));
 // node layout: col/row inside its branch, parents must have at least 1 level
@@ -4853,6 +4892,7 @@ COST_HOOK = sp => lgCostMul(sp);
 function lgState() {
   if (!S.legacy) S.legacy = {};
   const L = S.legacy;
+  if (L.rkV === undefined) L.rkV = 2; // v1.8.2: new Legacy data is on the new rank scale
   if (!L.nodes) L.nodes = {}; if (!L.moment) L.moment = {}; if (!L.runMg) L.runMg = {};
   if (!L.run0) L.run0 = { earned: 0, playSec: 0, upgrades: 0, packs: 0, mgPlays: 0, t: S.created || Date.now() };
   return L;
@@ -4860,7 +4900,7 @@ function lgState() {
 const lgRunEarned = () => Math.max(0, S.stats.earned - lgState().run0.earned);
 const lgRunValue = () => lgPointsFor(lgRunEarned());
 const lgCanRetire = () => lgRunValue() >= LG_MIN;
-const lgRank = (total = lgState().earned || 0) => { let r = 0; RANKS.forEach((k, i) => { if (total >= k.at) r = i; }); return r; };
+const lgRank = (total = lgState().earned || 0) => { let r = 0; RANKS.forEach((k, i) => { if (total >= k.at) r = i; }); return Math.max(r, lgState().rankFloor || 0); }; // v1.8.2: ranks earned before the retune are kept
 const lgHallOpen = () => { const L = lgState(); return !!(L.seen || L.retires); };
 function lgCheckHall() { // the Hall of Fame appears the first time a run is worth a retire
   const L = lgState(); if (L.seen || !lgCanRetire()) return;
@@ -5071,7 +5111,7 @@ function ensureWeekly() {
 const weeklyText = w => WEEKLY_POOL.find(p => p.id === w.id).text(w.target);
 const weeklyProg = w => Math.max(0, Math.min(w.target, (S.stats[w.stat] || 0) - w.base));
 const weeklySweepReady = () => S.missions.weekly && S.missions.weekly.length && S.missions.weekly.every(w => w.claimed) && S.missions.wsweep !== S.missions.week;
-function claimWeekly(i) { const w = S.missions.weekly[i]; if (!w || w.claimed || weeklyProg(w) < w.target) return; w.claimed = true; S.gems += w.gems; addXp(80); addPass(40); sfx('buy'); toast(`+${w.gems} gems`); }
+function claimWeekly(i) { const w = S.missions.weekly[i]; if (!w || w.claimed || weeklyProg(w) < w.target) return; w.claimed = true; S.gems += w.gems; addXp(80); addPass(60); sfx('buy'); toast(`+${w.gems} gems`); }
 function claimWeeklySweep() {
   if (!weeklySweepReady()) return; S.missions.wsweep = S.missions.week;
   const owned = ownedSports(), sp = owned.slice().sort((a, b) => ownedCount(a) - ownedCount(b))[0] || 'hockey', pack = PACKS.find(p => p.sport === sp && p.id.endsWith('allstar'));
@@ -5542,7 +5582,7 @@ function collect(sp) {
 function buyUpgrade(sp, k, btn) {
   const V = S[sp], t = V.tier, l = V.lv[k]; if (l >= lineCap(sp)) return;
   const c = upgradeCostS(sp, t, k, l); if (S.cash < c) { deny(btn); return; }
-  S.cash -= c; V.lv[k]++; S.stats.upgrades++; S.stats['up_' + sp] = (S.stats['up_' + sp] || 0) + 1; addXp(upgradeXp(t, sp)); addPass(1); calc();
+  S.cash -= c; V.lv[k]++; S.stats.upgrades++; S.stats['up_' + sp] = (S.stats['up_' + sp] || 0) + 1; addXp(upgradeXp(t, sp)); calc(); // v1.8.2: upgrades no longer give pass points
   rebuildVenue(sp, 'bump', k === 'ice'); sfx('buy'); cheerT = 1;
   const r = btn.getBoundingClientRect(); floatText(r.left + r.width / 2, r.top - 6, `${LINE_NAMES_BY[sp][k][t]} Lv ${l + 1}`, 'g');
   renderSheet(); tutEvent('buy:' + k);
@@ -5554,7 +5594,7 @@ function doTransform(sp, btn) {
   if (lvlInfo().level < tiers[t + 1].req) { deny(btn); toast(`Reach owner level ${tiers[t + 1].req} first`); return; }
   const c = transformCostS(sp, t); if (S.cash < c) { deny(btn); toast('Not enough cash yet'); return; }
   S.cash -= c; V.tier++; V.lv = emptyLv(); V.pile = 0; S.stats.builds = (S.stats.builds || 0) + 1; if (V.tier === 5) { lgState().t6seen = lgState().t6seen || {}; S.legacy.t6seen[sp] = true; }
-  const g = SPORT[sp].gems[t + 1]; S.gems += g; addXp(tierXp(sp, t + 1)); addPass(60); calc();
+  const g = SPORT[sp].gems[t + 1]; S.gems += g; addXp(tierXp(sp, t + 1)); addPass(20); calc();
   closeSheet(); rebuildVenue(sp, 'build', true); focusVenue(sp, true);
   sfx('horn'); setTimeout(() => sfx('cheer'), 350); spawnConfetti(90);
   setTimeout(() => modal(tiers[t + 1].name + '!', `<p>The ${SPORT[sp].team} just leveled up. New upgrades, more roster spots and more staff slots are ready.</p><div class="big">${icon('gem', 30)} +${g}</div>`, [{ label: "Let's go" }]), 1100);
@@ -5575,7 +5615,7 @@ function buyLot(sp) {
   S.stats.builds = (S.stats.builds || 0) + 1;
   S.cash -= c; Object.assign(S[sp], { owned: true, tier: 0, lv: emptyLv(), pile: 0 }); calc();
   if (lotMeshes[sp]) lotMeshes[sp].visible = false;
-  S.gems += 25; addXp(200); addPass(60);
+  S.gems += 25; addXp(200); addPass(20);
   rebuildVenue(sp, 'build', true); focusVenue(sp, true); if (DPLOTS[sp]) buildDistrict();
   sfx('horn'); setTimeout(() => sfx('cheer'), 350); spawnConfetti(110);
   setTimeout(() => maxSay(`${SPORT_NAME(sp)[0].toUpperCase() + SPORT_NAME(sp).slice(1)}? Now we're talking. New fans, new money, same agent. Build it up, kid.`, 'Nice'), 2600);
@@ -5600,7 +5640,7 @@ function hireCand(sp, role, k, btn) {
   S.cash -= cost; const s = { name: c.name, r: c.r, tr: c.tr, seed: c.seed, lvl: 1, pk: [] };
   if (role === 'vendor') st.vendors.push(s); else if (role === 'coach') st.coaches.push(s); else st[role] = s;
   candidatesFor(sp, role, true); hirePick = null;
-  S.stats.staffActions++; addXp(15); addPass(3); sfx(c.r >= 2 ? 'star' : 'buy'); if (c.r >= 2) spawnConfetti(c.r === 3 ? 70 : 35);
+  S.stats.staffActions++; addXp(15); addPass(1); sfx(c.r >= 2 ? 'star' : 'buy'); if (c.r >= 2) spawnConfetti(c.r === 3 ? 70 : 35);
   toast(`${s.name}, ${RARITY[s.r].name} ${STAFF_ROLES[role].name}, joined the ${SPORT[sp].team}!`);
   if (role === 'manager') collect(sp);
   calc(); if (venues[sp]) setupStaff(venues[sp]); renderSheet(); tutEvent('hire'); save();
@@ -5613,7 +5653,7 @@ function train(sp, role, i, btn) {
   const s = staffAt(sp, role, i); if (!s) return;
   if (pendingPerks(s)) { openPerkPick(sp, role, i); return; }
   if (s.lvl >= staffMax(s)) return; const c = trainCost(sp, role, s); if (S.cash < c) { deny(btn); return; }
-  S.cash -= c; s.lvl++; S.stats.staffActions++; addXp(10); addPass(1); sfx('buy'); calc(); renderSheet(); save();
+  S.cash -= c; s.lvl++; S.stats.staffActions++; addXp(10); sfx('buy'); calc(); renderSheet(); save();
   openPerkPick(sp, role, i);
 }
 function openPerkPick(sp, role, i) {
@@ -5737,13 +5777,14 @@ function lockedNote(sp, what) { return `<div class="note">${what} unlock when yo
 function venueHTML(sp) {
   const V = S[sp], t = V.tier, T = tierOf(sp), lv = V.lv, cv = C.v[sp];
   let h = `<div class="vhead"><div class="stat"><b class="shim">${money(cv.inc)}</b><span class="shim">per second</span></div><div class="stat"><b>${fmt(cv.fans)}</b><span>fans</span></div><div class="stat"><b>+${Math.round(cv.star)}%</b><span>star power</span></div></div>`;
+  { const cr = crRating(); h += `<div class="crline">Complex rating <b>${fmt(cr)}</b> · <b class="g">+${Math.round(cr * CR_K * 100)}% all income</b></div>`; } // v1.8.2
   h += customHTML(sp);
   if (!V.staff.manager) h += `<div class="row"><div class="tile">${icon('cash', 32)}</div><div class="mid"><div class="nm">Cash waiting</div><div class="sub" id="pileTxt"></div></div><button class="btn" data-act="collect" data-sp="${sp}">Collect</button></div>`;
   const xtra = isTopTier(sp) ? pastMax(sp) : 0;
   h += `<div class="sec">Upgrades <span>Tier ${t + 1} of ${tiersOf(sp).length}${xtra ? ` · +${xtra} past max` : ''}</span></div>`;
   for (const k of LINE_KEYS) {
     const l = lv[k], mx = T.max + xtra, maxed = l >= mx, cost = maxed ? 0 : upgradeCostS(sp, t, k, l);
-    const gain = maxed ? 0 : incomeFor(sp, t, Object.assign({}, lv, { [k]: l + 1 })) - cv.inc;
+    const gain = maxed ? 0 : incomeFor(sp, t, Object.assign({}, lv, { [k]: l + 1 })) - cv.inc + (C.inc - cv.inc) * CR_K / crMul(); // v1.8.2: the complex rating lifts every other venue too
     h += `<div class="row"><div class="tile">${icon(SPORT[sp].lineIcon[k], 32)}</div><div class="mid"><div class="nm">${LINE_NAMES_BY[sp][k][t]}</div><div class="sub">${maxed ? 'Maxed out' : `${LINE_DESC_BY[sp][k]} · <b class="shim">+${money(gain)}/s</b>`}</div><div class="pips">${pips(l, mx, T.max)}</div></div>${maxed ? '<button class="btn max" disabled>MAX</button>' : `<button class="btn tk" data-act="up" data-sp="${sp}" data-k="${k}" data-cost="${cost}">${ico('cash', 18)}${money(cost)}</button>`}</div>`;
   }
   if (t < tiersOf(sp).length - 1) {
@@ -5773,7 +5814,7 @@ function rosterHTML() {
   if (!owns(sp)) return h + lockedNote(sp, `${SPORT[sp].team} rosters`);
   const ids = rosterSorted(sp), slots = tierOf(sp).roster, play = new Set(playingIds(sp)), cv = C.v[sp];
   if (!ids.length) return h + `<div class="note">No ${SPORT[sp].name.toLowerCase()} athletes yet. Open a ${SPORT[sp].name.toLowerCase()} draft pack to sign your first player. Athletes add star power to ticket sales.</div><button class="btn wide blue" data-act="tab" data-tab="draft">${ico('pack', 20)} Go to Draft</button>`;
-  h += `<div class="vhead"><div class="stat"><b>${play.size}/${slots}</b><span>playing</span></div><div class="stat"><b>+${Math.round(cv.sp)}%</b><span>athletes</span></div><div class="stat"><b>+${Math.round(cv.star)}%</b><span>with boosts</span></div></div><div class="note">Your best athletes play automatically. Bigger venues have more roster spots.</div>`;
+  h += `<div class="vhead"><div class="stat"><b>${play.size}/${slots}</b><span>playing</span></div><div class="stat"><b>+${Math.round(cv.sp)}%</b><span>athletes</span></div><div class="stat"><b>+${Math.round(cv.star)}%</b><span>with boosts</span></div></div><div class="note">Your best athletes play automatically. Bigger venues have more roster spots.</div>${chemPct(sp) > 0 ? `<div class="crline">Chemistry · <b class="g">+${Math.round(chemPct(sp) * 100)}% star power</b></div><div class="note tiny">From your Epic (+2%) and Legendary (+5%) athletes in older sports.</div>` : ''}`;
   for (const id of ids) {
     const a = ATH[id], o = S.athletes[id], R = RARITY[a.r], need = COPIES_NEED[o.level];
     h += `<div class="row" data-act="card" data-id="${id}"><div class="tile ath" style="background:${R.col}">${athleteArt(id)}</div><div class="mid"><div class="nm">${esc(a.name)} ${play.has(id) ? '<span class="tag play">PLAYING</span>' : ''}</div><div class="sub">${R.name} · ${a.pos} · Lv ${o.level} · <b>+${athleteSP(id).toFixed(1)}%</b></div>${o.level < athMax(id) ? `<div class="prog"><i style="width:${o.copies / need * 100}%"></i></div><div class="sub">${o.copies}/${need} copies to level up</div>` : '<div class="sub">Max level</div>'}</div></div>`;
@@ -5834,9 +5875,9 @@ function bookHTML() {
 function passFocus(L) { for (let i = 0; i < Math.min(L, PASS_LEVELS); i++) if (!S.pass.claimed.includes(i)) return i; return Math.min(L, PASS_LEVELS - 1); }
 function passHTML() {
   ensurePass(); const L = passLevel(), into = S.pass.xp - L * PASS_XP;
-  let h = `<div class="row" style="background:var(--navy);color:#fff"><div class="tile" style="background:var(--kick)">${icon('ticket', 34)}</div><div class="mid"><div class="nm">${seasonName()}</div><div class="sub" style="color:#c6d4f5">Free pass · ends in ${seasonDaysLeft()} days</div>${L < PASS_LEVELS ? `<div class="prog"><i style="width:${into / PASS_XP * 100}%"></i></div><div class="sub" style="color:#c6d4f5">Level ${L} · ${Math.floor(into)}/${PASS_XP} points to level ${L + 1}</div>` : '<div class="sub" style="color:#c6d4f5">Pass complete!</div>'}</div></div><div class="note">Pass points come from daily objectives (+30), the daily sweep (+40), milestones (+20), new venues (+60) and mini games, plus a little from upgrades, hires and packs. A new season starts each month.</div>`;
+  let h = `<div class="row" style="background:var(--navy);color:#fff"><div class="tile" style="background:var(--kick)">${icon('ticket', 34)}</div><div class="mid"><div class="nm">${seasonName()}</div><div class="sub" style="color:#c6d4f5">Free pass · ends in ${seasonDaysLeft()} days</div>${L < PASS_LEVELS ? `<div class="prog"><i style="width:${into / PASS_XP * 100}%"></i></div><div class="sub" style="color:#c6d4f5">Level ${L} · ${Math.floor(into)}/${PASS_XP} points to level ${L + 1}</div>` : '<div class="sub" style="color:#c6d4f5">Pass complete!</div>'}</div></div><div class="note">Pass points come from daily objectives (+40), the daily sweep (+60), weekly challenges (+60), milestones and trophies (+20), new venues and lots (+20) and mini games (+4, or +8 for 3 stars), plus a little from packs and hires. Play every day to finish all 100 levels. A new season starts each month.</div>`;
   for (let i = 0; i < PASS_LEVELS; i++) {
-    const r = passReward(i), got = S.pass.claimed.includes(i), open = i < L, ic = r.type === 'gems' ? 'gem' : r.type === 'pack' ? 'pack' : 'cash';
+    const r = passReward(i), got = S.pass.claimed.includes(i), open = i < L, ic = r.type === 'gems' ? 'gem' : r.type === 'pack' || r.type === 'allpacks' ? 'pack' : 'cash';
     h += `<div class="row ${open && !got ? 'hl' : ''} ${!open ? 'dim' : ''}" ${i === passFocus(L) ? 'id="passNow"' : ''}><div class="tile">${icon(ic, 28)}</div><div class="mid"><div class="nm">Level ${i + 1}</div><div class="sub">${rewardText(r, i)}</div></div>${got ? `<button class="btn max" disabled>${ico('check', 16)} Got it</button>` : open ? `<button class="btn" data-act="pass" data-i="${i}">Claim</button>` : `<button class="btn no" disabled>${ico('lock', 16)}</button>`}</div>`;
   }
   return h;
@@ -6006,7 +6047,7 @@ function revealCards(pack, cards) {
   };
   flips.forEach(f => f.onclick = () => show(f));
   $('#revealAll').onclick = async () => { if (busy) return; busy = true; for (const f of flips) { if (f.classList.contains('shown') || f.dataset.busy) continue; await show(f); await wait([170, 380, 750, 1400][+f.dataset.r]); } busy = false; };
-  $('#packDone').onclick = () => { ov.classList.remove('on'); ov.innerHTML = ''; saveSoon(); calc(); tutEvent('pack'); if (venues[pack.sport]) SPORT[pack.sport].setup(venues[pack.sport]); if (sheetId) renderSheet(); updateHUD(); };
+  $('#packDone').onclick = () => { ov.classList.remove('on'); ov.innerHTML = ''; saveSoon(); calc(); tutEvent('pack'); if (venues[pack.sport]) SPORT[pack.sport].setup(venues[pack.sport]); if (sheetId) renderSheet(); updateHUD(); if (packQueue.length) setTimeout(() => openPackFlow(packQueue.shift(), true), 300); };
 }
 
 // ---- tutorial (v1.7.6): your agent Max Deals walks you through the backyard rink ----

@@ -75,14 +75,14 @@ input.cname{width:100%;font:inherit;font-size:20px;padding:10px 12px;border:3px 
 #mg .mgsc b{color:#ff5d6c;text-shadow:0 0 8px rgba(255,80,100,.8)}
 #mg .mgsc small{color:#9fb3d9}
 #mgX{box-shadow:0 2px 0 #05070f}
-#mgRes{background:#0e1328 radial-gradient(circle at 1.5px 1.5px,rgba(255,255,255,.07) 1px,transparent 1.4px) 0 0/4px 4px;border:4px solid #05070f;box-shadow:0 0 0 4px #2b3352,0 0 0 7px #05070f,0 10px 0 7px rgba(0,0,0,.35);color:#e8eeff;padding-top:18px;overflow:hidden}
-#mgRes:before{content:'';position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(90deg,var(--tc) 0 18px,#ffffff 18px 24px)}
-#mgRes h3{color:#ffcf3a;text-shadow:0 0 10px rgba(255,190,40,.7);letter-spacing:.04em}
-#mgRes .mgbig{color:#fff;text-shadow:0 0 12px rgba(255,255,255,.55),0 3px 0 var(--tc)}
-#mgRes .mgbig small,#mgRes .mgsub{color:#9fb3d9}
-#mgRes .mgstars .st.lit{filter:drop-shadow(0 0 6px rgba(255,200,60,.9))}
-#mgRes .mgrw span{background:#05070f;border-color:#2b3352;color:#fff}
-#mgRes .mgpb{text-shadow:0 0 10px rgba(255,200,60,.8)}
+#mg #mgRes{background:#0e1328 radial-gradient(circle at 1.5px 1.5px,rgba(255,255,255,.07) 1px,transparent 1.4px) 0 0/4px 4px;border:4px solid #05070f;box-shadow:0 0 0 4px #2b3352,0 0 0 7px #05070f,0 10px 0 7px rgba(0,0,0,.35);color:#e8eeff;padding-top:18px;overflow:hidden}
+#mg #mgRes:before{content:'';position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(90deg,var(--tc) 0 18px,#ffffff 18px 24px)}
+#mg #mgRes h3{color:#ffcf3a;text-shadow:0 0 10px rgba(255,190,40,.7);letter-spacing:.04em}
+#mg #mgRes .mgbig{color:#fff;text-shadow:0 0 12px rgba(255,255,255,.55),0 3px 0 var(--tc)}
+#mg #mgRes .mgbig small,#mg #mgRes .mgsub{color:#9fb3d9}
+#mg #mgRes .mgstars .st.lit{filter:drop-shadow(0 0 6px rgba(255,200,60,.9))}
+#mg #mgRes .mgrw span{background:#05070f;border-color:#2b3352;color:#fff}
+#mg #mgRes .mgpb{text-shadow:0 0 10px rgba(255,200,60,.8)}
 /* v1.8.2 */ .crline{display:block;text-align:center;margin:2px 0 10px;padding:9px 12px;border-radius:12px;background:#fff7dd;border:2px solid #f2d27a;font-size:14px;color:#1c2541}.crline .g{color:#2a8a3e}
 #misBtn{width:82px;font-size:11.5px;letter-spacing:-.02em} /* v1.8: OBJECTIVES fits */
 </style>
@@ -397,9 +397,15 @@ textarea.code{width:100%;height:92px;resize:none;border:3px solid var(--navy);bo
 .card.locked .cn{color:var(--muted)}
 .slider{display:flex;align-items:center;gap:10px;width:100%}
 .slider input{flex:1;accent-color:var(--red);height:30px}
-.seg{display:flex;gap:8px;margin:0 0 12px}
-.seg button{flex:1;padding:9px 4px 11px;border:3px solid var(--navy);border-radius:10px;background:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;box-shadow:0 3px 0 rgba(28,37,65,.3)}
-.seg button.on{background:var(--navy);color:#fff}
+.seg{display:flex;gap:5px;margin:0 -4px 12px;padding:0 4px 5px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:0 0 46px;height:48px;padding:0;border:3px solid var(--navy);border-radius:12px;background:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;box-shadow:0 3px 0 rgba(28,37,65,.3);transition:flex-basis .15s}
+.seg button span{display:none}
+.seg button.on{flex:1 0 auto;padding:0 8px;font-size:16px;background:var(--navy);color:#fff}
+.seg button.on span{display:inline}
+.seg button.on svg{width:22px;height:22px;padding:3px;background:#fff;border-radius:50%;box-sizing:content-box;flex:none}
+.seg button.lk{opacity:.45}
+.seg button:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(28,37,65,.3)}
 .pnote{background:#fff;border:3px solid var(--navy);border-radius:12px;padding:10px 12px;margin-bottom:10px}
 .pnote h4{margin:0 0 6px;font-size:18px}
 .pnote li{font-size:16px;margin:5px 0;line-height:1.35;list-style:none}
@@ -695,6 +701,15 @@ function passReward(i) { // i = 0-based level index (packs rotate through the sp
   return { type: 'cash', mins: 2 + i * 0.15 };
 }
 const PATCH_NOTES = [
+  { v: '1.9.1', date: 'Dec 13, 2026', items: [
+    ['fix', 'Rally now opens every time. Once you have played a mini game, every sport you own has its game from its very first venue, so Rally no longer stays locked after you retire.'],
+    ['fix', 'A mini game that ever fails to start now closes cleanly and keeps your banked play, and a play is only used once the game has really started.'],
+    ['update', 'Real-looking balls: an orange basketball with black seams, a white baseball with red stitches, and a brown football with white laces and stripes, in the mini games and on your venues.'],
+    ['update', 'Sport tabs on Staff, Roster and Collection are now icons, and the sport you are on shows its name. They have room for every sport still to come.'],
+    ['fix', 'The mini game results screen is easy to read again: your score shows in bright text on the dark jumbotron card.'],
+    ['fix', 'The snack upgrade at Pixel Plex Garden has a name: Garden Snack Bar.'],
+    ['tweak', 'Locked mini games in the PLAY menu say which venue opens them.'],
+  ] },
   { v: '1.9', name: 'Mini Game Update', date: 'Dec 12, 2026', items: [
     ['update', 'All five mini games got a makeover. Athletes are smooth new models with faces, team kits and numbers, and real moves: wrist shots, kicks, jump shots, swings, bumps, sets and spikes.'],
     ['update', 'Bigger stages: the camera sits further back behind your athlete, every seat fills up, spotlights shine on the play, and team banners and ribbon boards hang around your venue. Your own venue upgrades are all there too.'],
@@ -1249,7 +1264,7 @@ const LINE_NAMES_BY = {
   hockey: {
     seats: ['Lawn Chairs', 'Bleachers', 'Grandstand', 'Lower Bowl', 'Luxury Boxes', 'Garden Club Level'],
     tickets: ['Donation Jar', 'Ticket Window', 'Box Office', 'Season Tickets', 'VIP Passes', 'Garden Memberships'],
-    food: ['Hot Cocoa Stand', 'Snack Shack', 'Hot Dog Stands', 'Food Court', 'Gourmet Concourse'],
+    food: ['Hot Cocoa Stand', 'Snack Shack', 'Hot Dog Stands', 'Food Court', 'Gourmet Concourse', 'Garden Snack Bar'],
     merch: ['Toque Table', 'Pro Shop', 'Jersey Store', 'Team Store', 'Flagship Store', 'Garden Megastore'],
     lights: ['String Lights', 'Floodlights', 'Scoreboard', 'Video Board', 'Jumbotron', 'Centre-Hung Jumbotron'],
     ice: ['Garden Hose Flood', 'Zamboni', 'Ice Plant', 'Pro Ice System', 'Championship Ice', 'Legacy Ice'],
@@ -1288,6 +1303,9 @@ const LINE_NAMES_BY = {
   },
 };
 const LINE_NAMES = LINE_NAMES_BY.hockey;
+// v1.9.1: every upgrade needs a name at every tier (the Garden's snack line once showed "undefined"). The regression tests fail on this error.
+const lineName = (sp, k, t) => LINE_NAMES_BY[sp][k][t] || LINE_NAMES_BY[sp][k][LINE_NAMES_BY[sp][k].length - 1];
+function checkLineNames() { for (const sp in TIERS_BY) for (const k of LINE_KEYS) { const a = LINE_NAMES_BY[sp][k]; for (let t = 0; t < TIERS_BY[sp].length; t++) if (!a || !a[t]) console.error(`Missing upgrade name: ${sp} ${k} tier ${t + 1}`); } }
 const LINE_DESC_BY = {
   hockey: { seats: 'More seats, more fans', tickets: 'Fans pay more per visit', food: 'Snacks for every fan', merch: 'Gear sales for every fan', lights: 'Fills the stands', ice: 'Smoother ice, happier fans' },
   football: { seats: 'More seats, more fans', tickets: 'Fans pay more per visit', food: 'Food for every fan', merch: 'Gear sales for every fan', lights: 'Fills the stands', ice: 'Better field, happier fans' },
@@ -3748,9 +3766,47 @@ function updateWalkers(v, dt) {
   }
 }
 
+// ---- v1.9.1: real-looking balls. Small pixel textures painted once at load, mapped on smoother spheres ----
+// (three's sphere UVs: u goes around, v from top to bottom; d is the direction on the unit ball for each texel)
+function ballTex(W, H, paint) {
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d'), img = g.createImageData(W, H), px = img.data, R = rng(hashStr('ball' + W + H));
+  const d = { x: 0, y: 0, z: 0 };
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+    const ph = (i + 0.5) / W * Math.PI * 2, th = (j + 0.5) / H * Math.PI;
+    d.x = -Math.cos(ph) * Math.sin(th); d.y = Math.cos(th); d.z = Math.sin(ph) * Math.sin(th);
+    const c = paint(d, R()), o = (j * W + i) * 4; px[o] = c[0]; px[o + 1] = c[1]; px[o + 2] = c[2]; px[o + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(cv); t.magFilter = THREE.NearestFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 2; return t;
+}
+const bShade = (c, k) => [Math.min(255, c[0] * k), Math.min(255, c[1] * k), Math.min(255, c[2] * k)];
+// basketball: orange pebbled leather, a black equator, a black seam over the top, and the two curved side seams: ( | )
+const BB_TEX = ballTex(128, 64, (d, r) => {
+  const w = 0.05, curve = Math.abs(Math.abs(d.x) - (0.7 - 0.36 * d.y * d.y));
+  if (Math.abs(d.x) < w || Math.abs(d.y) < w || curve < w * 0.9) return [26, 22, 20];
+  return bShade([250, 138, 50], 0.93 + r * 0.12);
+});
+// baseball: white leather with the figure-eight seam and red stitches on both sides of it
+const HB_SEAM = []; for (let k = 0; k < 160; k++) { const t = k / 160 * Math.PI * 2, a = 0.6, b = 0.4; HB_SEAM.push([a * Math.cos(t) + b * Math.cos(3 * t), 2 * Math.sqrt(a * b) * Math.sin(2 * t), a * Math.sin(t) - b * Math.sin(3 * t), k]); }
+const HB_TEX = ballTex(192, 96, (d, r) => {
+  let best = -2, bk = 0; for (const q of HB_SEAM) { const dot = d.x * q[0] + d.y * q[1] + d.z * q[2]; if (dot > best) { best = dot; bk = q[3]; } }
+  const dist = Math.acos(Math.min(1, best));
+  if (dist < 0.025) return [214, 206, 190]; // the seam itself
+  if (dist < 0.075 || (dist < 0.12 && (bk >> 1) % 2 === 0)) return [211, 47, 47]; // red stitches, with little ticks
+  return bShade([248, 245, 236], 0.96 + r * 0.05);
+});
+// football (long axis is x): brown leather, white stripes near both ends, and white laces on one side
+const FB_TEX = ballTex(128, 64, (d, r) => {
+  const ax = Math.abs(d.x);
+  if (ax > 0.6 && ax < 0.74) return [246, 244, 238]; // stripes
+  if (d.y < 0 && ax < 0.4) { const az = Math.abs(d.z); if (az < 0.045 || (az < 0.17 && ax < 0.32 && ((d.x + 0.4) / 0.1 % 1) < 0.42)) return [246, 244, 238]; } // laces
+  if (Math.abs(d.z) < 0.03 && d.y > 0) return [70, 34, 14]; // panel seam on the back
+  return bShade([156, 86, 40], 0.92 + r * 0.12);
+});
+
 // ---- hockey: skaters, pucks, Zamboni ----
 const puckGeo = new THREE.CylinderGeometry(0.13, 0.13, 0.07, 8), puckMat = new THREE.MeshLambertMaterial({ color: 0x15171f });
-const ballGeo = new THREE.SphereGeometry(0.5, 8, 6), ballMat = new THREE.MeshLambertMaterial({ color: 0x8a4b22 });
+const ballGeo = new THREE.SphereGeometry(0.5, 18, 12), ballMat = new THREE.MeshLambertMaterial({ color: 0xffffff, map: FB_TEX, emissive: 0x4a4a4a, emissiveMap: FB_TEX }); // v1.9.1: real football look
 function getBall(v, i) { while (v.balls.length <= i) { const m = v.sp === 'football' ? new THREE.Mesh(ballGeo, ballMat) : new THREE.Mesh(puckGeo, puckMat); if (v.sp === 'football') m.scale.set(0.34, 0.21, 0.21); m.castShadow = v.sp === 'football'; scene.add(m); v.balls.push(m); } return v.balls[i]; }
 function setupSkaters(v) {
   (v.players || []).forEach(k => despawn(k.p)); v.players = []; (v.balls || []).forEach(m => scene.remove(m)); v.balls = [];
@@ -3892,7 +3948,7 @@ function updateFootball(v, dt, T) {
 }
 
 // ---- basketball: shootaround ----
-const bballGeo = new THREE.SphereGeometry(0.17, 8, 6), bballMat = new THREE.MeshLambertMaterial({ color: 0xe8742a });
+const bballGeo = new THREE.SphereGeometry(0.17, 16, 12), bballMat = new THREE.MeshLambertMaterial({ color: 0xffffff, map: BB_TEX, emissive: 0x4a4a4a, emissiveMap: BB_TEX }); // v1.9.1: real basketball look
 function setupBasketball(v) {
   (v.players || []).forEach(k => despawn(k.p)); v.players = []; (v.balls || []).forEach(m => scene.remove(m)); v.balls = [];
   const t = v.t, ids = playingIds('basketball'), n = Math.min(10, Math.max([2, 3, 4, 5, 6, 6][t], ids.length)), hoops = v.spots.hoops;
@@ -3923,7 +3979,7 @@ function updateBasketball(v, dt, T) {
 }
 
 // ---- baseball: batting practice, bullpen, dugouts, kayaks (v1.6.0) ----
-const hbGeo = new THREE.SphereGeometry(0.12, 8, 6), hbMat = new THREE.MeshLambertMaterial({ color: 0xf4f6f8 });
+const hbGeo = new THREE.SphereGeometry(0.12, 16, 12), hbMat = new THREE.MeshLambertMaterial({ color: 0xffffff, map: HB_TEX, emissive: 0x3a3a3a, emissiveMap: HB_TEX }); // v1.9.1: real baseball look
 const batGeo = new THREE.CylinderGeometry(0.035, 0.06, 0.95, 6), batMat = new THREE.MeshLambertMaterial({ color: 0xc9a26b });
 const BB_FIELD = [[1, 0.72, 0.5], [1, 0.78, 0], [1, 0.72, -0.5], [0, 1.05, 0.68], [0, 1.25, 0.26], [0, 1.25, -0.26], [0, 1.05, -0.68]]; // [outfield?, distance (R or b), angle]
 function bbFieldSpot(v, i) { const sp = v.spots, f = BB_FIELD[i % BB_FIELD.length], H = [sp.home.x, sp.home.z]; return yP(H, f[0] ? sp.R * f[1] : sp.b * f[1], f[2]); }
@@ -4175,7 +4231,9 @@ let MG = null;
 const mgCall = { sp: null, mesh: null, t: 0, off: 0, acc: 0 };
 const _mv = new THREE.Vector3();
 
-const mgUnlocked = sp => owns(sp) && S[sp].tier >= 1 && S.tut >= 99;
+// v1.9.1: once you've played a mini game, every sport you own has its game from its first venue (plays are capped by the bank, so this changes no pacing).
+// Before, Rally stayed locked after a retire until the beach reached its second stage, and tapping it did nothing.
+const mgUnlocked = sp => owns(sp) && S.tut >= 99 && (S[sp].tier >= 1 || (S.mg && S.mg.plays > 0));
 const mgAnyUnlocked = () => SPORTS.some(mgUnlocked);
 function mgWaiting() {
   if (!C.inc) return false;
@@ -4227,7 +4285,12 @@ function mgStart(sp) {
   $('#mgName').textContent = def.name; $('#mgUnit').textContent = def.unit; $('#mgScore').textContent = '0';
   $('#mgClock').textContent = def.timed ? def.timed : '20 yd'; $('#mgSub').textContent = id ? `${ATH[id].name} (${RARITY[r].name})` : SPORT[sp].team;
   $('#mgHow').innerHTML = `${ico('hand', 30)}<span>${def.how}</span>`; $('#mgHow').classList.add('on'); $('#mgHow').classList.toggle('top', sp === 'baseball' || sp === 'volleyball');
-  mgFade(() => { mgSetup(); MG.camOn = true; });
+  mgFade(() => { try { mgSetup(); MG.camOn = true; } catch (e) { console.error(e); mgAbort(); } }); // v1.9.1: a game that fails to set up closes cleanly and keeps your play
+}
+function mgAbort() {
+  const M = MG; if (!M) return;
+  if (M.banked) { S.mg.bank = Math.min(BANK_MAX, (S.mg.bank || 0) + 1); M.banked = false; }
+  M.phase = 'res'; mgTeardown(); toast('That mini game could not start. Your play is saved.');
 }
 function mgFade(mid) {
   const f = $('#mgFade'); f.classList.add('on');
@@ -4275,10 +4338,15 @@ function mgSetup() {
     mgWindSetup(); mgpFootball();
   }
   stgSetup(); // v1.9: full house, spotlights, banners
+  mgClearSpot(); // v1.9.1: no venue fans standing next to the athlete (the first venues have seats right by the court)
   M.camA = M.camB.clone().add(new THREE.Vector3(-M.fwd.x * 5, 7, -M.fwd.z * 5));
   mgCam.fov = M.def.fov; mgCam.position.copy(M.camA); mgCam.lookAt(M.look);
   M.bg = scene.background.clone(); scene.background = new THREE.Color('#1d2547').lerp(new THREE.Color('#9fd8ff'), dayK);
   CAM.goal = null; CAM.vx = CAM.vz = 0; CAM.tx = M.look.x; CAM.tz = M.look.z; CAM.zoom = 26; updateCam();
+}
+function mgClearSpot() {
+  const M = MG, c = M.from || (M.pts && M.pts.you); if (!c) return; M.hid = [];
+  for (let i = 0; i < pTop; i++) { const p = PEOPLE[i]; if (!p.on || p.hidden) continue; if (Math.hypot(p.x - c.x, p.z - c.z) < 1.6) { p.hidden = true; M.hid.push(p); } }
 }
 function mgPlaceKick(first) {
   const M = MG, kx = M.gx + M.D * M.yd;
@@ -4298,8 +4366,12 @@ function mgQuit() {
 }
 function mgTeardown() {
   const M = MG; if (!M) return;
-  if (M.bg) scene.background = M.bg; M.figs.forEach(f => f.rich ? athDispose(f) : despawn(f)); (M.extraFans || []).forEach(despawn); (M.ribbons || []).forEach(t => t.dispose()); (M.beams || []).forEach(b => { b.m.geometry.dispose(); b.pool.geometry.dispose(); }); M.meshes.forEach(m => scene.remove(m)); M.shots.forEach(s => scene.remove(s.mesh)); M.parts.forEach(p => scene.remove(p.m));
-  (M.v.players || []).forEach(s => { if (s.p) s.p.hidden = false; }); (M.v.balls || []).forEach(b => b.visible = true);
+  try { // v1.9.1: if any cleanup step fails, the game still closes, so the next mini game can open
+    if (M.bg) scene.background = M.bg; M.figs.forEach(f => f.rich ? athDispose(f) : despawn(f)); (M.extraFans || []).forEach(despawn); (M.ribbons || []).forEach(t => t.dispose()); (M.beams || []).forEach(b => { b.m.geometry.dispose(); b.pool.geometry.dispose(); }); M.meshes.forEach(m => scene.remove(m)); M.shots.forEach(s => scene.remove(s.mesh)); M.parts.forEach(p => scene.remove(p.m));
+  } catch (e) { console.error(e); }
+  (M.hid || []).forEach(p => { if (p.on) p.hidden = false; });
+  const v = venues[M.sp] || M.v; // the venue may have been rebuilt while you played
+  (v.players || []).forEach(s => { if (s.p) s.p.hidden = false; }); (v.balls || []).forEach(b => b.visible = true);
   body.classList.remove('mg'); $('#mg').classList.remove('on'); $('#mgRes').classList.remove('on'); $('#mgBan').className = ''; $('#mgWind').style.display = 'none';
   const sp = M.sp, stars = M.stars || 0; MG = null;
   focusVenue(sp, true); if (CAM.goal) { CAM.tx = CAM.goal.x; CAM.tz = CAM.goal.z; CAM.zoom = CAM.goal.zoom; CAM.goal = null; } updateCam();
@@ -5016,20 +5088,22 @@ const mgBankLeft = () => { const m = mgBank(); return m.bank >= BANK_MAX ? 0 : M
 const mmss = ms => { const s = Math.ceil(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 function mgPlayBanked(sp) {
   const m = mgBank(); if (m.bank <= 0) { toast(`Next mini game in ${mmss(mgBankLeft())}`); sfx('err'); return; }
-  if (!mgUnlocked(sp)) return;
-  if (m.bank >= BANK_MAX) m.bankT = Date.now(); m.bank--; save();
-  mgStart(sp); if (MG) MG.banked = true; mgBtnUpdate();
+  if (!mgUnlocked(sp)) { mgLockedToast(sp); return; }
+  if (MG) return;
+  mgStart(sp); if (!MG || MG.sp !== sp) return; // v1.9.1: a play is only spent once the game has really started
+  if (m.bank >= BANK_MAX) m.bankT = Date.now(); m.bank--; MG.banked = true; save(); mgBtnUpdate();
 }
+function mgLockedToast(sp) { sfx('err'); toast(owns(sp) ? `${MG_DEF[sp].name} opens when ${tiersOf(sp)[1].name} is built` : `Build the ${SPORT[sp].name} venue to play ${MG_DEF[sp].name}`); }
 function mgPicker() {
   auInit(); if ($('#modal').classList.contains('on')) return;
   const m = mgBank(), left = mgBankLeft();
   const pips = Array.from({ length: BANK_MAX }, (_, i) => `<i class="${i < m.bank ? 'on' : ''}"></i>`).join('');
   const cards = SPORTS.filter(owns).map(sp => {
     const d = MG_DEF[sp], ok = mgUnlocked(sp), best = S.mg.best[d.key] || 0, three = S.mg.three[d.key], c = TEAM_COL[sp];
-    return `<button class="mgpc ${ok && m.bank ? '' : 'off'}" data-mgp="${sp}" style="--c1:${c[0]};--c2:${c[1]}" ${ok ? '' : 'disabled'}><span class="mgpi">${icon(SPORT[sp].icon, 34)}</span><b>${d.name}</b><small>${ok ? (best ? `Best ${best} ${d.unit}${three ? ' ★★★' : ''}` : 'Not played yet') : 'Build the next venue'}</small></button>`;
+    return `<button class="mgpc ${ok && m.bank ? '' : 'off'}${ok ? '' : ' lock'}" data-mgp="${sp}" style="--c1:${c[0]};--c2:${c[1]}"><span class="mgpi">${icon(SPORT[sp].icon, 34)}</span><b>${d.name}</b><small>${ok ? (best ? `Best ${best} ${d.unit}${three ? ' ★★★' : ''}` : 'Not played yet') : `Opens at ${tiersOf(sp)[1].name}`}</small></button>`;
   }).join('');
   modal('Mini games', `<div class="mgph"><span class="mgpips big">${pips}</span><span>${m.bank ? `<b>${m.bank}</b> ready to play` : 'None ready'}${left ? ` · next in <b id="mgpT">${mmss(left)}</b>` : ''}</span></div><div class="mgpg">${cards}</div><p class="sub">A new play charges every 20 minutes, even while you're away. You can save up to ${BANK_MAX}.</p>`, [{ label: 'Close', cls: 'navy' }]);
-  document.querySelectorAll('#mBody [data-mgp]').forEach(el => el.onclick = () => { if (!mgBank().bank) { toast(`Next mini game in ${mmss(mgBankLeft())}`); sfx('err'); return; } $('#modal').classList.remove('on'); mgPlayBanked(el.dataset.mgp); });
+  document.querySelectorAll('#mBody [data-mgp]').forEach(el => el.onclick = () => { if (!mgUnlocked(el.dataset.mgp)) { mgLockedToast(el.dataset.mgp); return; } if (!mgBank().bank) { toast(`Next mini game in ${mmss(mgBankLeft())}`); sfx('err'); return; } $('#modal').classList.remove('on'); mgPlayBanked(el.dataset.mgp); });
 }
 let _mgbIdx = 0, _mgbAcc = 0;
 function mgBtnUpdate() {
@@ -5941,7 +6015,7 @@ function buyUpgrade(sp, k, btn) {
   const c = upgradeCostS(sp, t, k, l); if (S.cash < c) { deny(btn); return; }
   S.cash -= c; V.lv[k]++; S.stats.upgrades++; S.stats['up_' + sp] = (S.stats['up_' + sp] || 0) + 1; addXp(upgradeXp(t, sp)); calc(); // v1.8.2: upgrades no longer give pass points
   rebuildVenue(sp, 'bump', k === 'ice'); sfx('buy'); cheerT = 1;
-  const r = btn.getBoundingClientRect(); floatText(r.left + r.width / 2, r.top - 6, `${LINE_NAMES_BY[sp][k][t]} Lv ${l + 1}`, 'g');
+  const r = btn.getBoundingClientRect(); floatText(r.left + r.width / 2, r.top - 6, `${lineName(sp, k, t)} Lv ${l + 1}`, 'g');
   renderSheet(); tutEvent('buy:' + k);
   if (allMaxed(sp) && t < tiersOf(sp).length - 1) toast(`All upgrades maxed! Time to build the ${tiersOf(sp)[t + 1].name}.`);
 }
@@ -6129,7 +6203,9 @@ function sheetDragInit() {
   hd.addEventListener('pointerup', end); hd.addEventListener('pointercancel', end);
 }
 function highlightTab() { document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.tab === sheetId && t.dataset.tab !== 'home')); }
-function segHTML() { return `<div class="seg">${SPORTS.map(sp => `<button data-act="seg" data-sp="${sp}" class="${sheetSport === sp ? 'on' : ''}">${icon(SPORT[sp].icon, 18)} ${SPORT[sp].short || SPORT[sp].name}</button>`).join('')}</div>`; }
+// v1.9.1: sport tabs are icons, and the selected sport shows its name, so the row fits any number of sports (it scrolls sideways if it ever runs out of room)
+function segHTML() { return `<div class="seg">${SPORTS.map(sp => `<button data-act="seg" data-sp="${sp}" class="${sheetSport === sp ? 'on' : ''}${owns(sp) ? '' : ' lk'}" aria-label="${SPORT[sp].name}">${icon(SPORT[sp].icon, 24)}<span>${SPORT[sp].name}</span></button>`).join('')}</div>`; }
+function segScroll() { const g = $('#shBody .seg'), on = g && g.querySelector('.on'); if (on && g.scrollWidth > g.clientWidth) g.scrollLeft = on.offsetLeft - (g.clientWidth - on.offsetWidth) / 2; }
 function lockedNote(sp, what) { return `<div class="note">${what} unlock when you buy the ${sp} lot. ${lotEligible(sp) ? 'It is for sale now: tap the lot on the map.' : `The lot goes up for sale after you build ${LOTS[sp].after}.`}</div>`; }
 function venueHTML(sp) {
   const V = S[sp], t = V.tier, T = tierOf(sp), lv = V.lv, cv = C.v[sp];
@@ -6142,7 +6218,7 @@ function venueHTML(sp) {
   for (const k of LINE_KEYS) {
     const l = lv[k], mx = T.max + xtra, maxed = l >= mx, cost = maxed ? 0 : upgradeCostS(sp, t, k, l);
     const gain = maxed ? 0 : incomeFor(sp, t, Object.assign({}, lv, { [k]: l + 1 })) - cv.inc + (C.inc - cv.inc) * CR_K / crMul(); // v1.8.2: the complex rating lifts every other venue too
-    h += `<div class="row"><div class="tile">${icon(SPORT[sp].lineIcon[k], 32)}</div><div class="mid"><div class="nm">${LINE_NAMES_BY[sp][k][t]}</div><div class="sub">${maxed ? 'Maxed out' : `${LINE_DESC_BY[sp][k]} · <b class="shim">+${money(gain)}/s</b>`}</div><div class="pips">${pips(l, mx, T.max)}</div></div>${maxed ? '<button class="btn max" disabled>MAX</button>' : `<button class="btn tk" data-act="up" data-sp="${sp}" data-k="${k}" data-cost="${cost}">${ico('cash', 18)}${money(cost)}</button>`}</div>`;
+    h += `<div class="row"><div class="tile">${icon(SPORT[sp].lineIcon[k], 32)}</div><div class="mid"><div class="nm">${lineName(sp, k, t)}</div><div class="sub">${maxed ? 'Maxed out' : `${LINE_DESC_BY[sp][k]} · <b class="shim">+${money(gain)}/s</b>`}</div><div class="pips">${pips(l, mx, T.max)}</div></div>${maxed ? '<button class="btn max" disabled>MAX</button>' : `<button class="btn tk" data-act="up" data-sp="${sp}" data-k="${k}" data-cost="${cost}">${ico('cash', 18)}${money(cost)}</button>`}</div>`;
   }
   if (t < tiersOf(sp).length - 1) {
     const nx = tiersOf(sp)[t + 1], c = transformCostS(sp, t), L = lvlInfo().level, okA = allMaxed(sp), okL = L >= nx.req;
@@ -6347,7 +6423,7 @@ function renderSheet() {
   if (sheetId === 'venue' && !owns(sheetSport)) sheetSport = 'hockey';
   const [t, sub, fn] = SHEETS[sheetId]();
   $('#shTitle').innerHTML = esc(t) + (sub ? `<small>${esc(sub)}</small>` : '');
-  b.innerHTML = fn(); b.scrollTop = st; refreshSheet();
+  b.innerHTML = fn(); b.scrollTop = st; segScroll(); refreshSheet();
   if (fresh && sheetId === 'pass') { const n = $('#passNow'); if (n) b.scrollTop = Math.max(0, b.scrollTop + n.getBoundingClientRect().top - b.getBoundingClientRect().top - 150); }
 }
 function refreshSheet() {
@@ -6693,7 +6769,7 @@ function frameBody(now) {
 
 // ---- boot ----
 function boot() {
-  hydrateIcons();
+  hydrateIcons(); checkLineNames();
   ['touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, auInit, { passive: true }));
   dayMode = S.settings.day || 'real';
   mgBind(); sheetDragInit(); resize(); buildWorld(); buildTraffic(); initPeople(); initLabels();

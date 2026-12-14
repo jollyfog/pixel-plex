@@ -332,7 +332,7 @@ body.sheet-open:has(#sheet:not(.full)) #top #lvl,body.sheet-open:has(#sheet:not(
 .row::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--kick);border-top:2px solid var(--red);border-radius:0 0 9px 9px}
 .row.dim{opacity:.6}
 .row.hl{background:#f2fff6}
-.sec.rdy{color:#1c9a43}.row.fold{cursor:pointer}.row.fold .chev{font-size:22px;color:var(--muted);padding:0 6px}.foldlink{color:var(--navy2);cursor:pointer}.note.tiny{font-size:13px;margin:-2px 8px 8px}
+.row.msfold .prog{height:8px;margin:4px 0 2px}.msrdy{color:#1c9a43}.sec.rdy{color:#1c9a43}.row.fold{cursor:pointer}.row.fold .chev{font-size:22px;color:var(--muted);padding:0 6px}.foldlink{color:var(--navy2);cursor:pointer}.note.tiny{font-size:13px;margin:-2px 8px 8px}
 .tile{width:50px;height:50px;flex:none;border-radius:10px;background:var(--ice);border:2px solid var(--navy);display:grid;place-items:center;overflow:hidden}
 .mid{flex:1;display:flex;flex-direction:column;gap:3px}
 .nm{font-weight:700;font-size:18px;line-height:1.15}
@@ -739,23 +739,23 @@ const COPIES_NEED = [0, 2, 3, 4, 6, 8, 10, 13, 16, 20, 24, 28, 32, 0]; // levels
 const MAX_ATH_LV = 10;
 const PACKS = [
   { id: 'rookie', sport: 'hockey', name: 'Rookie Pack', cost: 40, cards: 1, odds: [78, 18, 3.6, 0.4], guar: 0, col: '#3a7bd5', blurb: '1 athlete' },
-  { id: 'pro', sport: 'hockey', name: 'Pro Pack', cost: 120, cards: 4, odds: [68, 24, 7, 1], guar: 1, col: '#e63946', blurb: '4 athletes · 1 Rare or better' },
-  { id: 'allstar', sport: 'hockey', name: 'All-Star Pack', cost: 300, cards: 6, odds: [52, 31, 13.5, 3.5], guar: 2, col: '#f4b400', blurb: '6 athletes · 1 Epic or better' },
+  { id: 'pro', sport: 'hockey', name: 'Pro Pack', cost: 120, cards: 3, odds: [68, 24, 7, 1], guar: 1, col: '#e63946', blurb: '3 athletes · 1 Rare or better' },
+  { id: 'allstar', sport: 'hockey', name: 'All-Star Pack', cost: 300, cards: 5, odds: [52, 31, 13.5, 3.5], guar: 2, col: '#f4b400', blurb: '5 athletes · 1 Epic or better' },
   { id: 'f_rookie', sport: 'football', name: 'Rookie Pack', cost: 40, cards: 1, odds: [78, 18, 3.6, 0.4], guar: 0, col: '#ff7a1a', blurb: '1 Tigers athlete' },
-  { id: 'f_pro', sport: 'football', name: 'Pro Pack', cost: 120, cards: 4, odds: [68, 24, 7, 1], guar: 1, col: '#1b1f3b', blurb: '4 athletes · 1 Rare or better' },
-  { id: 'f_allstar', sport: 'football', name: 'All-Star Pack', cost: 300, cards: 6, odds: [52, 31, 13.5, 3.5], guar: 2, col: '#ffc93c', blurb: '6 athletes · 1 Epic or better' },
+  { id: 'f_pro', sport: 'football', name: 'Pro Pack', cost: 120, cards: 3, odds: [68, 24, 7, 1], guar: 1, col: '#1b1f3b', blurb: '3 athletes · 1 Rare or better' },
+  { id: 'f_allstar', sport: 'football', name: 'All-Star Pack', cost: 300, cards: 5, odds: [52, 31, 13.5, 3.5], guar: 2, col: '#ffc93c', blurb: '5 athletes · 1 Epic or better' },
   { id: 'b_rookie', sport: 'basketball', name: 'Rookie Pack', cost: 40, cards: 1, odds: [78, 18, 3.6, 0.4], guar: 0, col: '#6b2fb3', blurb: '1 Comets athlete' },
-  { id: 'b_pro', sport: 'basketball', name: 'Pro Pack', cost: 120, cards: 4, odds: [68, 24, 7, 1], guar: 1, col: '#1b1f3b', blurb: '4 athletes · 1 Rare or better' },
-  { id: 'b_allstar', sport: 'basketball', name: 'All-Star Pack', cost: 300, cards: 6, odds: [52, 31, 13.5, 3.5], guar: 2, col: '#ffc93c', blurb: '6 athletes · 1 Epic or better' },
+  { id: 'b_pro', sport: 'basketball', name: 'Pro Pack', cost: 120, cards: 3, odds: [68, 24, 7, 1], guar: 1, col: '#1b1f3b', blurb: '3 athletes · 1 Rare or better' },
+  { id: 'b_allstar', sport: 'basketball', name: 'All-Star Pack', cost: 300, cards: 5, odds: [52, 31, 13.5, 3.5], guar: 2, col: '#ffc93c', blurb: '5 athletes · 1 Epic or better' },
   { id: 'd_rookie', sport: 'baseball', name: 'Rookie Pack', cost: 40, cards: 1, odds: [78, 18, 3.6, 0.4], guar: 0, col: '#203a74', blurb: '1 Owls athlete' },
-  { id: 'd_pro', sport: 'baseball', name: 'Pro Pack', cost: 120, cards: 4, odds: [68, 24, 7, 1], guar: 1, col: '#1b1f3b', blurb: '4 athletes · 1 Rare or better' },
+  { id: 'd_pro', sport: 'baseball', name: 'Pro Pack', cost: 120, cards: 3, odds: [68, 24, 7, 1], guar: 1, col: '#1b1f3b', blurb: '3 athletes · 1 Rare or better' },
   { id: 'v_rookie', sport: 'volleyball', name: 'Rookie Pack', cost: 40, cards: 1, odds: [78, 18, 3.6, 0.4], guar: 0, col: '#1fa3a3', blurb: '1 Sharks athlete' },
-  { id: 'v_pro', sport: 'volleyball', name: 'Pro Pack', cost: 120, cards: 4, odds: [68, 24, 7, 1], guar: 1, col: '#0f5e6e', blurb: '4 athletes · 1 Rare or better' },
-  { id: 'v_allstar', sport: 'volleyball', name: 'All-Star Pack', cost: 300, cards: 6, odds: [52, 31, 13.5, 3.5], guar: 2, col: '#ffd23f', blurb: '6 athletes · 1 Epic or better' },
-  { id: 'd_allstar', sport: 'baseball', name: 'All-Star Pack', cost: 300, cards: 6, odds: [52, 31, 13.5, 3.5], guar: 2, col: '#ffc23c', blurb: '6 athletes · 1 Epic or better' },
+  { id: 'v_pro', sport: 'volleyball', name: 'Pro Pack', cost: 120, cards: 3, odds: [68, 24, 7, 1], guar: 1, col: '#0f5e6e', blurb: '3 athletes · 1 Rare or better' },
+  { id: 'v_allstar', sport: 'volleyball', name: 'All-Star Pack', cost: 300, cards: 5, odds: [52, 31, 13.5, 3.5], guar: 2, col: '#ffd23f', blurb: '5 athletes · 1 Epic or better' },
+  { id: 'd_allstar', sport: 'baseball', name: 'All-Star Pack', cost: 300, cards: 5, odds: [52, 31, 13.5, 3.5], guar: 2, col: '#ffc23c', blurb: '5 athletes · 1 Epic or better' },
   { id: 't_rookie', sport: 'track', name: 'Rookie Pack', cost: 40, cards: 1, odds: [78, 18, 3.6, 0.4], guar: 0, col: '#b3263a', blurb: '1 Greyhounds athlete' },
-  { id: 't_pro', sport: 'track', name: 'Pro Pack', cost: 120, cards: 4, odds: [68, 24, 7, 1], guar: 1, col: '#8f9aa8', blurb: '4 athletes · 1 Rare or better' },
-  { id: 't_allstar', sport: 'track', name: 'All-Star Pack', cost: 300, cards: 6, odds: [52, 31, 13.5, 3.5], guar: 2, col: '#ffc93c', blurb: '6 athletes · 1 Epic or better' },
+  { id: 't_pro', sport: 'track', name: 'Pro Pack', cost: 120, cards: 3, odds: [68, 24, 7, 1], guar: 1, col: '#8f9aa8', blurb: '3 athletes · 1 Rare or better' },
+  { id: 't_allstar', sport: 'track', name: 'All-Star Pack', cost: 300, cards: 5, odds: [52, 31, 13.5, 3.5], guar: 2, col: '#ffc93c', blurb: '5 athletes · 1 Epic or better' },
 ];
 const STAFF_ROLES = {
   manager: { name: 'Manager', icon: 'brief', line: 'lights', desc: 'Collects your cash automatically', train: '+5% all income per level', col: '#24356b' },
@@ -797,9 +797,26 @@ function passReward(i) { // i = 0-based level index (packs rotate through the sp
   if (i % 25 === 12) return { type: 'gems', n: 75 + Math.round(i / 2) }; // big gem levels 13, 38, 63, 88
   if (i % 5 === 4) return { type: 'pack', pack: 'rookie' };
   if (i % 3 === 2) return { type: 'gems', n: 10 + Math.round(i * 0.6) };
-  return { type: 'cash', mins: 2 + i * 0.15 };
+  return { type: 'cash', mins: (2 + i * 0.15) * 0.7 }; // v2.0.2: about 30% less Season Pass cash
 }
 const PATCH_NOTES = [
+  { v: '2.0.2', date: 'Dec 14, 2026', items: [
+    ['update', 'Milestones are all open: every milestone for a sport shows at once with its progress bar, and you can claim them in any order. Each sport folds into one tidy row, and Claim all collects everything that is ready.'],
+    ['update', 'Bigger crowds: football and basketball add higher decks of seats on the back corners, baseball gets longer stands down the lines and bleachers beyond the outfield fence, and hockey and volleyball have seats on every side with rounded corners.'],
+    ['tweak', 'Money balls keep their real look with a gold glow, and a ball on fire keeps its look with small flames along its top.'],
+    ['tweak', 'The 100m Hurdles has 7 hurdles, spread further apart. Star lines are now 7, 10 and 14 points.'],
+    ['tweak', 'Shootaround star lines go up to 12, 23 and 35 points.'],
+    ['tweak', 'Season Pass cash rewards are about 30% smaller, and mini game cash is about 25% smaller.'],
+    ['tweak', 'Owner levels come about 7% slower. Your current level and progress stay where they are.'],
+    ['tweak', 'Hall of Fame ranks come quicker: Silver now takes about 2 to 3 retires. Runs give 25% more Legacy, the rank lines moved to match, and the Legacy you earned before counts on the new scale.'],
+    ['tweak', 'Pro packs now hold 3 athletes and All-Star packs 5, and packs lean very slightly toward cards you already own, so collections fill more slowly.'],
+    ['tweak', 'The hockey shootout goal horn is an octave higher with a fanfare and a bigger roar.'],
+    ['tweak', 'Legacy Trim no longer draws a hard gold border round each plot, so venues blend into the town. The gold flag poles stay.'],
+    ['tweak', 'A few fewer seated fans per venue so the game stays smooth with every sport built.'],
+    ['fix', 'The medal podium on the Greyhound Games Park infield no longer flickers.'],
+    ['fix', 'No Zamboni, mower or working staff in the middle of a mini game. Only the fans stay.'],
+    ['fix', 'In Field Goals, the spotlight now follows the kicker to each new spot.'],
+  ] },
   { v: '2.0.1', date: 'Dec 14, 2026', items: [
     ['fix', 'The field in the middle of the track no longer flashes or shifts when you pan and zoom.'],
     ['fix', 'Player cards showed "Legendary undefined" for basketball and baseball players. Their positions now show properly.'],
@@ -1604,7 +1621,7 @@ function upgradeCostS(sp, t, key, lvl) { return hookCost(sp, costAt(sp, t, key, 
 function transformCostS(sp, t) { return hookCost(sp, ECON[sp].xf[t]); }
 function lotCost(sp) { return nice(LOT_PRICE[sp] * crx(sp, 0)); }
 // v1.7.2: flatter curve (was 70 * L^1.4): the old one left zero spare levels at every late gate
-function xpForLevel(L) { return Math.round(64 * Math.pow(L, 1.36)); }
+function xpForLevel(L) { return Math.round(68.5 * Math.pow(L, 1.36)); } // v2.0.2: about 7% slower (was 64); old saves are rescaled to keep their level (js2.js)
 function levelFromXp(xp) { let L = 1, need = xpForLevel(1); while (xp >= need) { xp -= need; L++; need = xpForLevel(L); } return { level: L, into: xp, need }; }
 const XP_OFF = { hockey: 0, football: 2, basketball: 3, baseball: 4, volleyball: 5, track: 6 };
 function upgradeXp(t, sp = 'hockey') { return 15 + 12 * (t + (XP_OFF[sp] || 0)); }
@@ -1713,7 +1730,7 @@ const emptyStaff = () => ({ manager: null, vendors: [], coaches: [], watchman: n
 function newState() {
   return {
     v: 4, econV: 2, gameV: '', seenV: '', t: Date.now(), created: Date.now(), lastSeen: Date.now(),
-    cash: 15, gems: 50, xp: 0,
+    cash: 15, gems: 50, xp: 0, xpV: 2,
     hockey: { tier: 0, lv: emptyLv(), pile: 8, staff: emptyStaff() },
     football: { owned: false, tier: 0, lv: emptyLv(), pile: 0, staff: emptyStaff() },
     basketball: { owned: false, tier: 0, lv: emptyLv(), pile: 0, staff: emptyStaff() },
@@ -1723,7 +1740,7 @@ function newState() {
     athletes: {},
     mg: { best: { so: 0, fg: 0, bb: 0, hr: 0 }, three: { so: false, fg: false, bb: false, hr: false }, fgLong: 0, plays: 0, next: 0, seen: false, gemDay: '', gemN: 0 },
     stats: { mgPlays: 0, mgStars: 0, collects: 0, upgrades: 0, packs: 0, staffActions: 0, playSec: 0, earned: 0, rare: 0, epic: 0, legend: 0 },
-    missions: { day: '', daily: [], ms: 0, msF: 0, msB: 0 },
+    missions: { day: '', daily: [], ms: 0, msF: 0, msB: 0, msc: {} },
     pass: { month: '', xp: 0, claimed: [], v: 3 },
     tut: 0, nameIdx: 0, tutV: 2, cname: '', hints: {},
     ach: {}, custom: { colors: {}, names: {} },
@@ -1744,6 +1761,14 @@ function migrate(o) {
   if (o.tutV !== 2) { if (o.tut > 0 && o.tut < 99) o.tut = 99; o.tutV = 2; }
   // v1.8.2: ranks were stretched; keep the rank a player had already earned on the old scale
   if (o.legacy && o.legacy.rkV !== 2) { const e = o.legacy.earned || 0; o.legacy.rankFloor = [50, 150, 400, 1000, 2500].filter(a => e >= a).length; o.legacy.rkV = 2; }
+  // v2.0.2: Hall of Fame ranks come quicker. Runs give 25% more Legacy, so Legacy earned so far moves onto the same scale
+  if (o.legacy && o.legacy.rkV === 2) { o.legacy.earned = Math.round((o.legacy.earned || 0) * 1.25); o.legacy.rkV = 3; }
+  // v2.0.2: owner levels are about 7% slower; rescale XP so every save keeps its owner level and its progress into the next one
+  if (o.xpV !== 2) {
+    const oldNeed = L => Math.round(64 * Math.pow(L, 1.36)); let xp = Math.max(0, o.xp || 0), L = 1, nx = 0;
+    while (xp >= oldNeed(L)) { xp -= oldNeed(L); nx += xpForLevel(L); L++; }
+    o.xp = Math.round(nx + xp / oldNeed(L) * xpForLevel(L)); o.xpV = 2;
+  }
   // v1.1.0: the Season Pass runs on pass points; keep claimed rewards, re-base progress on them
   if (o.pass && o.pass.v !== 2 && o.pass.v !== 3) { o.pass.xp = (o.pass.claimed || []).length * 120; o.pass.v = 2; }
   // v1.8.2: 100 levels at 250 points (was 50 at 120); keep the level you had reached this month
@@ -2165,7 +2190,16 @@ const MILESTONES_O = [
 ];
 const MS_KEY = { H: 'ms', F: 'msF', B: 'msB', D: 'msD', V: 'msV', T: 'msT', M: 'msM', O: 'msO' };
 const msList = which => which === 'F' ? MILESTONES_F : which === 'B' ? MILESTONES_B : which === 'D' ? MILESTONES_D : which === 'V' ? MILESTONES_V : which === 'T' ? MILESTONES_T : which === 'M' ? MILESTONES_M : which === 'O' ? MILESTONES_O : MILESTONES;
-const msIdx = which => S.missions[MS_KEY[which]] || 0;
+// v2.0.2: open milestones. Every milestone in a chain shows at once and can be claimed in any order.
+// S.missions.msc[which] holds the claimed indices; older saves (claimed in order) start from their first N.
+function msClaimed(which) {
+  const M = S.missions; if (!M.msc) M.msc = {};
+  if (!Array.isArray(M.msc[which])) M.msc[which] = Array.from({ length: M[MS_KEY[which]] || 0 }, (_, i) => i);
+  return M.msc[which];
+}
+const msIdx = which => msClaimed(which).length; // how many are claimed (kept under the old name for stats)
+const msDone = (which, k) => msClaimed(which).includes(k);
+const msReady = which => msList(which).map((m, k) => k).filter(k => !msDone(which, k) && msProg(which, k).done);
 const MS_SPORT = { F: 'football', B: 'basketball', D: 'baseball', V: 'volleyball', T: 'track' };
 const msOn = which => which === 'H' || which === 'O' || (which === 'M' ? (mgAnyUnlocked() || S.mg.plays > 0) : (S[MS_SPORT[which]].owned || lotEligible(MS_SPORT[which])));
 function msProg(which, i) { const m = msList(which)[i]; if (!m) return null; const [cur, tgt] = m[1](S); return { cur: Math.min(cur, tgt), tgt, done: cur >= tgt }; }
@@ -2173,19 +2207,24 @@ const footballMsOn = () => msOn('F');
 function claimableCount() {
   ensureDaily();
   let n = S.missions.daily.filter(d => !d.claimed && dailyProg(d) >= d.target).length + (sweepReady() ? 1 : 0);
-  const p = msProg('H', S.missions.ms); if (p && p.done) n++;
-  for (const w of ['O', 'F', 'B', 'D', 'V', 'T', 'M']) if (msOn(w)) { const q = msProg(w, msIdx(w)); if (q && q.done) n++; }
+  for (const w of ['O', 'H', 'F', 'B', 'D', 'V', 'T', 'M']) if (msOn(w)) n += msReady(w).length;
   return n + extraClaimable();
 }
 function claimDaily(i) { const d = S.missions.daily[i]; if (!d || d.claimed || dailyProg(d) < d.target) return; d.claimed = true; S.gems += d.gems; S.stats.dailyDone = (S.stats.dailyDone || 0) + 1; addXp(d.xp); addPass(40); sfx('buy'); toast(`+${d.gems} gems`); }
 const SWEEP_GEMS = 30, SWEEP_PASS = 60;
 const sweepReady = () => S.missions.daily.length > 0 && S.missions.daily.every(d => d.claimed) && S.missions.sweep !== S.missions.day;
 function claimSweep() { if (!sweepReady()) return; S.missions.sweep = S.missions.day; S.gems += SWEEP_GEMS; addXp(60); addPass(SWEEP_PASS); sfx('levelup'); spawnConfetti(60); toast(`Daily sweep! +${SWEEP_GEMS} gems`); }
-function claimMilestone(which) {
-  const i = msIdx(which), p = msProg(which, i); if (!p || !p.done) return;
-  const m = msList(which)[i]; S.gems += m[2]; addXp(30 + 10 * i); addPass(20);
-  S.missions[MS_KEY[which]] = i + 1;
-  sfx('buy'); toast(`+${m[2]} gems`);
+function claimMilestone(which, k, quiet) {
+  if (k === undefined || k === null || isNaN(k)) k = msReady(which)[0];
+  const p = k === undefined ? null : msProg(which, k); if (!p || !p.done || msDone(which, k)) return 0;
+  const m = msList(which)[k], C = msClaimed(which); S.gems += m[2]; addXp(30 + 10 * k); addPass(20);
+  C.push(k); S.missions[MS_KEY[which]] = C.length;
+  if (!quiet) { sfx('buy'); toast(`+${m[2]} gems`); }
+  return m[2];
+}
+function claimAllMilestones() { // v2.0.2: one tap for every milestone that is ready
+  let g = 0; for (const w of ['O', 'H', 'F', 'B', 'D', 'V', 'T', 'M']) if (msOn(w)) for (const k of msReady(w)) g += claimMilestone(w, k, true);
+  if (g) { sfx('levelup'); toast(`+${g} gems`); }
 }
 
 // ===== SEASON PASS =====
@@ -2247,13 +2286,15 @@ function addCopy(id) {
   const r = ATH[id].r; if (r >= 1) S.stats.rarePlus = (S.stats.rarePlus || 0) + 1; if (r === 1) S.stats.rare++; if (r === 2) S.stats.epic++; if (r === 3) S.stats.legend++;
   return res;
 }
+const DUPE_LEAN = 0.12;
 function drawPack(pack) {
   const out = [];
   for (let i = 0; i < pack.cards; i++) {
     const mom = i === 0 && S.legacy && S.legacy.moment && S.legacy.moment[pack.sport]; if (mom) delete S.legacy.moment[pack.sport]; // Signature Moment: an Epic or better
     const tr = i === 0 && S.tutRare; if (tr) delete S.tutRare; // v1.7.6: the tutorial pack holds a Rare
     const r = tr ? 1 : rollRarity(lgOdds(pack.odds, pack.sport), mom ? Math.max(2, pack.guar) : i === 0 ? pack.guar : 0);
-    out.push(addCopy(pick(ATHLETES.filter(a => a.r === r && a.sport === pack.sport)).id));
+    const pool = ATHLETES.filter(a => a.r === r && a.sport === pack.sport), have = pool.filter(a => S.athletes[a.id]); // v2.0.2: a slight lean toward cards you own, so sets fill a little slower
+    out.push(addCopy((have.length && have.length < pool.length && Math.random() < DUPE_LEAN ? pick(have) : pick(pool)).id));
   }
   S.stats.packs++; addXp(10); addPass(5);
   return out.sort((a, b) => ATH[a.id].r - ATH[b.id].r);
@@ -2311,7 +2352,7 @@ function sfx(name, arg) {
     case 'kick': noise(t, 0.12, 0.32, 'lowpass', 500, AU.fx, 0.002); tone(95, t, 0.14, 'sine', 0.28, AU.fx, 50); break;
     case 'shot': noise(t, 0.09, 0.32, 'bandpass', 2600, AU.fx, 0.002); tone(220, t, 0.05, 'square', 0.06); break;
     case 'save': noise(t, 0.16, 0.28, 'lowpass', 700, AU.fx, 0.002); break;
-    case 'goal': tone(110, t, 0.65, 'sawtooth', 0.12); tone(138.6, t, 0.65, 'sawtooth', 0.1); noise(t + 0.05, 1.1, 0.18, 'bandpass', 1100, AU.fx, 0.3); break;
+    case 'goal': tone(220, t, 0.9, 'sawtooth', 0.12); tone(277.2, t, 0.9, 'sawtooth', 0.1); tone(329.6, t + 0.02, 0.9, 'square', 0.05); [72, 76, 79, 84].forEach((n, i) => tone(midi(n), t + 0.12 + i * 0.07, 0.14, 'square', 0.09)); tone(midi(88), t + 0.42, 0.45, 'triangle', 0.13); noise(t + 0.05, 1.6, 0.26, 'bandpass', 1100, AU.fx, 0.25); noise(t + 0.15, 1.2, 0.1, 'highpass', 3000, AU.fx, 0.3); break; // v2.0.2: an octave up, a rising fanfare and a bigger roar
     case 'roar': noise(t, 1.0, 0.22, 'bandpass', 1100, AU.fx, 0.15); break;
     case 'buzzer': tone(180, t, 0.75, 'square', 0.12); tone(183, t, 0.75, 'square', 0.08); break;
     case 'whistle': tone(2300, t, 0.12, 'square', 0.06); tone(2300, t + 0.15, 0.28, 'square', 0.06, AU.fx, 2150); break;
@@ -2810,9 +2851,22 @@ function arcStand(B, GL, seats, o) {
 }
 // v1.7.5: shared helpers so every arena can curve its corners
 function standFoot(o, r) { const d = r.back, L2 = o.len / 2; return o.face === 'n' ? [o.x - L2, o.x + L2, o.z - d, o.z] : o.face === 's' ? [o.x - L2, o.x + L2, o.z, o.z + d] : o.face === 'w' ? [o.x - d, o.x, o.z - L2, o.z + L2] : [o.x, o.x + d, o.z - L2, o.z + L2]; }
-function cornerBowl(B, GL, seats, fr, r0, nRows, sRows, A, foot) {
+function cornerBowl(B, GL, seats, fr, r0, nRows, sRows, A, foot, ex) { // ex (v2.0.2): optional rowH / rowD for smaller courts
   const P2 = Math.PI / 2, C = [[fr.fE - r0, fr.fN + r0, -P2, 0, nRows], [fr.fW + r0, fr.fN + r0, -Math.PI, -P2, nRows], [fr.fW + r0, fr.fS - r0, P2, Math.PI, sRows], [fr.fE - r0, fr.fS - r0, 0, P2, sRows]];
-  for (const [cx, cz, a0, a1, rows] of C) if (rows > 0) arcStand(B, GL, seats, { cx, cz, a0, a1, r0, rows, seat: A.seat, struct: A.struct, ads: A.ads, skip: foot });
+  for (const [cx, cz, a0, a1, rows] of C) if (rows > 0) arcStand(B, GL, seats, Object.assign({ cx, cz, a0, a1, r0, rows, seat: A.seat, struct: A.struct, ads: A.ads, skip: foot }, ex || {}));
+}
+// v2.0.2: higher decks of seats on the two back (north) corners, stacked behind and above the curved corner seats.
+// decks = rows per deck, lowest first; each deck starts behind the one below it and sits a storey higher.
+function backCornerDecks(B, GL, seats, fr, r0, lowRows, decks, A, foot, seat2) {
+  const P2 = Math.PI / 2; let rIn = r0 + lowRows * 0.8 - 0.5, top = lowRows * 0.45;
+  decks.forEach((rows, d) => {
+    if (rows <= 0) return; const base = top + 1.3;
+    for (const [cx, cz, a0, a1] of [[fr.fE - r0, fr.fN + r0, -P2, 0], [fr.fW + r0, fr.fN + r0, -Math.PI, -P2]]) {
+      arcStand(B, GL, seats, { cx, cz, a0, a1, r0: rIn, rows, base, floor: 0, rowD: 0.72, seat: d % 2 ? A.seat : (seat2 || A.seat), struct: A.struct, ads: A.ads, skip: foot });
+      for (const th of [a0 + 0.08, (a0 + a1) / 2, a1 - 0.08]) { const rb = rIn + rows * 0.72 + 0.35; glowBox(B, GL, 0.6, 0.3, 0.3, '#e9edf2', '#fffbe0', cx + rb * Math.cos(th), base + rows * 0.45 + 0.75, cz + rb * Math.sin(th), -th - P2); } // rim lights
+    }
+    rIn += rows * 0.72 - 0.4; top = base + rows * 0.45;
+  });
 }
 function stall(B, GL, x, z, kind, tier, big) {
   const cols = { food: ['#ffd23f', '#e63946'], merch: ['#3a7bd5', '#ffffff'], ticket: ['#e63946', '#ffffff'] }[kind];
@@ -2983,7 +3037,7 @@ function buildHockey(t, lv) {
     } else if (t === 2) {
       mk({ face: 'n', x: R.cx, z: fN, len: 18, rows: 3 + Math.floor(s / 2) });
       mk({ face: 's', x: R.cx - 1, z: fS + 0.3, len: 13, rows: 1 + Math.floor(s / 3) });
-      if (s >= 4) { mk({ face: 'w', x: fW, z: R.cz, len: 7, rows: 2 + Math.floor((s - 4) / 2) }); mk({ face: 'e', x: fE, z: R.cz - 1.8, len: 5, rows: 2 + Math.floor((s - 4) / 2) }); }
+      { const r = s >= 4 ? 2 + Math.floor((s - 4) / 2) : 1 + Math.floor(s / 3); mk({ face: 'w', x: fW, z: R.cz, len: 7, rows: r }); mk({ face: 'e', x: fE, z: R.cz - 1.8, len: 5, rows: r }); } // v2.0.2: seats on all four sides from the start of the Junior Arena
     } else if (t === 3) {
       const n = mk({ face: 'n', x: R.cx, z: fN, len: 21, rows: 4 + Math.floor(s / 2) });
       mk({ face: 's', x: R.cx - 1, z: fS, len: 17, rows: 2 + Math.floor(s / 3) });
@@ -3003,8 +3057,9 @@ function buildHockey(t, lv) {
       arenaShell(SH, GL, GB, lv, extras);
     }
     // v1.7.4: corner seats curve around the rounded rink corners and join the end and side stands (from Seats level 3)
-    if (t >= 3 && s >= 3) {
-      cornerBowl(B, GL, seats, { fN, fS, fW, fE }, (R.r || 3) + 0.75, Math.min(5, 3 + Math.floor(s / 3)), Math.min(4, 2 + Math.floor(s / 4)), A, foot);
+    // v2.0.2: from the Junior Arena on, at every seats level
+    if (t >= 2) {
+      cornerBowl(B, GL, seats, { fN, fS, fW, fE }, (R.r || 3) + 0.75, t === 2 ? Math.min(4, 2 + Math.floor(s / 3)) : Math.min(5, 3 + Math.floor(s / 3)), t === 2 ? Math.min(3, 1 + Math.floor(s / 4)) : Math.min(4, 2 + Math.floor(s / 4)), A, foot);
     }
     // lights line
     const L = lv.lights;
@@ -3177,6 +3232,8 @@ function buildFootball(t, lv) {
     }
     // v1.7.5: curved corner seats join the end and side stands (from Seats level 3)
     if (t >= 3 && s >= 3) cornerBowl(B, GL, seats, { fN, fS, fW, fE }, 2.6, Math.min(5, 3 + Math.floor(s / 3)), Math.min(4, 2 + Math.floor(s / 4)), A, foot);
+    // v2.0.2: more tiers of seats, higher, on the back corners
+    if (t >= 3 && s >= 4) backCornerDecks(B, GL, seats, { fN, fS, fW, fE }, 2.6, Math.min(5, 3 + Math.floor(s / 3)), t === 3 ? [2 + Math.floor((s - 4) / 2)] : [3 + Math.floor((s - 4) / 3), s >= 7 ? 2 + Math.floor((s - 7) / 2) : 0], A, foot, BLACK);
     // lights line
     const board = (x, z, wdt, h, y, ry, col, glow) => { for (const o of [-wdt * 0.38, wdt * 0.38]) B.box(0.5, y, 0.5, '#6b7484', x + Math.sin(ry + Math.PI / 2) * o, 0, z + Math.cos(ry + Math.PI / 2) * o); B.box(wdt + 0.6, h + 0.6, 0.5, BLACK, x, y, z, ry); glowBox(B, GL, wdt, h, 0.06, col, glow, x + Math.sin(ry) * 0.28, y + 0.3, z + Math.cos(ry) * 0.28, ry); B.box(wdt * 0.4, 0.7, 0.1, ORANGE, x + Math.sin(ry) * 0.3, y + h + 0.3, z + Math.cos(ry) * 0.3, ry); };
     if (t === 1) { [[-1, -1], [1, -1], [-1, 1], [1, 1], [0, -1], [0, 1]].slice(0, [0, 2, 2, 4, 4, 6, 6][L]).forEach(([a, b]) => floodPole(B, GL, F.cx + a * (hw + 3.6), F.cz + b * (hd + (b < 0 ? 8.5 : 4.6)), 9, F.cx, F.cz)); if (L >= 4) board(F.cx - hw - 4.2, F.cz, 6, 2.4, 3, Math.PI / 2, '#2b3a67', '#ffb36b'); }
@@ -3351,6 +3408,7 @@ function buildBasketball(t, lv) {
         if (L >= 10) for (let k = 0; k < 14; k++) glowBox(B, GL, 1.8, 0.25, 0.25, GOLD, '#fff1a8', BLD.x0 + 2 + k * 3, BLD.h + 0.6, BLD.z0 - 0.2);
       }
       if (s >= 3) cornerBowl(B, GL, seats, { fN, fS, fW, fE }, 2.6, Math.min(5, 3 + Math.floor(s / 3)), Math.min(4, 2 + Math.floor(s / 4)), A, foot); // v1.7.5: curved corner seats
+      if (s >= 4) backCornerDecks(B, GL, seats, { fN, fS, fW, fE }, 2.6, Math.min(5, 3 + Math.floor(s / 3)), t === 3 ? [Math.min(3, 2 + Math.floor((s - 4) / 2))] : [3 + Math.floor((s - 4) / 3), s >= 7 ? 2 : 0], A, foot, '#1b1f3b'); // v2.0.2: higher decks on the back corners (sized to stay inside the arena walls)
       if (lv.ice >= 3) { B.box(5, 2.6, 3.4, '#cfd8e3', 17.6, 0, -61.4); B.box(5.2, 0.3, 3.6, PURPLE, 17.6, 2.6, -61.4); }
     }
     for (let i = 0; i < nStalls(lv.food); i++) counters.food.push(stall(B, GL, -18.5 + i * (t >= 3 ? 5 : 4.6), -34.6, 'food', t, t >= 3));
@@ -3508,7 +3566,7 @@ function buildBaseball(t, lv) {
       const big = t === 4, rowsB = (big ? 4 : 3) + Math.floor(s / (big ? 3 : 4)), rowsL = (big ? 4 : 3) + Math.floor(s / 3);
       standA(B, GL, seats, Object.assign({ ax: 0, az: 1, x: H[0], z: H[1] + 3.6, len: 9.5, rows: Math.min(rowsB, 4), rowH: 0.45, rowD: 0.62, roof: big && s >= 4 ? OWL_NAVY : null }, sc));
       for (const side of [-1, 1]) {
-        const a = side * Math.PI / 4, ax = side * 0.7071, az = 0.7071, len = big ? 10 : 9.5, [lx, lz] = yP(H, b * 1.05 + 3.2 + len / 2, a);
+        const a = side * Math.PI / 4, ax = side * 0.7071, az = 0.7071, len = big ? 13 : 11, [lx, lz] = yP(H, b * 1.05 + 3.2 + len / 2, a); // v2.0.2: longer, out toward the foul poles
         standA(B, GL, seats, Object.assign({ ax, az, x: lx + ax * 3.4, z: lz + az * 3.4, len, rows: Math.min(rowsL, big ? 8 : 6), rowH: 0.48, rowD: 0.74, roof: big && s >= 8 ? OWL_NAVY : null }, sc));
       }
       // hand-turned scoreboard (minor league) or the giant video board (waterfront)
@@ -3525,8 +3583,7 @@ function buildBaseball(t, lv) {
         B.box(9.4, 5, 0.6, '#1b1f3b', x, 4.2, z, ry); B.box(9.8, 0.5, 0.8, OWL_GOLD, x, 9.2, z, ry);
         glowBox(B, GL, 8.6, 4.2, 0.08, L >= 1 ? '#3a5a9a' : '#2b3245', '#8fd3ff', x + Math.sin(ry) * 0.32, 4.6, z + Math.cos(ry) * 0.32, ry);
         spots.board = { x: x + Math.sin(ry) * 0.4, y: 6.7, z: z + Math.cos(ry) * 0.4, ry };
-        // outfield bleachers in left field, looking back at home
-        const [ox, oz] = yP(H, R + 1.6, -0.55); standA(B, GL, seats, { ax: Math.sin(-0.55), az: -Math.cos(-0.55), x: ox, z: oz, len: 7, rows: 2 + Math.min(2, Math.floor(s / 4)), rowH: 0.4, rowD: 0.6, seat: OWL_GOLD, struct: '#9aa3b0' });
+        // outfield bleachers: v2.0.2 they wrap from the left-field corner to the bridge, plus a stretch in right-center (see below)
         // bridge over the river + kayaks waiting for homers
         const brx = -66;
         for (let i = 0; i < 16; i++) B.box(3, 0.2, 0.7, '#9aa3b0', brx, 0.5 + Math.sin(i / 15 * Math.PI) * 1.1, -64.4 - i * 0.82);
@@ -3536,6 +3593,14 @@ function buildBaseball(t, lv) {
         const kc = ['#e63946', OWL_GOLD, '#3a7bd5', '#2fbf63', '#ff8c42'];
         for (const kx0 of [-79, -73.5, -59.5, -53, -46.5, -40]) { const i = spots.kayaks.length, kx = kx0 + rr(-0.8, 0.8), kz = RIVER.z + rr(-1.4, 1.4); B.box(1.8, 0.22, 0.5, kc[i % 5], kx, 0.12, kz); B.box(0.5, 0.06, 0.3, '#1b1f3b', kx, 0.34, kz); spots.kayaks.push({ x: kx, z: kz }); }
       }
+      // v2.0.2: outfield bleachers on curved rows beyond the fence, looking back at home (clear of the light towers,
+      // the scoreboard and the bridge). Minor league: right field. Waterfront: left field to the bridge and right-center.
+      { const blk = [], box = (x, z, r) => blk.push([x - r, x + r, z - r, z + r]);
+        for (const [a, rf] of [[-1.15, 0.6], [1.15, 0.6], [-0.98, 1.1], [0.98, 1.1], [-0.55, 1.18], [0.55, 1.18]]) { const [x, z] = yP(H, R * rf, a); box(x, z, 0.9); }
+        const sb = t === 3 ? [-0.42, R + 2.2, 3.4] : [0.5, R + 2.6, 4.9]; for (let k = -1; k <= 1; k++) { const [x, z] = yP(H, sb[1], sb[0] + k * sb[2] / sb[1]); box(x, z, 1.2); }
+        if (t === 4) for (let z = -64; z > -68; z -= 0.8) box(-66, z, 1.9); // the bridge
+        const rows = Math.min(3, 1 + Math.floor(s / 3)), arc = (a0, a1) => arcStand(B, GL, seats, { cx: H[0], cz: H[1], a0: a0 - Math.PI / 2, a1: a1 - Math.PI / 2, r0: R + 1.5, rows, rowH: 0.42, rowD: 0.75, seat: OWL_GOLD, struct: '#9aa3b0', ads: [OWL_NAVY, OWL_GOLD, '#ffffff'], skip: blk });
+        if (t === 3) { arc(0.12, 0.76); arc(-0.78, -0.6); } else { arc(-0.78, -0.33); arc(0.04, 0.3); } }
       // bullpen down the right-field line: pitchers throw toward home, parallel to the line
       { const [bx, bz] = yP(H, R - 3, Math.PI / 4 + 0.13), cx = bx - 3.4 * 0.7071, cz = bz + 3.4 * 0.7071; B.add(G.cyl, DIRT, bx, 0.06, bz, 0, 1.5, 0.12, 1.5); B.box(0.36, 0.04, 0.36, CHALK, cx, 0.1, cz, Math.PI / 4); spots.pen = { x: bx, z: bz, cx, cz }; }
       // light towers
@@ -3622,7 +3687,7 @@ function buildVolleyball(t, lv) {
     if (i % 4 === 1) umbrella(B, x + 0.5, z + 0.5, tc[(i + 2) % tc.length]);
   }
   const A = [null, { seat: SH_TEAL, struct: '#c9a06a', ads: [SH_TEAL, SH_WHITE, '#ffd23f'] }, { seat: SH_TEAL, struct: '#d8c39a', ads: [SH_TEAL, SH_WHITE, SH_DEEP] }, { seat: SH_TEAL, struct: '#b8c0cc', ads: [SH_DEEP, SH_TEAL, '#ffd23f', SH_WHITE] }, { seat: SH_TEAL, struct: '#b8c0cc', ads: [SH_DEEP, '#ffd23f', SH_TEAL, SH_WHITE] }][t];
-  const mk = o => stand(B, GL, seats, Object.assign({ seat: A.seat, struct: A.struct, ads: A.ads, ribbon: t >= 3 && L >= 3 }, o));
+  const foot = [], gfoot = [], mk = (o, f = foot) => { const r = stand(B, GL, seats, Object.assign({ seat: A.seat, struct: A.struct, ads: A.ads, ribbon: t >= 3 && L >= 3 }, o)); f.push(standFoot(o, r)); return r; };
   // palms and the sun-and-surf props that every tier keeps
   for (const [x, z, h] of [[-89, -86, 4.2], [-61, -100.5, 4.6], [x0 + 1.5, -99, 3.8], [-57, -86.2, 4], [-60.5, -88, 3.6]].slice(0, 2 + t)) palm(B, x, z, h, rr(-0.5, 0.5));
   if (t === 0) {
@@ -3636,7 +3701,9 @@ function buildVolleyball(t, lv) {
     const nr = Math.min(t >= 2 ? 3 : 5, 2 + Math.floor(s / 2)), er = Math.min(4, 1 + Math.floor(s / 3) + (t >= 3 ? 1 : 0));
     const n = mk({ face: 'n', x: bx, z: bz - cW / 2 - 0.9, len: cL + 1, rows: nr, rowH: 0.42, rowD: 0.75 });
     if (s >= 2 || t >= 2) mk({ face: 'e', x: bx + cL / 2 + 0.9, z: bz, len: cW + 1, rows: er, rowH: 0.42, rowD: 0.75 });
-    if (s >= 4 || t >= 3) mk({ face: 'w', x: bx - cL / 2 - 4.2, z: bz, len: cW + 1, rows: er, rowH: 0.42, rowD: 0.75 });
+    if (s >= 4 || t >= 2) mk({ face: 'w', x: bx - cL / 2 - 4.2, z: bz, len: cW + 1, rows: er, rowH: 0.42, rowD: 0.75 });
+    // v2.0.2: rounded back corners join the end stands to the back stand (the front stays open for the towel crowd and the stalls)
+    if (t >= 2) cornerBowl(B, GL, seats, { fN: bz - cW / 2 - 0.9, fS: bz + cW / 2 + 0.9, fW: bx - cL / 2 - 4.2, fE: bx + cL / 2 + 0.9 }, 1.4, nr, 0, A, foot, { rowH: 0.42, rowD: 0.75 });
     // lifeguard chair, surfboards, wooden fence, string lights over the court
     B.box(0.12, 2.2, 0.12, SH_WHITE, -62.5, 0, -96); B.box(0.12, 2.2, 0.12, SH_WHITE, -61.7, 0, -96); B.box(1.1, 0.12, 0.9, '#e63946', -62.1, 2.2, -96); B.box(1.1, 0.8, 0.1, '#e63946', -62.1, 2.3, -96.4);
     for (let k = 0; k < Math.min(5, 1 + Math.floor(lv.merch / 2)); k++) B.add(G.box, ['#ff7a1a', SH_TEAL, '#ffd23f', '#e63946', '#3a7bd5'][k], -60.8, 0.9, -96.5 + k * 0.55, Math.PI / 2, 0.35, 1.9, 0.1, 0, 0.12);
@@ -3651,9 +3718,12 @@ function buildVolleyball(t, lv) {
     B.box(gw, 0.1, gd, '#c9d1da', gcx, 0.01, gcz); B.box(gw - 2, 0.07, 2.4, '#c9a06a', gcx, 0.02, g.z1 + 1.3); // boardwalk between the beach and the gym
     T.box(gL + 1, 0.06, gW + 1, lv.ice >= 4 ? '#e2a86a' : '#d79a5e', gx, 0.06, gz); courtLines(B, gx, gz, gL, gW, SH_DEEP); beachNet(B, gx, gz, gW, true);
     const gr = Math.min(4, 2 + Math.floor(s / 3));
-    mk({ face: 'n', x: gx, z: gz - gW / 2 - 0.9, len: gL + 2, rows: gr, rowH: 0.42, rowD: 0.7 });
-    mk({ face: 's', x: gx, z: gz + gW / 2 + 0.9, len: gL, rows: Math.min(2, 1 + Math.floor(s / 5)), rowH: 0.42, rowD: 0.7, seat: SH_DEEP });
-    if (t >= 3) { mk({ face: 'w', x: gx - gL / 2 - 1, z: gz, len: gW + 1, rows: gr, rowH: 0.42, rowD: 0.7 }); mk({ face: 'e', x: gx + gL / 2 + 1, z: gz, len: gW + 1, rows: gr, rowH: 0.42, rowD: 0.7 }); }
+    const gs = Math.min(2, 1 + Math.floor(s / 5)); // the front rows stay low so you can see in
+    mk({ face: 'n', x: gx, z: gz - gW / 2 - 0.9, len: gL + 2, rows: gr, rowH: 0.42, rowD: 0.7 }, gfoot);
+    mk({ face: 's', x: gx, z: gz + gW / 2 + 0.9, len: gL, rows: gs, rowH: 0.42, rowD: 0.7, seat: SH_DEEP }, gfoot);
+    if (t >= 3) { mk({ face: 'w', x: gx - gL / 2 - 1, z: gz, len: gW + 1, rows: gr, rowH: 0.42, rowD: 0.7 }, gfoot); mk({ face: 'e', x: gx + gL / 2 + 1, z: gz, len: gW + 1, rows: gr, rowH: 0.42, rowD: 0.7 }, gfoot); }
+    else { mk({ face: 'w', x: gx - gL / 2 - 1, z: gz, len: gW + 1, rows: Math.min(2, gr), rowH: 0.42, rowD: 0.7 }, gfoot); mk({ face: 'e', x: gx + gL / 2 + 1, z: gz, len: gW + 1, rows: Math.min(2, gr), rowH: 0.42, rowD: 0.7 }, gfoot); } // v2.0.2: all four sides in the Fin Pavilion too
+    cornerBowl(B, GL, seats, { fN: gz - gW / 2 - 0.9, fS: gz + gW / 2 + 0.9, fW: gx - gL / 2 - 1, fE: gx + gL / 2 + 1 }, 1.2, t >= 3 ? gr : Math.min(3, gr), gs, A, gfoot, { rowH: 0.42, rowD: 0.7 }); // v2.0.2: rounded corners all round the gym
     if (t === 2) { // Fin Pavilion: a roof on posts, open to the breeze
       for (let x = g.x0; x <= g.x1 + 0.01; x += gw / 6) for (const z of [g.z0, g.z1]) B.box(0.35, 4.6, 0.35, SH_WHITE, x, 0, z);
       for (const z of [g.z0, g.z1]) B.box(gw + 1, 0.4, 0.5, SH_TEAL, gcx, 4.6, z); for (const x of [g.x0, g.x1]) B.box(0.5, 0.4, gd + 1, SH_TEAL, x, 4.6, gcz);
@@ -3983,8 +4053,8 @@ function t6Track(B, GL, GB, lv, base) {
   const flame = new THREE.Mesh(G.cone, new THREE.MeshBasicMaterial({ color: 0xffa62b })); flame.name = 'tkFlame'; flame.position.set(tx, 8.6, tz); flame.scale.set(1.8, 2.4, 1.8); out.push(flame);
   const core = new THREE.Mesh(G.cone, new THREE.MeshBasicMaterial({ color: 0xfff1a8 })); core.name = 'tkFlame2'; core.position.set(tx, 8.3, tz); core.scale.set(1, 1.5, 1); out.push(core);
   for (let k = 0; k < Math.min(4, 1 + L); k++) { const z = cz + rf + 2.6 + k * 1.7; for (const sx of [-2.4, 2.4]) { B.box(0.14, 1.6, 0.14, '#6b7484', cx + sx, 0, z); glowBox(B, GL, 0.3, 0.35, 0.3, '#ff8c1a', '#ffb347', cx + sx, 1.6, z); } }
-  // the medal podium on the infield (food line adds the trophy table)
-  const pz = cz - 0.3; [[0, 1.0, '1'], [-1.15, 0.65, '2'], [1.15, 0.45, '3']].forEach(([dx, h]) => { B.box(1.1, h, 1.0, TK_WHITE, cx + dx, 0.05, pz); B.box(1.12, 0.12, 1.02, TK_CRIMSON, cx + dx, 0.05 + h - 0.12, pz); });
+  // the medal podium on the infield (food line adds the trophy table); v2.0.2: base sits between stripe faces and the red cap stands proud of the white top, so no faces are shared (flicker fix)
+  const pz = cz - 0.3; [[0, 1.0, '1'], [-1.15, 0.65, '2'], [1.15, 0.45, '3']].forEach(([dx, h]) => { B.box(1.1, h, 1.0, TK_WHITE, cx + dx, 0.07, pz); B.box(1.14, 0.14, 1.04, TK_CRIMSON, cx + dx, 0.07 + h - 0.1, pz); });
   if (lv.food >= 4) { B.box(1.6, 0.8, 0.7, '#ffffff', cx + 2.8, 0, pz); for (let k = 0; k < 3; k++) { B.add(G.cyl, ['#ffc93c', '#c0c7d0', '#cd7f32'][k], cx + 2.3 + k * 0.5, 0.8, pz, 0, 0.3, 0.5, 0.3); } }
   // flags all round the oval
   for (let k = 0; k < Math.min(16, 6 + lv.merch); k++) { const [x, z] = tkPos(k / 16 * tkLen(rf + 2.4) + 2, rf + 2.4); if (!ovalIn(PLOTS.track, x, z, 1.5) || (z < cz - rf + 0.5 && Math.abs(x - cx) < 12.5) || (z > cz + rf && Math.abs(x - cx) < 3.5)) continue; tkFlag(B, x, z, [TK_CRIMSON, TK_SILVER, '#3a7bd5', '#ffd23f', '#2fbf63'][k % 5], 4.5); }
@@ -4016,7 +4086,7 @@ function setupTrack(v) {
   if (sp.hj) add('hj', { x: sp.hj.x + 3.6, z: sp.hj.z + 2.4, ry: 0 }, { st: 'wait', t: rand(1, 4) });
   if (sp.pv) { const pole = new THREE.Mesh(tkPoleGeo, tkPoleMat); pole.castShadow = true; scene.add(pole); v.balls.push(pole); add('pv', { x: sp.pv.x0, z: sp.pv.z, ry: -Math.PI / 2 }, { st: 'wait', t: rand(2, 5), pole }); }
   if (sp.cage) { const ball = new THREE.Mesh(tkShotGeo, tkShotMat); ball.castShadow = true; ball.visible = false; scene.add(ball); v.balls.push(ball); add('throw', { x: sp.cage.x, z: sp.cage.z, ry: Math.PI / 2 }, { st: 'wait', t: rand(1, 4), ball }); }
-  if (t >= 5) [[0, 1.0], [-1.15, 0.65], [1.15, 0.45]].forEach(([dx, h], i) => add('podium', { x: TK.cx + dx, z: TK.cz - 0.3, y: 0.05 + h, ry: 0 }, { i, h }));
+  if (t >= 5) [[0, 1.0], [-1.15, 0.65], [1.15, 0.45]].forEach(([dx, h], i) => add('podium', { x: TK.cx + dx, z: TK.cz - 0.3, y: 0.11 + h, ry: 0 }, { i, h }));
   v.fwT = rand(3, 6);
 }
 const tkJump = (u, h) => 4 * h * u * (1 - u);
@@ -4318,9 +4388,10 @@ function clearVenuePeople(v) {
 }
 
 // ---- fans in seats ----
+const FAN_CAP = 280; // v2.0.2: seated fans per venue (was 440): about 1,750 people with every sport maxed, for a steady 60 FPS on iPhone
 function seatFans(v) {
   (v.fans || []).forEach(despawn); v.fans = [];
-  const seats = v.seats, cv = C.v[v.sp], n = Math.min(seats.length, 440, Math.max(2, Math.round(seats.length * (cv ? cv.att : 0.6))));
+  const seats = v.seats, cv = C.v[v.sp], n = Math.min(seats.length, FAN_CAP, Math.max(2, Math.round(seats.length * (cv ? cv.att : 0.6))));
   const order = seats.map((s, i) => i).sort((a, b) => (hashStr('s' + a) % 997) - (hashStr('s' + b) % 997));
   for (let k = 0; k < n; k++) { const st = seats[order[k]]; const p = spawn('fan', Object.assign(personCols(rng(hashStr('f' + order[k] + v.t + v.sp)), v.sp), { v, x: st.x, y: st.y - 0.36, z: st.z, ry: st.ry, seated: true })); if (!p) break; v.fans.push(p); }
 }
@@ -4476,7 +4547,7 @@ function updateSkaters(v, dt, T) {
   }
   for (let i = pi; i < v.balls.length; i++) v.balls[i].visible = false;
   if (v.zam) {
-    const Z = v.spots.zam, S2 = v.zamS, m = v.zam; S2.t += dt;
+    const Z = v.spots.zam, S2 = v.zamS, m = v.zam; S2.t += dt; m.visible = !MG; // v2.0.2: no Zamboni during mini games
     if (S2.mode === 'idle') { if (S2.t > S2.next) { S2.mode = 'out'; S2.t = 0; } }
     else if (S2.mode === 'out') { if (vehicleGo(m, Z.gateX, Z.gateZ, 2.5, dt) || S2.t > 4) { S2.mode = 'laps'; S2.t = 0; S2.th = Math.atan2(Z.gateZ - R.cz, Z.gateX - R.cx); } }
     else if (S2.mode === 'laps') { const f = Math.min(1, S2.t / 16); S2.th -= dt * 0.75; vehicleGo(m, R.cx + Math.cos(S2.th) * lerp(hw - 1.6, 1.4, f), R.cz + Math.sin(S2.th) * lerp(hd - 1.3, 0.5, f), 4, dt); if (f >= 1) { S2.mode = 'back'; S2.t = 0; } }
@@ -4538,7 +4609,7 @@ function updateFootball(v, dt, T) {
   } else ball.visible = false;
   // ride-on mower lap
   if (v.zam) {
-    const Z = v.zamS, m = v.zam, path = v.spots.mowPath; Z.t += dt;
+    const Z = v.zamS, m = v.zam, path = v.spots.mowPath; Z.t += dt; m.visible = !MG; // v2.0.2: no mower during mini games
     if (Z.mode === 'idle') { if (Z.t > Z.next) { Z.mode = 'mow'; Z.t = 0; Z.wp = 0; } }
     else if (Z.mode === 'mow') { const [x, z] = path[Z.wp % 4]; if (vehicleGo(m, x, z, 2.6, dt)) Z.wp++; if (Z.wp >= 5) { Z.mode = 'home'; } }
     else if (Z.mode === 'home') { if (vehicleGo(m, v.spots.shed.x, v.spots.shed.z, 2.6, dt)) { Z.mode = 'idle'; Z.t = 0; Z.next = Math.max(30, 70 - 4 * S.football.lv.ice); } }
@@ -4734,7 +4805,7 @@ function setupStaff(v) {
     const s = slots[i]; if (!s) return;
     add('vendor', { shirt: fb ? '#ff7a1a' : '#f39c32', pants: '#3b4252', skin: pk(SKINS), hair: fb ? '#1b1f3b' : '#e63946', x: s.x, z: s.z, ry: s.ry });
     const r = vd.r || 0; if (!r) return;
-    const cart = makeCart(r); cart.position.set(s.x + 1.3, 0.02, s.z + 1.5); cart.rotation.y = -0.35; scene.add(cart); PR.meshes.push(cart);
+    const cart = makeCart(r); cart.position.set(s.x + 1.3, 0.02, s.z + 1.5); cart.rotation.y = -0.35; cart.userData.work = true; scene.add(cart); PR.meshes.push(cart);
     if (r === 3) for (let k = 0; k < 3; k++) { const m = new THREE.Mesh(propBox, propMat('#ffe27a', true)); m.scale.setScalar(0.16); scene.add(m); PR.meshes.push(m); PR.spark.push({ m, x: s.x, z: s.z, ph: k * 2.1 }); }
   });
   if (sp.coach) st.coaches.forEach((c2, i) => add('coach', { shirt: fb ? '#1b1f3b' : '#24356b', pants: fb ? '#8a8f99' : '#1b1f3b', skin: pk(SKINS), hair: fb ? '#ff7a1a' : pk(HAIRS), x: sp.coach.x - i * 1.1, z: sp.coach.z, ry: 0 }));
@@ -4766,8 +4837,10 @@ function updateStaff(v, dt, T) {
   const PR = STAFF_PROPS[v.sp];
   if (PR) for (const k of PR.spark) { const a = T * 1.6 + k.ph, tw = Math.max(0, Math.sin(T * 5 + k.ph * 3)); k.m.position.set(k.x + Math.cos(a) * 0.55, 1.7 + Math.sin(T * 2.3 + k.ph) * 0.35, k.z + Math.sin(a) * 0.55); k.m.scale.setScalar(0.06 + 0.14 * tw); k.m.rotation.set(a, a * 1.3, 0); }
   const P = PLOTS[v.sp], WP = [[P.x - P.w / 2 + 1, P.z + P.d / 2 - 1.5], [P.x + P.w / 2 - 1, P.z + P.d / 2 - 1.5], [P.x + P.w / 2 - 1, P.z - P.d / 2 + 1.5], [P.x - P.w / 2 + 1, P.z - P.d / 2 + 1.5]];
+  const mgHere = !!(MG && MG.v === v), PRm = PR ? PR.meshes : []; for (const m of PRm) if (m.userData.work) m.visible = !mgHere; // v2.0.2: only the fans stay for a mini game
   for (const f of v.staffFigs) {
     const p = f.p; if (!p || !p.on) continue;
+    if (mgHere && !['cheer', 'mascot', 'hootie', 'cannon', 'tail'].includes(f.role)) { p.hidden = true; f.mgHid = true; continue; } else if (f.mgHid) { p.hidden = false; f.mgHid = false; }
     if (f.role === 'vendor' || f.role === 'manager' || f.role === 'tail') { p.bob = Math.abs(Math.sin(T * 2 + p.ph)) * 0.04; if (f.role === 'tail' && Math.sin(T * 0.7 + f.i) > 0.97) p.bob = 0.2; }
     else if (f.role === 'coach') { p.ry = Math.sin(T * 0.5 + p.ph) * 0.5; }
     else if (f.role === 'cheer') { const beat = T * 4.2; p.bob = Math.abs(Math.sin(beat + (f.i % 2) * 0.4)) * 0.32; const spin = (T % 7) / 7; p.ry = Math.PI + (spin > 0.88 ? (spin - 0.88) / 0.12 * Math.PI * 2 : 0); }
@@ -4835,14 +4908,37 @@ function updateEmos(dt) {
 const MG_DEF = {
   hockey: { key: 'so', name: 'Shootout', unit: 'goals', stars: [5, 10, 15], timed: 30, fov: 44, how: 'Swipe up to shoot past the goalie. A longer swipe shoots higher. Score 3 in a row to catch fire!' },
   football: { key: 'fg', name: 'Field Goals', unit: 'makes', stars: [3, 6, 9], timed: 0, fov: 50, how: 'Swipe up to kick. Watch the flag on the posts: wind pushes long kicks. Every make moves you 5 yards back. One miss and it’s over!' },
-  basketball: { key: 'bb', name: 'Shootaround', unit: 'points', stars: [10, 20, 30], timed: 30, fov: 50, how: 'Swipe up to shoot. Every 5th ball is gold and worth 2. Hit 3 in a row to catch fire!' },
+  basketball: { key: 'bb', name: 'Shootaround', unit: 'points', stars: [12, 23, 35], timed: 30, fov: 50, how: 'Swipe up to shoot. Every 5th ball is gold and worth 2. Hit 3 in a row to catch fire!' },
   volleyball: { key: 'vb', name: 'Rally', unit: 'touches', stars: [15, 30, 50], timed: 60, fov: 50, how: 'Tap as the ball reaches the ring: bump, set, then spike it over! The ball keeps getting faster. One drop and the rally is over.' },
-  track: { key: 'hu', name: '100m Hurdles', unit: 'points', stars: [8, 13, 17], timed: 0, fov: 55, how: 'Tap fast and steady to run. Swipe up to jump each hurdle. Swipe down to lean at the line!' }, // v2.0
+  track: { key: 'hu', name: '100m Hurdles', unit: 'points', stars: [7, 10, 14], timed: 0, fov: 55, how: 'Tap fast and steady to run. Swipe up to jump each hurdle. Swipe down to lean at the line!' }, // v2.0
   baseball: { key: 'hr', name: 'Home Run Derby', unit: 'homers', stars: [3, 5, 8], timed: 30, fov: 62, how: 'Tap to swing as the pitch reaches the plate. Watch for slow changeups! Every 5th pitch is gold and worth 2.' },
 };
 const MG_COOLDOWN = 70, MG_GEM_CAP = 5, MG_GEMS = 3;
 const mgCam = new THREE.PerspectiveCamera(50, 1, 0.1, 260);
 const mgFireMat = new THREE.MeshBasicMaterial({ color: 0xff8c1a }), mgGoldMat = new THREE.MeshLambertMaterial({ color: 0xffc93c, emissive: 0x6a4a00 });
+// v2.0.2: special balls keep their look. A money ball is the real ball with a warm gold tint and glow; a ball on fire
+// keeps its own look and gets small flames licking along its top and edge (mgFlames, below).
+const mgGoldTint = base => { const m = base.clone(); m.color = new THREE.Color(0xffd45a); m.emissive = new THREE.Color(0xa87c12); return m; };
+const mgGoldBB = mgGoldTint(bballMat), mgGoldHB = mgGoldTint(hbMat);
+const mgFlameGeo = (() => { const g = new THREE.ConeGeometry(1, 1, 5); g.translate(0, 0.5, 0); return g; })();
+const mgFlameMats = [0xff6a1a, 0xffa62b, 0xffe27a].map(c => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.92, depthWrite: false, blending: THREE.AdditiveBlending }));
+function mgFlames(dt) { // keeps a little ring of flames on every burning ball (the held one and any in flight)
+  const M = MG; if (!M.flm) M.flm = new Map();
+  const want = new Set(); if (M.fire && M.held && M.held.visible) want.add(M.held); for (const s of M.shots) if (s.fire && !s.dead && s.mesh.parent) want.add(s.mesh);
+  for (const [t, F] of M.flm) if (!want.has(t)) { F.parts.forEach(m => scene.remove(m)); M.flm.delete(t); }
+  for (const t of want) {
+    let F = M.flm.get(t);
+    if (!F) { if (!t.geometry.boundingSphere) t.geometry.computeBoundingSphere(); const sc = t.scale, r = t.geometry.boundingSphere.radius * Math.max(sc.x, sc.y, sc.z), flat = t.geometry === puckGeo;
+      F = { r: flat ? 0.13 : r, top: flat ? 0.04 : r * 0.25, parts: [] }; for (let i = 0; i < 9; i++) { const m = new THREE.Mesh(mgFlameGeo, mgFlameMats[i === 8 ? 2 : i % 2]); m.renderOrder = 3; scene.add(m); M.meshes.push(m); F.parts.push(m); } M.flm.set(t, F); }
+    const T = M.t, p = t.position;
+    F.parts.forEach((m, i) => {
+      const top = i === 8, a = i / 8 * Math.PI * 2 + T * 3, fl = 0.75 + 0.35 * Math.sin(T * 23 + i * 2.3) + 0.15 * Math.sin(T * 41 + i);
+      const rr = top ? 0 : F.r * 0.82, h = (top ? 0.95 : 0.5 + 0.25 * Math.sin(a * 2)) * F.r * 1.6 * fl, w = F.r * (top ? 0.42 : 0.3);
+      m.position.set(p.x + Math.cos(a) * rr, p.y + (top ? F.r * 0.55 : F.top), p.z + Math.sin(a) * rr); m.scale.set(w, h, w);
+      m.rotation.set(top ? 0 : Math.sin(a) * 0.45, 0, top ? 0 : -Math.cos(a) * 0.45); // the edge flames lean outwards a little
+    });
+  }
+}
 const mgPartGeo = new THREE.BoxGeometry(0.09, 0.09, 0.09), mgPartMats = [new THREE.MeshBasicMaterial({ color: 0xffd23f }), new THREE.MeshBasicMaterial({ color: 0xff7a1a }), new THREE.MeshBasicMaterial({ color: 0xe63946 })];
 let MG = null;
 const mgCall = { sp: null, mesh: null, t: 0, off: 0, acc: 0 };
@@ -5005,7 +5101,7 @@ function mgFinish() {
   const best0 = S.mg.best[key] || 0, pb = score > best0; if (pb) S.mg.best[key] = score;
   if (sp === 'football') S.mg.fgLong = Math.max(S.mg.fgLong || 0, M.long);
   if (stars === 3) S.mg.three[key] = true;
-  const inc = C.inc || 0, cash = Math.ceil(inc * 170 * MG_PAY * Math.max(0.1, Math.min(1.25, score / def.stars[2])) * lgMgMul(sp)); // v1.9: banked plays pay 6x
+  const inc = C.inc || 0, cash = Math.ceil(inc * 170 * MG_PAY * Math.max(0.1, Math.min(1.25, score / def.stars[2])) * lgMgMul(sp)); // banked plays pay MG_PAY (4.5x)
   if (S.legacy) { const rm = S.legacy.runMg || (S.legacy.runMg = {}); rm[key] = Math.max(rm[key] || 0, score); if (stars === 3) (S.legacy.runMg3 || (S.legacy.runMg3 = {}))[key] = true; }
   const day = localDay(); if (S.mg.gemDay !== day) { S.mg.gemDay = day; S.mg.gemN = 0; }
   const gems = stars === 3 && S.mg.gemN < MG_GEM_CAP ? MG_GEMS : 0; if (gems) S.mg.gemN++;
@@ -5014,7 +5110,7 @@ function mgFinish() {
   const sk = { hockey: 'mgGoals', football: 'mgFG', basketball: 'mgBuckets', baseball: 'mgHomers', volleyball: 'mgRally', track: 'mgHuPts' }[sp]; S.stats[sk] = (S.stats[sk] || 0) + score;
   if (stars === 3) S.stats.mg3 = (S.stats.mg3 || 0) + 1;
   S.mg.next = Date.now() + MG_COOLDOWN * 1000;
-  const sub = sp === 'track' ? `${['1st', '2nd', '3rd', '4th', '5th', '6th'][(M.place || 6) - 1]} place · ${M.clean || 0}/10 clean hurdles${M.time ? ` · ${M.time.toFixed(2)}s` : ''}` : sp === 'volleyball' ? `${M.score} touches before the drop` : sp === 'football' ? (M.long ? `Longest: ${M.long} yards` : 'No makes this time') : `${def.unit[0].toUpperCase() + def.unit.slice(1)} in 30 seconds`;
+  const sub = sp === 'track' ? `${['1st', '2nd', '3rd', '4th', '5th', '6th'][(M.place || 6) - 1]} place · ${M.clean || 0}/${HU.n} clean hurdles${M.time ? ` · ${M.time.toFixed(2)}s` : ''}` : sp === 'volleyball' ? `${M.score} touches before the drop` : sp === 'football' ? (M.long ? `Longest: ${M.long} yards` : 'No makes this time') : `${def.unit[0].toUpperCase() + def.unit.slice(1)} in 30 seconds`;
   const res = $('#mgRes');
   res.innerHTML = `<h3>${def.name}</h3><div class="mgstars">${[0, 1, 2].map(i => `<span class="st" data-i="${i}">${ico('star', 44)}</span>`).join('')}</div>
     <div class="mgbig">${score}<small>${def.unit}</small></div><div class="mgsub">${sub}</div>
@@ -5082,7 +5178,7 @@ function mgShootB(th, L) {
   const dd = board ? 0.3 : dep, end = M.rim.clone().add(new THREE.Vector3(rt.x * lat + f.x * dd, 0.05, rt.z * lat + f.z * dd));
   if (res === 'make') end.set(M.rim.x, RIM_Y + 0.05, M.rim.z);
   const a = new THREE.Vector3(M.from.x + f.x * 0.32, 1.4, M.from.z + f.z * 0.32);
-  const mesh = mgShotMesh(bballGeo, M.fire ? mgFireMat : money ? mgGoldMat : bballMat);
+  const mesh = mgShotMesh(bballGeo, money ? mgGoldBB : bballMat);
   M.shots.push({ kind: 'b', mesh, a, b: end, arc: 1.5, dur: 0.78, t: 0, res, board, money, fire: M.fire, phase: 'fly', off: { lat, dep } });
   M.shooter.bob = 0.12; athPose(M.shooter, 'bbShoot'); sfx('click');
 }
@@ -5109,7 +5205,7 @@ function mgShootH(th, L) {
   const z = Math.tan(th) * M.dist * 0.7 * 0.7, y = Math.max(0.06, Math.min(1.6, L / 0.28) * 0.4);
   // the camera looks along -x, so a swipe to the right aims at world -z
   const a = new THREE.Vector3(M.from.x - 0.55, 0.17, M.cz + 0.22), b = new THREE.Vector3(M.xm, y, M.cz - z);
-  const mesh = mgShotMesh(puckGeo, M.fire ? mgFireMat : puckMat);
+  const mesh = mgShotMesh(puckGeo, puckMat);
   M.shots.push({ kind: 'h', mesh, a, b, arc: 0.05, dur: 0.22, t: 0, phase: 'fly', z: -z, y, fire: M.fire });
   if (Math.random() < 0.7) M.g.tz = Math.max(-0.32, Math.min(0.32, -z * 0.8));
   sfx('shot'); athPose(M.shooter, 'hkShoot');
@@ -5204,6 +5300,7 @@ function mgpFrame(dt) {
   if (M.holder) { M.holder.x = M.from.x - 0.05; M.holder.z = M.cz - 0.42; }
   if (M.tee) { M.tee.position.set(M.from.x, 0.17, M.cz); M.tee.visible = !M.camFrom; }
   if (M.spotLine) M.spotLine.position.set(M.from.x, 0.135, M.cz);
+  if (M.fbBeamO && M.fbBeamX !== M.from.x) { const b = M.fbBeamO; M.fbBeamX = M.from.x; b.m.position.set(M.from.x + 1.5, 10, M.cz + 4); b.m.rotation.set(0, 0, 0); b.m.lookAt(M.from.x, 0, M.cz); b.m.rotateX(-Math.PI / 2); b.pool.position.set(M.from.x, 0.2, M.cz); } // v2.0.2: the spotlight follows the kicker to each new spot
   if (M.pennant) { const w = M.wind, s = w.mph / 20; M.pennant.segs.forEach((n, i) => { n.rotation.x = i === 0 ? -w.dir * (0.25 + (1 - s) * 1.1) : -w.dir * (1 - s) * 0.25 + Math.sin(M.t * (4 + w.mph * 0.4) - i * 0.9) * (0.12 + 0.3 * s); }); }
   if (M.streaks) { const w = M.wind, span = Math.max(4, M.from.x - M.gx); for (const k of M.streaks) { k.u += dt * (0.25 + w.mph * 0.06); if (k.u > 1) { k.u -= 1; k.x = Math.random(); k.y = 1.4 + Math.random() * 3; } k.m.position.set(M.gx + k.x * span, k.y, M.cz + w.dir * (4 - k.u * 8)); k.m.material.opacity = 0.6 * Math.sin(k.u * Math.PI); } }
 }
@@ -5218,7 +5315,7 @@ function mgKick(th, L) {
   let b, arc = 1.2 + Dw * 0.12;
   if (res === 'short') { const land = Math.max(0, maxY - 4) * M.yd; b = new THREE.Vector3(M.from.x - land, 0.2, M.cz - lat * (land / Dw)); }
   else b = new THREE.Vector3(M.gx, res === 'good' || res === 'wide' ? cross : 2.4, M.cz - (res === 'doink' || res === 'doinkin' ? Math.sign(lat || 1) * 1.5 : lat));
-  const mesh = mgShotMesh(ballGeo, M.fire ? mgFireMat : ballMat); mesh.scale.set(0.34, 0.21, 0.21);
+  const mesh = mgShotMesh(ballGeo, ballMat); mesh.scale.set(0.34, 0.21, 0.21);
   M.shots.push({ kind: 'f', mesh, a, b, arc: res === 'short' ? arc * 0.7 : arc * 0.5, dur: 0.75 + Dw * 0.05, t: 0, phase: 'fly', res, lat, drift: res === 'short' || res === 'doink' || res === 'doinkin' ? 0 : drift });
   M.held.visible = false; athPose(M.shooter, 'fbKick'); sfx('kick');
 }
@@ -5264,7 +5361,7 @@ function mgSwing(ts) {
     land = yP(H, d, a); arc = 9 + d * 0.22; dur = 1.35 + d * 0.018;
   } else if (res === 'fly') { land = yP(H, M.v.spots.R * rand(0.6, 0.88), a); arc = 6; dur = 1.25; }
   else { land = yP(H, rand(5, 8), a > 0 ? 1.25 : -1.25); arc = 2.6; dur = 0.8; }
-  const mesh = mgShotMesh(hbGeo, M.fire ? mgFireMat : P.gold ? mgGoldMat : hbMat); mesh.scale.setScalar(1.35);
+  const mesh = mgShotMesh(hbGeo, P.gold ? mgGoldHB : hbMat); mesh.scale.setScalar(1.35);
   M.shots.push({ kind: 'y', mesh, a: at, b: new THREE.Vector3(land[0], 0.15, land[1]), arc, dur, t: 0, phase: 'fly', res, fire: M.fire });
   if (res === 'moon' || res === 'hr') { mgAddScore(P.gold ? 2 : 1, new THREE.Vector3(M.H.x, 2.2, M.H.z - 2), res === 'moon' ? (P.gold ? 'GOLDEN MOONSHOT!' : 'MOONSHOT!') : (P.gold ? 'GOLD HOMER!' : 'HOMER!')); sfx('roar'); if (M.streak % 3 === 0) sfx('organ'); }
   else mgMiss(new THREE.Vector3(M.H.x, 2, M.H.z - 2), res === 'fly' ? (e < 0 ? 'FLY OUT (EARLY)' : 'FLY OUT (LATE)') : 'FOUL BALL');
@@ -5279,7 +5376,7 @@ function mgUpdateDerby(dt) {
   if (M.phase !== 'play' && M.phase !== 'ready') { if (P.st === 'pitch') { P.st = 'done'; M.held.visible = false; } return; }
   const pit = M.pitcher;
   if (P.st === 'wait') {
-    P.t -= dt; M.held.visible = true; P.gold = (M.n + 1) % 5 === 0; M.held.material = M.fire ? mgFireMat : P.gold ? mgGoldMat : hbMat;
+    P.t -= dt; M.held.visible = true; P.gold = (M.n + 1) % 5 === 0; M.held.material = P.gold ? mgGoldHB : hbMat;
     M.held.position.set(M.md.x + 0.25, 1.15, M.md.z + 0.15); if (pit) pit.bob = 0;
     if (P.t <= 0 && M.phase === 'play') { athPose(pit, 'windup'); P.st = 'windup'; P.t = 0.5; P.kind = Math.random() < 0.6 ? 'fast' : 'change'; P.dur = P.kind === 'fast' ? rand(0.56, 0.66) : rand(0.92, 1.05); }
   } else if (P.st === 'windup') {
@@ -5395,8 +5492,8 @@ function mgFrame(dt) {
   // held ball / shooter
   const f = M.fwd, rt = mgRight();
   if (M.held) {
-    if (M.sp === 'basketball') { M.held.visible = M.phase !== 'res' && M.cool <= 0.1; M.held.material = M.fire ? mgFireMat : (M.n + 1) % 5 === 0 ? mgGoldMat : bballMat; M.held.position.set(M.from.x + f.x * 0.34, 1.32, M.from.z + f.z * 0.34); }
-    else if (M.sp === 'hockey') { M.held.visible = M.phase !== 'res' && M.cool <= 0.15; M.held.material = M.fire ? mgFireMat : puckMat; M.held.position.set(M.from.x - 0.55, 0.17, M.cz + 0.22); }
+    if (M.sp === 'basketball') { M.held.visible = M.phase !== 'res' && M.cool <= 0.1; M.held.material = (M.n + 1) % 5 === 0 ? mgGoldBB : bballMat; M.held.position.set(M.from.x + f.x * 0.34, 1.32, M.from.z + f.z * 0.34); }
+    else if (M.sp === 'hockey') { M.held.visible = M.phase !== 'res' && M.cool <= 0.15; M.held.material = puckMat; M.held.position.set(M.from.x - 0.55, 0.17, M.cz + 0.22); }
     else if (M.sp === 'baseball' || M.sp === 'volleyball' || M.sp === 'track') { /* these move their own ball */ }
     else { const ready = M.cool <= 0 && !M.camFrom; if (ready || M.phase === 'ready' || M.phase === 'in') { M.held.visible = true; M.held.position.set(M.from.x, 0.3, M.cz); M.shooter.x = lerp(M.shooter.x, M.from.x + 0.5, Math.min(1, dt * 8)); } if (M.fire) M.held.material = mgFireMat; }
   }
@@ -5409,6 +5506,7 @@ function mgFrame(dt) {
   mgpFrame(dt); stgFrame(dt); // v1.9
   for (const s of M.shots) { if (s.kind === 'b') mgUpdateB(s, dt); else if (s.kind === 'h') mgUpdateH(s, dt); else if (s.kind === 'y') mgUpdateY(s, dt); else mgUpdateF(s, dt); }
   for (const s of M.shots) if (s.dead) scene.remove(s.mesh);
+  mgFlames(dt); // v2.0.2
   M.shots = M.shots.filter(s => !s.dead);
   for (const p of M.parts) { p.t += dt; p.m.scale.setScalar(Math.max(0.01, 1 - p.t / 0.35)); p.m.position.y += dt * 0.4; if (p.t > 0.35) scene.remove(p.m); }
   M.parts = M.parts.filter(p => p.t <= 0.35);
@@ -5691,7 +5789,7 @@ function stgSetup() {
   } else if (sp === 'football') {
     stgRibbon(M.gx - 2.6, 1.0, M.cz, 14, 1, 0, 0.6);
     stgBanners(M.gx - 3.4, 6.5, M.cz, 1, 0, 5, 2.2);
-    M.fbBeam = true; stgBeam(M.from.x + 1.5, 10, M.cz + 4, M.from.x, M.cz, 1.5);
+    M.fbBeam = true; stgBeam(M.from.x + 1.5, 10, M.cz + 4, M.from.x, M.cz, 1.5); M.fbBeamO = M.beams[M.beams.length - 1]; M.fbBeamX = M.from.x; // v2.0.2: follows the kicker (js7.js mgpFrame)
   } else if (sp === 'baseball') {
     const H = M.H, md = M.md;
     stgBanners(md.x, 4.2, md.z - 2.5, 0, 1, 0, 1); // (no banners on the open field; the river and outfield stay clear)
@@ -5708,7 +5806,7 @@ function stgSetup() {
 }
 
 // ---- v1.9 banked plays: up to 3 saved mini games, one charges every 20 minutes (also while away) ----
-const BANK_MAX = 3, BANK_MS = 20 * 60 * 1000, MG_PAY = 6; // each play pays about 6x the old bubble game, so pacing holds with 3 an hour
+const BANK_MAX = 3, BANK_MS = 20 * 60 * 1000, MG_PAY = 4.5; // each play pays about 4.5x the old bubble game (v2.0.2: was 6x, mini game cash down about 25%)
 function mgBank() {
   const m = S.mg, now = Date.now();
   if (m.bank === undefined) { m.bank = BANK_MAX; m.bankT = now; }
@@ -5756,14 +5854,14 @@ function mgBtnCycle(dt) { // the ball on the button changes to each sport you ow
 }
 // ===== MINI GAME: 100m HURDLES (v2.0, the Greyhounds) =====
 // The camera sits behind your runner on the near straight. The gun goes, you tap in rhythm to run (the faster
-// and steadier you tap, the faster you go), swipe up to clear each of the 10 hurdles and swipe down to lean at the
+// and steadier you tap, the faster you go), swipe up to clear each of the 7 hurdles (v2.0.2: was 10, now spread out) and swipe down to lean at the
 // line. Five rivals run the other lanes. Points: 1 per clean hurdle plus 10/7/5/3/2/1 for your finishing place.
-const HU = { n: 10, lane: 3, vmax: 3.35, cad: 4.5, hh: 0.46, jh: 0.6, air: 0.44, place: [10, 7, 5, 3, 2, 1] };
+const HU = { n: 7, lane: 3, vmax: 3.35, cad: 4.5, hh: 0.46, jh: 0.6, air: 0.44, place: [10, 7, 5, 3, 2, 1] };
 const huGeo = (() => { const B = new Builder(); hurdle(B, 0, 0, TK_CRIMSON, 0.55); const m = B.build(MAT.venue); return m.geometry; })();
 const huBlockGeo = new THREE.BoxGeometry(0.3, 0.14, 0.4);
 const RIVAL_KITS = [['#3a7bd5', '#1c2541'], ['#2fbf63', '#1b1f3b'], ['#ffd23f', '#1c2541'], ['#8b5cf6', '#f4f6f8'], ['#ff7a1a', '#1b1f3b']];
 const huX0 = () => TK.cx - TK.a - 4, huXF = () => TK.cx + TK.a + 4;
-function huHurdleX(i) { const L = huXF() - huX0(); return huX0() + L * (0.13 + 0.085 * i); }
+function huHurdleX(i) { const L = huXF() - huX0(); return huX0() + L * (0.13 + 0.765 * i / (HU.n - 1)); } // first at 13% of the way, last at 89.5%, evenly spaced
 function mgHurdlesSetup() {
   const M = MG, v = M.v, kit = mgKit('track', M.id), z = k => TK.cz + tkLaneR(k);
   const hm = v.group.getObjectByName('tkHurdles'); if (hm) hm.visible = false; // the venue's own hurdles step aside for the race
@@ -6066,13 +6164,14 @@ document.addEventListener('pointerdown', e => { const c = $('#incCard'); if (c &
 // ===== LEGACY: prestige, the Hall of Fame tree and retiring (v1.7.0) =====
 // A run's earnings turn into Legacy points. Retiring resets the run (venues, cash, staff, lots, owner level)
 // and keeps athlete cards, gems, cosmetics, the tree and rank. Points are spent in the Hall of Fame tree.
-const LG_MIN = 10;                                   // a run must be worth this many points to retire
+const LG_MIN = 12;                                   // a run must be worth this many points to retire
 // v1.8.2: softer above a full four-sport run (each new sport doubles a run's points instead of quadrupling them)
-const lgPointsFor = E => { const r = Math.max(0, E) / 1e17; return Math.floor(r <= 1e3 ? 10 * Math.pow(r, 0.2) : 10 * Math.pow(1e3, 0.2) * Math.pow(r / 1e3, 0.1)); };
+// v2.0.2: 25% more points per run (LG_PTS), with the rank lines moved to match (Silver in about 2 to 3 retires)
+const LG_PTS = 1.25, lgPointsFor = E => { const r = Math.max(0, E) / 1e17; return Math.floor(LG_PTS * (r <= 1e3 ? 10 * Math.pow(r, 0.2) : 10 * Math.pow(1e3, 0.2) * Math.pow(r / 1e3, 0.1))); };
 const RANKS = [
   // v1.8.2: stretched so each rank takes an active player about 1 to 2 weeks (was 50 / 150 / 400 / 1000 / 2500)
-  { name: 'Bronze', at: 0, col: '#cd7f32' }, { name: 'Silver', at: 500, col: '#c0c7d0' }, { name: 'Gold', at: 2500, col: '#ffc93c' },
-  { name: 'Platinum', at: 7000, col: '#9fe3e0' }, { name: 'Diamond', at: 15000, col: '#8be3ff' }, { name: 'Legend', at: 30000, col: '#ff4d8a' },
+  { name: 'Bronze', at: 0, col: '#cd7f32' }, { name: 'Silver', at: 200, col: '#c0c7d0' }, { name: 'Gold', at: 3125, col: '#ffc93c' },
+  { name: 'Platinum', at: 8750, col: '#9fe3e0' }, { name: 'Diamond', at: 18750, col: '#8be3ff' }, { name: 'Legend', at: 37500, col: '#ff4d8a' },
 ];
 const lgCost = (b, g, n) => Array.from({ length: n }, (_, i) => Math.round(b * Math.pow(g, i)));
 // node layout: col/row inside its branch, parents must have at least 1 level
@@ -6082,7 +6181,7 @@ const LG_GENERAL = [
   { id: 'pass', name: 'Pass Booster', icon: 'ticket', cost: lgCost(4, 1.6, 3), row: 1, col: 2, need: ['crowd'], fx: l => `+${l * 10}% Season Pass points`, kind: 'Pacing' },
   { id: 'scout', name: 'Scout Network', icon: 'pack', cost: lgCost(3, 1.5, 5), row: 2, col: 0, need: ['mgstar'], fx: l => `Better pack odds in every sport (+${l * 2}% off Common)`, kind: 'Collection' },
   { id: 'hof', name: 'Hall Decor', icon: 'home', cost: [10], row: 2, col: 1, need: ['pass'], fx: l => l ? 'Statues, lights and a gold dome on the Hall of Fame' : 'Statues, lights and a gold dome on the Hall of Fame', kind: 'Cosmetic' },
-  { id: 'trim', name: 'Legacy Trim', icon: 'cap', cost: [10], row: 2, col: 2, need: ['pass'], fx: () => 'Gold trim and flags around every venue', kind: 'Cosmetic' },
+  { id: 'trim', name: 'Legacy Trim', icon: 'cap', cost: [10], row: 2, col: 2, need: ['pass'], fx: () => 'Gold flag poles with team banners at every venue', kind: 'Cosmetic' },
   { id: 'dynasty', name: 'Dynasty', icon: 'cash', cost: [150], row: 3, col: 1, need: ['scout', 'hof', 'trim'], needN: 5, fx: () => 'x2 income in every sport', kind: 'Keystone' },
 ];
 const LG_SPORT = [
@@ -6121,7 +6220,7 @@ COST_HOOK = sp => lgCostMul(sp);
 function lgState() {
   if (!S.legacy) S.legacy = {};
   const L = S.legacy;
-  if (L.rkV === undefined) L.rkV = 2; // v1.8.2: new Legacy data is on the new rank scale
+  if (L.rkV === undefined) L.rkV = 3; // new Legacy data is on the current rank scale (v2.0.2)
   if (!L.nodes) L.nodes = {}; if (!L.moment) L.moment = {}; if (!L.runMg) L.runMg = {};
   if (!L.run0) L.run0 = { earned: 0, playSec: 0, upgrades: 0, packs: 0, mgPlays: 0, t: S.created || Date.now() };
   return L;
@@ -6292,7 +6391,7 @@ function lgNodeModal(key) {
 function addLegacyDecor(nv, sp) {
   const B = new Builder(), GL = new Builder(), p = PLOTS[sp], fx = p.x - p.w / 2 + 2.2, fz = p.z + p.d / 2 - 2.2, tc = { hockey: '#e63946', football: '#ff7a1a', basketball: '#6b2fb3', baseball: '#203a74', volleyball: '#1fa3a3', track: '#b3263a' }[sp];
   let any = false;
-  if (lgLv('trim')) { any = true; for (const [w, d, x, z] of [[p.w, 0.35, 0, p.d / 2 - 0.3], [p.w, 0.35, 0, -p.d / 2 + 0.3], [0.35, p.d, p.w / 2 - 0.3, 0], [0.35, p.d, -p.w / 2 + 0.3, 0]]) B.box(w, 0.12, d, '#ffc93c', p.x + x, 0.1, p.z + z); for (const sx of [-1, 1]) { B.box(0.18, 4, 0.18, '#ffc93c', p.x + sx * (p.w / 2 - 0.8), 0, p.z + p.d / 2 - 0.8); B.box(1.2, 0.8, 0.05, tc, p.x + sx * (p.w / 2 - 0.8) - 0.6 * sx, 3.1, p.z + p.d / 2 - 0.8); } }
+  if (lgLv('trim')) { any = true; /* v2.0.2: no hard gold border round the plot, so venues blend into the town; the gold flag poles stay */ for (const sx of [-1, 1]) { B.box(0.18, 4, 0.18, '#ffc93c', p.x + sx * (p.w / 2 - 0.8), 0, p.z + p.d / 2 - 0.8); B.box(1.2, 0.8, 0.05, tc, p.x + sx * (p.w / 2 - 0.8) - 0.6 * sx, 3.1, p.z + p.d / 2 - 0.8); } }
   if (lgLv(sp + '.number')) {
     any = true; const ids = rosterSorted(sp), num = ids.length ? athleteNumber(ids[0]) : 1;
     B.box(0.22, 5.2, 0.22, '#8f9aa8', fx, 0, fz); B.box(2.2, 2.6, 0.12, tc, fx, 2.4, fz + 0.2); B.box(2.2, 0.25, 0.14, '#ffc93c', fx, 4.9, fz + 0.2);
@@ -7175,16 +7274,21 @@ function sweepRow() {
 }
 const MS_TITLE = { O: 'Owner milestones', H: 'Hockey milestones', F: 'Football milestones', B: 'Basketball milestones', D: 'Baseball milestones', V: 'Volleyball milestones', T: 'Track milestones', M: 'Mini game milestones' };
 const MS_ICON = { O: 'cash', H: 'star', F: 'ball', B: 'bball', D: 'baseball', V: 'vball', T: 'hurdle', M: 'whistle' };
-function msRow(which, k, first, label) {
-  const m = msList(which)[k], p = msProg(which, k);
-  return `<div class="row ${!first ? 'dim' : p.done ? 'hl' : ''}"><div class="tile">${icon(MS_ICON[which], 28)}</div><div class="mid">${label ? `<div class="sub">${label}</div>` : ''}<div class="nm">${m[0]}</div>${label ? '' : first ? `<div class="prog"><i style="width:${p.cur / p.tgt * 100}%"></i></div><div class="sub">${p.tgt >= 1000 ? money(p.cur) + ' / ' + money(p.tgt) : p.cur + ' / ' + p.tgt}</div>` : '<div class="sub">Up next</div>'}</div><button class="btn ${first && p.done ? '' : 'no'}" ${first && p.done ? `data-act="ms" data-w="${which}"` : 'disabled'}>${ico('gem', 16)}${m[2]}</button></div>`;
+// v2.0.2: open milestones. Each chain folds into one row; open it to see every milestone left with its progress bar.
+const msFold = {};
+function msRow(which, k, label) {
+  const m = msList(which)[k], p = msProg(which, k), ok = p.done;
+  return `<div class="row ${ok ? 'hl' : ''}"><div class="tile">${icon(MS_ICON[which], 28)}</div><div class="mid">${label ? `<div class="sub">${label}</div>` : ''}<div class="nm">${m[0]}</div>${label ? '' : `<div class="prog"><i style="width:${p.cur / p.tgt * 100}%"></i></div><div class="sub">${p.tgt >= 1000 ? money(p.cur) + ' / ' + money(p.tgt) : p.cur + ' / ' + p.tgt}</div>`}</div><button class="btn ${ok ? '' : 'no'}" ${ok ? `data-act="ms" data-w="${which}" data-k="${k}"` : 'disabled'}>${ico('gem', 16)}${m[2]}</button></div>`;
 }
 function msSection(which, title) {
-  const list = msList(which), idx = msIdx(which), p0 = idx < list.length ? msProg(which, idx) : null, skip = p0 && p0.done ? 1 : 0; // a claimable one sits in Ready to claim
-  let h = `<div class="sec">${title} <span>${idx}/${list.length} done</span></div>`;
-  for (let k = idx + skip; k < Math.min(list.length, idx + 3); k++) h += msRow(which, k, k === idx + skip && !skip);
-  if (idx >= list.length) h += `<div class="note">Every ${title.toLowerCase()} done!</div>`;
-  else if (skip) h += `<div class="note tiny">Your next one is ready to claim at the top.</div>`;
+  const list = msList(which), n = msIdx(which), left = list.map((m, k) => k).filter(k => !msDone(which, k)), rdy = msReady(which).length;
+  const open = !!msFold[which], best = left.length ? Math.max(...left.map(k => { const p = msProg(which, k); return p.cur / p.tgt; })) : 1;
+  let h = `<div class="row fold msfold ${left.length ? '' : 'dim'}" data-act="msfold" data-w="${which}"><div class="tile">${icon(MS_ICON[which], 28)}</div><div class="mid"><div class="nm">${title}</div><div class="prog"><i style="width:${n / list.length * 100}%"></i></div><div class="sub">${n}/${list.length} done${rdy ? ` · <b class="msrdy">${rdy} ready</b>` : left.length ? ` · closest ${Math.round(best * 100)}%` : ' · all done!'}</div></div><div class="chev">${open ? '▴' : '▾'}</div></div>`;
+  if (open) {
+    const order = left.slice().sort((a, b) => { const pa = msProg(which, a), pb = msProg(which, b); return (pb.done - pa.done) || (pb.cur / pb.tgt - pa.cur / pa.tgt) || a - b; }); // ready first, then the closest
+    for (const k of order) h += msRow(which, k);
+    if (!left.length) h += `<div class="note">Every ${title.toLowerCase()} done!</div>`;
+  }
   return h;
 }
 let achOpen = false;
@@ -7209,7 +7313,9 @@ function missionsHTML() {
   if (sweepReady()) ready += sweepRow();
   S.missions.weekly.forEach((w, i) => { if (!w.claimed && weeklyProg(w) >= w.target) ready += weeklyRow(w, i, true); });
   if (weeklySweepReady()) ready += wsweepRow();
-  for (const w of msOrder) { const i = msIdx(w), p = i < msList(w).length ? msProg(w, i) : null; if (p && p.done) ready += msRow(w, i, true, MS_TITLE[w]); }
+  let nMs = 0, msR = ''; for (const w of msOrder) for (const k of msReady(w)) { nMs++; if (nMs <= 4) msR += msRow(w, k, MS_TITLE[w]); } // v2.0.2: the first few, the rest go with Claim all
+  if (nMs > 1) ready = `<button class="btn wide" data-act="msall">${ico('gem', 18)} Claim all ${nMs} milestones</button><div style="height:8px"></div>` + ready;
+  ready += msR; if (nMs > 4) ready += `<div class="note tiny">+${nMs - 4} more milestones ready: tap Claim all, or open a sport below.</div>`;
   for (const a of achReady()) ready += achRow(a);
   let h = ready ? `<div class="sec rdy">Ready to claim <span>${claimableCount()} waiting</span></div>${ready}` : '';
   const all = S.missions.daily.length > 0 && S.missions.daily.every(d => d.claimed), swept = S.missions.sweep === S.missions.day;
@@ -7231,6 +7337,7 @@ function missionsHTML() {
     h += `<div class="sec">This run <span>${nDone}/3 done · +${per} Legacy each</span></div>`;
     for (const c of L.runCh) { const [cur, tgt] = runChProg(c), done = c.done || cur >= tgt; h += `<div class="row ${done ? 'hl' : ''}"><div class="tile" style="background:#ffe9c2">${icon('home', 28)}</div><div class="mid"><div class="nm">${esc(c.text)}</div>${done ? '<div class="sub">Done! Paid out when you retire</div>' : `<div class="prog"><i style="width:${Math.min(1, cur / tgt) * 100}%"></i></div><div class="sub">${fmt(Math.min(cur, tgt))} / ${fmt(tgt)}</div>`}</div><button class="btn ${done ? 'max' : 'no'}" disabled>${done ? ico('check', 16) : ico('star', 16) + '+' + per}</button></div>`; }
   }
+  h += `<div class="sec">Milestones <span>tap a sport to open it</span></div>`;
   for (const w of msOrder) h += msSection(w, MS_TITLE[w]);
   // trophies (lifetime achievements)
   const open = ACH.filter(a => !S.ach[a.id] && !achProg(a).done).sort((a, b) => achProg(b).cur / achProg(b).tgt - achProg(a).cur / achProg(a).tgt);
@@ -7557,7 +7664,9 @@ $('#shBody').addEventListener('click', e => {
     case 'hof': openSheet('hof'); $('#sheet').classList.add('full'); sfx('click'); break;
     case 'retire': lgRetireFlow(); break;
     case 'lgnode': lgNodeModal(b.dataset.k); sfx('click'); break;
-    case 'ms': claimMilestone(b.dataset.w); renderSheet(); break;
+    case 'ms': claimMilestone(b.dataset.w, b.dataset.k === undefined ? undefined : +b.dataset.k); renderSheet(); break;
+    case 'msall': claimAllMilestones(); renderSheet(); break;
+    case 'msfold': msFold[b.dataset.w] = !msFold[b.dataset.w]; renderSheet(); sfx('click'); break;
     case 'tab': openSheet(b.dataset.tab); break;
     case 'card': showCard(b.dataset.id); break;
     case 'notes': openSheet('notes'); break;

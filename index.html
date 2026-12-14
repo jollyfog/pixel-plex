@@ -800,6 +800,12 @@ function passReward(i) { // i = 0-based level index (packs rotate through the sp
   return { type: 'cash', mins: 2 + i * 0.15 };
 }
 const PATCH_NOTES = [
+  { v: '2.0.1', date: 'Dec 14, 2026', items: [
+    ['fix', 'The field in the middle of the track no longer flashes or shifts when you pan and zoom.'],
+    ['fix', 'Player cards showed "Legendary undefined" for basketball and baseball players. Their positions now show properly.'],
+    ['fix', 'The score board no longer covers the uprights on long field goals.'],
+    ['tweak', 'Hitting the post in the hockey shootout now makes a bright metal ting.'],
+  ] },
   { v: '2.0', name: 'On Your Marks', date: 'Dec 14, 2026', items: [
     ['update', 'Track and the Greyhounds! At Silver rank, the oval plot north of the lake goes up for sale once you build the Fin Pavilion. Six venues: Schoolyard Oval, Kennel Field, Hound Fieldhouse, Silver Stadium, Crimson Coliseum and the Greyhound Games Park.'],
     ['update', '100m Hurdles, a new mini game. Tap fast and steady to run, swipe up to clear each hurdle and swipe down to lean at the line. Points for every clean hurdle and for where you finish against five rivals.'],
@@ -2301,7 +2307,7 @@ function sfx(name, arg) {
     case 'swish': noise(t, 0.28, 0.24, 'highpass', 5200, AU.fx, 0.01); noise(t + 0.05, 0.2, 0.1, 'bandpass', 2600, AU.fx, 0.02); break;
     case 'rim': tone(520, t, 0.12, 'square', 0.1); tone(790, t + 0.04, 0.2, 'triangle', 0.09); break;
     case 'doink': tone(1450, t, 0.4, 'triangle', 0.18, AU.fx, 820); tone(2200, t, 0.25, 'sine', 0.06); break;
-    case 'post': tone(2100, t, 0.55, 'triangle', 0.15); tone(3150, t, 0.4, 'sine', 0.06); break;
+    case 'post': tone(2637, t, 0.7, 'sine', 0.2); tone(3951, t, 0.5, 'sine', 0.12); tone(5588, t, 0.28, 'sine', 0.07); tone(1318, t, 0.12, 'triangle', 0.1); break; // v2.0.1: a bright metal "ting"
     case 'kick': noise(t, 0.12, 0.32, 'lowpass', 500, AU.fx, 0.002); tone(95, t, 0.14, 'sine', 0.28, AU.fx, 50); break;
     case 'shot': noise(t, 0.09, 0.32, 'bandpass', 2600, AU.fx, 0.002); tone(220, t, 0.05, 'square', 0.06); break;
     case 'save': noise(t, 0.16, 0.28, 'lowpass', 700, AU.fx, 0.002); break;
@@ -3838,24 +3844,24 @@ function buildTrack(t, lv) {
   const max = TIERS_BY.track[t].max, half = Math.ceil(max / 2), s = lv.seats, L = lv.lights, ice = lv.ice, seats = [], counters = { food: [], merch: [], ticket: [] }, spots = {};
   const nStalls = l => l <= 0 ? 0 : 1 + (l >= half ? 1 : 0) + (l >= max ? 1 : 0);
   // ground: the oval plot in fresh grass, a paved walk inside the south edge and the gate
-  ovalFill(B, P, '#6dbb58', 0, 0.05);
+  ovalFill(B, P, '#6dbb58', 0, 0.03);
   B.box(30, 0.06, 2.2, t >= 2 ? '#c9ced6' : '#dccba6', cx, 0.01, cz + rf + 1.3);
   // the track: dirt at the Schoolyard Oval, red rubber from the Kennel Field on (the ice line sharpens it)
   const surf = t === 0 ? (ice >= 3 ? '#cfa36a' : TK_DIRT) : t >= 3 && ice >= 5 ? '#c9402a' : TK_RED;
   tkBand(T, ri - 0.25, ro + 0.25, t === 0 ? '#e0c99f' : '#e9edf2', 0.02, 0.03);          // kerb / edge strip
   tkBand(T, ri, ro, surf, 0.03, 0.03);
   if (t === 0) {
-    for (let i = 0; i < 30; i++) { const [x, z] = tkPos(rr(0, tkLen(ri + 1.5)), rr(ri + 0.2, ro - 0.2)); T.box(rr(0.4, 1.2), 0.012, rr(0.2, 0.4), TK_DIRT2, x, 0.065, z, rr(0, 3)); }
-    if (ice >= 1) for (let k = 1; k < 6; k += 2) tkBand(T, ri + k * lw - 0.02, ri + k * lw + 0.02, '#b78a57', 0.064, 0.005); // rake marks
-    if (ice >= 3) for (let k = 0; k <= TK.nl; k += 2) tkBand(T, ri + k * lw - 0.03, ri + k * lw + 0.03, TK_WHITE, 0.064, 0.006); // chalked lanes
+    for (let i = 0; i < 30; i++) { const [x, z] = tkPos(rr(0, tkLen(ri + 1.5)), rr(ri + 0.2, ro - 0.2)); T.box(rr(0.4, 1.2), 0.012, rr(0.2, 0.4), TK_DIRT2, x, 0.075, z, rr(0, 3)); }
+    if (ice >= 1) for (let k = 1; k < 6; k += 2) tkBand(T, ri + k * lw - 0.02, ri + k * lw + 0.02, '#b78a57', 0.074, 0.005); // rake marks
+    if (ice >= 3) for (let k = 0; k <= TK.nl; k += 2) tkBand(T, ri + k * lw - 0.03, ri + k * lw + 0.03, TK_WHITE, 0.074, 0.006); // chalked lanes
   } else {
-    for (let k = 0; k <= TK.nl; k++) tkBand(T, ri + k * lw - 0.03, ri + k * lw + 0.03, TK_WHITE, 0.064, 0.006);
-    if (ice >= 2 || t >= 2) for (let k = 0; k < TK.nl; k++) { const z = cz + tkLaneR(k); T.box(0.08, 0.006, lw - 0.08, TK_WHITE, cx + a - 0.2, 0.068, z); T.box(0.3, 0.006, 0.08, k % 2 ? TK_WHITE : '#ffd23f', cx - a + 0.4 + k * 0.25, 0.068, z); } // finish line and staggered starts
-    if (t >= 2) for (let k = 0; k < TK.nl; k++) T.box(0.18, 0.006, 0.18, TK_WHITE, cx + a + 0.6, 0.07, cz + tkLaneR(k));
+    for (let k = 0; k <= TK.nl; k++) tkBand(T, ri + k * lw - 0.03, ri + k * lw + 0.03, TK_WHITE, 0.074, 0.006);
+    if (ice >= 2 || t >= 2) for (let k = 0; k < TK.nl; k++) { const z = cz + tkLaneR(k); T.box(0.08, 0.006, lw - 0.08, TK_WHITE, cx + a - 0.2, 0.078, z); T.box(0.3, 0.006, 0.08, k % 2 ? TK_WHITE : '#ffd23f', cx - a + 0.4 + k * 0.25, 0.068, z); } // finish line and staggered starts
+    if (t >= 2) for (let k = 0; k < TK.nl; k++) T.box(0.18, 0.006, 0.18, TK_WHITE, cx + a + 0.6, 0.08, cz + tkLaneR(k));
   }
   // infield grass with mowing stripes (more of them as the track line grows)
-  tkBand(T, 0.001, ri - 0.25, TK_GRASS, 0.02, 0.03);
-  for (let i = 0; i < Math.min(8, 2 + ice); i++) T.box(2 * a + 2, 0.006, 0.9, TK_GRASS2, cx, 0.052, cz - ri + 1.6 + i * 1.25);
+  tkBand(T, 0.001, ri - 0.25, TK_GRASS, 0.02, 0.04);
+  for (let i = 0; i < Math.min(8, 2 + ice); i++) T.box(2 * a + 2, 0.02, 0.9, TK_GRASS2, cx, 0.062, cz - ri + 1.6 + i * 1.25);
   // hurdles on the near straight (lanes 3 to 6); more rows at every stage
   const rows = [[2, 5, 8], [1, 3, 5, 7, 9], [1, 2, 3, 5, 7, 8, 9], [1, 2, 3, 4, 5, 6, 7, 8, 9], [1, 2, 3, 4, 5, 6, 7, 8, 9]][t], lanes0 = t === 0 ? 3 : 2;
   for (const k of rows) for (let l = lanes0; l < TK.nl; l++) hurdle(HB, TK_HURDLE_X(k), cz + tkLaneR(l), t === 0 ? '#e63946' : TK_CRIMSON);
@@ -4964,7 +4970,7 @@ function mgClearSpot() {
 function mgPlaceKick(first) {
   const M = MG, kx = M.gx + M.D * M.yd;
   M.from = { x: kx, z: M.cz };
-  M.camB = new THREE.Vector3(kx + 6.2, 4.7, M.cz - 0.3); M.look = new THREE.Vector3(kx - clamp(M.D * M.yd * 0.3, 2.2, 3.4), 0.8, M.cz);
+  M.camB = new THREE.Vector3(kx + 6.2, 4.7, M.cz - 0.3); M.look = new THREE.Vector3(kx - clamp(M.D * M.yd * 0.3, 2.2, 3.4), 0.8 + clamp((M.D * M.yd - 6) / 10, 0, 1) * 1.1, M.cz); // v2.0.1: aim a little higher on long kicks so the uprights stay under the score board
   if (first) return;
   M.camFrom = mgCam.position.clone(); M.lookFrom = M.lookCur ? M.lookCur.clone() : M.look.clone(); M.moveT = 0;
 }
@@ -7071,6 +7077,8 @@ function venueHTML(sp) {
   else h += `<div class="xform"><h3>${ico('star', 20)} Top of the ${SPORT[sp].name.toLowerCase()} ladder</h3><div class="req ok"><i>✓</i>${sp === 'hockey' ? (S.football.owned ? 'Keep growing your other teams.' : 'Football is next door: buy the lot to found the Tigers.') : sp === 'football' && !S.basketball.owned ? 'Basketball is next: buy the lot behind your rink to found the Comets.' : sp === 'basketball' && !S.baseball.owned ? 'Baseball is next: buy the lot by the river to found the Owls.' : 'Keep growing your other teams. More sports are coming.'}</div></div>`;
   return h;
 }
+const POS_SPORT = { basketball: { PG: 'point guard', SG: 'shooting guard', SF: 'small forward', PF: 'power forward', C: 'centre' }, baseball: { P: 'pitcher', C: 'catcher', '1B': 'first baseman', '2B': 'second baseman', '3B': 'third baseman', SS: 'shortstop', LF: 'left fielder', CF: 'center fielder', RF: 'right fielder' } };
+const posName = a => (POS_SPORT[a.sport] && POS_SPORT[a.sport][a.pos]) || POS_NAME[a.pos] || 'player'; // v2.0.1: never prints "undefined"
 const POS_NAME = { SP: 'sprinter', HU: 'hurdler', DI: 'distance runner', LJ: 'long jumper', HJ: 'high jumper', PV: 'pole vaulter', TH: 'thrower', RE: 'relay runner', C: 'centre', LW: 'left wing', RW: 'right wing', D: 'defenceman', G: 'goalie', QB: 'quarterback', RB: 'running back', WR: 'wide receiver', TE: 'tight end', OL: 'offensive lineman', DL: 'defensive lineman', LB: 'linebacker', CB: 'cornerback', S: 'safety', K: 'kicker' };
 function athleteCard(id, extra = '', locked = false) {
   const a = ATH[id], R = RARITY[a.r], o = S.athletes[id];
@@ -7080,7 +7088,7 @@ function athleteCard(id, extra = '', locked = false) {
 function showCard(id) {
   const a = ATH[id], o = S.athletes[id], R = RARITY[a.r]; if (!o) return; sfx('click');
   const need = COPIES_NEED[o.level];
-  modal(a.name, `<div class="bigcard">${athleteCard(id)}</div><p class="sub">#${athleteNumber(id)} · ${R.name} ${a.sport === 'volleyball' ? (a.pos === 'B' ? 'blocker' : 'defender') : POS_NAME[a.pos]} · Level ${o.level}${o.level < athMax(id) ? ` · ${o.copies}/${need} copies to next level` : ' · Max level'}</p><p>Adds <b>+${athleteSP(id).toFixed(1)}%</b> star power to ${a.sport === 'hockey' ? 'hockey' : SPORT[a.sport].team} ticket sales while playing.</p>${a.duo !== undefined ? (() => { const p = duoPartner(id), pb = Math.round(DUO_BONUS[Math.min(a.r, ATH[p].r)] * 100); return `<p class="sub">Duo partner: <b>${ATH[p].name}</b> (${RARITY[ATH[p].r].name}). ${S.athletes[p] ? `Pair complete: <b>+${pb}%</b> star power for both.` : `Sign them too for a <b>+${pb}%</b> pair bonus.`}</p>`; })() : ''}`, [{ label: 'Close' }]);
+  modal(a.name, `<div class="bigcard">${athleteCard(id)}</div><p class="sub">#${athleteNumber(id)} · ${R.name} ${a.sport === 'volleyball' ? (a.pos === 'B' ? 'blocker' : 'defender') : posName(a)} · Level ${o.level}${o.level < athMax(id) ? ` · ${o.copies}/${need} copies to next level` : ' · Max level'}</p><p>Adds <b>+${athleteSP(id).toFixed(1)}%</b> star power to ${a.sport === 'hockey' ? 'hockey' : SPORT[a.sport].team} ticket sales while playing.</p>${a.duo !== undefined ? (() => { const p = duoPartner(id), pb = Math.round(DUO_BONUS[Math.min(a.r, ATH[p].r)] * 100); return `<p class="sub">Duo partner: <b>${ATH[p].name}</b> (${RARITY[ATH[p].r].name}). ${S.athletes[p] ? `Pair complete: <b>+${pb}%</b> star power for both.` : `Sign them too for a <b>+${pb}%</b> pair bonus.`}</p>`; })() : ''}`, [{ label: 'Close' }]);
 }
 function rosterHTML() {
   const sp = sheetSport; let h = segHTML();

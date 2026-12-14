@@ -295,7 +295,7 @@ body.mg #top,body.mg .side,body.mg #tabs,body.mg .bubble,body.mg #labels,body.mg
 
 <style>
 #sheetBack{position:fixed;inset:0;z-index:24;display:none}
-.sheet-open #sheetBack{display:block}
+.sheet-open #sheetBack{display:block;background:rgba(13,19,38,.18);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}   /* v1.9.7: blur the map so the open page is the focus */
 #sheet{position:fixed;left:6px;right:6px;bottom:calc(var(--sab) + 84px);height:min(54%,calc(100% - var(--sat) - 170px));z-index:25;display:flex;flex-direction:column;background:var(--paper);border:3px solid var(--navy);border-radius:16px;box-shadow:0 5px 0 var(--navy);transform:translateY(calc(100% + 120px));transition:transform .3s cubic-bezier(.2,.9,.3,1.12);overflow:hidden}
 #sheet.tall{height:calc(100% - var(--sat) - 160px)}
 #sheet{transition:transform .3s cubic-bezier(.2,.9,.3,1.12),height .25s ease}
@@ -309,7 +309,7 @@ body.mg #top,body.mg .side,body.mg #tabs,body.mg .bubble,body.mg #labels,body.mg
 .sh-hd h2{margin:0;font-size:24px;font-weight:700;flex:1;line-height:1.1}
 .sh-hd h2 small{display:block;font-size:15px;font-weight:500;color:#b9c8ec;margin-top:2px}
 .sh-x{width:42px;height:42px;flex:none;border-radius:10px;background:var(--red);border:3px solid #fff;color:#fff;font-size:20px;font-weight:700;box-shadow:0 3px 0 #0d1326}
-.sh-body{flex:1;overflow-y:auto;padding:12px 10px 44px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.sh-body{flex:1;overflow-y:auto;padding:12px 10px 44px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
 .sec{font-size:15px;font-weight:700;color:var(--navy2);margin:14px 4px 8px;display:flex;justify-content:space-between;gap:8px}
 .sec:first-child{margin-top:2px}
 .sec span{color:var(--muted);font-weight:500}
@@ -415,7 +415,7 @@ textarea.code{width:100%;height:92px;resize:none;border:3px solid var(--navy);bo
 <div id="satProbe"></div><section id="sheet" aria-live="polite"><header class="sh-hd"><h2 id="shTitle">Sheet</h2><button class="sh-x" id="shX" aria-label="Close">✕</button></header><div class="sh-body" id="shBody"></div></section>
 
 <style>
-#modal{position:fixed;inset:0;z-index:70;background:rgba(13,19,38,.62);display:none;align-items:center;justify-content:center;padding:20px}
+#modal{position:fixed;inset:0;z-index:70;background:rgba(13,19,38,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);overscroll-behavior:contain;display:none;align-items:center;justify-content:center;padding:20px}
 #modal.on{display:flex}
 #modal .box{width:100%;max-width:380px;background:var(--paper);border:3px solid var(--navy);border-radius:16px;box-shadow:0 5px 0 var(--navy);overflow:hidden;animation:pin .3s cubic-bezier(.2,.9,.3,1.3)}
 @keyframes pin{from{transform:scale(.7);opacity:0}}
@@ -508,6 +508,13 @@ ul.devlog{text-align:left;margin:6px 0 8px;padding:8px 10px 8px 26px;max-height:
 #incCard{position:fixed;z-index:23;display:none;background:#fffdf6;border:3px solid var(--navy);border-radius:14px;box-shadow:0 5px 0 rgba(28,37,65,.35);padding:8px 10px 6px;font-size:14px}
 #incCard.on{display:block;animation:popIn .16s ease-out}
 @keyframes popIn{from{transform:translateY(-6px);opacity:0}to{transform:none;opacity:1}}
+#lvPop{position:fixed;left:50%;top:calc(var(--sat) + 92px);transform:translateX(-50%);z-index:45;width:min(88vw,330px);background:var(--paper);border:3px solid var(--navy);border-radius:14px;box-shadow:0 4px 0 var(--navy);padding:10px 14px 12px;text-align:center;animation:pin .3s cubic-bezier(.2,.9,.3,1.3)}
+#lvPop.out{opacity:0;transition:opacity .25s}
+#lvPop .lvh{font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px}
+#lvPop .lvs{font-size:15px;font-weight:700;color:var(--navy2);margin-top:4px}
+#lvPop ul{margin:4px 0 2px;padding:0;list-style:none;font-size:18px}
+#lvPop li::before{content:'✓ ';color:#1b9e4b;font-weight:700}
+#lvPop .lvn{font-size:14px;color:#5a6479;margin-top:5px}
 #incCard .icnote{font-size:11px;line-height:1.35;color:#5a6479;background:#f1ecdd;border-radius:8px;padding:5px 7px;margin-bottom:6px}
 #incCard .ichead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
 #incCard .ichead b{font-size:14px}
@@ -763,6 +770,12 @@ function passReward(i) { // i = 0-based level index (packs rotate through the sp
   return { type: 'cash', mins: 2 + i * 0.15 };
 }
 const PATCH_NOTES = [
+  { v: '1.9.7', date: 'Dec 14, 2026', items: [
+    ['update', 'Pages and pop-ups now blur the map behind them, and the map is frozen while they are open: it will not pan, zoom or drift while you scroll the page in front.'],
+    ['update', 'A short card pops up when you reach a new owner level. It shows what that level unlocked and what comes next.'],
+    ['update', 'Trying to buy or build something that needs a higher owner level now tells you to upgrade your older arenas to earn the XP.'],
+    ['fix', 'The labels above the empty plots and the Hall of Fame now stay visible when you zoom all the way out.'],
+  ] },
   { v: '1.9.6', date: 'Dec 14, 2026', items: [
     ['fix', 'The Hall of Fame tree and the dev menu no longer jump back to the start every time you tap something. They stay exactly where you were.'],
     ['fix', 'The red "!" on Staff and Draft only shows when something new is waiting, instead of staying on all the time late in a run.'],
@@ -1770,7 +1783,23 @@ function calc() {
 const lvlInfo = () => levelFromXp(S.xp);
 function addXp(n) {
   const before = lvlInfo().level; S.xp += n; const after = lvlInfo().level;
-  if (after > before) { sfx('levelup'); toast(`Owner level ${after}!`); spawnConfetti(30); const bd = document.getElementById('lvlBadge'); if (bd) { bd.classList.remove('pop'); void bd.offsetWidth; bd.classList.add('pop'); } }
+  if (after > before) { sfx('levelup'); toast(`Owner level ${after}!`); spawnConfetti(30); const bd = document.getElementById('lvlBadge'); if (bd) { bd.classList.remove('pop'); void bd.offsetWidth; bd.classList.add('pop'); } if (!lvPopFrom) lvPopFrom = before + 1; lvPopTo = after; }
+}
+// v1.9.7: a short card for a new owner level: what it unlocked and what comes next. It waits until nothing else is open.
+let lvPopFrom = 0, lvPopTo = 0;
+const lvName = (sp, T, t) => t === 0 && sp !== 'hockey' ? `${SPORT[sp].name} lot for sale` : `${T.name} (${SPORT[sp].name})`;
+function levelUnlocks(L) { const out = []; for (const sp of SPORTS) TIERS_BY[sp].forEach((T, t) => { if (T.req === L) out.push(lvName(sp, T, t)); }); return out; }
+function nextUnlock(L) { let best = null; for (const sp of SPORTS) TIERS_BY[sp].forEach((T, t) => { if (T.req > L && (!best || T.req < best.req)) best = { req: T.req, txt: lvName(sp, T, t) }; }); return best; }
+function lvPopCheck() {
+  if (!lvPopTo || S.tut < 99 || MG || uiOpen()) return;
+  const from = lvPopFrom, to = lvPopTo; lvPopFrom = lvPopTo = 0;
+  const ups = []; for (let L = from; L <= to; L++) ups.push(...levelUnlocks(L));
+  const nx = nextUnlock(to), old = document.getElementById('lvPop'); if (old) old.remove();
+  const el = document.createElement('div'); el.id = 'lvPop';
+  el.innerHTML = `<div class="lvh">${icon('star', 22)} Owner level ${to}</div>${ups.length ? `<div class="lvs">Unlocked</div><ul>${ups.map(u => `<li>${esc(u)}</li>`).join('')}</ul>` : `<div class="lvs">No new unlock this level. Keep upgrading!</div>`}${nx ? `<div class="lvn">Next: level ${nx.req} · ${esc(nx.txt)}</div>` : ''}`;
+  document.body.appendChild(el);
+  const kill = () => { el.classList.add('out'); setTimeout(() => el.remove(), 260); };
+  el.onclick = kill; setTimeout(kill, ups.length ? 6500 : 4200);
 }
 function addPass(n) { ensurePass(); S.pass.xp += Math.round(n * lgPassMul()); }
 function tierLinesMaxed(sp, t) { const V = S[sp]; if (sp !== 'hockey' && !V.owned) return 0; if (V.tier > t) return 6; if (V.tier < t) return 0; return LINE_KEYS.filter(k => V.lv[k] >= tiersOf(sp)[t].max).length; }
@@ -5618,7 +5647,7 @@ function updateHall(dt) {
   if (!lgHallOpen() || !HALL.group) { HALL.label.style.display = 'none'; return; }
   if ((hallAcc += dt) > 0.5) { hallAcc = 0; const v0 = lgRunValue(), ok = v0 >= LG_MIN, v = v0 + (ok ? lgRunBonus() : 0), L = lgState(); HALL.label.innerHTML = `<b>${icon('star', 18)} ${v}</b><small>${ok ? 'Legacy if you retire now' : `Legacy now · retire at ${LG_MIN}`}</small>${L.pts ? `<small class="sp">${L.pts} Legacy to spend</small>` : ''}`; HALL.label.classList.toggle('ok', ok); }
   const sc = toScreen(HALL.x, 12 + lgRank() * 0.9, HALL.z - 0.6), open = body.classList.contains('sheet-open');
-  place(HALL.label, sc, sc.vis && !open && CAM.zoom < 104);
+  place(HALL.label, sc, sc.vis && !open);
 }
 const hallHit = g => HALL.group && Math.abs(g.x - HALL.x) < HALL.w / 2 && Math.abs(g.z - HALL.z) < HALL.d / 2;
 
@@ -5887,7 +5916,7 @@ function updateDistrict(dt) {
     }
     const owned = S[k] && S[k].owned;
     if (!o) lotBorder(k, false, false, p);
-    place(L.el, sc, sc.vis && !open && !owned && CAM.zoom < 104);
+    place(L.el, sc, sc.vis && !open && !owned);
   }
 }
 
@@ -6050,7 +6079,9 @@ const LOT_COPY = {
   volleyball: { blurb: 'Found the <b>Sharks</b>! Rake a sand court on the beach by the pond. Volleyball runs on the biggest numbers yet, and its athletes play in duos.', welcome: ['Welcome, Sharks!', 'The Sandbar Court is open. Tap it to collect cash and buy upgrades. Sharks athletes come in duos: own both partners for a pair bonus. Try the Rally mini game!'] },
   baseball: { blurb: 'Found the <b>Owls</b>! Start with a backyard wiffle ball game by the river. Baseball runs on the biggest numbers yet.', welcome: ['Welcome, Owls!', 'The Backyard Wiffle Ball field is open. Tap it to collect cash and buy upgrades. Baseball has its own staff, draft packs and the Home Run Derby.'] },
 };
-function toast(msg) { const box = $('#toasts'), el = document.createElement('div'); el.className = 'toast'; el.textContent = msg; box.appendChild(el); while (box.children.length > 3) box.firstChild.remove(); setTimeout(() => el.remove(), 2300); }
+// v1.9.7: the tip shown when something needs a higher owner level
+const needLvTip = req => `Needs owner level ${req}. Upgrade your older arenas to earn XP and level up.`;
+function toast(msg, ms = 2300) { const box = $('#toasts'), el = document.createElement('div'); el.className = 'toast'; el.textContent = msg; box.appendChild(el); while (box.children.length > 3) box.firstChild.remove(); setTimeout(() => el.remove(), ms); }
 function floatText(x, y, txt, cls = '') { const el = document.createElement('div'); el.className = 'ftxt ' + cls; el.textContent = txt; el.style.left = x + 'px'; el.style.top = y + 'px'; body.appendChild(el); setTimeout(() => el.remove(), 1350); }
 function flyCoins(x, y, n = 7, target = '#cashB', ic = 'cash') {
   const tr = $(target).getBoundingClientRect(), tx = tr.left + 18, ty = tr.top + tr.height / 2 - 10;
@@ -6109,7 +6140,7 @@ function updateHUD() {
   dot('#passDot', passClaimable()); dot('#misDot', claimableCount());
   dot('#staffDot', S.tut >= 99 ? staffAvailable() : 0);
   dot('#draftDot', S.tut >= 99 && draftNew() ? '!' : 0);
-  passLateCheck();
+  passLateCheck(); lvPopCheck();
 }
 
 // ---- world overlays ----
@@ -6156,7 +6187,7 @@ function updateOverlays(dt) {
       if (txt !== L.txt) { L.el.innerHTML = txt; L.txt = txt; L.el.classList.toggle('grn', ready); }
     }
     lotBorder(L.k, ready);
-    place(L.el, sc, sc.vis && CAM.zoom < 104);
+    place(L.el, sc, sc.vis);   // v1.9.7: plot labels stay up at the furthest zoom out (they used to vanish at zoom 104+)
   }
   if (labelAcc > 1) labelAcc = 0;
   for (const sp of SPORTS) {
@@ -6199,7 +6230,7 @@ function buyUpgrade(sp, k, btn) {
 function doTransform(sp, btn) {
   const V = S[sp], t = V.tier, tiers = tiersOf(sp); if (t >= tiers.length - 1) return;
   if (!allMaxed(sp)) { deny(btn); toast('Max all 6 upgrades first'); return; }
-  if (lvlInfo().level < tiers[t + 1].req) { deny(btn); toast(`Reach owner level ${tiers[t + 1].req} first`); return; }
+  if (lvlInfo().level < tiers[t + 1].req) { deny(btn); toast(needLvTip(tiers[t + 1].req), 3800); return; }
   const c = transformCostS(sp, t); if (S.cash < c) { deny(btn); toast('Not enough cash yet'); return; }
   S.cash -= c; V.tier++; V.lv = emptyLv(); V.pile = 0; S.stats.builds = (S.stats.builds || 0) + 1; if (V.tier === 5) { lgState().t6seen = lgState().t6seen || {}; S.legacy.t6seen[sp] = true; }
   const g = SPORT[sp].gems[t + 1]; S.gems += g; addXp(tierXp(sp, t + 1)); addPass(20); calc();
@@ -6212,13 +6243,13 @@ function lotFlow(sp) {
   const P = PLOTS[sp];
   if (!lotEligible(sp)) { toast(`The ${P.name.toLowerCase()} lot goes up for sale after you build ${LOTS[sp].after}`); sfx('click'); return; }
   const c = lotPrice(sp), L = lvlInfo().level, need = TIERS_BY[sp][0].req, ok = L >= need;
-  modal(`${P.name} lot for sale`, `<p>${LOT_COPY[sp].blurb}</p><div class="big">${icon('cash', 32)} ${money(c)}</div><p class="sub">${ok ? 'Owner level ' + need + ' ✓' : `Needs owner level ${need} (you're ${L})`}</p>`,
+  modal(`${P.name} lot for sale`, `<p>${LOT_COPY[sp].blurb}</p><div class="big">${icon('cash', 32)} ${money(c)}</div><p class="sub">${ok ? 'Owner level ' + need + ' ✓' : `Needs owner level ${need} (you're ${L}). Upgrade your older arenas to earn the XP.`}</p>`,
     [{ label: `${icon(SPORT[sp].icon, 20)} Buy the lot`, cls: ok && S.cash >= c ? '' : 'no', fn: () => buyLot(sp) }, { label: 'Not yet', cls: 'navy' }]);
 }
 function buyLot(sp) {
   if (S[sp].owned || !lotEligible(sp)) return;
   const c = lotPrice(sp), need = TIERS_BY[sp][0].req;
-  if (lvlInfo().level < need) { toast(`Reach owner level ${need} first`); sfx('err'); return; }
+  if (lvlInfo().level < need) { toast(needLvTip(need), 3800); sfx('err'); return; }
   if (S.cash < c) { toast('Not enough cash yet'); sfx('err'); return; }
   S.stats.builds = (S.stats.builds || 0) + 1;
   S.cash -= c; Object.assign(S[sp], { owned: true, tier: 0, lv: emptyLv(), pile: 0 }); calc();
@@ -6337,10 +6368,13 @@ function focusVenue(sp, home) {
 // ---- sheets ----
 let sheetId = null, sheetSport = 'hockey', resetScroll = false;
 const pips = (l, m, base) => base && m > base ? Array.from({ length: base }, (_, i) => `<i class="${i < l ? 'f' : ''}"></i>`).join('') + `<b class="pmx ${l > base ? 'on' : ''}">+${Math.max(0, l - base)}/${m - base}</b>` : Array.from({ length: m }, (_, i) => `<i class="${i < l ? 'f' : ''}"></i>`).join('');
+// v1.9.7: while a page or pop-up is open the map behind it is frozen: no panning, zooming, coasting or taps get through
+const uiOpen = () => !!sheetId || ['modal', 'packOv', 'retireOv'].some(i => $('#' + i).classList.contains('on'));
+function freezeMap() { ptrs.clear(); pinch = null; CAM.vx = CAM.vz = 0; }
 function openSheet(id, sp) {
   const nsp = sp || (['roster', 'staff', 'book', 'draft'].includes(id) ? (sheetId && ['roster', 'staff', 'book', 'draft', 'venue'].includes(sheetId) ? sheetSport : nearestSport()) : sheetSport);
   if (sheetId === id && id !== 'venue' && !sp) { closeSheet(); return; }
-  sheetId = id; sheetSport = nsp; resetScroll = true; body.classList.add('sheet-open');
+  sheetId = id; sheetSport = nsp; resetScroll = true; body.classList.add('sheet-open'); freezeMap();
   $('#sheet').classList.toggle('tall', ['book', 'pass', 'notes', 'settings', 'missions', 'stats', 'help'].includes(id));
   renderSheet(); highlightTab(); sfx('click'); tutEvent('sheet:' + id);
   if (id === 'venue') focusVenue(sheetSport, false);
@@ -6401,7 +6435,7 @@ function venueHTML(sp) {
     const nx = tiersOf(sp)[t + 1], c = transformCostS(sp, t), L = lvlInfo().level, okA = allMaxed(sp), okL = L >= nx.req;
     h += `<div class="xform"><h3>${ico('star', 20)} Next: ${nx.name}</h3>
       <div class="req ${okA ? 'ok' : ''}"><i>${okA ? '✓' : '✗'}</i>Max all 6 upgrades (${tierLinesMaxed(sp, t)}/6)</div>
-      <div class="req ${okL ? 'ok' : ''}"><i>${okL ? '✓' : '✗'}</i>Owner level ${nx.req} (you're ${L})</div>
+      <div class="req ${okL ? 'ok' : ''}"><i>${okL ? '✓' : '✗'}</i>Owner level ${nx.req} (you're ${L})${okL ? '' : '. Upgrade your older arenas to earn XP'}</div>
       <div class="req"><i style="background:var(--kick);color:var(--navy)">+</i>${SPORT[sp].gems[t + 1]} gems · ${nx.roster} roster spots · ${nx.vendors} vendor slots</div>
       <button class="btn wide" data-act="transform" data-sp="${sp}" data-cost="${c}" ${okA && okL ? '' : 'data-locked="1"'}>${ico('cash', 20)} Build for ${money(c)}</button></div>`;
   } else if (t === 4 && lgHallOpen()) h += `<div class="xform"><h3>${ico('star', 20)} Next: ${TIERS_BY[sp][5].name}</h3><div class="req"><i>✗</i>Unlock Tier 6 in the ${SPORT[sp].team === 'Pixel Plex' ? 'Hockey' : SPORT[sp].team} branch of the Hall of Fame tree</div><button class="btn wide navy" data-act="hof">${ico('star', 20)} Open the Hall of Fame</button></div>`;
@@ -6806,12 +6840,14 @@ function hintOnce(key, txt) { S.hints = S.hints || {}; if (S.hints[key] || S.tut
 const ptrs = new Map(); let pinch = null;
 function clampCam() { CAM.tx = clamp(CAM.tx, CAM_LIM.x0, CAM_LIM.x1); CAM.tz = clamp(CAM.tz, CAM_LIM.z0, CAM_LIM.z1); CAM.zoom = clamp(CAM.zoom, CAM_LIM.zMin, CAM_LIM.zMax); }
 canvas.addEventListener('pointerdown', e => {
+  if (uiOpen()) { freezeMap(); return; }
   auInit(); try { canvas.setPointerCapture(e.pointerId); } catch (er) { }
   ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now(), moved: 0 });
   CAM.goal = null; CAM.vx = CAM.vz = 0;
   if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, zoom: CAM.zoom }; }
 });
 canvas.addEventListener('pointermove', e => {
+  if (uiOpen()) { freezeMap(); return; }
   const p = ptrs.get(e.pointerId); if (!p) return;
   const px = p.x, py = p.y; p.x = e.clientX; p.y = e.clientY; p.moved = Math.max(p.moved, Math.hypot(p.x - p.sx, p.y - p.sy));
   if (ptrs.size === 1) {
@@ -6828,7 +6864,7 @@ function endPtr(e) {
   if (performance.now() - (p.lt || 0) > 90) { CAM.vx = CAM.vz = 0; }
 }
 canvas.addEventListener('pointerup', endPtr); canvas.addEventListener('pointercancel', endPtr);
-canvas.addEventListener('wheel', e => { e.preventDefault(); CAM.goal = null; CAM.zoom *= Math.exp(e.deltaY * 0.0012); clampCam(); updateCam(); }, { passive: false });
+canvas.addEventListener('wheel', e => { e.preventDefault(); if (uiOpen()) return; CAM.goal = null; CAM.zoom *= Math.exp(e.deltaY * 0.0012); clampCam(); updateCam(); }, { passive: false });
 document.addEventListener('gesturestart', e => e.preventDefault());
 document.addEventListener('dblclick', e => e.preventDefault());
 function tapWorld(x, y) {
@@ -6964,6 +7000,7 @@ function frameBody(now) {
     const k = Math.min(1, dt * 5); CAM.tx = lerp(CAM.tx, CAM.goal.x, k); CAM.tz = lerp(CAM.tz, CAM.goal.z, k); CAM.zoom = lerp(CAM.zoom, CAM.goal.zoom, k);
     if (Math.abs(CAM.tx - CAM.goal.x) + Math.abs(CAM.tz - CAM.goal.z) + Math.abs(CAM.zoom - CAM.goal.zoom) < 0.03) CAM.goal = null;
     clampCam(); updateCam();
+  } else if (uiOpen()) { CAM.vx = CAM.vz = 0;
   } else if (!ptrs.size && Math.abs(CAM.vx) + Math.abs(CAM.vz) > 0.05) {
     CAM.tx += CAM.vx * dt; CAM.tz += CAM.vz * dt; const f = Math.pow(0.03, dt); CAM.vx *= f; CAM.vz *= f; clampCam(); updateCam();
   }

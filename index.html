@@ -425,6 +425,57 @@ textarea.code{width:100%;height:92px;resize:none;border:3px solid var(--navy);bo
 .pnote h4{margin:0 0 6px;font-size:18px}
 .pnote li{font-size:16px;margin:5px 0;line-height:1.35;list-style:none}
 .pnote ul{margin:0;padding:0}
+/* v2.1 Collection: GOATs, shiny, album frames, Spirit, the Collection page and the Hall of Fame pack */
+.card.r4{border-color:#7a0a4a;box-shadow:0 3px 0 #5a0a3a,0 0 0 2px #ffd84d,0 0 14px rgba(255,79,176,.55);animation:goatGlow 2.4s ease-in-out infinite}.card.r4 .art{border-bottom-color:#7a0a4a}.card.r4 .cn{background:linear-gradient(#ffe3f3,#fff8d6)}
+.card.r4::before{content:"";position:absolute;inset:-3px;z-index:2;pointer-events:none;border-radius:10px;padding:3px;background:conic-gradient(from var(--ga,0deg),#ffd84d,#ff4fb0,#7f5bff,#3ee7ff,#ffd84d);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:goatSpin 3s linear infinite}
+.card.r4 .art::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(115deg,transparent 28%,rgba(255,255,255,.75) 44%,rgba(255,216,77,.5) 50%,rgba(255,79,176,.35) 56%,transparent 68%);background-size:300% 100%;animation:holo 1.9s linear infinite}
+.card.r4 .art::after{background:radial-gradient(circle at 20% 15%,#fff 0 1.5px,transparent 2px),radial-gradient(circle at 78% 30%,#fff 0 1.5px,transparent 2px),radial-gradient(circle at 60% 80%,#ffd84d 0 1.5px,transparent 2px),radial-gradient(circle at 30% 65%,#fff 0 1px,transparent 1.5px);animation:goatSpark 1.6s steps(2) infinite}
+@property --ga{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes goatSpin{to{--ga:360deg}}@keyframes goatGlow{50%{box-shadow:0 3px 0 #5a0a3a,0 0 0 2px #ffd84d,0 0 22px rgba(255,216,77,.8)}}@keyframes goatSpark{50%{opacity:.25}}
+.card .lv.one{background:linear-gradient(135deg,#ffd84d,#ff4fb0);color:#3a0626;border-color:#5a0a3a;font-weight:900}
+.card .lv.shy{background:linear-gradient(135deg,#fff,#c9f3ff 40%,#ffd6f5);color:#7f5bff;border-color:#7f5bff}
+.card.shiny .art::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.8) 44%,rgba(140,230,255,.55) 50%,rgba(255,170,240,.45) 56%,transparent 68%);background-size:300% 100%;animation:holo 2.2s linear infinite}
+.card.shiny{box-shadow:0 3px 0 var(--navy),0 0 0 2px #c9f3ff,0 0 12px rgba(127,91,255,.5)}
+.card.alb .cn{box-shadow:inset 0 -3px 0 #ffd84d}.card.alb::after{content:"★";position:absolute;bottom:3px;right:5px;font-size:13px;color:#d9a400;text-shadow:0 1px 0 #fff}
+.card.locked.goatL .art{background:repeating-linear-gradient(45deg,#3a1030 0 6px,#4a1640 6px 12px)}.card.locked.goatL{border-color:#7a0a4a}
+.tile.shiny{box-shadow:0 0 0 2px #c9f3ff,0 0 9px rgba(127,91,255,.6)}.tile.goat{box-shadow:0 0 0 2px #ffd84d,0 0 10px rgba(255,79,176,.7)}
+.tag.shy{background:linear-gradient(135deg,#7f5bff,#ff4fb0)}.tag.bench{background:#8792a2}
+.btn.purple{background:linear-gradient(160deg,#8b3dff,#5a1fb8)}.btn.no.purple{background:#a6afba}
+.newtag.spt{background:#7f5bff}
+.spTot{display:flex;align-items:center;justify-content:center;gap:6px;color:#fff;font-size:18px;background:rgba(127,91,255,.35);border:2px solid #c9b8ff;border-radius:12px;padding:6px 12px;margin:4px 0 10px;animation:tin .3s ease-out}
+.spm{background:linear-gradient(160deg,#2b1660,#4a1f8a);color:#fff;border:3px solid var(--navy);border-radius:12px;padding:8px 10px 10px;margin-bottom:10px;box-shadow:0 3px 0 rgba(28,37,65,.3)}
+.spm .spl{display:flex;align-items:center;gap:6px;font-size:16px;flex-wrap:wrap}.spm .spl b{font-size:21px;color:#ffd84d}.spm .spl span{margin-left:auto;font-size:13px;color:#d6c8ff}.spm .sub{color:#d6c8ff}
+.prog.sp{margin-top:6px;border-color:#1a0d40;background:#251350}.prog.sp i{background:linear-gradient(90deg,#8b3dff,#ff4fb0,#ffd84d)}
+.row.hofp{background:linear-gradient(160deg,#f6efff,#fff)}.row.hofp .tile{background:linear-gradient(160deg,#8b3dff,#e0218a);color:#ffd84d}.row.hofp.lk{opacity:.75}.row.hofp.lk .tile{background:#8792a2}
+.colHead{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px}.colHead .stat:first-child b{color:#7f5bff}
+.scoreLine{display:flex;align-items:center;gap:8px;margin:2px 2px 6px;flex-wrap:wrap}.prog.sc{margin-bottom:12px}.prog.sc i{background:linear-gradient(90deg,#3a86ff,#7f5bff)}
+.sbadge{font-weight:800;font-size:14px;padding:2px 9px;border-radius:999px;border:2px solid var(--navy);background:#e4e9ef;color:var(--navy)}
+.sbadge.t1{background:#cfe3ff}.sbadge.t2{background:#b9f0cf}.sbadge.t3{background:#e2d3ff}.sbadge.t4{background:#ffe7a6}.sbadge.t5{background:linear-gradient(135deg,#ffd84d,#ff9de2)}.sbadge.t6{background:linear-gradient(135deg,#ffd84d,#ff4fb0,#7f5bff);color:#fff}
+.ctabs{display:flex;gap:6px;margin:-4px 0 10px}.ctabs button{flex:1;padding:7px;border:3px solid var(--navy);border-radius:10px;background:#fff;font:inherit;font-weight:700;font-size:16px;color:var(--navy)}.ctabs button.on{background:var(--navy);color:#fff}
+.albHd{background:#fff;border:3px solid var(--navy);border-radius:12px;padding:8px 10px 10px;margin-bottom:6px}.albHd .nm{display:flex;justify-content:space-between;font-weight:700;margin-bottom:5px}.albHd .sub{margin-top:5px}
+.albHd.done{background:linear-gradient(160deg,#fff6cf,#fff);border-color:#a87700}.albHd.done .prog i{background:var(--gold)}
+.grid3.goats{padding:8px;border-radius:12px;background:radial-gradient(circle at 50% 0,#4a1640,#1a0b26)}
+.albDone{display:grid;place-items:center;width:96px;height:96px;margin:0 auto 8px;border-radius:50%;background:radial-gradient(#fff3b0,#ffd84d);border:3px solid var(--navy);animation:pulse 1.2s ease-in-out infinite}
+.goatOv{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 40%,#3a0a40,#0b0418 75%);overflow:hidden;padding:calc(var(--sat,0px) + 20px) 16px 30px;transition:opacity .3s}
+.goatOv.out{opacity:0}
+.gBeams{position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg,rgba(255,216,77,.16) 0 8deg,transparent 8deg 22deg);opacity:0;transition:opacity 1s;animation:goatRot 14s linear infinite}
+@keyframes goatRot{to{transform:rotate(360deg)}}
+.gPack{position:relative;width:170px;height:220px;border-radius:16px;border:4px solid #ffd84d;background:linear-gradient(160deg,#8b3dff,#e0218a);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#ffd84d;font-weight:900;font-size:18px;letter-spacing:1px;box-shadow:0 0 30px rgba(255,79,176,.6);transition:transform .5s,opacity .5s}
+.goatOv[data-st="1"] .gPack{animation:gShake .18s linear infinite;box-shadow:0 0 60px rgba(255,216,77,.9)}
+@keyframes gShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg) translateX(-4px)}75%{transform:rotate(3deg) translateX(4px)}}
+.goatOv[data-st="2"] .gPack,.goatOv[data-st="3"] .gPack,.goatOv[data-st="4"] .gPack{transform:scale(2.4);opacity:0;position:absolute}
+.goatOv[data-st="2"] .gBeams,.goatOv[data-st="3"] .gBeams,.goatOv[data-st="4"] .gBeams{opacity:1}
+.gWord{display:none;font-family:'Pixelify Sans',sans-serif;font-size:58px;font-weight:700;color:#ffd84d;text-shadow:0 4px 0 #e0218a,0 0 24px rgba(255,216,77,.8)}
+.gWord span{display:inline-block;opacity:0;animation:gSlam .45s cubic-bezier(.2,1.6,.4,1) forwards;animation-delay:calc(var(--i) * .2s)}
+@keyframes gSlam{from{opacity:0;transform:scale(3) translateY(-30px)}to{opacity:1;transform:none}}
+.goatOv[data-st="2"] .gWord{display:block}.goatOv[data-st="3"] .gWord,.goatOv[data-st="4"] .gWord{display:block;font-size:34px}
+.goatOv[data-st="3"] .gWord span,.goatOv[data-st="4"] .gWord span{animation:none;opacity:1}
+.gCards{display:none;gap:12px;justify-content:center}.gCard{width:min(44vw,180px)}
+.goatOv[data-st="3"] .gCards,.goatOv[data-st="4"] .gCards{display:flex}.goatOv[data-st="3"] .gCard{animation:jrise 1.2s cubic-bezier(.2,1.2,.4,1) both}
+.gCard .card{cursor:default}.oneof{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);font-size:11px;font-weight:900;color:#5a0a3a;background:#ffd84d;border-radius:5px 5px 0 0;padding:0 6px}
+.gName{display:none;flex-direction:column;align-items:center;color:#fff;font-size:24px;font-weight:800;text-align:center;line-height:1.15}.gName small{color:#ff9de2;font-size:14px;letter-spacing:1px;text-transform:uppercase}.gName em{font-style:normal;color:#ffd84d;font-size:16px;margin-top:4px}
+.goatOv[data-st="4"] .gName{display:flex;animation:tin .4s ease-out}
+.gBtns{position:relative;z-index:2;width:100%;max-width:380px;display:flex;justify-content:center}.gBtns .btn.navy{min-width:120px;opacity:.85}
 </style>
 <div id="sheetBack"></div>
 <div id="satProbe"></div><section id="sheet" aria-live="polite"><header class="sh-hd"><h2 id="shTitle">Sheet</h2><button class="sh-x" id="shX" aria-label="Close">✕</button></header><div class="sh-body" id="shBody"></div></section>
@@ -698,6 +749,7 @@ const RARITY = [
   { name: 'Rare', col: '#3a86ff', glow: '#7fb2ff', sp: 10 },
   { name: 'Epic', col: '#9b5de5', glow: '#c9a7ff', sp: 22 },
   { name: 'Legendary', col: '#f4b400', glow: '#ffe27a', sp: 45 },
+  { name: 'GOAT', col: '#e0218a', glow: '#ffd84d', sp: 90 }, // v2.1: a 1 of 1 above Legendary, only from the Hall of Fame pack
 ];
 const ATHLETES = [
   ['Rocket Rinkowski', 'C', 3], ['Big Wall Laframboise', 'G', 3],
@@ -734,9 +786,53 @@ const ATHLETES = [
   ['Jogging Jo', 'DI', 0], ['Wheezy Walt', 'DI', 0], ['Shinsplint Sam', 'HU', 0], ['Lacey Loose', 'SP', 0], ['Tardy Tom', 'SP', 0], ['False-Start Freddie', 'SP', 0], ['Wobbly Bob', 'HU', 0],
   ['Benny Warmup', 'HJ', 0], ['Cramps McGee', 'DI', 0], ['Second-Place Sue', 'SP', 0], ['Panting Pete', 'DI', 0], ['Flat-Foot Phil', 'LJ', 0], ['Hopscotch Holly', 'LJ', 0], ['Dropsy Baton', 'RE', 0],
 ].map(([name, pos, r], i) => ({ id: 't' + (i + 1), name, pos, r, sport: 'track' })));
+// v2.1 Collection: 15 new cards per sport and 8 new Sharks duos (approved Dec 14). r 4 = GOAT. kit = team colours as data (shown from 2.1.1).
+const TEAM_KIT = {
+  Oilers: ['#041e42', '#ff4c00'], Capitals: ['#c8102e', '#041e42'], Penguins: ['#111111', '#fcb514'], 'Maple Leafs': ['#00205b', '#ffffff'], Avalanche: ['#6f263d', '#236192'], Wild: ['#154734', '#a6192e'],
+  Blackhawks: ['#cf0a2c', '#111111'], Panthers: ['#c8102e', '#b9975b'], Sharks: ['#006d75', '#ea7200'], Stars: ['#006847', '#8f8f8c'], 'Golden Knights': ['#b4975a', '#333f42'], Ducks: ['#f47a38', '#b9975b'],
+  Bengals: ['#fb4f14', '#111111'], Chiefs: ['#e31837', '#ffb81c'], Vikings: ['#4f2683', '#ffc62f'], Rams: ['#003594', '#ffa300'], Bears: ['#0b162a', '#c83803'], '49ers': ['#aa0000', '#b3995d'],
+  Ravens: ['#241773', '#9e7c0c'], Cowboys: ['#003594', '#869397'], Bills: ['#00338d', '#c60c30'], Eagles: ['#004c54', '#a5acaf'], Steelers: ['#ffb612', '#101820'],
+  Lakers: ['#552583', '#fdb927'], Warriors: ['#1d428a', '#ffc72c'], Nuggets: ['#0e2240', '#fec524'], Spurs: ['#c4ced4', '#111111'], Rockets: ['#ce1141', '#111111'], Timberwolves: ['#0c2340', '#78be20'], Knicks: ['#006bb6', '#f58426'],
+  Hornets: ['#1d1160', '#00788c'], Grizzlies: ['#5d76a9', '#12173f'], Heat: ['#98002e', '#f9a01b'], Clippers: ['#c8102e', '#1d428a'], 'Trail Blazers': ['#e03a3e', '#111111'], Suns: ['#1d1160', '#e56020'], Hawks: ['#e03a3e', '#c1d32f'],
+  Yankees: ['#0c2340', '#c4ced3'], Angels: ['#ba0021', '#003263'], 'Blue Jays': ['#134a8e', '#1d2d5c'], Phillies: ['#e81828', '#002d72'], Dodgers: ['#005a9c', '#ef3e42'], Reds: ['#c6011f', '#111111'], Tigers: ['#0c2340', '#fa4616'],
+  Mariners: ['#0c2c56', '#005c5c'], Guardians: ['#00385d', '#e50022'], Royals: ['#004687', '#bd9b60'], Pirates: ['#27251f', '#fdb827'], Padres: ['#2f241d', '#ffc425'], Braves: ['#ce1141', '#13274f'],
+  Jamaica: ['#009b3a', '#fed100'], Sweden: ['#006aa7', '#fecc00'], Kenya: ['#006600', '#bb0000'], USA: ['#0a3161', '#b31942'], Norway: ['#ba0c2f', '#00205b'], Netherlands: ['#ff7f00', '#21468b'], Uganda: ['#111111', '#fcdc04'],
+  'Sharks VB': ['#1fa3a3', '#ffffff'],
+};
+const NEW_ATH = {
+  hockey: [['McJesus', 'C', 4, 'Oilers'], ['Oven Chicken', 'LW', 4, 'Capitals'], ['Sid The Squid', 'C', 4, 'Penguins'], ['Papi', 'RW', 3, 'Maple Leafs'], ['Leo Drycycle', 'C', 3, 'Oilers'], ['Nate McChicken', 'C', 3, 'Avalanche'],
+    ['The Thrill', 'LW', 2, 'Wild'], ['Connor Bedazzled', 'C', 2, 'Blackhawks'], ['Sasha Barker', 'C', 2, 'Panthers'], ['Kale Maker', 'D', 2, 'Avalanche'], ['Macklin Fettuccine', 'C', 2, 'Sharks'],
+    ['The Moose', 'D', 1, 'Stars'], ['Mitch Martini', 'RW', 1, 'Golden Knights'], ['Macarooner', 'LW', 1, 'Ducks'], ['Rupert Hintsworth', 'C', 1, 'Stars']],
+  football: [['Toe Burreaux', 'QB', 4, 'Bengals'], ['Patrick Mahomeless', 'QB', 4, 'Chiefs'], ['Justin Jeffstein', 'WR', 4, 'Vikings'], ['Pukachu', 'WR', 3, 'Rams'], ["Ja'Martian Chase", 'WR', 3, 'Bengals'], ['Miles Carrot', 'DL', 3, 'Rams'],
+    ['Caleb Will.I.Am', 'QB', 2, 'Bears'], ['Cristian Caffeine', 'RB', 2, '49ers'], ['Lamar Action', 'QB', 2, 'Ravens'], ['CD Ham', 'WR', 2, 'Cowboys'], ['Joshua Allensworth III', 'QB', 2, 'Bills'],
+    ['Deebo Sandals', 'WR', 1, '49ers'], ['Saquon Barking', 'RB', 1, 'Eagles'], ['T.J Waffle', 'DL', 1, 'Steelers'], ['Derek Hungry', 'RB', 1, 'Ravens']],
+  basketball: [['LeBrown Flames', 'SF', 4, 'Lakers'], ['Chef McFlurry', 'PG', 4, 'Warriors'], ['Nikolai Jokester', 'C', 4, 'Nuggets'], ['Victor Web Bananananana', 'C', 3, 'Spurs'], ['Luka Donkey', 'PG', 3, 'Lakers'], ['Kevin Durantula', 'SF', 3, 'Rockets'],
+    ['Anthony Eggwarts', 'SG', 2, 'Timberwolves'], ['Karl Antoine Tacos', 'C', 2, 'Knicks'], ['LaMarshmellow Ball', 'PG', 2, 'Hornets'], ['Ja Moron', 'PG', 2, 'Grizzlies'], ['Bam Add-A-Bagel', 'C', 2, 'Heat'],
+    ['James Hardly', 'SG', 1, 'Clippers'], ['Dame Lizard', 'PG', 1, 'Trail Blazers'], ['Devin Cooker', 'SG', 1, 'Suns'], ['Tre Youngblood', 'PG', 1, 'Hawks']],
+  baseball: [['Judge Judy', 'RF', 4, 'Yankees'], ['Michael McTrout', 'CF', 4, 'Angels'], ['Vladdy Guacamole', '1B', 4, 'Blue Jays'], ['Bryce Almighty', 'RF', 3, 'Phillies'], ['Cookie Betts', 'SS', 3, 'Dodgers'], ['Elle De La Bamba', 'SS', 3, 'Reds'],
+    ['Tarik Scuba', 'P', 2, 'Tigers'], ['Blake Smells', 'P', 2, 'Dodgers'], ['The Big Dumper', 'C', 2, 'Mariners'], ['José Ramen', '3B', 2, 'Guardians'], ['Bobby Waffles', 'SS', 2, 'Royals'],
+    ['Paul Skittles', 'P', 1, 'Pirates'], ['Dylan Decrease', 'P', 1, 'Padres'], ['Ozzie Obvious', '2B', 1, 'Braves'], ['Manny Maccaroni', '3B', 1, 'Padres']],
+  volleyball: [['Karch Kirally', 'B', 4], ['Sinjin Smythe', 'D', 4], ['Anders Molehill', 'B', 4], ['Christian Sorbet', 'D', 4], ['Duda Dude', 'B', 3], ['Ana Patrol', 'D', 3],
+    ['Sara Hugs', 'B', 2], ['Kelly Cheese', 'D', 2], ['Trevor Crabcake', 'B', 2], ['Taylor Crabstick', 'D', 2], ['Tri Burnt', 'B', 2], ['Chaim Shady', 'D', 2],
+    ['Lifeguard Lou', 'B', 1], ['Rip Tide Ron', 'D', 1], ['Sunscreen Sue', 'B', 1], ['Seagull Steve', 'D', 1]].map(x => x.concat('Sharks VB')),
+  track: [['Usain Bolted', 'SP', 4, 'Jamaica'], ['Mondo Duplantastic', 'PV', 4, 'Sweden'], ['Eliud Kipchoke', 'DI', 4, 'Kenya'], ['Sydney McLaughing', 'HU', 3, 'USA'], ['Carl Lewisburg', 'LJ', 3, 'USA'], ['Faith Kipyogurt', 'DI', 3, 'Kenya'],
+    ['Noah Smiles', 'SP', 2, 'USA'], ['Jakob Ingebrigsteam', 'DI', 2, 'Norway'], ['Flo-Jo Grifflejoy', 'SP', 2, 'USA'], ['Karsten Warholmes', 'HU', 2, 'Norway'], ['Ryan Croucher', 'TH', 2, 'USA'],
+    ['Allyson Felixir', 'SP', 1, 'USA'], ['Femke Bowl', 'HU', 1, 'Netherlands'], ['Sifan Hassan-Bun', 'DI', 1, 'Netherlands'], ['Joshua Cheptegoing', 'DI', 1, 'Uganda']],
+};
+{ const PRE = { hockey: 'h', football: 'f', basketball: 'b', baseball: 'd', volleyball: 'v', track: 't' };
+  for (const sp in NEW_ATH) NEW_ATH[sp].forEach(([name, pos, r, team], i) => { const a = { id: PRE[sp] + (31 + i), name, pos, r, sport: sp, team: team === 'Sharks VB' ? 'Sharks' : team, kit: TEAM_KIT[team], v21: true }; if (sp === 'volleyball') a.duo = 15 + Math.floor(i / 2); ATHLETES.push(a); }); }
 const ATH = Object.fromEntries(ATHLETES.map(a => [a.id, a]));
-const COPIES_NEED = [0, 2, 3, 4, 6, 8, 10, 13, 16, 20, 24, 28, 32, 0]; // levels 11-13 open with Card Ceiling (v1.7.0) // copies to go from level L to L+1
-const MAX_ATH_LV = 10;
+// v2.1 Collection (card levels removed). Numbers tuned in sims/sim11.js (income) and sims/sim12.js (Spirit and GOAT pace).
+const SPIRIT = [3, 6, 15, 35, 0];             // Spirit for a duplicate, by rarity
+const SHINY_COST = [25, 60, 150, 350, 600];   // Spirit to polish a card shiny (+20% star power)
+const COL_GRANT = 12;                          // one-time Spirit for saves that had card levels (about one GOAT: the first costs 5)
+const GOAT_LADDER = [5, 8, 12, 16, 20, 25, 30, 35, 40, 50, 60, 70, 80, 90, 100, 110, 120]; // Hall of Fame pack price by GOATs owned
+const SCORE_PTS = [1, 3, 8, 20, 60], SCORE_ALBUM = 100;  // Collection Score per card (shiny doubles) and per finished album
+const SCORE_TIERS = [{ at: 250, name: 'Scout' }, { at: 600, name: 'Collector' }, { at: 1100, name: 'Curator' }, { at: 1800, name: 'Archivist' }, { at: 2800, name: 'Historian' }, { at: 4200, name: 'Legend Keeper' }];
+const SCORE_STEP = 0.025;                      // +2.5% income per score tier (6 tiers, +15% in all)
+const DEPTH_PCT = [0.1, 0.2, 0.4, 0.7, 1.2], DEPTH_CAP = 10; // % income per bench card in its sport, capped at 10%
+const SHINY_OFF = 0.15;                        // Shiny Discount node (was Card Ceiling): -15% polish cost per level
+const ALBUM_INC = 0.05, ALBUM_SPIRIT = 150;    // a finished album: +5% income in that sport and 150 Spirit
 const PACKS = [
   { id: 'rookie', sport: 'hockey', name: 'Rookie Pack', cost: 40, cards: 1, odds: [78, 18, 3.6, 0.4], guar: 0, col: '#3a7bd5', blurb: '1 athlete' },
   { id: 'pro', sport: 'hockey', name: 'Pro Pack', cost: 120, cards: 3, odds: [68, 24, 7, 1], guar: 1, col: '#e63946', blurb: '3 athletes · 1 Rare or better' },
@@ -800,6 +896,21 @@ function passReward(i) { // i = 0-based level index (packs rotate through the sp
   return { type: 'cash', mins: (2 + i * 0.15) * 0.7 }; // v2.0.2: about 30% less Season Pass cash
 }
 const PATCH_NOTES = [
+  { v: '2.1', name: 'Collectors Update', date: 'Dec 14, 2026', items: [
+    ['update', 'Card levels are gone. A card you already own now turns into Spirit: Common 3, Rare 6, Epic 15, Legendary 35. Spirit is one pool for every sport and shows on the Draft and Collection pages.'],
+    ['update', 'GOATs: a new tier above Legendary. 17 one-of-one cards (3 per sport, plus 2 Sharks duos) worth +90% star power, with a moving foil frame, sparkles and a gold aura on the field.'],
+    ['update', 'The Hall of Fame pack: after your first retire, spend Spirit on a purple pack that always holds a GOAT you do not own, from any sport. Each one costs a little more than the last, and the reveal is a full-screen moment (you can skip it).'],
+    ['update', 'Shiny polish: spend Spirit to make any card shiny for +20% star power, flashier art and double Collection Score.'],
+    ['update', '91 new athletes: 15 more for the Pixel Plex, Tigers, Comets, Owls and Greyhounds, and 8 new Sharks duos. Sport packs hold 42 cards each, and the 3 GOATs per sport come only from the Hall of Fame pack.'],
+    ['update', 'The Collection page is new: Spirit, your Collection Score and badge, and a tab per sport with its album (cards grouped by rarity, silhouettes for the ones you are missing) and a Shiny tab.'],
+    ['update', 'Albums: finish a sport\'s album for +5% income in that sport for good, 150 Spirit, Legacy points and a gold album star on its cards.'],
+    ['update', 'Collection Score: every card counts (shiny counts double, finished albums add 100). Six badges from Scout to Legend Keeper add up to +15% income in every sport.'],
+    ['update', 'Depth bonus: athletes on the bench add a little income to their sport, up to +10%. Every card matters now, not just the ones playing.'],
+    ['tweak', 'Your old card levels are kept as a Veteran floor: a lineup never counts for less star power than it did before this update. You also get 12 Spirit to start.'],
+    ['tweak', 'The Card Ceiling node in the Hall of Fame tree is now Shiny Discount: -15% Spirit to polish that sport\'s cards per level. Levels you bought carry over.'],
+    ['tweak', 'Packs now lean toward cards you do not own yet, so the bigger albums still fill at a steady pace.'],
+    ['tweak', 'Mini games pay less: a run at the 3-star line is worth about 7 to 8 minutes of income (about 10 with typical Hall of Fame boosts), down from 20 minutes or more.'],
+  ] },
   { v: '2.0.2', date: 'Dec 14, 2026', items: [
     ['update', 'Milestones are all open: every milestone for a sport shows at once with its progress bar, and you can claim them in any order. Each sport folds into one tidy row, and Claim all collects everything that is ready.'],
     ['update', 'Bigger crowds: football and basketball add higher decks of seats on the back corners, baseball gets longer stands down the lines and bleachers beyond the outfield fence, and hockey and volleyball have seats on every side with rounded corners.'],
@@ -1075,6 +1186,7 @@ const RPAL = [
   { c1: '#3a86ff', c2: '#6ea8ff', c3: '#d6e6ff', spot: '#2f5fb8' },
   { c1: '#8b5cf6', c2: '#b18cff', c3: '#eadfff', spot: '#5b3aa8' },
   { c1: '#f4b400', c2: '#ffd84d', c3: '#fff3b0', spot: '#8a6a10' },
+  { c1: '#b0126b', c2: '#ff4fb0', c3: '#ffe27a', spot: '#5a0a3a' }, // v2.1 GOAT
 ];
 const CROWD = ['#e63946', '#ffffff', '#ffc93c', '#3a7bd5', '#2fbf63', '#ff8c42', '#f5c49a', '#8b5cf6'];
 const CROWD_F = ['#ff7a1a', '#1b1f3b', '#ffffff', '#ff7a1a', '#ffc93c', '#f5c49a', '#ff7a1a', '#3a7bd5'];
@@ -1390,7 +1502,7 @@ function outlineHex(sp, col) {
 }
 const ART_CACHE = {};
 function athleteLook(id) {
-  const a = ATH[id], R = rng(hashStr(id + 'art')), r = a.r, fb = a.sport === 'football', vb = a.sport === 'volleyball', bb = a.sport === 'basketball' || vb, yb = a.sport === 'baseball', tk = a.sport === 'track';
+  const a = ATH[id], R = rng(hashStr(id + 'art')), r = Math.min(3, a.r), fb = a.sport === 'football', vb = a.sport === 'volleyball', bb = a.sport === 'basketball' || vb, yb = a.sport === 'baseball', tk = a.sport === 'track';
   const bgPool = tk ? [['lanes', 'lanes', 'field'], ['lanes', 'meet', 'stripes'], ['stripes', 'meet', 'rays'], ['rays', 'meet']][r] : vb ? [['beach', 'beach', 'court'], ['beach', 'stripes', 'gym'], ['stripes', 'rays', 'beach'], ['rays', 'beach']][r] : yb ? [['diamond', 'dugout', 'river'], ['arenaY', 'dugout', 'stripes'], ['stripes', 'arenaY', 'rays'], ['rays', 'arenaY']][r] : bb ? [['court', 'gym', 'street'], ['arenaB', 'gym', 'stripes'], ['stripes', 'arenaB', 'rays'], ['rays', 'arenaB']][r] : fb ? [['field', 'stands', 'park'], ['arenaF', 'stands', 'stripes'], ['stripes', 'arenaF', 'rays'], ['rays', 'arenaF']][r] : [['ice', 'boards', 'pond'], ['arena', 'boards', 'stripes'], ['stripes', 'arena', 'rays'], ['rays', 'arena']][r];
   const kitPool = (fb || bb || yb || tk) ? [['home', 'away'], ['home', 'away', 'home'], ['home', 'away', 'third'], ['third', 'retro']][r] : [['home', 'away', 'winter'], ['home', 'away', 'heritage', 'winter'], ['third', 'heritage', 'blackout'], ['retro', 'golden', 'blackout']][r]; // v1.7.3: hockey gets 4 more jerseys
   const L = { bg: bgPool[Math.floor(R() * bgPool.length)], kit: kitPool[Math.floor(R() * kitPool.length)], skin: SKINS[Math.floor(R() * SKINS.length)], hair: HAIRS[Math.floor(R() * HAIRS.length)], visor: R() < 0.6, beard: R() < 0.3, flow: R() < 0.45, num: 2 + Math.floor(R() * 97), pose: ['ready', 'shoot', 'celly'][Math.floor(R() * 3)], stick: R() < 0.5 ? '#c9a26b' : '#2b2f3d', mask: Math.floor(R() * 3), R };
@@ -1737,7 +1849,7 @@ function newState() {
     baseball: { owned: false, tier: 0, lv: emptyLv(), pile: 0, staff: emptyStaff() },
     volleyball: { owned: false, tier: 0, lv: emptyLv(), pile: 0, staff: emptyStaff() },
     track: { owned: false, tier: 0, lv: emptyLv(), pile: 0, staff: emptyStaff() },
-    athletes: {},
+    athletes: {}, colV: 1, col: { spirit: 0, spiritAll: 0, floor: {}, albums: {}, hofPacks: 0, seen: false },
     mg: { best: { so: 0, fg: 0, bb: 0, hr: 0 }, three: { so: false, fg: false, bb: false, hr: false }, fgLong: 0, plays: 0, next: 0, seen: false, gemDay: '', gemN: 0 },
     stats: { mgPlays: 0, mgStars: 0, collects: 0, upgrades: 0, packs: 0, staffActions: 0, playSec: 0, earned: 0, rare: 0, epic: 0, legend: 0 },
     missions: { day: '', daily: [], ms: 0, msF: 0, msB: 0, msc: {} },
@@ -1788,6 +1900,22 @@ function migrate(o) {
     if (oldI > 0 && newI > 0) { const r = newI / oldI; o.cash = (o.cash || 0) * r; for (const sp of ['hockey', 'football', 'basketball']) if (o[sp] && o[sp].pile) o[sp].pile *= r; }
     for (const sp of ['hockey', 'football', 'basketball']) if (o[sp]) { delete o[sp].scale; delete o[sp].cm; }
     o.econV = 2;
+  }
+  // v2.1: card levels are gone. Each sport keeps a floor made of its old card power (levels and duos as they were),
+  // so a lineup never earns less than before; every owner of cards gets a one-time Spirit grant. Old saves keep every card.
+  if (o.colV !== 1) {
+    const A = o.athletes || {}, OLD = [4, 10, 22, 45], DB = [0.10, 0.15, 0.25, 0.40], floor = {}; let any = 0;
+    for (const id in A) {
+      const a = ATH[id], q = A[id]; if (!a || !q) continue; any++;
+      let duo = 0; if (a.duo !== undefined) { const n = +id.slice(1), pid = 'v' + (n % 2 ? n + 1 : n - 1); if (A[pid] && ATH[pid]) duo = DB[Math.min(a.r, ATH[pid].r)]; }
+      const v = OLD[a.r] * (1 + 0.25 * ((q.level || 1) - 1)) * (1 + duo);
+      (floor[a.sport] || (floor[a.sport] = [])).push(Math.round(v * 100) / 100);
+      A[id] = {};
+    }
+    for (const sp in floor) floor[sp].sort((x, y) => y - x);
+    o.col = Object.assign({ spirit: 0, spiritAll: 0, albums: {}, hofPacks: 0, seen: false }, o.col || {}, { floor });
+    if (any) { o.col.spirit += COL_GRANT; o.col.grant = COL_GRANT; }
+    o.colV = 1;
   }
   // v1.4.0: save format 3 (adds gameV, seenV; everything else fills in from defaults)
   if (!o.v || o.v < 3) o.v = 3;
@@ -1891,11 +2019,13 @@ const lineCap = sp => tiersOf(sp)[S[sp].tier].max + (isTopTier(sp) ? pastMax(sp)
 const clampLv = (sp, t, lv) => { const m = TIERS_BY[sp][t].max, o = {}; for (const k in lv) o[k] = Math.min(lv[k], m); return o; };
 let C = { inc: 0, v: {} };
 // v1.8: Sharks duos. Owning both partners adds a pair bonus that grows with the pair's rarity (the lower of the two)
-const DUO_BONUS = [0.10, 0.15, 0.25, 0.40];
+const DUO_BONUS = [0.10, 0.15, 0.25, 0.40, 0.50]; // v2.1: a GOAT duo pair gives +50%
 function duoPartner(id) { const a = ATH[id]; if (!a || a.duo === undefined) return null; const n = +id.slice(1); return 'v' + (n % 2 ? n + 1 : n - 1); }
 function duoBonus(id) { const p = duoPartner(id); if (!p || !S.athletes[p] || !ATH[p]) return 0; return DUO_BONUS[Math.min(ATH[id].r, ATH[p].r)]; }
-function duosDone() { let n = 0; for (let d = 0; d < 15; d++) if (S.athletes['v' + (2 * d + 1)] && S.athletes['v' + (2 * d + 2)]) n++; return n; }
-function athleteSP(id) { const o = S.athletes[id]; if (!o) return 0; return RARITY[ATH[id].r].sp * (1 + 0.25 * (o.level - 1)) * (1 + duoBonus(id)); }
+function duosDone() { let n = 0; for (let d = 0; d < 23; d++) if (S.athletes['v' + (2 * d + 1)] && S.athletes['v' + (2 * d + 2)]) n++; return n; }
+// v2.1: no card levels. Athlete power = rarity base x shiny (+20%) x duo pair bonus
+const SHINY_X = 1.2;
+function athleteSP(id) { const o = S.athletes[id]; if (!o) return 0; return RARITY[ATH[id].r].sp * (o.s ? SHINY_X : 1) * (1 + duoBonus(id)); }
 function rosterSorted(sp) { return Object.keys(S.athletes).filter(id => ATH[id] && ATH[id].sport === sp).sort((a, b) => athleteSP(b) - athleteSP(a) || ATH[b].r - ATH[a].r); }
 function playingIds(sp) { return rosterSorted(sp).slice(0, tierOf(sp).roster); }
 function ownedCount(sp, r) { return Object.keys(S.athletes).filter(id => ATH[id] && ATH[id].sport === sp && (r === undefined || ATH[id].r === r)).length; }
@@ -1904,20 +2034,23 @@ function staffBoosts(sp) { return staffFx(sp); }
 function crRating() { let n = 0; for (const sp of SPORTS) { if (!owns(sp)) continue; const V = S[sp], T = tiersOf(sp); for (let i = 0; i < V.tier; i++) n += T[i].max * 6; for (const k of LINE_KEYS) n += V.lv[k] || 0; } return n; }
 const crMul = () => 1 + crRating() * CR_K;
 // v1.8.2: chemistry. Epic (+2%) and Legendary (+5%) athletes you own in older sports raise a newer sport's star power
-const CHEM = [0, 0, 0.02, 0.05];
+const CHEM = [0, 0, 0.02, 0.05, 0.05]; // v2.1: a GOAT counts like a Legendary
 function chemPct(sp) { const i = SPORTS.indexOf(sp); let p = 0; for (const id in S.athletes) { const a = ATH[id]; if (a && a.r >= 2 && SPORTS.indexOf(a.sport) < i) p += CHEM[a.r]; } return p; }
 const starMul = sp => lgStarMul(sp) * (1 + chemPct(sp));
+// v2.1: the lineup's star power, never below the floor kept from the old card levels
+function lineupSP(sp) { const ids = playingIds(sp), n = tierOf(sp).roster, now = ids.reduce((a, id) => a + athleteSP(id), 0), f = (S.col && S.col.floor && S.col.floor[sp]) || []; let old = 0; for (let i = 0; i < Math.min(n, f.length); i++) old += f[i]; return Math.max(now, old); }
+function floorActive(sp) { const ids = playingIds(sp), f = (S.col && S.col.floor && S.col.floor[sp]) || [], n = tierOf(sp).roster; let old = 0; for (let i = 0; i < Math.min(n, f.length); i++) old += f[i]; return old > ids.reduce((a, id) => a + athleteSP(id), 0) + 1e-9 ? old : 0; }
 function incomeFor(sp, t, lvIn) {
-  const b = staffBoosts(sp), spw = playingIds(sp).reduce((a, id) => a + athleteSP(id), 0) * starMul(sp);
+  const b = staffBoosts(sp), spw = lineupSP(sp) * starMul(sp);
   let m = crMul(); if (lvIn !== S[sp].lv) { let d = 0; for (const k of LINE_KEYS) d += (lvIn[k] || 0) - (S[sp].lv[k] || 0); m += d * CR_K; } // previews count the extra level too
-  return venueIncome(sp, t, lvIn, (1 + spw / 100 * (1 + b.coach)) * (1 + b.tk), 1 + b.vend, 1 + b.mgr) * lgIncMul(sp) * m;
+  return venueIncome(sp, t, lvIn, (1 + spw / 100 * (1 + b.coach)) * (1 + b.tk), 1 + b.vend, 1 + b.mgr) * lgIncMul(sp) * m * colIncMul(sp);
 }
 function calc() {
-  C = { inc: 0, v: {} };
+  C = { inc: 0, v: {} }; colCalc();
   for (const sp of SPORTS) {
     if (!owns(sp)) continue;
     const V = S[sp], t = V.tier, T = tiersOf(sp)[t], b = staffBoosts(sp);
-    const spw = playingIds(sp).reduce((a, id) => a + athleteSP(id), 0) * starMul(sp), att = 0.6 + 0.4 * Math.min(1, V.lv.lights / T.max);
+    const spw = lineupSP(sp) * starMul(sp), att = 0.6 + 0.4 * Math.min(1, V.lv.lights / T.max);
     const inc = incomeFor(sp, t, V.lv);
     C.v[sp] = { inc, sp: spw, star: spw * (1 + b.coach), boosts: b, att, fans: Math.round(T.cap * (1 + 0.6 * V.lv.seats) * att), pileCap: Math.max(25, inc * 300), offCap: b.cap, offRate: b.off };
     C.inc += inc;
@@ -2019,7 +2152,7 @@ const MILESTONES = [
   ['Hire 3 hockey coaches', s => [s.hockey.staff.coaches.length, 3], 40],
   ['Own 15 different hockey athletes', () => [ownedCount('hockey'), 15], 60],
   ['Own 22 different hockey athletes', () => [ownedCount('hockey'), 22], 100],
-  ['Collect all 30 hockey athletes', () => [ownedCount('hockey'), 30], 300],
+  ['Collect 30 hockey athletes', () => [ownedCount('hockey'), 30], 300],
 ];
 const MILESTONES_F = [
   ['Buy the football lot', s => [s.football.owned ? 1 : 0, 1], 40],
@@ -2041,7 +2174,7 @@ const MILESTONES_F = [
   ['Hire 3 football coaches', s => [s.football.staff.coaches.length, 3], 40],
   ['Own 15 different Tigers athletes', () => [ownedCount('football'), 15], 60],
   ['Own 22 different Tigers athletes', () => [ownedCount('football'), 22], 100],
-  ['Collect all 30 Tigers athletes', () => [ownedCount('football'), 30], 300],
+  ['Collect 30 Tigers athletes', () => [ownedCount('football'), 30], 300],
 ];
 const MILESTONES_B = [
   ['Buy the basketball lot', s => [s.basketball.owned ? 1 : 0, 1], 40],
@@ -2063,7 +2196,7 @@ const MILESTONES_B = [
   ['Hire 3 basketball coaches', s => [s.basketball.staff.coaches.length, 3], 40],
   ['Own 15 different Comets athletes', () => [ownedCount('basketball'), 15], 60],
   ['Own 22 different Comets athletes', () => [ownedCount('basketball'), 22], 100],
-  ['Collect all 30 Comets athletes', () => [ownedCount('basketball'), 30], 300],
+  ['Collect 30 Comets athletes', () => [ownedCount('basketball'), 30], 300],
 ];
 const MILESTONES_D = [
   ['Buy the baseball lot', s => [s.baseball.owned ? 1 : 0, 1], 40],
@@ -2085,7 +2218,7 @@ const MILESTONES_D = [
   ['Hire 3 baseball coaches', s => [s.baseball.staff.coaches.length, 3], 40],
   ['Own 15 different Owls athletes', () => [ownedCount('baseball'), 15], 60],
   ['Own 22 different Owls athletes', () => [ownedCount('baseball'), 22], 100],
-  ['Collect all 30 Owls athletes', () => [ownedCount('baseball'), 30], 300],
+  ['Collect 30 Owls athletes', () => [ownedCount('baseball'), 30], 300],
 ];
 // v1.8: the Sharks chain, with duo milestones
 const MILESTONES_V = [
@@ -2111,8 +2244,8 @@ const MILESTONES_V = [
   ['Complete a Sharks duo', () => [duosDone(), 1], 30],
   ['Complete 3 Sharks duos', () => [duosDone(), 3], 60],
   ['Complete 8 Sharks duos', () => [duosDone(), 8], 120],
-  ['Complete all 15 Sharks duos', () => [duosDone(), 15], 250],
-  ['Collect all 30 Sharks athletes', () => [ownedCount('volleyball'), 30], 300],
+  ['Complete 15 Sharks duos', () => [duosDone(), 15], 250],
+  ['Collect 30 Sharks athletes', () => [ownedCount('volleyball'), 30], 300],
 ];
 // v2.0: the Greyhounds chain
 const MILESTONES_T = [
@@ -2136,7 +2269,7 @@ const MILESTONES_T = [
   ['Own 15 different Greyhounds athletes', () => [ownedCount('track'), 15], 60],
   ['Own 22 different Greyhounds athletes', () => [ownedCount('track'), 22], 100],
   ['Win a race in the 100m Hurdles', s => [s.stats.mgHuWins || 0, 1], 30],
-  ['Collect all 30 Greyhounds athletes', () => [ownedCount('track'), 30], 300],
+  ['Collect 30 Greyhounds athletes', () => [ownedCount('track'), 30], 300],
 ];
 const MILESTONES_M = [
   ['Play a mini game', s => [s.mg.plays, 1], 15],
@@ -2182,7 +2315,7 @@ const MILESTONES_O = [
   [`Earn ${money(1e15)} in total`, s => [s.stats.earned, 1e15], 120],
   ['Complete 100 daily objectives', s => [s.stats.dailyDone || 0, 100], 120],
   ['Reach owner level 23', () => [lvlInfo().level, 23], 150],
-  ['Collect all 120 athletes', () => [allAth(), 120], 500],
+  ['Collect 120 athletes', () => [allAth(), 120], 500],
   ['Own 4 venues', () => [ownedSports().length, 4], 80],
   ['Reach owner level 26', () => [lvlInfo().level, 26], 150],
   [`Earn ${money(1e18)} in total`, s => [s.stats.earned, 1e18], 150],
@@ -2279,22 +2412,22 @@ function rollRarity(odds, min = 0) {
   const tot = odds.slice(min).reduce((a, b) => a + b, 0); let x = Math.random() * tot;
   for (let r = min; r < 4; r++) { x -= odds[r]; if (x <= 0) return r; } return min;
 }
-function addCopy(id) {
-  const res = { id, isNew: false, levelUp: false };
-  if (!S.athletes[id]) { S.athletes[id] = { copies: 0, level: 1 }; res.isNew = true; }
-  else { const o = S.athletes[id]; o.copies++; while (o.level < athMax(id) && o.copies >= COPIES_NEED[o.level]) { o.copies -= COPIES_NEED[o.level]; o.level++; res.levelUp = true; } }
+function addCopy(id) { // v2.1: a card you already own turns into Spirit
+  const res = { id, isNew: false, spirit: 0 };
+  if (!S.athletes[id]) { S.athletes[id] = {}; res.isNew = true; colCheckAlbum(ATH[id].sport); }
+  else { res.spirit = SPIRIT[ATH[id].r]; colAddSpirit(res.spirit); }
   const r = ATH[id].r; if (r >= 1) S.stats.rarePlus = (S.stats.rarePlus || 0) + 1; if (r === 1) S.stats.rare++; if (r === 2) S.stats.epic++; if (r === 3) S.stats.legend++;
   return res;
 }
-const DUPE_LEAN = 0.12;
+const NEW_LEAN = 0.6; // v2.1: albums have 42 pack cards, so packs lean toward cards you do not own yet (~90 packs per album; was a 12% lean to duplicates)
 function drawPack(pack) {
   const out = [];
   for (let i = 0; i < pack.cards; i++) {
     const mom = i === 0 && S.legacy && S.legacy.moment && S.legacy.moment[pack.sport]; if (mom) delete S.legacy.moment[pack.sport]; // Signature Moment: an Epic or better
     const tr = i === 0 && S.tutRare; if (tr) delete S.tutRare; // v1.7.6: the tutorial pack holds a Rare
     const r = tr ? 1 : rollRarity(lgOdds(pack.odds, pack.sport), mom ? Math.max(2, pack.guar) : i === 0 ? pack.guar : 0);
-    const pool = ATHLETES.filter(a => a.r === r && a.sport === pack.sport), have = pool.filter(a => S.athletes[a.id]); // v2.0.2: a slight lean toward cards you own, so sets fill a little slower
-    out.push(addCopy((have.length && have.length < pool.length && Math.random() < DUPE_LEAN ? pick(have) : pick(pool)).id));
+    const pool = ATHLETES.filter(a => a.r === r && a.sport === pack.sport), fresh = pool.filter(a => !S.athletes[a.id]);
+    out.push(addCopy((fresh.length && Math.random() < NEW_LEAN ? pick(fresh) : pick(pool)).id));
   }
   S.stats.packs++; addXp(10); addPass(5);
   return out.sort((a, b) => ATH[a.id].r - ATH[b.id].r);
@@ -3817,7 +3950,7 @@ function setupVolleyball(v) {
     const order = [];
     for (const side of [1, -1]) for (const slot of [0, 1]) {
       const aid = ids[k], R = rng(hashStr('vb' + k + v.t)); k++;
-      const cols = side > 0 ? { shirt: aid ? SH_TEAL : pickR([SH_TEAL, '#7ff0e6'], R), pants: SH_DEEP, hair: pickR(HAIRS, R), skin: pickR(SKINS, R) } : { shirt: SH_WHITE, pants: SH_TEAL, hair: pickR(HAIRS, R), skin: pickR(SKINS, R) };
+      const cols = side > 0 ? { shirt: aid ? SH_TEAL : pickR([SH_TEAL, '#7ff0e6'], R), pants: SH_DEEP, hair: pickR(HAIRS, R), skin: pickR(SKINS, R), goat: isGoat(aid) } : { shirt: SH_WHITE, pants: SH_TEAL, hair: pickR(HAIRS, R), skin: pickR(SKINS, R) };
       const [x, z] = vbPos(c, side, slot), p = spawn('player', Object.assign(cols, { v, s: 1, y: 0.13, x, z, ry: side > 0 ? -Math.PI / 2 : Math.PI / 2 }));
       if (!p) continue; v.players.push({ p, side, slot, c, role: 'vb' }); order.push(p);
     }
@@ -4069,7 +4202,7 @@ function t6Track(B, GL, GB, lv, base) {
 // ---- people: lap runners, hurdle heats with a starter's pistol, jumpers, a vaulter and a thrower ----
 const tkShotGeo = new THREE.SphereGeometry(0.14, 10, 8), tkShotMat = new THREE.MeshLambertMaterial({ color: 0x5b6270 });
 const tkPoleGeo = new THREE.BoxGeometry(0.05, 0.05, 2.6), tkPoleMat = new THREE.MeshLambertMaterial({ color: 0xe8d27a });
-function tkRunnerCols(R, aid, i) { return { shirt: aid ? (i % 3 === 2 ? TK_SILVER : TK_CRIMSON) : pickR([TK_CRIMSON, TK_SILVER, '#3a7bd5', '#ffd23f', '#2fbf63', '#1c2541'], R), pants: aid ? TK_DEEP : pickR(PANTS, R), hair: pickR(HAIRS, R), skin: pickR(SKINS, R) }; }
+function tkRunnerCols(R, aid, i) { return { goat: isGoat(aid), shirt: aid ? (i % 3 === 2 ? TK_SILVER : TK_CRIMSON) : pickR([TK_CRIMSON, TK_SILVER, '#3a7bd5', '#ffd23f', '#2fbf63', '#1c2541'], R), pants: aid ? TK_DEEP : pickR(PANTS, R), hair: pickR(HAIRS, R), skin: pickR(SKINS, R) }; }
 function setupTrack(v) {
   (v.players || []).forEach(k => despawn(k.p)); v.players = []; (v.balls || []).forEach(m => scene.remove(m)); v.balls = [];
   const t = v.t, ids = playingIds('track'), sp = v.spots; let k = 0;
@@ -4332,7 +4465,13 @@ function initPeople() {
     for (let i = 0; i < MAXP; i++) m.setColorAt(i, white);
     scene.add(m); PARTS[k] = m;
   }
+  // v2.1: a gold aura ring under each GOAT on the field
+  const ag = new THREE.RingGeometry(0.34, 0.62, 20); ag.rotateX(-Math.PI / 2);
+  AURA = new THREE.InstancedMesh(ag, new THREE.MeshBasicMaterial({ color: 0xffd84d, transparent: true, opacity: 0.75, depthWrite: false, blending: THREE.AdditiveBlending }), 48);
+  AURA.instanceMatrix.setUsage(THREE.DynamicDrawUsage); AURA.frustumCulled = false; AURA.count = 0; AURA.renderOrder = 2; scene.add(AURA);
 }
+let AURA = null;
+const isGoat = aid => !!(aid && ATH[aid] && ATH[aid].r === 4);
 let pTop = 0;
 function spawn(kind, o = {}) {
   for (let i = 0; i < MAXP; i++) if (!PEOPLE[i].on) {
@@ -4361,6 +4500,11 @@ function renderPeople() {
     if (vis && p.stick) A.stick.set(vals, o); else A.stick.fill(0, o, o + 16);
   }
   for (const k in PARTS) { PARTS[k].count = pTop; PARTS[k].instanceMatrix.needsUpdate = true; }
+  if (AURA) { // v2.1 GOAT auras
+    let n = 0; const A = AURA.instanceMatrix.array, ph = performance.now() / 1000;
+    for (let i = 0; i < pTop && n < 48; i++) { const p = PEOPLE[i]; if (!p.goat || !p.on || p.hidden || (p.v && p.v.hide)) continue; const s = (p.s || 1) * (1 + 0.12 * Math.sin(ph * 3 + i)); A.set([s, 0, 0, 0, 0, s, 0, 0, 0, 0, s, 0, p.x || 0, (p.y || 0) + 0.06, p.z || 0, 1], n * 16); n++; }
+    AURA.count = n; AURA.instanceMatrix.needsUpdate = true;
+  }
 }
 const SHIRTS = ['#e63946', '#e63946', '#e63946', '#ffffff', '#1c2541', '#3a7bd5', '#ffd23f', '#2fbf63', '#ff8c42', '#8b5cf6', '#e63946', '#f4f6f8'];
 const SHIRTS_F = ['#ff7a1a', '#ff7a1a', '#ff7a1a', '#1b1f3b', '#1b1f3b', '#ffffff', '#ffd23f', '#3a7bd5', '#ff7a1a', '#2fbf63'];
@@ -4369,7 +4513,7 @@ const SHIRTS_Y = ['#203a74', '#203a74', '#203a74', '#ffc23c', '#ffc23c', '#fffff
 const CAPS_Y = ['#203a74', '#203a74', '#ffc23c', '#e63946', '#1b1f3b'];
 const PANTS = ['#2b3a67', '#3b4252', '#1c2541', '#5b6270', '#4a3b2a'];
 const TOQUES = ['#e63946', '#ffffff', '#3a7bd5', '#ffd23f', '#1c2541', '#2fbf63'];
-const HELMET_BY_RARITY = ['#1c2541', '#3a7bd5', '#8b5cf6', '#f4b400'];
+const HELMET_BY_RARITY = ['#1c2541', '#3a7bd5', '#8b5cf6', '#f4b400', '#ffd84d'];
 const pickR = (a, R) => a[Math.floor(R() * a.length)];
 const personCols = (R = Math.random, sp = 'hockey') => ({ shirt: pickR(sp === 'track' ? SHIRTS_T : sp === 'volleyball' ? SHIRTS_V : sp === 'baseball' ? SHIRTS_Y : sp === 'basketball' ? SHIRTS_B : sp === 'football' ? SHIRTS_F : SHIRTS, R), pants: pickR(PANTS, R), skin: pickR(SKINS, R), hair: sp === 'baseball' ? (R() < 0.55 ? pickR(CAPS_Y, R) : pickR(HAIRS, R)) : R() < (sp === 'football' ? 0.25 : 0.45) ? pickR(TOQUES, R) : pickR(HAIRS, R) });
 function moveTo(p, tx, tz, spd, dt) {
@@ -4483,7 +4627,7 @@ function setupSkaters(v) {
   const roles = ['shoot', 'lap', 'pa', 'pb', 'lap', 'qa', 'qb', 'shoot2', 'lap', 'lap', 'lap', 'lap'];
   for (let k = 0; k < Math.min(n, 12); k++) {
     const aid = ids[k], kid = t === 0 && !aid;
-    const cols = aid ? { shirt: '#e63946', pants: '#1c2541', hair: HELMET_BY_RARITY[ATH[aid].r], skin: pick(SKINS) }
+    const cols = aid ? { shirt: '#e63946', pants: '#1c2541', hair: HELMET_BY_RARITY[ATH[aid].r], skin: pick(SKINS), goat: isGoat(aid) }
       : kid ? { shirt: pick(['#3a7bd5', '#2fbf63', '#ff8c42', '#8b5cf6', '#ffd23f']), pants: pick(PANTS), hair: pick(TOQUES), skin: pick(SKINS) }
         : { shirt: '#f4f6f8', pants: '#3b4252', hair: '#1c2541', skin: pick(SKINS) };
     const p = spawn('skater', Object.assign(cols, { v, stick: true, stickCol: aid ? '#1b1f3b' : '#c9a26b', s: kid ? 0.8 : 1, y: 0.2 }));
@@ -4562,7 +4706,7 @@ function setupFootball(v) {
   const t = v.t, ids = playingIds('football'), n = Math.min(12, Math.max([3, 4, 5, 6, 7, 7][t], ids.length));
   const qbs = ids.filter(id => ATH[id].pos === 'QB'), recv = ids.filter(id => ['WR', 'TE', 'RB'].includes(ATH[id].pos)), rest = ids.filter(id => !qbs.slice(0, 1).includes(id) && !recv.slice(0, 4).includes(id));
   const order = [qbs[0] || null, ...recv.slice(0, 4), ...rest];
-  const look = aid => aid ? { shirt: '#ff7a1a', pants: '#1b1f3b', hair: HELMET_BY_RARITY[ATH[aid].r], skin: pick(SKINS) } : { shirt: '#f4f6f8', pants: '#1b1f3b', hair: '#1b1f3b', skin: pick(SKINS) };
+  const look = aid => aid ? { shirt: '#ff7a1a', pants: '#1b1f3b', hair: HELMET_BY_RARITY[ATH[aid].r], skin: pick(SKINS), goat: isGoat(aid) } : { shirt: '#f4f6f8', pants: '#1b1f3b', hair: '#1b1f3b', skin: pick(SKINS) };
   for (let k = 0; k < n; k++) {
     const aid = k < order.length ? order[k] : null, role = k === 0 ? 'qb' : k <= 4 ? 'wr' : 'ol';
     const p = spawn('player', Object.assign(look(aid), { v, wide: role === 'ol' ? 1.3 : 1.15, y: 0.14, x: v.R.cx + (role === 'ol' ? 1.2 : role === 'qb' ? 2.5 : -1 - k * 0.6), z: v.R.cz + ((k % 5) - 2) * 1.3 }));
@@ -4623,7 +4767,7 @@ function setupBasketball(v) {
   const t = v.t, ids = playingIds('basketball'), n = Math.min(10, Math.max([2, 3, 4, 5, 6, 6][t], ids.length)), hoops = v.spots.hoops;
   for (let k = 0; k < n; k++) {
     const aid = ids[k], R = rng(hashStr('bb' + k + t));
-    const cols = aid ? { shirt: '#6b2fb3', pants: '#6b2fb3', hair: pickR(HAIRS, R), skin: pickR(SKINS, R) } : t === 0 ? { shirt: pickR(['#3a7bd5', '#e63946', '#2fbf63', '#ffd23f'], R), pants: pickR(PANTS, R), hair: pickR(HAIRS, R), skin: pickR(SKINS, R) } : { shirt: '#c9d1d9', pants: '#3b4252', hair: pickR(HAIRS, R), skin: pickR(SKINS, R) };
+    const cols = aid ? { shirt: '#6b2fb3', pants: '#6b2fb3', hair: pickR(HAIRS, R), skin: pickR(SKINS, R), goat: isGoat(aid) } : t === 0 ? { shirt: pickR(['#3a7bd5', '#e63946', '#2fbf63', '#ffd23f'], R), pants: pickR(PANTS, R), hair: pickR(HAIRS, R), skin: pickR(SKINS, R) } : { shirt: '#c9d1d9', pants: '#3b4252', hair: pickR(HAIRS, R), skin: pickR(SKINS, R) };
     const hoop = hoops[k % hoops.length], spot = k * 2 % 5, [sx, sz] = bbSpot(hoop, spot, t === 0);
     const p = spawn('player', Object.assign(cols, { v, s: t === 0 && !aid ? 0.85 : 1.06, y: 0.13, x: sx, z: sz, ry: Math.atan2(hoop.x - sx, hoop.z - sz) }));
     if (!p) continue;
@@ -4656,7 +4800,7 @@ function setupBaseball(v) {
   (v.players || []).forEach(k => despawn(k.p)); v.players = []; (v.balls || []).forEach(m => scene.remove(m)); v.balls = [];
   const t = v.t, sp = v.spots, H = sp.home, ids = playingIds('baseball'), nF = Math.min(7, [2, 3, 5, 7, 7, 7][t]);
   const pitchers = ids.filter(id => ATH[id].pos === 'P'), hitters = ids.filter(id => ATH[id].pos !== 'P');
-  const look = (aid, k) => { const R = rng(hashStr('yb' + k + t)); return aid ? { shirt: KITS_Y.home.J, pants: '#f4f6f8', hair: HELMET_BY_RARITY[ATH[aid].r] === '#1c2541' ? OWL_NAVY : HELMET_BY_RARITY[ATH[aid].r], skin: pickR(SKINS, R) } : t === 0 ? { shirt: pickR(['#3a7bd5', '#e63946', '#2fbf63', '#ffd23f', '#ff8c42'], R), pants: pickR(PANTS, R), hair: pickR(HAIRS, R), skin: pickR(SKINS, R) } : { shirt: '#c9d1d9', pants: '#f4f6f8', hair: OWL_NAVY, skin: pickR(SKINS, R) }; };
+  const look = (aid, k) => { const R = rng(hashStr('yb' + k + t)); return aid ? { shirt: KITS_Y.home.J, pants: '#f4f6f8', hair: HELMET_BY_RARITY[ATH[aid].r] === '#1c2541' ? OWL_NAVY : HELMET_BY_RARITY[ATH[aid].r], skin: pickR(SKINS, R), goat: isGoat(aid) } : t === 0 ? { shirt: pickR(['#3a7bd5', '#e63946', '#2fbf63', '#ffd23f', '#ff8c42'], R), pants: pickR(PANTS, R), hair: pickR(HAIRS, R), skin: pickR(SKINS, R) } : { shirt: '#c9d1d9', pants: '#f4f6f8', hair: OWL_NAVY, skin: pickR(SKINS, R) }; };
   const add = (role, aid, k, o, extra) => { const p = spawn('player', Object.assign(look(aid, k), { v, y: 0.13, s: t === 0 && !aid ? 0.86 : 1 }, o)); if (p) v.players.push(Object.assign({ p, role, k }, extra || {})); return p; };
   add('batter', hitters[0], 0, { x: H.x - 0.62, z: H.z, ry: Math.PI / 2 });
   if (t >= 1) add('pitcher', pitchers[0], 1, { x: sp.mound.x, z: sp.mound.z, ry: Math.PI });
@@ -5101,7 +5245,7 @@ function mgFinish() {
   const best0 = S.mg.best[key] || 0, pb = score > best0; if (pb) S.mg.best[key] = score;
   if (sp === 'football') S.mg.fgLong = Math.max(S.mg.fgLong || 0, M.long);
   if (stars === 3) S.mg.three[key] = true;
-  const inc = C.inc || 0, cash = Math.ceil(inc * 170 * MG_PAY * Math.max(0.1, Math.min(1.25, score / def.stars[2])) * lgMgMul(sp)); // banked plays pay MG_PAY (4.5x)
+  const inc = C.inc || 0, cash = Math.ceil(inc * 170 * MG_PAY * Math.max(0.1, Math.min(MG_CAP, score / def.stars[2])) * lgMgMul(sp)); // banked plays pay MG_PAY (4.5x)
   if (S.legacy) { const rm = S.legacy.runMg || (S.legacy.runMg = {}); rm[key] = Math.max(rm[key] || 0, score); if (stars === 3) (S.legacy.runMg3 || (S.legacy.runMg3 = {}))[key] = true; }
   const day = localDay(); if (S.mg.gemDay !== day) { S.mg.gemDay = day; S.mg.gemN = 0; }
   const gems = stars === 3 && S.mg.gemN < MG_GEM_CAP ? MG_GEMS : 0; if (gems) S.mg.gemN++;
@@ -5806,7 +5950,8 @@ function stgSetup() {
 }
 
 // ---- v1.9 banked plays: up to 3 saved mini games, one charges every 20 minutes (also while away) ----
-const BANK_MAX = 3, BANK_MS = 20 * 60 * 1000, MG_PAY = 4.5; // each play pays about 4.5x the old bubble game (v2.0.2: was 6x, mini game cash down about 25%)
+const BANK_MAX = 3, BANK_MS = 20 * 60 * 1000, MG_PAY = 2.65; // v2.1: was 4.5. A run at the 3-star line pays ~7.5 min of income, ~10 min with typical Hall of Fame boosts
+const MG_CAP = 1.2; // a run past the 3-star line pays up to 20% more (was 25%) // each play pays about 4.5x the old bubble game (v2.0.2: was 6x, mini game cash down about 25%)
 function mgBank() {
   const m = S.mg, now = Date.now();
   if (m.bank === undefined) { m.bank = BANK_MAX; m.bankT = now; }
@@ -6065,7 +6210,7 @@ function statsHTML() {
   return sec('Your complex', [['Owner level', lvlInfo().level], ['Play time', fmtTime(st.playSec)], ['Playing since', new Date(S.created).toLocaleDateString(undefined, new Date(S.created).getFullYear() === new Date().getFullYear() ? { month: 'short', day: 'numeric' } : { month: 'short', year: 'numeric' })], ['Income now', money(C.inc) + '/s'], ['Total earned', money(st.earned)], ['Teams', ownedSports().length]])
     + sec('Building', [['Upgrades bought', n(st.upgrades)], ['Times collected', n(st.collects)], ['Venues built', venues], ['Staff hires + training', n(st.staffActions)]])
     + (S.legacy && (S.legacy.retires || S.legacy.seen) ? sec('Legacy', [['Retires', n(S.legacy.retires)], ['Legacy earned', n(S.legacy.earned)], ['Rank', RANKS[lgRank()].name], ['This run', money(lgRunEarned())]]) : '')
-    + sec('Draft', [['Packs opened', n(st.packs)], ['Athletes', `${have} / ${all}`], ['Rare pulls', n(st.rare)], ['Epic pulls', n(st.epic)], ['Legendary pulls', n(st.legend)]])
+    + sec('Draft', [['Packs opened', n(st.packs)], ['Athletes', `${have} / ${all}`], ['Rare pulls', n(st.rare)], ['Epic pulls', n(st.epic)], ['Legendary pulls', n(st.legend)], ['GOATs', `${goatsOwnedN()} / ${goatUnits().length}`], ['Shiny cards', n(st.shiny)], ['Spirit earned', n(colState().spiritAll)], ['Collection Score', n(scoreTotal())]])
     + sec('Objectives', [['Daily objectives', n(st.dailyDone)], ['Pass rewards', n(st.passClaims)], ['Milestones', n(ms)]])
     + sec('Mini games', [['Games played', n(st.mgPlays)], ['Stars earned', n(st.mgStars)], ['Best Shootout', `${S.mg.best.so || 0} goals`], ['Longest field goal', `${S.mg.fgLong || 0} yd`], ['Field goal streak', S.mg.best.fg || 0], ['Best Shootaround', `${S.mg.best.bb || 0} pts`], ['Best Home Run Derby', `${S.mg.best.hr || 0} homers`], ['Derby homers', n(st.mgHomers)]]);
 }
@@ -6192,7 +6337,7 @@ const LG_SPORT = [
   { id: 'luck', name: 'Draft Luck', icon: 'pack', cost: lgCost(3, 1.5, 4), row: 2, col: 2, need: ['star'], fx: (l, sp) => `Better ${SPORT_NAME(sp)} pack odds (+${l * 2}% off Common)`, kind: 'Collection' },
   { id: 'mg', name: 'Mini Game Edge', icon: 'whistle', cost: lgCost(3, 1.6, 3), row: 3, col: 0, need: ['t6'], fx: (l, sp) => `+${l * 20}% cash from the ${MG_DEF[sp].name}`, kind: 'Pacing' },
   { id: 'number', name: 'Retired Number', icon: 'jersey', cost: [12], row: 3, col: 1, need: ['t6'], fx: (l, sp) => `Your best ${SPORT_NAME(sp)} athlete's number hangs at the venue`, kind: 'Cosmetic' },
-  { id: 'ceil', name: 'Card Ceiling', icon: 'book', cost: lgCost(6, 1.8, 3), row: 3, col: 2, need: ['luck'], fx: (l, sp) => `${SPORT_NAME(sp)} cards level ${l ? 'up to ' + (MAX_ATH_LV + l) : 'past 10'}`, kind: 'Collection' },
+  { id: 'ceil', name: 'Shiny Discount', icon: 'book', cost: lgCost(6, 1.8, 3), row: 3, col: 2, need: ['luck'], fx: (l, sp) => `-${Math.round((l || 1) * SHINY_OFF * 100)}% Spirit to polish ${SPORT_NAME(sp)} cards shiny`, kind: 'Collection' }, // v2.1: was Card Ceiling (card levels are gone); same spot and cost
   { id: 'moment', name: 'Signature Moment', icon: 'star', cost: [60], row: 4, col: 1, need: ['number', 'ceil'], fx: (l, sp) => `An Epic-or-better card in your first ${SPORT_NAME(sp)} pack after each retire, plus a gold statue`, kind: 'Keystone' },
 ];
 const SPORT_NAME = sp => ({ hockey: 'hockey', football: 'football', basketball: 'basketball', baseball: 'baseball', volleyball: 'volleyball', track: 'track' })[sp] || sp;
@@ -6209,7 +6354,6 @@ const lgStarMul = sp => 1 + 0.05 * lgLv(sp + '.star');
 const lgMgMul = sp => 1 + 0.1 * lgLv('mgstar') + 0.2 * lgLv(sp + '.mg');
 const lgPassMul = () => 1 + 0.1 * lgLv('pass');
 const lgT6 = sp => lgLv(sp + '.t6') > 0;
-const athMax = id => MAX_ATH_LV + lgLv(ATH[id].sport + '.ceil');
 function lgOdds(odds, sp) {
   const k = 2 * (lgLv('scout') + lgLv(sp + '.luck')); if (!k) return odds;
   const o = odds.slice(), take = Math.min(k, o[0] - 20); o[0] -= take; o[1] += take * 0.6; o[2] += take * 0.3; o[3] += take * 0.1; return o;
@@ -6245,7 +6389,6 @@ function lgBuy(key) {
   if (!d || l >= d.cost.length || !lgPrereqOk(b, d)) return false;
   const c = d.cost[l]; if (L.pts < c) { toast('Not enough Legacy points yet'); return false; }
   L.pts -= c; L.nodes[key] = l + 1; S.stats.lgBuys = (S.stats.lgBuys || 0) + 1; sfx('buy'); toast(`${d.name} ${d.cost.length > 1 ? 'level ' + (l + 1) : 'unlocked'}!`);
-  if (d.id === 'ceil') for (const id of Object.keys(S.athletes)) { const o = S.athletes[id]; if (!ATH[id] || ATH[id].sport !== lgDef(key).sp) continue; while (o.level < athMax(id) && o.copies >= COPIES_NEED[o.level]) { o.copies -= COPIES_NEED[o.level]; o.level++; } }
   calc(); updateHUD();
   if (['hof', 'trim'].includes(d.id) || ['number', 'moment', 't6'].includes(d.id)) { buildHall(); for (const sp of ownedSports()) rebuildVenue(sp, null, false); }
   save(); return true;
@@ -6403,6 +6546,150 @@ function addLegacyDecor(nv, sp) {
     glowBox(B, GL, 1.8, 0.1, 1.8, '#ffc93c', '#fff1a8', sx, 1.1, sz);
   }
   if (any) { nv.group.add(B.build(MAT.venue)); const gl = GL.build(MAT.glow, false); nv.group.add(gl); }
+}
+// ===== v2.1 COLLECTION: Spirit, shiny polish, GOATs and the Hall of Fame pack, albums, Collection Score, Depth bonus =====
+// Card levels are gone. Duplicates turn into Spirit (one pool for every sport). Spirit buys shiny polish (+20% star power)
+// and, after the first retire, the purple Hall of Fame pack: one new GOAT from any sport, priced on a fixed ladder.
+function colState() {
+  if (!S.col) S.col = {};
+  const c = S.col; if (!c.albums) c.albums = {}; if (!c.floor) c.floor = {}; if (!c.spirit) c.spirit = 0; if (!c.spiritAll) c.spiritAll = 0; if (!c.hofPacks) c.hofPacks = 0;
+  return c;
+}
+const owned = id => !!S.athletes[id];
+const albumIds = sp => ATHLETES.filter(a => a.sport === sp && a.r < 4).map(a => a.id);
+const goatIds = sp => ATHLETES.filter(a => a.sport === sp && a.r === 4).map(a => a.id);
+// a GOAT unit is one Hall of Fame pull: a single GOAT, or a whole volleyball GOAT duo
+function goatUnits() { const u = []; for (const sp of SPORTS) { const g = goatIds(sp); if (sp === 'volleyball') { for (let i = 0; i < g.length; i += 2) u.push([g[i], g[i + 1]]); } else g.forEach(id => u.push([id])); } return u; }
+const goatsOwnedN = () => goatUnits().filter(u => u.every(owned)).length;
+const goatsLeft = () => goatUnits().filter(u => !u.every(owned));
+const hofPackUnlocked = () => (lgState().retires || 0) >= 1;
+const hofPackPrice = () => GOAT_LADDER[Math.min(GOAT_LADDER.length - 1, goatsOwnedN())];
+const albumHave = sp => albumIds(sp).filter(owned).length;
+const albumDone = sp => albumIds(sp).every(owned);
+function colAddSpirit(n) { const c = colState(); c.spirit += n; c.spiritAll += n; }
+
+// ---- Collection Score and the Depth bonus ----
+function scoreTotal() {
+  let s = 0; for (const id in S.athletes) { const a = ATH[id]; if (a) s += SCORE_PTS[a.r] * (S.athletes[id].s ? 2 : 1); }
+  for (const sp in colState().albums) if (S.col.albums[sp]) s += SCORE_ALBUM;
+  return s;
+}
+const scoreTier = (s = scoreTotal()) => SCORE_TIERS.filter(t => s >= t.at).length;
+function depthPct(sp) { // % income: owned cards in this sport that are not playing, capped
+  if (!owns(sp)) return 0; const play = new Set(playingIds(sp)); let p = 0;
+  for (const id in S.athletes) { const a = ATH[id]; if (a && a.sport === sp && !play.has(id)) p += DEPTH_PCT[a.r]; }
+  return Math.min(DEPTH_CAP, p);
+}
+var COLC = null;
+function colCalc() { const sc = scoreTotal(); COLC = { score: sc, tier: scoreTier(sc), sp: {} }; for (const sp of SPORTS) COLC.sp[sp] = { depth: depthPct(sp), album: colState().albums[sp] ? ALBUM_INC : 0 }; }
+function colIncMul(sp) { if (!COLC) colCalc(); const d = COLC.sp[sp] || { depth: 0, album: 0 }; return (1 + COLC.tier * SCORE_STEP) * (1 + d.depth / 100) * (1 + d.album); }
+
+// ---- albums: finishing one pays Spirit, Legacy, +5% income for that sport and its own card frame ----
+let albumQ = [];
+function colCheckAlbum(sp) {
+  const c = colState(); if (c.albums[sp] || !albumDone(sp)) return;
+  const L = lgState(), avg = L.retires ? (L.earned || 0) / L.retires : lgRunValue(), lg = Math.max(6, Math.round(avg * 0.5));
+  c.albums[sp] = Date.now(); colAddSpirit(ALBUM_SPIRIT); L.pts = (L.pts || 0) + lg;
+  albumQ.push({ sp, lg });
+}
+function colMoments() { // shown once nothing else is open (after a pack closes)
+  if (!albumQ.length || uiOpen() || $('#packOv').classList.contains('on')) return;
+  const { sp, lg } = albumQ.shift();
+  sfx('levelup'); spawnConfetti(140); fxFlash('rgba(255,216,77,.55)', 700);
+  modal(`${SPORT[sp].team === 'Pixel Plex' ? 'Hockey' : SPORT[sp].team} album complete!`, `<div class="albDone">${icon('book', 56)}</div><p>Every ${SPORT[sp].name.toLowerCase()} card is yours.</p><p class="big">+${Math.round(ALBUM_INC * 100)}% ${SPORT[sp].name.toLowerCase()} income for good · +${ALBUM_SPIRIT} Spirit · +${lg} Legacy</p><p class="sub">Your ${SPORT[sp].name.toLowerCase()} cards now wear a gold album frame, and the album adds ${SCORE_ALBUM} to your Collection Score.</p>`, [{ label: 'Amazing', fn: () => setTimeout(colMoments, 400) }]);
+}
+
+// ---- shiny polish ----
+const shinyCost = id => Math.max(1, Math.round(SHINY_COST[ATH[id].r] * (1 - SHINY_OFF * lgLv(ATH[id].sport + '.ceil'))));
+function polish(id, btn) {
+  const o = S.athletes[id], c = colState(); if (!o || o.s) return;
+  const cost = shinyCost(id); if (c.spirit < cost) { if (btn) deny(btn); toast(`Need ${cost} Spirit. Duplicates from packs give Spirit.`); sfx('err'); return; }
+  c.spirit -= cost; o.s = 1; S.stats.shiny = (S.stats.shiny || 0) + 1;
+  calc(); save(); sfx('legend'); spawnConfetti(40); toast(`${ATH[id].name} is shiny! +20% star power`);
+  if (venues[ATH[id].sport]) SPORT[ATH[id].sport].setup(venues[ATH[id].sport]);
+  if (sheetId) renderSheet(); updateHUD();
+}
+
+// ---- the Hall of Fame pack ----
+function openHofPack(btn) {
+  const c = colState();
+  if (!hofPackUnlocked()) { toast('The Hall of Fame pack opens after your first retire.'); sfx('err'); return; }
+  const left = goatsLeft(); if (!left.length) { toast('You own every GOAT!'); return; }
+  const price = hofPackPrice(); if (c.spirit < price) { if (btn) deny(btn); toast(`Need ${price} Spirit. Duplicates from packs give Spirit.`); sfx('err'); return; }
+  c.spirit -= price; c.hofPacks++;
+  const unit = left[Math.floor(Math.random() * left.length)];
+  for (const id of unit) { S.athletes[id] = {}; colCheckAlbum(ATH[id].sport); }
+  S.stats.goats = (S.stats.goats || 0) + 1; S.stats.packs++; addXp(25); addPass(10);
+  calc(); save(); closeSheet(); goatReveal(unit);
+}
+// a cinematic 8 to 10 second entrance with a skip button
+function goatReveal(unit) {
+  auInit(); const a = ATH[unit[0]], sp = a.sport, ov = document.createElement('div'); ov.id = 'goatOv'; ov.className = 'goatOv';
+  const names = unit.map(id => ATH[id].name).join(' & ');
+  ov.innerHTML = `<div class="gBeams"></div><div class="gPack" id="gPack">${icon('star', 70)}<b>HALL OF FAME</b></div>
+    <div class="gWord" id="gWord">${'G.O.A.T'.split('').map((ch, i) => `<span style="--i:${i}">${ch}</span>`).join('')}</div>
+    <div class="gCards" id="gCards">${unit.map(id => `<div class="gCard">${athleteCard(id)}</div>`).join('')}</div>
+    <div class="gName" id="gName"><small>${SPORT[sp].team === 'Pixel Plex' ? 'Hockey' : SPORT[sp].team} · GOAT${unit.length > 1 ? ' duo' : ''}</small>${esc(names)}<em>+${RARITY[4].sp}% star power${unit.length > 1 ? ' each' : ''}</em></div>
+    <div class="gBtns"><button class="btn navy" id="gSkip">Skip</button><button class="btn wide" id="gDone" style="display:none">Legendary… no, GOAT!</button></div>`;
+  body.appendChild(ov);
+  const T = [], at = (ms, fn) => T.push(setTimeout(fn, ms)), step = n => ov.dataset.st = n;
+  const final = () => { T.forEach(clearTimeout); step(4); $('#gSkip').style.display = 'none'; $('#gDone').style.display = 'flex'; };
+  step(0); sfx('charge');
+  at(900, () => { step(1); sfx('pack'); fxShake(ov); });
+  at(2600, () => { step(2); fxFlash('#ffffff', 600); sfx('legend'); });
+  at(4600, () => { step(3); fxFlash('rgba(224,33,138,.6)', 800); spawnConfetti(160); sfx('levelup'); fxShake(ov); });
+  at(6800, () => { for (const el of ov.querySelectorAll('.gCard')) fxBurst(el, 3); spawnConfetti(80); });
+  at(8800, final);
+  $('#gSkip').onclick = final;
+  $('#gDone').onclick = () => { ov.classList.add('out'); setTimeout(() => ov.remove(), 300); if (venues[sp]) SPORT[sp].setup(venues[sp]); updateHUD(); setTimeout(colMoments, 400); };
+}
+
+// ---- page pieces ----
+function spiritMeter() {
+  const c = colState(), p = hofPackPrice(), left = goatsLeft().length;
+  if (!left) return `<div class="spm"><div class="spl">${icon('star', 22)}<b>${fmt(c.spirit)}</b> Spirit</div><div class="sub">Every GOAT is in your Hall of Fame.</div></div>`;
+  return `<div class="spm"><div class="spl">${icon('star', 22)}<b>${fmt(c.spirit)}</b> Spirit <span>${Math.min(c.spirit, p)}/${p} for the next Hall of Fame pack</span></div><div class="prog sp"><i style="width:${Math.min(100, c.spirit / p * 100)}%"></i></div></div>`;
+}
+function hofPackRow() {
+  const left = goatsLeft().length, p = hofPackPrice();
+  if (!left) return `<div class="row hofp done"><div class="tile">${icon('star', 34)}</div><div class="mid"><div class="nm">Hall of Fame Pack</div><div class="sub">All 17 GOATs signed. What a Hall!</div></div></div>`;
+  if (!hofPackUnlocked()) return `<div class="row hofp lk"><div class="tile">${icon('lock', 30)}</div><div class="mid"><div class="nm">Hall of Fame Pack</div><div class="sub">Opens after your first retire. One new GOAT from any sport, bought with Spirit.</div></div></div>`;
+  return `<div class="row hofp"><div class="tile">${icon('star', 34)}</div><div class="mid"><div class="nm">Hall of Fame Pack</div><div class="sub">1 new GOAT you do not own, from any sport · ${left} left</div><div class="sub">GOATs: +${RARITY[4].sp}% star power, a gold aura on the field</div></div><button class="btn tk purple" data-act="hofpack" data-cost="${p}" data-cur="spirit">${ico('star', 16)}${p}</button></div>`;
+}
+let colTab = 'album';
+function bookHTML() {
+  const sp = sheetSport, c = colState(); if (!COLC) colCalc();
+  const sc = COLC.score, tr = COLC.tier, nx = SCORE_TIERS[tr];
+  let h = `<div class="colHead"><div class="stat"><b>${fmt(c.spirit)}</b><span>Spirit</span></div><div class="stat"><b>${fmt(sc)}</b><span>Collection Score</span></div><div class="stat"><b class="g">+${(tr * SCORE_STEP * 100).toFixed(1).replace('.0', '')}%</b><span>all income</span></div></div>`;
+  h += `<div class="scoreLine">${tr ? `<span class="sbadge t${tr}">${SCORE_TIERS[tr - 1].name}</span>` : '<span class="sbadge">No badge yet</span>'}${nx ? `<span class="sub">${fmt(nx.at - sc)} to ${nx.name} (+${SCORE_STEP * 100}% income)</span>` : '<span class="sub">Top score tier!</span>'}</div>`;
+  h += `<div class="prog sc"><i style="width:${nx ? Math.min(100, (sc - (tr ? SCORE_TIERS[tr - 1].at : 0)) / (nx.at - (tr ? SCORE_TIERS[tr - 1].at : 0)) * 100) : 100}%"></i></div>`;
+  h += segHTML();
+  h += `<div class="ctabs"><button data-act="ctab" data-t="album" class="${colTab === 'album' ? 'on' : ''}">Album</button><button data-act="ctab" data-t="shiny" class="${colTab === 'shiny' ? 'on' : ''}">Shiny</button></div>`;
+  return h + (colTab === 'shiny' ? shinyTab(sp) : albumTab(sp));
+}
+function albumTab(sp) {
+  const ids = albumIds(sp), have = ids.filter(owned).length, done = colState().albums[sp], dp = owns(sp) ? (COLC.sp[sp] || {}).depth || 0 : 0;
+  let h = `<div class="albHd${done ? ' done' : ''}"><div class="nm">${SPORT[sp].team === 'Pixel Plex' ? 'Hockey' : SPORT[sp].team} album <b>${have}/${ids.length}</b></div><div class="prog"><i style="width:${have / ids.length * 100}%"></i></div>
+    <div class="sub">${done ? `Complete! <b class="g">+${ALBUM_INC * 100}% ${SPORT[sp].name.toLowerCase()} income</b> for good.` : `Finish it for +${ALBUM_INC * 100}% ${SPORT[sp].name.toLowerCase()} income, ${ALBUM_SPIRIT} Spirit and Legacy points.`}</div>
+    <div class="sub">Depth bonus: <b class="g">+${dp.toFixed(1).replace('.0', '')}% income</b> from bench cards (up to ${DEPTH_CAP}%)</div></div>`;
+  const g = goatIds(sp);
+  h += `<div class="sec">GOATs <span>${g.filter(owned).length}/${g.length} · Hall of Fame pack only</span></div><div class="grid3 goats">${g.map(id => athleteCard(id, '', !owned(id))).join('')}</div>`;
+  for (let r = 3; r >= 0; r--) {
+    const rs = ATHLETES.filter(a => a.sport === sp && a.r === r);
+    h += `<div class="sec">${RARITY[r].name} <span>${rs.filter(a => owned(a.id)).length}/${rs.length}</span></div><div class="grid3">${rs.map(a => athleteCard(a.id, '', !owned(a.id))).join('')}</div>`;
+  }
+  return h + '<div class="note">Tap a card to see it big. Duplicates turn into Spirit.</div>';
+}
+function shinyTab(sp) {
+  const c = colState(), ids = Object.keys(S.athletes).filter(id => ATH[id] && ATH[id].sport === sp).sort((a, b) => ATH[b].r - ATH[a].r || athleteSP(b) - athleteSP(a));
+  const off = lgLv(sp + '.ceil');
+  let h = `<div class="note">Polish a card with Spirit to make it shiny: <b>+20% star power</b>, flashier art and double Collection Score.${off ? ` Shiny Discount: <b class="g">-${Math.round(off * SHINY_OFF * 100)}%</b> here.` : ''} You have <b>${fmt(c.spirit)}</b> Spirit.</div>`;
+  if (!ids.length) return h + `<div class="note">No ${SPORT[sp].name.toLowerCase()} cards yet.</div>`;
+  for (const id of ids) {
+    const a = ATH[id], R = RARITY[a.r], sh = S.athletes[id].s, cost = shinyCost(id);
+    h += `<div class="row" data-act="card" data-id="${id}"><div class="tile ath${sh ? ' shiny' : ''}" style="background:${R.col}">${athleteArt(id)}</div><div class="mid"><div class="nm">${esc(a.name)}${sh ? ' <span class="tag shy">SHINY</span>' : ''}</div><div class="sub">${R.name} · +${athleteSP(id).toFixed(1)}% star power</div></div>${sh ? '' : `<button class="btn tk purple" data-act="polish" data-id="${id}" data-cost="${cost}" data-cur="spirit">${ico('star', 16)}${cost}</button>`}</div>`;
+  }
+  return h;
 }
 // ===== MORE OBJECTIVES (v1.7.1): weekly challenges, new daily types, run challenges, lifetime achievements =====
 // new daily mission types
@@ -7181,23 +7468,29 @@ const posName = a => (POS_SPORT[a.sport] && POS_SPORT[a.sport][a.pos]) || POS_NA
 const POS_NAME = { SP: 'sprinter', HU: 'hurdler', DI: 'distance runner', LJ: 'long jumper', HJ: 'high jumper', PV: 'pole vaulter', TH: 'thrower', RE: 'relay runner', C: 'centre', LW: 'left wing', RW: 'right wing', D: 'defenceman', G: 'goalie', QB: 'quarterback', RB: 'running back', WR: 'wide receiver', TE: 'tight end', OL: 'offensive lineman', DL: 'defensive lineman', LB: 'linebacker', CB: 'cornerback', S: 'safety', K: 'kicker' };
 function athleteCard(id, extra = '', locked = false) {
   const a = ATH[id], R = RARITY[a.r], o = S.athletes[id];
-  if (locked) return `<div class="card locked"><span class="pos">${a.pos}</span><div class="art">${athleteArt(id, true)}</div><div class="cn">???</div><div class="cs">${R.name}</div></div>`;
-  return `<div class="card r${a.r}" data-act="card" data-id="${id}" style="--rc:${R.col}"><span class="pos">${a.pos}</span>${o ? `<span class="lv">Lv${o.level}</span>` : ''}<div class="art">${athleteArt(id)}</div><div class="cn">${esc(a.name)}</div><div class="cs"><b style="color:${R.col}">${R.name}</b> · +${R.sp}%</div>${extra}</div>`;
+  if (locked) return `<div class="card locked${a.r === 4 ? ' goatL' : ''}"><span class="pos">${a.pos}</span><div class="art">${athleteArt(id, true)}</div><div class="cn">???</div><div class="cs">${R.name}</div></div>`;
+  const sh = o && o.s, alb = S.col && S.col.albums && S.col.albums[a.sport]; // v2.1: shiny and finished-album frames
+  return `<div class="card r${a.r}${sh ? ' shiny' : ''}${alb ? ' alb' : ''}" data-act="card" data-id="${id}" style="--rc:${R.col}"><span class="pos">${a.pos}</span>${a.r === 4 ? '<span class="lv one">1/1</span>' : sh ? '<span class="lv shy">✦</span>' : ''}<div class="art">${athleteArt(id)}</div><div class="cn">${esc(a.name)}</div><div class="cs"><b style="color:${a.r === 4 ? '#ff4fb0' : R.col}">${R.name}</b> · +${(R.sp * (sh ? SHINY_X : 1)).toFixed(0)}%</div>${extra}</div>`;
 }
 function showCard(id) {
   const a = ATH[id], o = S.athletes[id], R = RARITY[a.r]; if (!o) return; sfx('click');
-  const need = COPIES_NEED[o.level];
-  modal(a.name, `<div class="bigcard">${athleteCard(id)}</div><p class="sub">#${athleteNumber(id)} · ${R.name} ${a.sport === 'volleyball' ? (a.pos === 'B' ? 'blocker' : 'defender') : posName(a)} · Level ${o.level}${o.level < athMax(id) ? ` · ${o.copies}/${need} copies to next level` : ' · Max level'}</p><p>Adds <b>+${athleteSP(id).toFixed(1)}%</b> star power to ${a.sport === 'hockey' ? 'hockey' : SPORT[a.sport].team} ticket sales while playing.</p>${a.duo !== undefined ? (() => { const p = duoPartner(id), pb = Math.round(DUO_BONUS[Math.min(a.r, ATH[p].r)] * 100); return `<p class="sub">Duo partner: <b>${ATH[p].name}</b> (${RARITY[ATH[p].r].name}). ${S.athletes[p] ? `Pair complete: <b>+${pb}%</b> star power for both.` : `Sign them too for a <b>+${pb}%</b> pair bonus.`}</p>`; })() : ''}`, [{ label: 'Close' }]);
+  const role = a.sport === 'volleyball' ? (a.pos === 'B' ? 'blocker' : 'defender') : posName(a), pts = SCORE_PTS[a.r] * (o.s ? 2 : 1), cost = shinyCost(id);
+  const duo = a.duo !== undefined ? (() => { const p = duoPartner(id), pb = Math.round(DUO_BONUS[Math.min(a.r, ATH[p].r)] * 100); return `<p class="sub">Duo partner: <b>${ATH[p].name}</b> (${RARITY[ATH[p].r].name}). ${S.athletes[p] ? `Pair complete: <b>+${pb}%</b> star power for both.` : `Sign them too for a <b>+${pb}%</b> pair bonus.`}</p>`; })() : '';
+  modal(a.name, `<div class="bigcard">${athleteCard(id)}</div><p class="sub">#${athleteNumber(id)} · ${R.name} ${role}${o.s ? ' · <b>Shiny</b>' : ''}</p><p>Adds <b>+${athleteSP(id).toFixed(1)}%</b> star power to ${a.sport === 'hockey' ? 'hockey' : SPORT[a.sport].team} ticket sales while playing. On the bench, adds a little income through the Depth bonus.</p>${duo}<p class="sub">Collection Score: <b>${pts}</b>${a.r < 4 ? ` · A duplicate gives <b>${SPIRIT[a.r]} Spirit</b>` : ' · A 1 of 1 from the Hall of Fame pack'}</p>`,
+    o.s ? [{ label: 'Close' }] : [{ label: `✦ Polish shiny · ${cost} Spirit`, cls: 'purple', fn: () => polish(id) }, { label: 'Close', cls: 'navy' }]);
 }
 function rosterHTML() {
   const sp = sheetSport; let h = segHTML();
   if (!owns(sp)) return h + lockedNote(sp, `${SPORT[sp].team} rosters`);
   const ids = rosterSorted(sp), slots = tierOf(sp).roster, play = new Set(playingIds(sp)), cv = C.v[sp];
   if (!ids.length) return h + `<div class="note">No ${SPORT[sp].name.toLowerCase()} athletes yet. Open a ${SPORT[sp].name.toLowerCase()} draft pack to sign your first player. Athletes add star power to ticket sales.</div><button class="btn wide blue" data-act="tab" data-tab="draft">${ico('pack', 20)} Go to Draft</button>`;
-  h += `<div class="vhead"><div class="stat"><b>${play.size}/${slots}</b><span>playing</span></div><div class="stat"><b>+${Math.round(cv.sp)}%</b><span>athletes</span></div><div class="stat"><b>+${Math.round(cv.star)}%</b><span>with boosts</span></div></div><div class="note">Your best athletes play automatically. Bigger venues have more roster spots.</div>${chemPct(sp) > 0 ? `<div class="crline">Chemistry · <b class="g">+${Math.round(chemPct(sp) * 100)}% star power</b></div><div class="note tiny">From your Epic (+2%) and Legendary (+5%) athletes in older sports.</div>` : ''}`;
+  h += `<div class="vhead"><div class="stat"><b>${play.size}/${slots}</b><span>playing</span></div><div class="stat"><b>+${Math.round(cv.sp)}%</b><span>athletes</span></div><div class="stat"><b>+${Math.round(cv.star)}%</b><span>with boosts</span></div></div><div class="note">Your best athletes play automatically. Bigger venues have more roster spots.</div>${chemPct(sp) > 0 ? `<div class="crline">Chemistry · <b class="g">+${Math.round(chemPct(sp) * 100)}% star power</b></div><div class="note tiny">From your Epic (+2%), Legendary and GOAT (+5%) athletes in older sports.</div>` : ''}`;
+  { const fl = floorActive(sp), dp = (COLC && COLC.sp[sp] || {}).depth || 0; // v2.1
+    if (fl) h += `<div class="crline">Veteran floor · <b class="g">+${Math.round(fl)}% star power</b></div><div class="note tiny">Your lineup counts at least what it did with the old card levels. New cards, shiny polish and GOATs take over once they beat it.</div>`;
+    if (dp > 0) h += `<div class="crline">Depth bonus · <b class="g">+${dp.toFixed(1).replace('.0', '')}% income</b></div><div class="note tiny">Every card on the bench adds a little, up to ${DEPTH_CAP}%.</div>`; }
   for (const id of ids) {
-    const a = ATH[id], o = S.athletes[id], R = RARITY[a.r], need = COPIES_NEED[o.level];
-    h += `<div class="row" data-act="card" data-id="${id}"><div class="tile ath" style="background:${R.col}">${athleteArt(id)}</div><div class="mid"><div class="nm">${esc(a.name)} ${play.has(id) ? '<span class="tag play">PLAYING</span>' : ''}</div><div class="sub">${R.name} · ${a.pos} · Lv ${o.level} · <b>+${athleteSP(id).toFixed(1)}%</b></div>${o.level < athMax(id) ? `<div class="prog"><i style="width:${o.copies / need * 100}%"></i></div><div class="sub">${o.copies}/${need} copies to level up</div>` : '<div class="sub">Max level</div>'}</div></div>`;
+    const a = ATH[id], o = S.athletes[id], R = RARITY[a.r];
+    h += `<div class="row" data-act="card" data-id="${id}"><div class="tile ath${o.s ? ' shiny' : ''}${a.r === 4 ? ' goat' : ''}" style="background:${R.col}">${athleteArt(id)}</div><div class="mid"><div class="nm">${esc(a.name)} ${play.has(id) ? '<span class="tag play">PLAYING</span>' : '<span class="tag bench">BENCH</span>'}${o.s ? ' <span class="tag shy">SHINY</span>' : ''}</div><div class="sub">${R.name} · ${a.pos} · <b>+${athleteSP(id).toFixed(1)}%</b>${play.has(id) ? '' : ` · bench +${DEPTH_PCT[a.r]}% income`}</div></div></div>`;
   }
   return h;
 }
@@ -7238,19 +7531,13 @@ function staffHTML() {
   return h + `<div class="note">Each venue hires its own staff. Rarer staff train higher and have stronger traits. Staff stay when you upgrade.</div>`;
 }
 function draftHTML() {
-  let h = segHTML() + `<div class="note">Packs cost gems. Earn gems from objectives, the Season Pass and building new venues.</div>`;
+  let h = spiritMeter() + hofPackRow() + segHTML() + `<div class="note">Packs cost gems. Earn gems from objectives, the Season Pass and building new venues.</div>`;
   { const sp = sheetSport;
-    h += `<div class="sec">${SPORT[sp].name} packs <span>${ownedCount(sp)}/30 collected</span></div>`;
+    h += `<div class="sec">${SPORT[sp].name} packs <span>${albumHave(sp)}/${albumIds(sp).length} collected</span></div>`;
     if (!owns(sp)) h += lockedNote(sp, `${SPORT[sp].team} packs`);
     else for (const p of PACKS.filter(q => q.sport === sp)) h += `<div class="row"><div class="tile" style="background:${p.col}">${icon(sp === 'hockey' ? 'pack' : SPORT[sp].icon, 34)}</div><div class="mid"><div class="nm">${p.name}</div><div class="sub">${p.blurb}</div><div class="sub">${p.odds.map((o, i) => `${RARITY[i].name} ${o}%`).join(' · ')}</div></div>${S.tut === 6 && p.id === 'rookie' ? `<button class="btn tk" id="tutPack" data-act="pack" data-p="${p.id}">FREE</button>` : `<button class="btn tk" data-act="pack" data-p="${p.id}" data-cost="${p.cost}" data-cur="gems">${ico('gem', 18)}${p.cost}</button>`}</div>`;
   }
-  return h + `<div class="note">Duplicates level athletes up and raise their star power.</div>`;
-}
-function bookHTML() {
-  const sp = sheetSport;
-  let h = segHTML() + `<div class="note">${ownedCount(sp)}/30 ${sp === 'hockey' ? 'hockey' : SPORT[sp].team} athletes collected · tap a card to see it big</div><div class="grid3">`;
-  ATHLETES.filter(a => a.sport === sp).sort((a, b) => b.r - a.r).forEach(a => { h += athleteCard(a.id, '', !S.athletes[a.id]); });
-  return h + '</div>';
+  return h + `<div class="note">Duplicates turn into Spirit (Common ${SPIRIT[0]}, Rare ${SPIRIT[1]}, Epic ${SPIRIT[2]}, Legendary ${SPIRIT[3]}). Spend Spirit on shiny polish and the Hall of Fame pack.</div>`;
 }
 function passFocus(L) { for (let i = 0; i < Math.min(L, PASS_LEVELS); i++) if (!S.pass.claimed.includes(i)) return i; return Math.min(L, PASS_LEVELS - 1); }
 function passHTML() {
@@ -7367,7 +7654,7 @@ function helpHTML() {
   const t = (h, p) => `<div class="sec">${h}</div><div class="note">${p}</div>`;
   return t('Money', 'Your venues earn money every second, even when the game is closed. Upgrade a venue or build the next one to earn faster.')
     + t('Gems and packs', 'Gems buy packs in the Draft tab. You earn gems from objectives, the Season Pass and building new venues.')
-    + t('Athletes', 'Athletes boost the income of their sport. A duplicate card levels an athlete up and raises their star power.')
+    + t('Athletes', 'Athletes boost the income of their sport. Your best play; the rest sit on the bench and add a small Depth bonus. A duplicate card turns into Spirit, which polishes cards shiny (+20% star power) and, after your first retire, buys the Hall of Fame pack: a new GOAT from any sport.')
     + t('Staff', 'Each sport has vendors, coaches and a manager. Staff earn levels and you pick their perks.')
     + t('Mini games', 'Play a sport\'s mini game for bonus money. You can bank up to 3 plays and one comes back every 20 minutes. Better scores pay more.')
     + t('Season Pass', 'A new pass starts every month. Any rewards you did not claim are claimed for you when the month ends.')
@@ -7392,7 +7679,7 @@ const SHEETS = {
   roster: () => ['Roster', 'Your athletes', rosterHTML],
   staff: () => ['Staff', 'Hire help and train them up', staffHTML],
   draft: () => ['Draft', 'Sign new athletes with gems', draftHTML],
-  book: () => ['Collection', 'Every athlete', bookHTML],
+  book: () => ['Collection', 'Albums, Spirit and shiny cards', bookHTML],
   pass: () => ['Season Pass', seasonName(), passHTML],
   missions: () => ['Objectives', 'Finish goals, earn gems', missionsHTML],
   settings: () => ['Settings', '', settingsHTML],
@@ -7414,7 +7701,7 @@ function renderSheet() {
 }
 function refreshSheet() {
   if (!sheetId) return;
-  document.querySelectorAll('#shBody [data-cost]').forEach(b => { const cur = b.dataset.cur === 'gems' ? S.gems : S.cash; b.classList.toggle('no', !!b.dataset.locked || cur < +b.dataset.cost); });
+  document.querySelectorAll('#shBody [data-cost]').forEach(b => { const cur = b.dataset.cur === 'gems' ? S.gems : b.dataset.cur === 'spirit' ? colState().spirit : S.cash; b.classList.toggle('no', !!b.dataset.locked || cur < +b.dataset.cost); });
   const pt = $('#pileTxt'); if (pt && sheetId === 'venue' && C.v[sheetSport]) pt.textContent = `${money(S[sheetSport].pile)} of ${money(C.v[sheetSport].pileCap)} max`;
 }
 
@@ -7447,9 +7734,9 @@ function fxShake(el) { el.animate([{ transform: 'translate(0,0)' }, { transform:
 function revealCards(pack, cards) {
   const ov = $('#packOv'), cls = cards.length === 1 ? 'n1' : cards.length === 4 ? 'n4' : '', best = Math.max(...cards.map(c => ATH[c.id].r));
   ov.innerHTML = `<h3>${best >= 3 ? 'Something special is in here…' : best === 2 ? 'Ooh, a glowing card!' : 'Tap each card'}</h3><div id="packCards" class="${cls}">${cards.map(c => {
-    const a = ATH[c.id], tag = c.isNew ? '<span class="newtag">NEW!</span>' : c.levelUp ? '<span class="newtag" style="background:var(--green)">LEVEL UP!</span>' : '<span class="newtag" style="background:var(--navy2)">+1 COPY</span>';
+    const a = ATH[c.id], tag = c.isNew ? '<span class="newtag">NEW!</span>' : `<span class="newtag spt">+${c.spirit} SPIRIT</span>`;
     return `<div class="flip" data-r="${a.r}" style="--gl:${RARITY[a.r].glow};--rc:${RARITY[a.r].col}"><div class="in"><div class="bk">${icon(pack.sport === 'hockey' ? 'puck' : SPORT[pack.sport].icon, 46)}</div>${athleteCard(c.id, tag)}</div></div>`;
-  }).join('')}</div><div style="width:100%;max-width:400px"><button class="btn wide navy" id="revealAll">Reveal all</button><button class="btn wide" id="packDone" style="display:none">Nice!</button></div>`;
+  }).join('')}</div><div class="spTot" id="spTot" style="display:none">${icon('star', 22)} Duplicates: <b>+${cards.reduce((a, c) => a + (c.spirit || 0), 0)} Spirit</b> · ${fmt(colState().spirit)} total</div><div style="width:100%;max-width:400px"><button class="btn wide navy" id="revealAll">Reveal all</button><button class="btn wide" id="packDone" style="display:none">Nice!</button></div>`;
   const flips = [...ov.querySelectorAll('.flip')], left = () => flips.filter(f => !f.classList.contains('shown')).length;
   let busy = false;
   const show = async f => {
@@ -7462,11 +7749,11 @@ function revealCards(pack, cards) {
     if (r === 1) fxBanner('RARE', '#9cc4ff');
     if (r === 2) { fxFlash('rgba(155,93,229,.5)'); fxBanner('EPIC!', '#d6b8ff'); }
     if (r >= 3) { const ray = document.createElement('div'); ray.className = 'rays'; f.prepend(ray); fxBanner('LEGENDARY!', '#ffd84d', true); fxShake(ov); spawnConfetti(100); sfx('legend'); }
-    if (!left()) { $('#revealAll').style.display = 'none'; $('#packDone').style.display = 'flex'; }
+    if (!left()) { $('#revealAll').style.display = 'none'; $('#packDone').style.display = 'flex'; if (cards.some(c => c.spirit)) { $('#spTot').style.display = 'flex'; sfx('coin'); } }
   };
   flips.forEach(f => f.onclick = () => show(f));
   $('#revealAll').onclick = async () => { if (busy) return; busy = true; for (const f of flips) { if (f.classList.contains('shown') || f.dataset.busy) continue; await show(f); await wait([170, 380, 750, 1400][+f.dataset.r]); } busy = false; };
-  $('#packDone').onclick = () => { ov.classList.remove('on'); ov.innerHTML = ''; saveSoon(); calc(); tutEvent('pack'); if (venues[pack.sport]) SPORT[pack.sport].setup(venues[pack.sport]); if (sheetId) renderSheet(); updateHUD(); if (packQueue.length) setTimeout(() => openPackFlow(packQueue.shift(), true), 300); };
+  $('#packDone').onclick = () => { ov.classList.remove('on'); ov.innerHTML = ''; saveSoon(); calc(); tutEvent('pack'); if (venues[pack.sport]) SPORT[pack.sport].setup(venues[pack.sport]); if (sheetId) renderSheet(); updateHUD(); if (packQueue.length) setTimeout(() => openPackFlow(packQueue.shift(), true), 300); else setTimeout(colMoments, 400); };
 }
 
 // ---- tutorial (v1.7.6): your agent Max Deals walks you through the backyard rink ----
@@ -7669,6 +7956,9 @@ $('#shBody').addEventListener('click', e => {
     case 'msfold': msFold[b.dataset.w] = !msFold[b.dataset.w]; renderSheet(); sfx('click'); break;
     case 'tab': openSheet(b.dataset.tab); break;
     case 'card': showCard(b.dataset.id); break;
+    case 'ctab': colTab = b.dataset.t; renderSheet(); sfx('click'); break; // v2.1 Collection page
+    case 'polish': polish(b.dataset.id, b); break;
+    case 'hofpack': openHofPack(b); break;
     case 'notes': openSheet('notes'); break;
     case 'help': openSheet('help'); break;
     case 'debug': debugCopy(); sfx('click'); break;
@@ -7896,9 +8186,9 @@ function devRender() {
     h += dvRow('Rank', RANKS.map((r, i) => dvB('rank', i, r.name, lgRank() === i)).join(''));
     for (const sp of own) {
       const ps = PACKS.filter(p => p.sport === sp);
-      h += dvRow(`${sn(sp)} cards`, ps.map(p => dvB('pack', p.id, p.name.replace(' Pack', ''))).join('') + dvB('give', sp + ':2', '+Epic') + dvB('give', sp + ':3', '+Legend'));
+      h += dvRow(`${sn(sp)} cards`, ps.map(p => dvB('pack', p.id, p.name.replace(' Pack', ''))).join('') + dvB('give', sp + ':2', '+Epic') + dvB('give', sp + ':3', '+Legend') + dvB('give', sp + ':4', '+GOAT'));
     }
-    h += dvRow('All cards', dvB('maxcards', '', 'Max every card I own'));
+    h += dvRow('All cards', dvB('maxcards', '', 'Own every pack card') + dvB('spirit', '200', '+200 Spirit') + dvB('shinyall', '', 'Shiny all'));
   } else {
     h += dvRow('Play free', own.map(sp => dvB('mg', sp, MG_DEF[sp] ? MG_DEF[sp].name : sn(sp))).join(''));
     h += dvRow('Mini games', dvB('three', '', DEV.three ? '3 stars: ON' : '3 stars: off', DEV.three) + dvB('bank', '', 'Fill bank'));
@@ -7947,8 +8237,10 @@ function devAct(a, arg) {
     case 'lgp': { const L = lgState(); L.pts = (L.pts || 0) + +arg; L.earned = (L.earned || 0) + +arg; devLog(`+${arg} Legacy points`); break; }
     case 'rank': { const L = lgState(); L.earned = RANKS[n].at; L.rankFloor = n; devLog(`Rank to ${RANKS[n].name}`); devRebuild(); break; }
     case 'pack': { const p = PACKS.find(q => q.id === arg); devOpenMenu(false); keepOpen = false; openPackFlow(p, true); devLog(`Opened a free ${SPORT[p.sport].name} ${p.name}`); break; }
-    case 'give': { const pool = ATHLETES.filter(x => x.sport === sp && x.r === n), fresh = pool.filter(x => !S.athletes[x.id]), a = pick(fresh.length ? fresh : pool); addCopy(a.id); calc(); toast(`${a.name} (${RARITY[n].name}) joined`); devLog(`Gave ${a.name}, ${RARITY[n].name}`); break; }
-    case 'maxcards': { let k = 0; for (const id in S.athletes) if (ATH[id]) { S.athletes[id].level = athMax(id); S.athletes[id].copies = 0; k++; } calc(); toast(`Maxed ${k} cards`); devLog(`Maxed all ${k} cards`); break; }
+    case 'give': { const pool = ATHLETES.filter(x => x.sport === sp && x.r === n), fresh = pool.filter(x => !S.athletes[x.id]), a = pick(fresh.length ? fresh : pool); addCopy(a.id); if (a.duo !== undefined && n === 4 && !S.athletes[duoPartner(a.id)]) addCopy(duoPartner(a.id)); calc(); toast(`${a.name} (${RARITY[n].name}) joined`); devLog(`Gave ${a.name}, ${RARITY[n].name}`); break; }
+    case 'maxcards': { let k = 0; for (const a of ATHLETES) if (a.r < 4 && !S.athletes[a.id]) { addCopy(a.id); k++; } calc(); toast(`Added ${k} cards`); devLog(`Own every pack card (+${k})`); break; } // v2.1: no card levels
+    case 'spirit': colAddSpirit(+arg); devLog(`+${arg} Spirit`); break;
+    case 'shinyall': { let k = 0; for (const id in S.athletes) if (ATH[id] && !S.athletes[id].s) { S.athletes[id].s = 1; k++; } calc(); devLog(`Shiny all (${k})`); break; }
     // triggers and views
     case 'mg': devOpenMenu(false); keepOpen = false; mgStart(arg); devLog(`Played ${MG_DEF[arg].name} free`); break;
     case 'three': DEV.three = !DEV.three; devLog(`Force 3 stars ${DEV.three ? 'on' : 'off'}`); break;

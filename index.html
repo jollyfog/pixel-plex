@@ -508,6 +508,7 @@ ul.devlog{text-align:left;margin:6px 0 8px;padding:8px 10px 8px 26px;max-height:
 #incCard{position:fixed;z-index:23;display:none;background:#fffdf6;border:3px solid var(--navy);border-radius:14px;box-shadow:0 5px 0 rgba(28,37,65,.35);padding:8px 10px 6px;font-size:14px}
 #incCard.on{display:block;animation:popIn .16s ease-out}
 @keyframes popIn{from{transform:translateY(-6px);opacity:0}to{transform:none;opacity:1}}
+#incCard .icnote{font-size:11px;line-height:1.35;color:#5a6479;background:#f1ecdd;border-radius:8px;padding:5px 7px;margin-bottom:6px}
 #incCard .ichead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
 #incCard .ichead b{font-size:14px}
 #incCard .ichead span{font-weight:700;color:#1b9e4b;font-size:15px;white-space:nowrap}
@@ -549,13 +550,28 @@ function hashStr(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h
 function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 // v1.6.0: past trillions, numbers use letters (aa, ab, ... az, ba, ...)
 const SUF = ['', 'K', 'M', 'B', 'T'].concat(Array.from({ length: 26 * 26 }, (_, i) => String.fromCharCode(97 + Math.floor(i / 26)) + String.fromCharCode(97 + i % 26)));
+let SCI = false;   // v1.9.6: Settings > Number style (scientific, like 1.5e12)
 function fmt(n) {
   if (!isFinite(n)) return '∞';
   if (n < 1000) return n < 100 && n % 1 ? (Math.floor(n * 10) / 10).toFixed(n < 10 ? 1 : 0) : Math.floor(n).toString();
+  if (SCI) { let e = Math.floor(Math.log10(n)), m = n / Math.pow(10, e); if (m >= 10) { m /= 10; e++; } return (Math.floor(m * 100) / 100).toFixed(2) + 'e' + e; }
   let i = 0; while (n >= 1000 && i < SUF.length - 1) { n /= 1000; i++; }
   return (n < 10 ? (Math.floor(n * 100) / 100).toFixed(2) : n < 100 ? (Math.floor(n * 10) / 10).toFixed(1) : Math.floor(n)) + SUF[i];
 }
 const money = n => '$' + fmt(n);
+// v1.9.6: on-device error log (kept in localStorage, newest last) for Settings > Copy debug info
+const ERRLOG = (() => { try { return JSON.parse(localStorage.getItem('pixelplex_errlog') || '[]'); } catch (e) { return []; } })();
+function logErr(kind, msg) {
+  try {
+    const m = String(msg).slice(0, 300), last = ERRLOG[ERRLOG.length - 1];
+    if (last && last.m === m) { last.n = (last.n || 1) + 1; last.t = Date.now(); } else ERRLOG.push({ t: Date.now(), k: kind, m, n: 1 });
+    while (ERRLOG.length > 25) ERRLOG.shift();
+    localStorage.setItem('pixelplex_errlog', JSON.stringify(ERRLOG));
+  } catch (e) { }
+}
+addEventListener('error', e => logErr('error', `${e.message} @${(e.filename || '').split('/').pop()}:${e.lineno}:${e.colno}`));
+addEventListener('unhandledrejection', e => logErr('promise', e.reason && (e.reason.stack || e.reason.message) || e.reason));
+const _consoleErr = console.error; console.error = (...a) => { logErr('console', a.map(x => x && x.message ? x.message : String(x)).join(' ')); _consoleErr.apply(console, a); };
 function fmtTime(s) { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); if (h) return h + 'h ' + m + 'm'; if (m) return m + 'm ' + (s % 60) + 's'; return s + 's'; }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 function localDay(d = new Date()) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
@@ -747,6 +763,14 @@ function passReward(i) { // i = 0-based level index (packs rotate through the sp
   return { type: 'cash', mins: 2 + i * 0.15 };
 }
 const PATCH_NOTES = [
+  { v: '1.9.6', date: 'Dec 14, 2026', items: [
+    ['fix', 'The Hall of Fame tree and the dev menu no longer jump back to the start every time you tap something. They stay exactly where you were.'],
+    ['fix', 'The red "!" on Staff and Draft only shows when something new is waiting, instead of staying on all the time late in a run.'],
+    ['fix', 'Season Pass: when a month ends, rewards you had not claimed are claimed for you, with a short card telling you what you got. Nothing is lost any more.'],
+    ['update', 'Draft now has the same sport icon tabs as Staff, so each sport has its own page of packs.'],
+    ['update', 'Settings: pick scientific numbers (like 1.5e12) instead of letters, turn on Calm effects to remove screen flashes and shaking, open a new Help page that explains the game, and copy debug info if something goes wrong.'],
+    ['update', 'The money breakdown card explains what the letters in big numbers mean.'],
+  ] },
   { v: '1.9.5', date: 'Dec 13, 2026', items: [
     ['update', 'Tap your money at the top to see where it comes from: how much each sport earns per second and its share, plus every boost on top (athletes, staff, complex rating, Legacy and chemistry). Tap again or anywhere else to close it.'],
     ['tweak', 'New behind-the-scenes tools so updates can be tested faster and more carefully.'],
@@ -1991,7 +2015,35 @@ function claimMilestone(which) {
 }
 
 // ===== SEASON PASS =====
-function ensurePass() { const m = localMonth(); if (S.pass.month !== m) { S.pass.month = m; S.pass.xp = 0; S.pass.claimed = []; S.pass.v = 3; } }
+function ensurePass() {
+  const m = localMonth();
+  if (S.pass.month !== m) {
+    // v1.9.6: a new month never wipes what you earned. Rewards you had not claimed are kept aside and claimed for you (passLateCheck)
+    if (S.pass.month) { const L = passLevel(), late = []; for (let i = 0; i < L; i++) if (!S.pass.claimed.includes(i)) late.push({ i, r: passReward(i) }); if (late.length) S.pass.late = (S.pass.late || []).concat(late); }
+    S.pass.month = m; S.pass.xp = 0; S.pass.claimed = []; S.pass.v = 3;
+  }
+}
+let lateShown = false;
+function passLateCheck() {
+  const P = S.pass; if (lateShown || S.tut < 99 || MG) return;
+  if (!(P.late && P.late.length) && !(P.latePacks && P.latePacks.length)) return;
+  if ($('#modal').classList.contains('on') || $('#packOv').classList.contains('on') || $('#retireOv').classList.contains('on')) return;
+  let gems = 0, cash = 0; P.latePacks = P.latePacks || [];
+  if (P.late && P.late.length) {
+    for (const { i, r } of P.late) {
+      if (r.type === 'gems') gems += r.n;
+      else if (r.type === 'cash') cash += Math.max(100, C.inc * 60 * r.mins);
+      else if (r.type === 'allpacks') for (const sp of ownedSports()) P.latePacks.push(PACK_PRE[sp] + 'allstar');
+      else P.latePacks.push(passPack(r, i));
+    }
+    S.stats.passClaims = (S.stats.passClaims || 0) + P.late.length; S.gems += gems; S.cash += cash; S.stats.earned += cash; P.late = []; saveSoon();
+  }
+  const np = P.latePacks.length, parts = [];
+  if (gems) parts.push(`+${gems} gems`); if (cash) parts.push('+' + money(cash)); if (np) parts.push(`${np} pack${np > 1 ? 's' : ''} to open`);
+  lateShown = true; sfx('levelup');
+  modal('Season over', `<p>Last month's Season Pass still had rewards waiting. Nothing is lost: they are yours now.</p><p class="big">${parts.join(' · ')}</p><p class="sub">A fresh Season Pass has started.</p>`,
+    [np ? { label: 'Open packs', fn: () => { const ps = P.latePacks.splice(0).map(id => PACKS.find(p => p.id === id)).filter(Boolean); lateShown = false; saveSoon(); if (ps.length) { packQueue.push(...ps.slice(1)); openPackFlow(ps[0], true); } } } : { label: 'Nice', fn: () => { lateShown = false; } }]);
+}
 function passLevel() { return Math.min(PASS_LEVELS, Math.floor(S.pass.xp / PASS_XP)); }
 function passClaimable() { ensurePass(); const L = passLevel(); let n = 0; for (let i = 0; i < L; i++) if (!S.pass.claimed.includes(i)) n++; return n; }
 function seasonName() { return SEASONS[new Date().getMonth()]; }
@@ -5084,7 +5136,7 @@ function stgMoment(big) {
   const n = big ? 1 : 0.45;
   for (const p of fans) if (Math.random() < n) p.hop = big ? rand(0.7, 1.1) : rand(0.4, 0.7);
   cheerT = Math.max(cheerT, big ? 1.6 : 0.8);
-  const nf = big ? 26 : 12;
+  const nf = S.settings.calm ? 0 : big ? 26 : 12;
   mgCam.updateMatrixWorld(); let got = 0;
   for (let tries = 0; tries < 400 && got < nf; tries++) { // only fans the camera can see
     const p = fans[Math.floor(Math.random() * fans.length)]; _mv.set(p.x, (p.y || 0) + 1, p.z).project(mgCam);
@@ -5349,6 +5401,7 @@ function incParts() {
 function incCardHTML() {
   const P = incParts(), tot = P.sum;
   let h = `<div class="ichead"><b>Where your money comes from</b><span>${money(tot)}/s</span></div>`;
+  if (!SCI && tot >= 1e6) h += `<div class="icnote">K thousand · M million · B billion · T trillion, then aa, ab, ac… Each step is ×1,000. Settings has a scientific option.</div>`;
   for (const r of P.rows) {
     const pct = tot ? r.inc / tot * 100 : 0, col = (KIT_OF(r.sp).home || {}).J || '#3a86ff';
     h += `<div class="icrow"><span class="ici">${icon(SPORT[r.sp].icon, 22)}</span><div class="icmid"><div class="icn"><b>${SPORT[r.sp].name}</b><span>${money(r.inc)}/s</span></div><div class="icbar"><i style="width:${Math.max(pct, pct > 0 ? 2 : 0).toFixed(1)}%;background:${col}"></i></div></div><em>${pct > 0 && pct < 1 ? '<1' : Math.round(pct)}%</em></div>`;
@@ -6010,7 +6063,7 @@ function flyCoins(x, y, n = 7, target = '#cashB', ic = 'cash') {
   setTimeout(() => $(target).animate([{ transform: 'scale(1)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 220 }), 760);
 }
 function spawnConfetti(n = 60) { const cols = ['#e63946', '#ffc93c', '#3a7bd5', '#2fbf63', '#ffffff', '#8b5cf6', '#ff7a1a']; for (let i = 0; i < n; i++) { const el = document.createElement('div'); el.className = 'confetti'; el.style.left = rand(0, 100) + 'vw'; el.style.background = pick(cols); el.style.animationDuration = rand(1.6, 3) + 's'; el.style.animationDelay = rand(0, 0.4) + 's'; body.appendChild(el); setTimeout(() => el.remove(), 3600); } }
-function deny(btn) { hintOnce('broke', 'Short on cash? Your complex earns every second, even while you are away. Collect, wait a bit, and come back. Upgrades always pay for themselves.'); sfx('err'); if (btn && btn.animate) btn.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 240 }); }
+function deny(btn) { hintOnce('broke', 'Short on cash? Your complex earns every second, even while you are away. Collect, wait a bit, and come back. Upgrades always pay for themselves.'); sfx('err'); if (btn && btn.animate && !S.settings.calm) btn.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 240 }); }
 const modalQ = [];
 function modal(title, html, buttons) {
   if ($('#modal').classList.contains('on')) { modalQ.push([title, html, buttons]); return; }
@@ -6022,15 +6075,29 @@ function modal(title, html, buttons) {
 
 // ---- HUD ----
 function dot(sel, n) { const el = $(sel); el.classList.toggle('on', !!n); if (n) el.textContent = n; }
-function staffAvailable() {
+// v1.9.6: the "!" badges only show for something NEW since you last looked, so they stop nagging late in a run
+const badgeState = () => S.badge || (S.badge = { staff: [], draft: 0 });
+function staffKeys() {
+  const ks = [];
   for (const sp of ownedSports()) {
     const st = S[sp].staff, sl = staffSlots(sp);
-    if ([...st.vendors, ...st.coaches, st.manager, st.watchman].some(x => pendingPerks(x))) return '!';
-    if (st.vendors.length < sl.vendor && S.cash >= staffCost(sp, 'vendor', st.vendors.length)) return '!';
-    if (!st.manager && S.cash >= staffCost(sp, 'manager', 0)) return '!';
-    if (st.coaches.length < sl.coach && S.cash >= staffCost(sp, 'coach', st.coaches.length)) return '!';
+    [...st.vendors, ...st.coaches, st.manager, st.watchman].forEach(x => { if (x && pendingPerks(x)) ks.push(`${sp}:perk:${x.name}:${x.lvl}`); });
+    if (st.vendors.length < sl.vendor && S.cash >= staffCost(sp, 'vendor', st.vendors.length)) ks.push(`${sp}:vendor:${st.vendors.length}`);
+    if (!st.manager && S.cash >= staffCost(sp, 'manager', 0)) ks.push(`${sp}:manager`);
+    if (st.coaches.length < sl.coach && S.cash >= staffCost(sp, 'coach', st.coaches.length)) ks.push(`${sp}:coach:${st.coaches.length}`);
   }
-  return 0;
+  return ks;
+}
+function staffAvailable() {
+  const ks = staffKeys(), B = badgeState();
+  if (sheetId === 'staff') B.staff = ks;                               // you are looking at it right now
+  else B.staff = B.staff.filter(k => ks.includes(k));                   // things you can no longer do are forgotten, so they flag again next time
+  return ks.some(k => !B.staff.includes(k)) ? '!' : 0;
+}
+function draftNew() {
+  const c = Math.floor(S.gems / PACKS[0].cost), B = badgeState();
+  if (sheetId === 'draft') B.draft = c; else if (B.draft > c) B.draft = c;
+  return c > B.draft;
 }
 let lastCashTxt = '';
 function updateHUD() {
@@ -6041,7 +6108,8 @@ function updateHUD() {
   ensurePass(); $('#passLv').textContent = passLevel() + '/' + PASS_LEVELS;
   dot('#passDot', passClaimable()); dot('#misDot', claimableCount());
   dot('#staffDot', S.tut >= 99 ? staffAvailable() : 0);
-  dot('#draftDot', S.tut >= 99 && S.gems >= PACKS[0].cost ? '!' : 0);
+  dot('#draftDot', S.tut >= 99 && draftNew() ? '!' : 0);
+  passLateCheck();
 }
 
 // ---- world overlays ----
@@ -6270,10 +6338,10 @@ function focusVenue(sp, home) {
 let sheetId = null, sheetSport = 'hockey', resetScroll = false;
 const pips = (l, m, base) => base && m > base ? Array.from({ length: base }, (_, i) => `<i class="${i < l ? 'f' : ''}"></i>`).join('') + `<b class="pmx ${l > base ? 'on' : ''}">+${Math.max(0, l - base)}/${m - base}</b>` : Array.from({ length: m }, (_, i) => `<i class="${i < l ? 'f' : ''}"></i>`).join('');
 function openSheet(id, sp) {
-  const nsp = sp || (['roster', 'staff', 'book'].includes(id) ? (sheetId && ['roster', 'staff', 'book', 'venue'].includes(sheetId) ? sheetSport : nearestSport()) : sheetSport);
+  const nsp = sp || (['roster', 'staff', 'book', 'draft'].includes(id) ? (sheetId && ['roster', 'staff', 'book', 'draft', 'venue'].includes(sheetId) ? sheetSport : nearestSport()) : sheetSport);
   if (sheetId === id && id !== 'venue' && !sp) { closeSheet(); return; }
   sheetId = id; sheetSport = nsp; resetScroll = true; body.classList.add('sheet-open');
-  $('#sheet').classList.toggle('tall', ['book', 'pass', 'notes', 'settings', 'missions', 'stats'].includes(id));
+  $('#sheet').classList.toggle('tall', ['book', 'pass', 'notes', 'settings', 'missions', 'stats', 'help'].includes(id));
   renderSheet(); highlightTab(); sfx('click'); tutEvent('sheet:' + id);
   if (id === 'venue') focusVenue(sheetSport, false);
 }
@@ -6400,11 +6468,11 @@ function staffHTML() {
   return h + `<div class="note">Each venue hires its own staff. Rarer staff train higher and have stronger traits. Staff stay when you upgrade.</div>`;
 }
 function draftHTML() {
-  let h = `<div class="note">Packs cost gems. Earn gems from objectives, the Season Pass and building new venues.</div>`;
-  for (const sp of SPORTS) {
+  let h = segHTML() + `<div class="note">Packs cost gems. Earn gems from objectives, the Season Pass and building new venues.</div>`;
+  { const sp = sheetSport;
     h += `<div class="sec">${SPORT[sp].name} packs <span>${ownedCount(sp)}/30 collected</span></div>`;
-    if (!owns(sp)) { h += lockedNote(sp, `${SPORT[sp].team} packs`); continue; }
-    for (const p of PACKS.filter(q => q.sport === sp)) h += `<div class="row"><div class="tile" style="background:${p.col}">${icon(sp === 'hockey' ? 'pack' : SPORT[sp].icon, 34)}</div><div class="mid"><div class="nm">${p.name}</div><div class="sub">${p.blurb}</div><div class="sub">${p.odds.map((o, i) => `${RARITY[i].name} ${o}%`).join(' · ')}</div></div>${S.tut === 6 && p.id === 'rookie' ? `<button class="btn tk" id="tutPack" data-act="pack" data-p="${p.id}">FREE</button>` : `<button class="btn tk" data-act="pack" data-p="${p.id}" data-cost="${p.cost}" data-cur="gems">${ico('gem', 18)}${p.cost}</button>`}</div>`;
+    if (!owns(sp)) h += lockedNote(sp, `${SPORT[sp].team} packs`);
+    else for (const p of PACKS.filter(q => q.sport === sp)) h += `<div class="row"><div class="tile" style="background:${p.col}">${icon(sp === 'hockey' ? 'pack' : SPORT[sp].icon, 34)}</div><div class="mid"><div class="nm">${p.name}</div><div class="sub">${p.blurb}</div><div class="sub">${p.odds.map((o, i) => `${RARITY[i].name} ${o}%`).join(' · ')}</div></div>${S.tut === 6 && p.id === 'rookie' ? `<button class="btn tk" id="tutPack" data-act="pack" data-p="${p.id}">FREE</button>` : `<button class="btn tk" data-act="pack" data-p="${p.id}" data-cost="${p.cost}" data-cur="gems">${ico('gem', 18)}${p.cost}</button>`}</div>`;
   }
   return h + `<div class="note">Duplicates level athletes up and raise their star power.</div>`;
 }
@@ -6505,13 +6573,40 @@ function settingsHTML() {
   return `<div class="row"><div class="tile">${icon('bulb', 28)}</div><div class="mid"><div class="nm">Music</div><div class="slider"><input type="range" min="0" max="100" value="${Math.round(S.settings.music * 100)}" data-set="music" aria-label="Music volume"></div></div></div>
   <div class="row"><div class="tile">${icon('whistle', 28)}</div><div class="mid"><div class="nm">Sound effects</div><div class="slider"><input type="range" min="0" max="100" value="${Math.round(S.settings.sfx * 100)}" data-set="sfx" aria-label="Sound effects volume"></div></div></div>
   <div class="row"><div class="tile">${icon('moon', 28)}</div><div class="mid"><div class="nm">Time of day</div><div class="sub">${dm === 'real' ? 'Matches your clock' : dm === 'day' ? 'Always day' : 'Always night'}</div></div><button class="btn navy" data-act="daymode">${dm === 'real' ? 'Real time' : dm === 'day' ? 'Day' : 'Night'}</button></div>
+  <div class="row"><div class="tile">${icon('star', 28)}</div><div class="mid"><div class="nm">Number style</div><div class="sub">${S.settings.sci ? 'Scientific, like 1.5e12' : 'Letters, like 1.5T'}</div></div><button class="btn navy" data-act="numstyle">${S.settings.sci ? 'Scientific' : 'Letters'}</button></div>
+  <div class="row"><div class="tile">${icon('whistle', 28)}</div><div class="mid"><div class="nm">Calm effects</div><div class="sub">${S.settings.calm ? 'No screen flashes or shaking' : 'Flashes and shaking on big moments'}</div></div><button class="btn navy" data-act="calm">${S.settings.calm ? 'On' : 'Off'}</button></div>
+  <button class="btn wide blue" data-act="help">${ico('clip', 20)} Help and glossary</button><div style="height:10px"></div>
   <button class="btn wide blue" data-act="notes">${ico('clip', 20)} Patch Notes</button><div style="height:10px"></div>
   <button class="btn wide blue" data-act="stats">${ico('star', 20)} Lifetime stats</button><div style="height:10px"></div>
+  <button class="btn wide navy" data-act="debug">Copy debug info${ERRLOG.length ? ` (${ERRLOG.length} logged)` : ''}</button><div style="height:10px"></div>
   ${saveSectionHTML()}
   <div class="sec">Other</div>
   <div class="row"><div class="mid"><div class="sub">Your complex</div><div class="nm" id="cnameTop">${complexName()}</div></div><button class="btn tk" data-act="rename">Rename</button></div><div style="height:10px"></div><button class="btn wide navy" data-act="retut">Replay tutorial</button><div style="height:10px"></div>
   <button class="btn wide red" data-act="reset">Reset progress</button>
   <div class="note">Pixel Plex v${PATCH_NOTES[0].v}</div>`;
+}
+function helpHTML() {
+  const t = (h, p) => `<div class="sec">${h}</div><div class="note">${p}</div>`;
+  return t('Money', 'Your venues earn money every second, even when the game is closed. Upgrade a venue or build the next one to earn faster.')
+    + t('Gems and packs', 'Gems buy packs in the Draft tab. You earn gems from objectives, the Season Pass and building new venues.')
+    + t('Athletes', 'Athletes boost the income of their sport. A duplicate card levels an athlete up and raises their star power.')
+    + t('Staff', 'Each sport has vendors, coaches and a manager. Staff earn levels and you pick their perks.')
+    + t('Mini games', 'Play a sport\'s mini game for bonus money. You can bank up to 3 plays and one comes back every 20 minutes. Better scores pay more.')
+    + t('Season Pass', 'A new pass starts every month. Any rewards you did not claim are claimed for you when the month ends.')
+    + t('Retire and Legacy', 'When a run is worth enough Legacy you can retire. Venues, upgrades, cash and staff reset. Athlete cards, gems, Legacy points and the Hall of Fame tree stay. Spend Legacy in the Hall of Fame for permanent boosts.')
+    + t('Big numbers', 'K is a thousand, M a million, B a billion and T a trillion. After that the letters count up: aa, ab, ac and so on. Each step is 1,000 times bigger. You can switch to scientific numbers in Settings.')
+    + t('Something wrong?', 'Open Settings and tap Copy debug info, then send it to Claude. It lists your version, your phone and any errors the game caught.');
+}
+function debugText() {
+  const own = ownedSports().map(sp => `${sp}:${S[sp].tier}`).join(' ');
+  return [`Pixel Plex v${PATCH_NOTES[0].v}`, new Date().toISOString(), navigator.userAgent, `screen ${innerWidth}x${innerHeight} dpr ${devicePixelRatio}`,
+    `app mode ${!!(navigator.standalone || matchMedia('(display-mode: standalone)').matches)}`, `tut ${S.tut} sports ${own}`,
+    `cash ${fmt(S.cash)} gems ${Math.floor(S.gems)} level ${lvlInfo().level} retires ${lgState().retires || 0}`, `settings ${JSON.stringify(S.settings)}`,
+    '--- errors, newest last ---', ...(ERRLOG.length ? ERRLOG.map(e => `${new Date(e.t).toISOString()} [${e.k}]${e.n > 1 ? ' x' + e.n : ''} ${e.m}`) : ['(none)'])].join('\n');
+}
+function debugCopy() {
+  const t = debugText(), show = () => modal('Debug info', `<p class="sub">Select all, copy, then send it to Claude.</p><textarea id="dbgBox" readonly rows="9" style="width:100%;font-size:12px">${esc(t)}</textarea>`, [{ label: 'Close', cls: 'navy' }]);
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(() => toast('Debug info copied'), show); else show();
 }
 function notesHTML() { return PATCH_NOTES.map(n => `<div class="pnote"><h4>v${n.v}${n.name ? ` <span class="pname">${esc(n.name)}</span>` : ''} <span class="sub">· ${n.date}</span></h4><ul>${n.items.map(([tg, tx]) => `<li><span class="tag ${tg}">${tg.toUpperCase()}</span> ${esc(tx)}</li>`).join('')}</ul></div>`).join(''); }
 const SHEETS = {
@@ -6523,6 +6618,7 @@ const SHEETS = {
   pass: () => ['Season Pass', seasonName(), passHTML],
   missions: () => ['Objectives', 'Finish goals, earn gems', missionsHTML],
   settings: () => ['Settings', '', settingsHTML],
+  help: () => ['Help', 'How the game works', helpHTML],
   notes: () => ['Patch Notes', 'Every update, big and small', notesHTML],
   stats: () => ['Lifetime stats', 'Everything you\'ve done so far', statsHTML],
   hof: () => ['Hall of Fame', `Run ${(lgState().retires || 0) + 1} · ${RANKS[lgRank()].name} rank`, hofHTML],
@@ -6531,8 +6627,11 @@ function renderSheet() {
   if (!sheetId) return; const b = $('#shBody'), fresh = resetScroll, st = resetScroll ? 0 : b.scrollTop; resetScroll = false;
   if (sheetId === 'venue' && !owns(sheetSport)) sheetSport = 'hockey';
   const [t, sub, fn] = SHEETS[sheetId]();
+  // v1.9.6: inner scroll areas (the Hall of Fame tree) are rebuilt on every redraw, so remember where they were
+  const inner = fresh ? [] : [...b.querySelectorAll('.hofWrap')].map(e => [e.scrollLeft, e.scrollTop]);
   $('#shTitle').innerHTML = esc(t) + (sub ? `<small>${esc(sub)}</small>` : '');
   b.innerHTML = fn(); b.scrollTop = st; segScroll(); refreshSheet();
+  b.querySelectorAll('.hofWrap').forEach((e, i) => { if (inner[i]) { e.scrollLeft = inner[i][0]; e.scrollTop = inner[i][1]; } });
   if (fresh && sheetId === 'pass') { const n = $('#passNow'); if (n) b.scrollTop = Math.max(0, b.scrollTop + n.getBoundingClientRect().top - b.getBoundingClientRect().top - 150); }
 }
 function refreshSheet() {
@@ -6547,7 +6646,7 @@ function openPackFlow(pack, free) {
   const cards = drawPack(pack); calc(); save();
   const ov = $('#packOv'); ov.classList.add('on');
   ov.innerHTML = `<h3>${pack.sport === 'hockey' ? '' : SPORT[pack.sport].team + ' '}${pack.name}</h3><div class="packArt" id="packArt" style="background:${pack.col}">${icon(pack.sport === 'hockey' ? 'pack' : SPORT[pack.sport].icon, 92)}<b>TAP TO OPEN</b></div><p>${pack.blurb}</p>`;
-  $('#packArt').onclick = () => { auInit(); sfx('pack'); $('#packArt').classList.add('shake'); setTimeout(() => revealCards(pack, cards), 540); };
+  $('#packArt').onclick = () => { auInit(); sfx('pack'); if (!S.settings.calm) $('#packArt').classList.add('shake'); setTimeout(() => revealCards(pack, cards), 540); };
 }
 const wait = ms => new Promise(r => setTimeout(r, ms));
 function fxBurst(el, r) {
@@ -6561,7 +6660,7 @@ function fxBurst(el, r) {
     sp.animate([{ transform: 'translate(-50%,-50%)', opacity: 1 }, { transform: `translate(calc(-50% + ${(Math.cos(a) * d).toFixed(0)}px),calc(-50% + ${(Math.sin(a) * d).toFixed(0)}px)) rotate(${randi(-220, 220)}deg) scale(.3)`, opacity: 0 }], { duration: rand(650, 1150), easing: 'cubic-bezier(.2,.8,.3,1)' }).onfinish = () => sp.remove();
   }
 }
-function fxFlash(col, dur = 320) { const f = document.createElement('div'); f.className = 'fxflash'; f.style.background = col; body.appendChild(f); f.animate([{ opacity: 0.8 }, { opacity: 0 }], { duration: dur }).onfinish = () => f.remove(); }
+function fxFlash(col, dur = 320) { if (S.settings.calm) return; const f = document.createElement('div'); f.className = 'fxflash'; f.style.background = col; body.appendChild(f); f.animate([{ opacity: 0.8 }, { opacity: 0 }], { duration: dur }).onfinish = () => f.remove(); }
 function fxBanner(text, col, big) {
   const b = document.createElement('div'); b.className = 'fxbanner' + (big ? ' big' : ''); b.textContent = text; b.style.color = col; body.appendChild(b);
   b.animate([{ transform: 'translate(-50%,-50%) scale(.3) rotate(-8deg)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1.15) rotate(-4deg)', opacity: 1, offset: 0.22 }, { transform: 'translate(-50%,-50%) scale(1) rotate(-4deg)', opacity: 1, offset: 0.8 }, { transform: 'translate(-50%,-50%) scale(1.05) rotate(-4deg)', opacity: 0 }], { duration: big ? 2000 : 1300, easing: 'ease-out' }).onfinish = () => b.remove();
@@ -6789,6 +6888,10 @@ $('#shBody').addEventListener('click', e => {
     case 'tab': openSheet(b.dataset.tab); break;
     case 'card': showCard(b.dataset.id); break;
     case 'notes': openSheet('notes'); break;
+    case 'help': openSheet('help'); break;
+    case 'debug': debugCopy(); sfx('click'); break;
+    case 'numstyle': S.settings.sci = !S.settings.sci; SCI = !!S.settings.sci; updateHUD(); renderSheet(); sfx('click'); break;
+    case 'calm': S.settings.calm = !S.settings.calm; renderSheet(); sfx('click'); break;
     case 'daymode': { const m = ['real', 'day', 'night'], cur = S.settings.day || 'real'; S.settings.day = m[(m.indexOf(cur) + 1) % 3]; dayMode = S.settings.day; applyDayNight(); renderSheet(); sfx('click'); break; }
     case 'retut': S.tut = 0; coachStep = -1; closeSheet(); renderCoach(); break;
     case 'rename': nameComplexModal(true); break;
@@ -6827,7 +6930,7 @@ document.addEventListener('visibilitychange', () => {
 addEventListener('pagehide', save);
 addEventListener('resize', () => { resize(); });
 function onStateReplaced() {
-  dayMode = S.settings.day || 'real'; ensureDaily(); ensurePass(); calc();
+  dayMode = S.settings.day || 'real'; SCI = !!S.settings.sci; ensureDaily(); ensurePass(); calc();
   closeSheet();
   for (const sp of SPORTS) { if (venues[sp]) { clearVenuePeople(venues[sp]); scene.remove(venues[sp].group); venues[sp] = null; } }
   for (const k of ['football', 'basketball', 'baseball']) if (lotMeshes[k]) lotMeshes[k].visible = !S[k].owned;
@@ -6882,7 +6985,7 @@ function frameBody(now) {
 function boot() {
   hydrateIcons(); checkLineNames();
   ['touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, auInit, { passive: true }));
-  dayMode = S.settings.day || 'real';
+  dayMode = S.settings.day || 'real'; SCI = !!S.settings.sci;
   mgBind(); sheetDragInit(); resize(); buildWorld(); buildTraffic(); initPeople(); initLabels();
   ensureDaily(); ensurePass(); calc();
   lgState(); applyTeamColors();
@@ -6982,8 +7085,10 @@ function devOpenMenu(on) {
 // ---- menu contents ----
 const dvB = (a, arg, label, on) => `<button data-dv="${a}" data-a="${arg ?? ''}" class="${on ? 'on' : ''}">${label}</button>`;
 const dvRow = (title, btns) => `<div class="dvr"><b>${title}</b><div>${btns}</div></div>`;
+let devShownTab = null;
 function devRender() {
   const m = $('#devMenu'); if (!m || !devOpenNow) return; calc();
+  const oldBody = m.querySelector('.dvbody'), keepTop = oldBody && devShownTab === devTab ? oldBody.scrollTop : 0; devShownTab = devTab;   // v1.9.6: a tap must not jump the menu back to the top
   let h = `<div class="dvhead"><span>Test save · ${money(S.cash)} · Lv ${lvlInfo().level}</span><button data-dv="exit">Leave</button></div>`;
   h += `<div class="dvtabs">${DEV_TABS.map(([k, n]) => dvB('tab', k, n, devTab === k)).join('')}</div><div class="dvbody">`;
   const own = ownedSports(), sn = sp => SPORT[sp].short || SPORT[sp].name;
@@ -7020,6 +7125,7 @@ function devRender() {
     h += dvRow('Camera', own.map(sp => dvB('cam', sp, sn(sp))).join('') + dvB('cam', 'hall', 'Hall'));
   }
   m.innerHTML = h + '</div>';
+  const nb = m.querySelector('.dvbody'); if (nb && keepTop) nb.scrollTop = keepTop;
 }
 
 // ---- actions ----

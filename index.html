@@ -488,6 +488,41 @@ textarea.code{width:100%;height:92px;resize:none;border:3px solid var(--navy);bo
 .gName{display:none;flex-direction:column;align-items:center;color:#fff;font-size:24px;font-weight:800;text-align:center;line-height:1.15}.gName small{color:#ff9de2;font-size:14px;letter-spacing:1px;text-transform:uppercase}.gName em{font-style:normal;color:#ffd84d;font-size:16px;margin-top:4px}
 .goatOv[data-st="4"] .gName{display:flex;animation:tin .4s ease-out}
 .gBtns{position:relative;z-index:2;width:100%;max-width:380px;display:flex;justify-content:center}.gBtns .btn.navy{min-width:120px;opacity:.85}
+/* v2.1.2 looks patch: kits, statues, album finish */
+.ctabs button{padding:7px 2px;font-size:15px}
+.row.kitrow .tile.kt,.row.strow .tile{background:linear-gradient(160deg,#eef4fb,#fff)}.kitsw{display:block}.kmix{display:flex}.kmix svg+svg{margin-left:-12px}
+.row.kitrow.on,.row.strow.on{border-color:#a87700;background:linear-gradient(160deg,#fff6cf,#fff);box-shadow:0 3px 0 rgba(168,119,0,.35)}
+.row.kitrow.lk,.row.strow.lk{opacity:.72}
+.tag.kon{background:linear-gradient(135deg,#f2b81d,#ffd84d);color:#3a2a00;padding:4px 8px}.tag.klk{background:#8792a2;display:inline-flex;align-items:center;gap:3px;padding:4px 8px}
+.tile.ath.stt{position:relative}.stgold{position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,216,77,.55),rgba(185,134,18,.35));mix-blend-mode:color;pointer-events:none}
+.albOv{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--tc) 55%,#0b0418),#07050f 78%);overflow:hidden;padding:calc(var(--sat,0px) + 20px) 0 30px;transition:opacity .3s}
+.albOv.out{opacity:0}
+.aBeams{position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg,rgba(255,216,77,.15) 0 8deg,transparent 8deg 20deg);animation:goatRot 16s linear infinite;opacity:.45;transition:opacity 1s}
+.albOv[data-st="1"] .aBeams,.albOv[data-st="2"] .aBeams,.albOv[data-st="3"] .aBeams{opacity:1}
+.aTitle{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;font-family:'Pixelify Sans',sans-serif;font-size:62px;font-weight:700;color:#ffd84d;line-height:1;text-shadow:0 4px 0 var(--tc),0 0 26px rgba(255,216,77,.8);transition:font-size .5s}
+.aTitle small{flex-basis:100%;text-align:center;font-size:18px;letter-spacing:3px;color:#fff;text-shadow:none;text-transform:uppercase;margin-bottom:6px}
+.aTitle span{display:inline-block;opacity:0;animation:gSlam .45s cubic-bezier(.2,1.6,.4,1) forwards;animation-delay:calc(var(--i) * .16s)}
+.aTitle em{flex-basis:100%;text-align:center;font-style:normal;font-size:26px;color:#fff;letter-spacing:6px;opacity:0;animation:aIn .4s ease-out .95s forwards;text-shadow:0 3px 0 var(--tc)}
+@keyframes aIn{from{transform:translateY(-12px);opacity:0}to{transform:none;opacity:1}}
+.albOv:not([data-st="0"]) .aTitle{font-size:34px}.albOv:not([data-st="0"]) .aTitle em{font-size:16px}
+.aTop{display:none;position:relative;z-index:1;gap:8px;justify-content:center;padding:0 10px}
+.aBig{width:min(30vw,150px);opacity:0;animation:aRise .8s cubic-bezier(.2,1.3,.4,1) forwards;animation-delay:calc(.2s + var(--i) * .9s)}
+.aBig:nth-child(2){transform-origin:bottom;z-index:2}.aBig .card,.aMini .card{cursor:default;box-shadow:0 0 0 3px rgba(255,216,77,.75),0 0 24px rgba(255,216,77,.55)}
+@keyframes aRise{from{transform:translateY(40vh) scale(.5) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+.albOv[data-st="1"] .aTop,.albOv[data-st="2"] .aTop{display:flex}.albOv[data-st="2"] .aBig{animation:none;opacity:1;transform:scale(.82)}
+.aSweep{display:none;position:relative;z-index:1;width:100%;flex-direction:column;gap:8px}
+.albOv[data-st="2"] .aSweep{display:flex;animation:tin .4s ease-out}
+.aStrip{overflow:hidden;width:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.aTrack{display:flex;gap:8px;width:max-content;animation:aSlide 3.6s linear forwards}.aStrip.r .aTrack{animation-name:aSlideR}
+.aMini{width:78px;flex:none}.aMini .card{box-shadow:0 0 0 2px rgba(255,216,77,.6)}
+@keyframes aSlide{from{transform:translateX(100vw)}to{transform:translateX(calc(-50% + 0px))}}
+@keyframes aSlideR{from{transform:translateX(calc(-50% - 0px))}to{transform:translateX(100vw)}}
+.aRew{display:none;position:relative;z-index:1;flex-direction:column;align-items:center;gap:8px;color:#fff;text-align:center;padding:0 18px;max-width:420px}
+.aRew>b{font-size:21px}.aRew .sub{color:#e6e9f2}
+.aRewL{display:flex;flex-direction:column;gap:6px;width:100%}.aRewL span{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:2px solid rgba(255,216,77,.55);border-radius:10px;padding:7px 10px;font-size:16px}
+.aRewL i{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-weight:800;font-size:20px;color:#ffd84d;min-width:96px}.aRewL i.g{color:#7dff7a}
+.albOv[data-st="3"] .aRew{display:flex;animation:tin .45s ease-out}
+.albOv[data-st="3"] .aTop{display:flex}.albOv[data-st="3"] .aBig{animation:none;opacity:1;width:min(22vw,92px)}
 </style>
 <div id="sheetBack"></div>
 <div id="satProbe"></div><section id="sheet" aria-live="polite"><header class="sh-hd"><h2 id="shTitle">Sheet</h2><button class="sh-x" id="shX" aria-label="Close">✕</button></header><div class="sh-body" id="shBody"></div></section>
@@ -909,6 +944,12 @@ function passReward(i) { // i = 0-based level index (packs rotate through the sp
   return { type: 'cash', mins: (2 + i * 0.15) * 0.7 }; // v2.0.2: about 30% less Season Pass cash
 }
 const PATCH_NOTES = [
+  { v: '2.1.2', date: 'Dec 14, 2026', items: [
+    ['update', 'Kits: a new Kits tab for every sport on the Collection page. Buy Away, Third, Retro and a black-and-gold GOAT kit with gems (hockey also has Winter, Heritage, Blackout and Golden). The kit you wear shows on every card of that sport, in its mini game and on the venue. The GOAT kit opens once you own one of that sport\'s GOATs.'],
+    ['update', 'GOAT statues: a new Statues tab. Spend Spirit (about a third of a Hall of Fame pack) to raise a gold statue of a GOAT you own, in their signature pose with a plaque. It stands on the front lawn of that sport\'s plot, with a matching one beside the Hall of Fame.'],
+    ['update', 'Finishing an album is now a big fullscreen moment: your top three cards rise up, the rest of the album sweeps past, then your rewards. You can skip it.'],
+    ['fix', 'Team colours now show on the venues: seats, trims, banners and the players on the field wear your team colours or the kit you picked. Colours chosen in Customize finally reach the arena, not just the cards.'],
+  ] },
   { v: '2.1.1', date: 'Dec 14, 2026', items: [
     ['tweak', 'New look for gems: a tall ice-blue AI shard. Spirit has its own purple shard to match.'],
     ['tweak', 'The bottom menu bar is redrawn: a dark panel with a glowing edge, new pixel icons for Roster, Staff, Home, Draft and Collection, and a bigger Home button.'],
@@ -1529,6 +1570,7 @@ function athleteLook(id) {
   if (r === 3 && a.pos !== 'G') L.pose = 'celly';
   if (yb) { L.pose = a.pos === 'P' ? (r === 3 ? 'celly' : 'pitch') : a.pos === 'C' ? (R() < 0.6 ? 'catch' : 'swing') : r === 3 ? 'celly' : (R() < 0.7 ? 'swing' : 'catch'); L.num = 1 + Math.floor(R() * 60); }
   if (tk) { L.style = ['short', 'afro', 'flat', 'pony'][Math.floor(R() * 4)]; L.band = R() < 0.4; L.num = 1 + Math.floor(R() * 99); L.pose = r === 3 ? 'celly' : ['LJ', 'HJ'].includes(a.pos) ? 'leap' : ['TH', 'PV'].includes(a.pos) ? 'stand' : (R() < 0.8 ? 'run' : 'celly'); }
+  { const ks = typeof kitSel === 'function' ? kitSel(a.sport) : 'mix'; if (ks !== 'mix') L.kit = ks; } // v2.1.2: the kit picked on the Kits tab
   if (fb) { L.visor = R() < 0.3; L.pose = a.pos === 'QB' ? (R() < 0.7 ? 'throw' : 'celly') : r === 3 ? 'celly' : (R() < 0.75 ? 'carry' : 'celly'); if (a.pos === 'OL' || a.pos === 'DL') L.num = 50 + Math.floor(R() * 49); if (a.pos === 'K') L.num = 1 + Math.floor(R() * 9); }
   return L;
 }
@@ -1873,7 +1915,7 @@ function newState() {
     missions: { day: '', daily: [], ms: 0, msF: 0, msB: 0, msc: {} },
     pass: { month: '', xp: 0, claimed: [], v: 3 },
     tut: 0, nameIdx: 0, tutV: 2, cname: '', hints: {},
-    ach: {}, custom: { colors: {}, names: {} },
+    ach: {}, custom: { colors: {}, names: {} }, kits: { own: {}, sel: {} },
     legacy: { pts: 0, earned: 0, retires: 0, nodes: {}, moment: {}, runMg: {}, seen: false, run0: null },
     settings: { music: 0.45, sfx: 0.8 },
   };
@@ -2643,11 +2685,13 @@ const G = {
   roof: makeRoof(),
 };
 const _m4 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _p3 = new THREE.Vector3(), _s3 = new THREE.Vector3(), _n3 = new THREE.Matrix3(), _c = new THREE.Color();
+var COL_MAP = null; // v2.1.2: while a venue is built, its team colour is swapped for the colour of the kit it wears
 class Builder {
   constructor() { this.p = []; this.n = []; this.c = []; }
   add(geo, color, x = 0, y = 0, z = 0, ry = 0, sx = 1, sy = 1, sz = 1, rx = 0, rz = 0) {
     _e.set(rx, ry, rz); _q.setFromEuler(_e); _m4.compose(_p3.set(x, y, z), _q, _s3.set(sx, sy, sz)); _n3.getNormalMatrix(_m4);
     const P = geo.attributes.position.array, N = geo.attributes.normal.array, e = _m4.elements, ne = _n3.elements;
+    if (COL_MAP && typeof color === 'string') color = COL_MAP.map(color);
     _c.set(color); const r = _c.r, g = _c.g, b = _c.b;
     for (let i = 0; i < P.length; i += 3) {
       const vx = P[i], vy = P[i + 1], vz = P[i + 2];
@@ -3968,7 +4012,7 @@ function setupVolleyball(v) {
     const order = [];
     for (const side of [1, -1]) for (const slot of [0, 1]) {
       const aid = ids[k], R = rng(hashStr('vb' + k + v.t)); k++;
-      const cols = side > 0 ? { shirt: aid ? SH_TEAL : pickR([SH_TEAL, '#7ff0e6'], R), pants: SH_DEEP, hair: pickR(HAIRS, R), skin: pickR(SKINS, R), goat: isGoat(aid) } : { shirt: SH_WHITE, pants: SH_TEAL, hair: pickR(HAIRS, R), skin: pickR(SKINS, R) };
+      const vk = activeKit('volleyball'), cols = side > 0 ? { shirt: aid ? vk.J : pickR([SH_TEAL, '#7ff0e6'], R), pants: aid ? vk.P : SH_DEEP, hair: pickR(HAIRS, R), skin: pickR(SKINS, R), goat: isGoat(aid) } : { shirt: SH_WHITE, pants: SH_TEAL, hair: pickR(HAIRS, R), skin: pickR(SKINS, R) };
       const [x, z] = vbPos(c, side, slot), p = spawn('player', Object.assign(cols, { v, s: 1, y: 0.13, x, z, ry: side > 0 ? -Math.PI / 2 : Math.PI / 2 }));
       if (!p) continue; v.players.push({ p, side, slot, c, role: 'vb' }); order.push(p);
     }
@@ -4220,7 +4264,7 @@ function t6Track(B, GL, GB, lv, base) {
 // ---- people: lap runners, hurdle heats with a starter's pistol, jumpers, a vaulter and a thrower ----
 const tkShotGeo = new THREE.SphereGeometry(0.14, 10, 8), tkShotMat = new THREE.MeshLambertMaterial({ color: 0x5b6270 });
 const tkPoleGeo = new THREE.BoxGeometry(0.05, 0.05, 2.6), tkPoleMat = new THREE.MeshLambertMaterial({ color: 0xe8d27a });
-function tkRunnerCols(R, aid, i) { return { goat: isGoat(aid), shirt: aid ? (i % 3 === 2 ? TK_SILVER : TK_CRIMSON) : pickR([TK_CRIMSON, TK_SILVER, '#3a7bd5', '#ffd23f', '#2fbf63', '#1c2541'], R), pants: aid ? TK_DEEP : pickR(PANTS, R), hair: pickR(HAIRS, R), skin: pickR(SKINS, R) }; }
+function tkRunnerCols(R, aid, i) { return { goat: isGoat(aid), shirt: aid ? (i % 3 === 2 ? activeKit('track').T : activeKit('track').J) : pickR([TK_CRIMSON, TK_SILVER, '#3a7bd5', '#ffd23f', '#2fbf63', '#1c2541'], R), pants: aid ? activeKit('track').P : pickR(PANTS, R), hair: pickR(HAIRS, R), skin: pickR(SKINS, R) }; }
 function setupTrack(v) {
   (v.players || []).forEach(k => despawn(k.p)); v.players = []; (v.balls || []).forEach(m => scene.remove(m)); v.balls = [];
   const t = v.t, ids = playingIds('track'), sp = v.spots; let k = 0;
@@ -4645,14 +4689,14 @@ function setupSkaters(v) {
   const roles = ['shoot', 'lap', 'pa', 'pb', 'lap', 'qa', 'qb', 'shoot2', 'lap', 'lap', 'lap', 'lap'];
   for (let k = 0; k < Math.min(n, 12); k++) {
     const aid = ids[k], kid = t === 0 && !aid;
-    const cols = aid ? { shirt: '#e63946', pants: '#1c2541', hair: HELMET_BY_RARITY[ATH[aid].r], skin: pick(SKINS), goat: isGoat(aid) }
+    const vk = activeKit('hockey'), cols = aid ? { shirt: vk.J, pants: vk.P, hair: HELMET_BY_RARITY[ATH[aid].r], skin: pick(SKINS), goat: isGoat(aid) }
       : kid ? { shirt: pick(['#3a7bd5', '#2fbf63', '#ff8c42', '#8b5cf6', '#ffd23f']), pants: pick(PANTS), hair: pick(TOQUES), skin: pick(SKINS) }
         : { shirt: '#f4f6f8', pants: '#3b4252', hair: '#1c2541', skin: pick(SKINS) };
     const p = spawn('skater', Object.assign(cols, { v, stick: true, stickCol: aid ? '#1b1f3b' : '#c9a26b', s: kid ? 0.8 : 1, y: 0.2 }));
     if (p) v.players.push({ p, role: roles[k], k, th: k * 1.7, tt: Math.random() * 2 });
   }
   for (const pr of ['p', 'q']) { const a = v.players.find(s => s.role === pr + 'a'), b = v.players.find(s => s.role === pr + 'b'); if (a && !b) a.role = 'lap'; }
-  if (t >= 1) { const g = spawn('goalie', { v, shirt: '#e63946', pants: '#f4f6f8', skin: '#f4f6f8', hair: '#f4f6f8', wide: 1.4, stick: true, stickCol: '#1b1f3b', y: 0.2 }); if (g) v.players.push({ p: g, role: 'goalie' }); }
+  if (t >= 1) { const g = spawn('goalie', { v, shirt: activeKit('hockey').J, pants: '#f4f6f8', skin: '#f4f6f8', hair: '#f4f6f8', wide: 1.4, stick: true, stickCol: '#1b1f3b', y: 0.2 }); if (g) v.players.push({ p: g, role: 'goalie' }); }
   if (v.zam) { scene.remove(v.zam); v.zam.traverse(o => o.geometry && o.geometry.dispose()); v.zam = null; }
   if (t >= 1 && S.hockey.lv.ice > 0) {
     const B = new Builder();
@@ -4724,7 +4768,7 @@ function setupFootball(v) {
   const t = v.t, ids = playingIds('football'), n = Math.min(12, Math.max([3, 4, 5, 6, 7, 7][t], ids.length));
   const qbs = ids.filter(id => ATH[id].pos === 'QB'), recv = ids.filter(id => ['WR', 'TE', 'RB'].includes(ATH[id].pos)), rest = ids.filter(id => !qbs.slice(0, 1).includes(id) && !recv.slice(0, 4).includes(id));
   const order = [qbs[0] || null, ...recv.slice(0, 4), ...rest];
-  const look = aid => aid ? { shirt: '#ff7a1a', pants: '#1b1f3b', hair: HELMET_BY_RARITY[ATH[aid].r], skin: pick(SKINS), goat: isGoat(aid) } : { shirt: '#f4f6f8', pants: '#1b1f3b', hair: '#1b1f3b', skin: pick(SKINS) };
+  const vk = activeKit('football'), look = aid => aid ? { shirt: vk.J, pants: vk.P, hair: HELMET_BY_RARITY[ATH[aid].r], skin: pick(SKINS), goat: isGoat(aid) } : { shirt: '#f4f6f8', pants: '#1b1f3b', hair: '#1b1f3b', skin: pick(SKINS) };
   for (let k = 0; k < n; k++) {
     const aid = k < order.length ? order[k] : null, role = k === 0 ? 'qb' : k <= 4 ? 'wr' : 'ol';
     const p = spawn('player', Object.assign(look(aid), { v, wide: role === 'ol' ? 1.3 : 1.15, y: 0.14, x: v.R.cx + (role === 'ol' ? 1.2 : role === 'qb' ? 2.5 : -1 - k * 0.6), z: v.R.cz + ((k % 5) - 2) * 1.3 }));
@@ -4785,7 +4829,7 @@ function setupBasketball(v) {
   const t = v.t, ids = playingIds('basketball'), n = Math.min(10, Math.max([2, 3, 4, 5, 6, 6][t], ids.length)), hoops = v.spots.hoops;
   for (let k = 0; k < n; k++) {
     const aid = ids[k], R = rng(hashStr('bb' + k + t));
-    const cols = aid ? { shirt: '#6b2fb3', pants: '#6b2fb3', hair: pickR(HAIRS, R), skin: pickR(SKINS, R), goat: isGoat(aid) } : t === 0 ? { shirt: pickR(['#3a7bd5', '#e63946', '#2fbf63', '#ffd23f'], R), pants: pickR(PANTS, R), hair: pickR(HAIRS, R), skin: pickR(SKINS, R) } : { shirt: '#c9d1d9', pants: '#3b4252', hair: pickR(HAIRS, R), skin: pickR(SKINS, R) };
+    const vk = activeKit('basketball'), cols = aid ? { shirt: vk.J, pants: vk.P, hair: pickR(HAIRS, R), skin: pickR(SKINS, R), goat: isGoat(aid) } : t === 0 ? { shirt: pickR(['#3a7bd5', '#e63946', '#2fbf63', '#ffd23f'], R), pants: pickR(PANTS, R), hair: pickR(HAIRS, R), skin: pickR(SKINS, R) } : { shirt: '#c9d1d9', pants: '#3b4252', hair: pickR(HAIRS, R), skin: pickR(SKINS, R) };
     const hoop = hoops[k % hoops.length], spot = k * 2 % 5, [sx, sz] = bbSpot(hoop, spot, t === 0);
     const p = spawn('player', Object.assign(cols, { v, s: t === 0 && !aid ? 0.85 : 1.06, y: 0.13, x: sx, z: sz, ry: Math.atan2(hoop.x - sx, hoop.z - sz) }));
     if (!p) continue;
@@ -4818,7 +4862,7 @@ function setupBaseball(v) {
   (v.players || []).forEach(k => despawn(k.p)); v.players = []; (v.balls || []).forEach(m => scene.remove(m)); v.balls = [];
   const t = v.t, sp = v.spots, H = sp.home, ids = playingIds('baseball'), nF = Math.min(7, [2, 3, 5, 7, 7, 7][t]);
   const pitchers = ids.filter(id => ATH[id].pos === 'P'), hitters = ids.filter(id => ATH[id].pos !== 'P');
-  const look = (aid, k) => { const R = rng(hashStr('yb' + k + t)); return aid ? { shirt: KITS_Y.home.J, pants: '#f4f6f8', hair: HELMET_BY_RARITY[ATH[aid].r] === '#1c2541' ? OWL_NAVY : HELMET_BY_RARITY[ATH[aid].r], skin: pickR(SKINS, R), goat: isGoat(aid) } : t === 0 ? { shirt: pickR(['#3a7bd5', '#e63946', '#2fbf63', '#ffd23f', '#ff8c42'], R), pants: pickR(PANTS, R), hair: pickR(HAIRS, R), skin: pickR(SKINS, R) } : { shirt: '#c9d1d9', pants: '#f4f6f8', hair: OWL_NAVY, skin: pickR(SKINS, R) }; };
+  const look = (aid, k) => { const R = rng(hashStr('yb' + k + t)); const vk = activeKit('baseball'); return aid ? { shirt: vk.J, pants: vk.P, hair: HELMET_BY_RARITY[ATH[aid].r] === '#1c2541' ? OWL_NAVY : HELMET_BY_RARITY[ATH[aid].r], skin: pickR(SKINS, R), goat: isGoat(aid) } : t === 0 ? { shirt: pickR(['#3a7bd5', '#e63946', '#2fbf63', '#ffd23f', '#ff8c42'], R), pants: pickR(PANTS, R), hair: pickR(HAIRS, R), skin: pickR(SKINS, R) } : { shirt: '#c9d1d9', pants: '#f4f6f8', hair: OWL_NAVY, skin: pickR(SKINS, R) }; };
   const add = (role, aid, k, o, extra) => { const p = spawn('player', Object.assign(look(aid, k), { v, y: 0.13, s: t === 0 && !aid ? 0.86 : 1 }, o)); if (p) v.players.push(Object.assign({ p, role, k }, extra || {})); return p; };
   add('batter', hitters[0], 0, { x: H.x - 0.62, z: H.z, ry: Math.PI / 2 });
   if (t >= 1) add('pitcher', pitchers[0], 1, { x: sp.mound.x, z: sp.mound.z, ry: Math.PI });
@@ -5145,7 +5189,7 @@ function mgCallUpdate(dt) { // v1.9: the bouncing invite is gone; this ticks the
 // ---- run lifecycle ----
 function mgKit(sp, id) {
   const pool = sp === 'track' ? KITS_T : sp === 'volleyball' ? KITS_V : sp === 'baseball' ? KITS_Y : sp === 'basketball' ? KITS_B : sp === 'football' ? KITS_F : KITS;
-  if (!id) { const k = pool.home; return { shirt: k.J, pants: k.P, skin: SKINS[1], hair: sp === 'basketball' ? HAIRS[0] : (k.H || '#1c2541'), trim: k.T, numCol: k.N, helmet: k.H, socks: k.p, num: null }; }
+  if (!id) { const k = activeKit(sp); return { shirt: k.J, pants: k.P, skin: SKINS[1], hair: sp === 'basketball' ? HAIRS[0] : (k.H || '#1c2541'), trim: k.T, numCol: k.N, helmet: k.H, socks: k.p, num: null }; }
   const L = athleteLook(id), k = pool[L.kit] || pool.home;
   return { shirt: k.J, pants: k.P, skin: L.skin, hair: sp === 'basketball' || sp === 'volleyball' || sp === 'track' ? L.hair : (k.H || '#1c2541'), trim: k.T, numCol: k.N, helmet: k.H, socks: sp === 'track' ? L.skin : k.p, num: L.num, style: L.style, beard: L.beard, glove: sp === 'baseball' ? null : null, stickCol: L.stick };
 }
@@ -5155,7 +5199,7 @@ function mgStart(sp) {
   S.mg.seen = true; $('#hand').style.display = 'none';
   const ros = rosterSorted(sp), id = (sp === 'baseball' ? ros.find(i => ATH[i].pos !== 'P') : sp === 'track' ? ros.find(i => ['HU', 'SP'].includes(ATH[i].pos)) : null) || ros[0] || null, r = id ? ATH[id].r : 0, def = MG_DEF[sp]; // the derby sends up your best hitter
   MG = { sp, v: venues[sp], def, id, r, perk: 1 + 0.06 * r, phase: 'in', t: 0, score: 0, streak: 0, fire: false, time: def.timed, n: 0, cool: 0, shots: [], parts: [], figs: [], meshes: [], camOn: false, D: 20, made: 0, long: 0, endT: 0 };
-  $('#mg').style.setProperty('--tc', (TEAM_COL[sp] || ['#e63946'])[0]); // v1.9: team colour on the jumbotron
+  $('#mg').style.setProperty('--tc', teamCols(sp)[0]); // v1.9: team colour on the jumbotron
   body.classList.add('mg'); $('#mg').classList.add('on'); $('#mgRes').classList.remove('on'); $('#mgFire').classList.remove('on');
   $('#mgName').textContent = def.name; $('#mgUnit').textContent = def.unit; $('#mgScore').textContent = '0';
   $('#mgClock').textContent = def.timed ? def.timed : sp === 'track' ? '0.0s' : '20 yd'; $('#mgSub').textContent = id ? `${ATH[id].name} (${RARITY[r].name})` : SPORT[sp].team;
@@ -5876,7 +5920,7 @@ function stgRibbon(x, y, z, w, faceX, faceZ, h = 0.42) {
   return m;
 }
 function stgBanners(x, y, z, faceX, faceZ, n, gap) {
-  const M = MG, [a, b] = TEAM_COL[M.sp], rx = faceZ, rz = -faceX, ang = Math.atan2(faceX, faceZ);
+  const M = MG, [a, b] = teamCols(M.sp), rx = faceZ, rz = -faceX, ang = Math.atan2(faceX, faceZ);
   for (let i = 0; i < n; i++) {
     const o = (i - (n - 1) / 2) * gap, g = new THREE.Group(); g.position.set(x + rx * o, y, z + rz * o); g.rotation.y = ang; scene.add(g); M.meshes.push(g);
     const col = i % 2 ? b : a, alt = i % 2 ? a : b;
@@ -6013,7 +6057,7 @@ function mgBtnUpdate() {
 function mgBtnCycle(dt) { // the ball on the button changes to each sport you own
   _mgbAcc += dt; if (_mgbAcc < 2.4) return; _mgbAcc = 0;
   const sps = SPORTS.filter(mgUnlocked); if (!sps.length) return; _mgbIdx = (_mgbIdx + 1) % sps.length; const sp = sps[_mgbIdx];
-  const ic = $('#mgbIco'); if (ic) { ic.innerHTML = icon(SPORT[sp].icon, 30); const b = $('#mgBtn'); b.style.setProperty('--mc', TEAM_COL[sp][0]); }
+  const ic = $('#mgbIco'); if (ic) { ic.innerHTML = icon(SPORT[sp].icon, 30); const b = $('#mgBtn'); b.style.setProperty('--mc', teamCols(sp)[0]); }
 }
 // ===== MINI GAME: 100m HURDLES (v2.0, the Greyhounds) =====
 // The camera sits behind your runner on the near straight. The gun goes, you tap in rhythm to run (the faster
@@ -6505,6 +6549,7 @@ function buildHall() {
     for (const sx of [-1, 1]) { const px = x + sx * (w / 2 + 1), pz = z + d / 2 + 3; B.box(1.4, 1, 1.4, STONE2, px, 0, pz); B.box(0.5, 0.9, 0.4, '#ffc93c', px, 1, pz); B.box(0.7, 0.8, 0.45, '#ffc93c', px, 1.9, pz); B.box(0.45, 0.45, 0.45, '#ffd23f', px, 2.7, pz); B.box(0.18, 0.8, 0.18, '#ffc93c', px + 0.45, 2.4, pz); B.box(0.18, 0.8, 0.18, '#ffc93c', px - 0.45, 2.4, pz); }
     for (let i = 0; i < 6; i++) glowBox(B, GL, 0.35, 0.35, 0.35, '#e9eef3', '#fff1b0', x - w / 2 - 3 + i * (w + 6) / 5, 0.4, z + d / 2 + 4.6);
   }
+  addHallStatues(B, GL, x, z, w, d); // v2.1.2 GOAT statues
   const g = new THREE.Group(); g.add(B.build(MAT.venue), GL.build(MAT.glow, false)); scene.add(g); HALL.group = g; HALL.w = w + 4; HALL.d = d + 6;
   if (!HALL.label) { HALL.label = document.createElement('div'); HALL.label.className = 'hlabel'; $('#labels').appendChild(HALL.label); }
 }
@@ -6611,10 +6656,9 @@ function colCheckAlbum(sp) {
   albumQ.push({ sp, lg });
 }
 function colMoments() { // shown once nothing else is open (after a pack closes)
-  if (!albumQ.length || uiOpen() || $('#packOv').classList.contains('on')) return;
+  if (!albumQ.length || uiOpen() || $('#packOv').classList.contains('on') || $('#albOv') || $('#goatOv')) return;
   const { sp, lg } = albumQ.shift();
-  sfx('levelup'); spawnConfetti(140); fxFlash('rgba(255,216,77,.55)', 700);
-  modal(`${SPORT[sp].team === 'Pixel Plex' ? 'Hockey' : SPORT[sp].team} album complete!`, `<div class="albDone">${icon('book', 56)}</div><p>Every ${SPORT[sp].name.toLowerCase()} card is yours.</p><p class="big">+${Math.round(ALBUM_INC * 100)}% ${SPORT[sp].name.toLowerCase()} income for good · +${ALBUM_SPIRIT} Spirit · +${lg} Legacy</p><p class="sub">Your ${SPORT[sp].name.toLowerCase()} cards now wear a gold album frame, and the album adds ${SCORE_ALBUM} to your Collection Score.</p>`, [{ label: 'Amazing', fn: () => setTimeout(colMoments, 400) }]);
+  albumFinale(sp, lg); // v2.1.2: a long fullscreen moment instead of the pop-up
 }
 
 // ---- shiny polish ----
@@ -6682,8 +6726,8 @@ function bookHTML() {
   h += `<div class="scoreLine">${tr ? `<span class="sbadge t${tr}">${SCORE_TIERS[tr - 1].name}</span>` : '<span class="sbadge">No badge yet</span>'}${nx ? `<span class="sub">${fmt(nx.at - sc)} to ${nx.name} (+${SCORE_STEP * 100}% income)</span>` : '<span class="sub">Top score tier!</span>'}</div>`;
   h += `<div class="prog sc"><i style="width:${nx ? Math.min(100, (sc - (tr ? SCORE_TIERS[tr - 1].at : 0)) / (nx.at - (tr ? SCORE_TIERS[tr - 1].at : 0)) * 100) : 100}%"></i></div>`;
   h += segHTML();
-  h += `<div class="ctabs"><button data-act="ctab" data-t="album" class="${colTab === 'album' ? 'on' : ''}">Album</button><button data-act="ctab" data-t="shiny" class="${colTab === 'shiny' ? 'on' : ''}">Shiny</button></div>`;
-  return h + (colTab === 'shiny' ? shinyTab(sp) : albumTab(sp));
+  h += `<div class="ctabs"><button data-act="ctab" data-t="album" class="${colTab === 'album' ? 'on' : ''}">Album</button><button data-act="ctab" data-t="kits" class="${colTab === 'kits' ? 'on' : ''}">Kits</button><button data-act="ctab" data-t="shiny" class="${colTab === 'shiny' ? 'on' : ''}">Shiny</button><button data-act="ctab" data-t="statues" class="${colTab === 'statues' ? 'on' : ''}">Statues</button></div>`;
+  return h + (colTab === 'shiny' ? shinyTab(sp) : colTab === 'kits' ? kitsTab(sp) : colTab === 'statues' ? statuesTab(sp) : albumTab(sp));
 }
 function albumTab(sp) {
   const ids = albumIds(sp), have = ids.filter(owned).length, done = colState().albums[sp], dp = owns(sp) ? (COLC.sp[sp] || {}).depth || 0 : 0;
@@ -7044,7 +7088,7 @@ function customHTML(sp) {
 }
 function colourModal(sp) {
   const cur = cust().colors[sp] || 0;
-  modal(`${SPORT[sp].team === 'Pixel Plex' ? 'Hockey' : SPORT[sp].team} colours`, `<p class="sub">Your players, cards and mini games wear the new colours.</p><div class="swatches">${TEAM_PRESETS.map((p, i) => { const k = i ? p : KIT_DEFAULT[sp]; return `<button class="swatch ${i === cur ? 'on' : ''}" data-sp="${sp}" data-i="${i}" style="--a:${k.J};--b:${k.P}"><i></i><span>${p.name}</span></button>`; }).join('')}</div>`, [{ label: 'Done', cls: 'navy' }]);
+  modal(`${SPORT[sp].team === 'Pixel Plex' ? 'Hockey' : SPORT[sp].team} colours`, `<p class="sub">Your Home kit, venue accents, players, cards and mini games wear the new colours.</p><div class="swatches">${TEAM_PRESETS.map((p, i) => { const k = i ? p : KIT_DEFAULT[sp]; return `<button class="swatch ${i === cur ? 'on' : ''}" data-sp="${sp}" data-i="${i}" style="--a:${k.J};--b:${k.P}"><i></i><span>${p.name}</span></button>`; }).join('')}</div>`, [{ label: 'Done', cls: 'navy' }]);
 }
 document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('.swatch'); if (!b) return;
@@ -7065,7 +7109,7 @@ const beamMat = new THREE.MeshBasicMaterial({ color: 0xfff4c2, transparent: true
 const beamGeo = new THREE.CylinderGeometry(2.2, 0.25, 26, 10, 1, true); beamGeo.translate(0, 13, 0);
 function addLightsDecor(nv, sp) {
   const max = TIERS_BY[sp][S[sp].tier].max, f = Math.min(1, (S[sp].lv.lights || 0) / max); if (f <= 0) return;
-  const p = PLOTS[sp], B = new Builder(), GL = new Builder(), z = p.z + p.d / 2 - 0.6, tc = (KIT_OF(sp).home && KIT_OF(sp).home.J) || TEAM_TINT[sp], H = 3.4;
+  const p = PLOTS[sp], B = new Builder(), GL = new Builder(), z = p.z + p.d / 2 - 0.6, tc = venueAccent(sp), H = 3.4;
   const xs = [p.x - p.w / 2 + 0.6, p.x + p.w / 2 - 0.6]; if (f >= 0.4) xs.splice(1, 0, p.x - p.w / 4, p.x + p.w / 4);
   xs.sort((a, b) => a - b);
   for (const x of xs) {
@@ -7092,6 +7136,154 @@ function updateSunset() {
   const h = new Date().getHours(), evening = dayMode === 'dusk' || (dayMode === 'real' ? h >= 17 && h < 21 : false);
   const want = !!venues.volleyball && evening && !MG && Math.hypot(CAM.tx - PLOTS.volleyball.x, CAM.tz - PLOTS.volleyball.z) < 40;
   if (want !== vbSunset) { vbSunset = want; applyDayNight(); }
+}
+// ===== v2.1.2 LOOKS PATCH: kits, team colours on venues and jerseys, GOAT statues, the album finish moment =====
+
+// ---- kits (jerseys), bought with gems ----
+// Every sport gets a GOAT kit: black with gold trim and a GOAT-pink stripe. It opens once you own one of that sport's GOATs.
+for (const P of [KITS, KITS_F, KITS_B, KITS_Y, KITS_V, KITS_T]) P.goat = { J: '#16131f', T: '#ffd84d', N: '#ffd84d', P: '#16131f', H: '#ffd84d', p: '#e0218a' };
+const KIT_NAMES = { mix: 'Mixed', home: 'Home', away: 'Away', third: 'Third', retro: 'Retro', winter: 'Winter', heritage: 'Heritage', blackout: 'Blackout', golden: 'Golden', goat: 'GOAT' };
+const KIT_GEMS = { home: 0, away: 60, third: 90, retro: 120, winter: 150, heritage: 180, blackout: 220, golden: 280, goat: 200 }; // fixed gem ladder
+const kitList = sp => sp === 'hockey' ? ['home', 'away', 'third', 'retro', 'winter', 'heritage', 'blackout', 'golden', 'goat'] : ['home', 'away', 'third', 'retro', 'goat'];
+function kitState() { if (!S.kits) S.kits = {}; const k = S.kits; if (!k.own) k.own = {}; if (!k.sel) k.sel = {}; return k; }
+const kitSel = sp => (S && S.kits && S.kits.sel && S.kits.sel[sp]) || 'mix';
+const kitOwned = (sp, k) => k === 'mix' || k === 'home' || !!(S.kits && S.kits.own && S.kits.own[sp] && S.kits.own[sp].includes(k));
+const kitOpen = (sp, k) => k !== 'goat' || goatIds(sp).some(owned);
+// the kit a sport wears on the field and in the mini game when no single athlete is meant ("Mixed" = home)
+function activeKit(sp) { const s = kitSel(sp), P = KIT_OF(sp); return P[s === 'mix' ? 'home' : s] || P.home; }
+const lightCol = h => { const o = {}; new THREE.Color(h).getHSL(o); return o.l > 0.72 || (o.l > 0.5 && o.s < 0.3); }; // white, cream or silver
+// venue accent: the jersey colour, or its trim when the jersey is white or silver
+const venueAccent = sp => { const k = activeKit(sp); return lightCol(k.J) ? k.T : k.J; };
+function teamCols(sp) { const k = activeKit(sp); return lightCol(k.J) ? [k.T, k.J, '#ffffff'] : [k.J, lightCol(k.T) ? k.T : '#ffffff', '#ffffff']; }
+// colour swap used while a venue is built: the team's base colour becomes the accent of the kit it wears
+// Shades of the team colour (seats, trims, banners) keep their light and dark steps in the new colour.
+function venueColMap(sp) {
+  const from = TEAM_TINT[sp].toLowerCase(), to = venueAccent(sp).toLowerCase(); if (from === to) return null;
+  const F = {}, A = {}, c = new THREE.Color(); c.set(from).getHSL(F); c.set(to).getHSL(A); const cache = {};
+  return { map(col) {
+    const key = col.toLowerCase(); if (key in cache) return cache[key];
+    const h = {}; c.set(col).getHSL(h); let dh = Math.abs(h.h - F.h); dh = Math.min(dh, 1 - dh);
+    let out = col;
+    if (key === from) out = to;
+    else if (h.s > 0.35 && dh < 0.03 && Math.abs(h.l - F.l) < 0.18) { c.setHSL(A.h, A.s, Math.max(0.04, Math.min(0.96, A.l + (h.l - F.l)))); out = '#' + c.getHexString(); }
+    return cache[key] = out;
+  } };
+}
+function kitsChanged(sp) {
+  for (const k in ART_CACHE) delete ART_CACHE[k];
+  for (const k in _ribbonTex) delete _ribbonTex[k];
+  if (venues[sp]) rebuildVenue(sp, null, true);
+}
+function kitSwatch(k, size = 44) { // a little jersey and shorts in the kit's colours
+  return `<svg class="kitsw" width="${size}" height="${size}" viewBox="0 0 22 22" shape-rendering="crispEdges"><path d="M6 2h3l2 2 2-2h3l5 4-3 3-2-1v8H6V8L4 9 1 6z" fill="${k.J}" stroke="#1c2541" stroke-width="1"/><path d="M9 2l2 2 2-2" fill="none" stroke="${k.T}" stroke-width="1.4"/><rect x="6" y="11" width="10" height="1.4" fill="${k.T}"/><text x="11" y="10.4" font-size="5.5" font-weight="900" text-anchor="middle" fill="${k.N}" font-family="Arial">9</text><rect x="6.5" y="16.6" width="9" height="4" fill="${k.P}" stroke="#1c2541" stroke-width="1"/></svg>`;
+}
+function kitsTab(sp) {
+  const sel = kitSel(sp), P = KIT_OF(sp);
+  let h = `<div class="note">Pick the kit your ${SPORT[sp].team === 'Pixel Plex' ? 'hockey' : SPORT[sp].team} wear: on every ${SPORT[sp].name.toLowerCase()} card, in the mini game and on the venue's accents. Looks only, no effect on income. You have <b>${fmt(S.gems)}</b> gems.</div>`;
+  const row = (k, kit, sub) => {
+    const on = sel === k, own = kitOwned(sp, k), open = kitOpen(sp, k);
+    const btn = on ? '<span class="tag kon">WEARING</span>' : own ? `<button class="btn blue" data-act="kitwear" data-sp="${sp}" data-k="${k}">Wear</button>`
+      : !open ? `<span class="tag klk">${icon('lock', 16)} GOAT</span>` : `<button class="btn tk" data-act="kitbuy" data-sp="${sp}" data-k="${k}" data-cost="${KIT_GEMS[k]}" data-cur="gems">${ico('gem', 18)}${KIT_GEMS[k]}</button>`;
+    return `<div class="row kitrow${on ? ' on' : ''}${!open ? ' lk' : ''}"><div class="tile kt">${kit ? kitSwatch(kit) : `<span class="kmix">${kitSwatch(P.home, 30)}${kitSwatch(P.away, 30)}</span>`}</div><div class="mid"><div class="nm">${KIT_NAMES[k]}</div><div class="sub">${sub}</div></div>${btn}</div>`;
+  };
+  h += row('mix', null, 'Every card keeps its own kit. Venue in Home.');
+  for (const k of kitList(sp)) h += row(k, P[k], k === 'home' ? 'Free. Takes your Customize colours.' : k === 'goat' ? (kitOpen(sp, k) ? 'Black and gold, for the greatest.' : `Opens once you own a ${SPORT[sp].name.toLowerCase()} GOAT.`) : 'Cards, mini game and venue.');
+  return h;
+}
+function kitBuy(sp, k, btn) {
+  if (kitOwned(sp, k) || !kitOpen(sp, k)) return;
+  const cost = KIT_GEMS[k]; if (S.gems < cost) { if (btn) deny(btn); toast(`Need ${cost} gems`); sfx('err'); return; }
+  S.gems -= cost; const ks = kitState(); (ks.own[sp] || (ks.own[sp] = [])).push(k); ks.sel[sp] = k;
+  sfx('buy'); spawnConfetti(30); toast(`${KIT_NAMES[k]} kit on!`); kitsChanged(sp); save(); renderSheet(); updateHUD();
+}
+function kitWear(sp, k) { if (!kitOwned(sp, k)) return; kitState().sel[sp] = k; sfx('click'); kitsChanged(sp); saveSoon(); renderSheet(); }
+
+// ---- GOAT statues: gold pixel statues, bought with Spirit ----
+// One per GOAT (a volleyball GOAT duo shares one statue). It stands on that sport's plot and again outside the Hall of Fame.
+const statueKey = u => u[0];
+const statueOwned = u => !!(S.col && S.col.statues && S.col.statues[statueKey(u)]);
+const statueCost = () => Math.max(5, Math.round(hofPackPrice() / 3)); // about a third of a Hall of Fame pack
+const sportUnits = sp => goatUnits().filter(u => ATH[u[0]].sport === sp);
+function statuesTab(sp) {
+  const c = colState(), cost = statueCost();
+  let h = `<div class="note">Raise a gold statue for each GOAT you own: one on your ${SPORT[sp].name.toLowerCase()} plot and a matching one outside the Hall of Fame. Looks only. Each costs about a third of a Hall of Fame pack: <b>${cost}</b> Spirit now. You have <b>${fmt(c.spirit)}</b> Spirit.</div>`;
+  for (const u of sportUnits(sp)) {
+    const have = u.every(owned), st = statueOwned(u), nm = u.map(id => ATH[id].name).join(' & ');
+    const btn = st ? '<span class="tag kon">STANDING</span>' : !have ? `<span class="tag klk">${icon('lock', 16)} GOAT</span>` : `<button class="btn tk purple" data-act="statue" data-id="${u[0]}" data-cost="${cost}" data-cur="spirit">${ico('spirit', 18)}${cost}</button>`;
+    h += `<div class="row strow${st ? ' on' : ''}${have ? '' : ' lk'}"><div class="tile ath stt">${have ? athleteArt(u[0]) : athleteArt(u[0], true)}${st ? '<i class="stgold"></i>' : ''}</div><div class="mid"><div class="nm">${have ? esc(nm) : '???'}</div><div class="sub">${st ? 'Standing on your plot and at the Hall of Fame' : have ? 'Gold statue in the signature pose, with a plaque' : 'Get this GOAT from the Hall of Fame pack first'}</div></div>${btn}</div>`;
+  }
+  return h;
+}
+function buyStatue(id, btn) {
+  const u = goatUnits().find(x => x[0] === id), c = colState(); if (!u || statueOwned(u) || !u.every(owned)) return;
+  const cost = statueCost(); if (c.spirit < cost) { if (btn) deny(btn); toast(`Need ${cost} Spirit. Duplicates from packs give Spirit.`); sfx('err'); return; }
+  c.spirit -= cost; if (!c.statues) c.statues = {}; c.statues[id] = Date.now();
+  const sp = ATH[id].sport; sfx('legend'); spawnConfetti(60); fxFlash('rgba(255,216,77,.45)', 500); toast(`${ATH[id].name} statue raised!`);
+  if (venues[sp]) rebuildVenue(sp, null, false); buildHall(); save(); renderSheet();
+}
+// a statue: stone plinth, a plaque, and a gold figure in the sport's signature pose
+const STG1 = '#f2b81d', STG2 = '#ffd84d', STG3 = '#b98612';
+function statueFig(B, sp, x, z, s, ry, side = 0) {
+  const c = Math.cos(ry), sn = Math.sin(ry), P = (dx, dz) => [x + dx * c + dz * sn, z - dx * sn + dz * c];
+  const bx = (w, h, d, col, dx, y, dz) => { const [px, pz] = P(dx * s, dz * s); B.box(w * s, h * s, d * s, col, px, y, pz, ry); };
+  const y0 = 0.62; // top of the plinth
+  // legs and body
+  bx(0.17, 0.55, 0.17, STG3, -0.11 + side, y0, 0); bx(0.17, 0.55, 0.17, STG3, 0.11 + side, y0, 0);
+  bx(0.46, 0.55, 0.26, STG1, side, y0 + 0.55 * s, 0); bx(0.28, 0.28, 0.28, STG2, side, y0 + 1.12 * s, 0);
+  const arm = (dx, lift, dz = 0) => bx(0.13, 0.5, 0.13, STG1, dx + side, y0 + (lift ? 1.05 : 0.6) * s, dz);
+  if (sp === 'hockey') { arm(-0.3, true); arm(0.3, true); bx(0.07, 0.95, 0.07, STG3, 0.32 + side, y0 + 1.5 * s, 0); bx(0.3, 0.08, 0.07, STG3, 0.42 + side, y0 + 2.4 * s, 0); } // stick raised in celebration
+  else if (sp === 'football') { arm(-0.3, false); arm(0.3, true); bx(0.26, 0.16, 0.16, STG2, 0.32 + side, y0 + 1.56 * s, 0); }                                     // the throw, ball held high
+  else if (sp === 'basketball') { arm(-0.22, true); arm(0.22, true); bx(0.26, 0.26, 0.26, STG2, side, y0 + 1.62 * s, 0); }                                          // the jump shot
+  else if (sp === 'baseball') { arm(-0.3, false); arm(0.3, false); bx(0.08, 0.9, 0.08, STG3, 0.34 + side, y0 + 1.05 * s, -0.12); }                                   // bat on the shoulder
+  else if (sp === 'volleyball') { arm(-0.3, false); arm(0.26, true); bx(0.2, 0.2, 0.2, STG2, 0.3 + side, y0 + 1.66 * s, 0); }                                         // the spike
+  else { arm(-0.36, true, 0); arm(0.32, false); bx(0.13, 0.4, 0.13, STG1, -0.5 + side, y0 + 1.4 * s, 0); }                                                             // pointing to the sky
+}
+function statueAt(B, GL, u, x, z, s = 1, ry = 0) {
+  const sp = ATH[u[0]].sport, [px, pz] = [x + Math.sin(ry) * 0.52 * s, z + Math.cos(ry) * 0.52 * s];
+  B.box(0.95 * s, 0.5, 0.95 * s, '#d9ccb0', x, 0, z, ry); B.box(1.05 * s, 0.12, 1.05 * s, '#cfc0a0', x, 0.5, z, ry);
+  B.box(0.6 * s, 0.26, 0.04, '#1c2541', px, 0.13, pz, ry); B.box(0.62 * s, 0.04, 0.05, STG2, px, 0.4, pz, ry);  // plaque
+  if (u.length > 1) { statueFig(B, sp, x, z, s * 0.8, ry, -0.24); statueFig(B, sp, x, z, s * 0.8, ry, 0.24); } else statueFig(B, sp, x, z, s, ry);
+  if (GL) glowBox(B, GL, 0.14 * s, 0.14 * s, 0.14 * s, STG2, '#fff1a8', x + Math.sin(ry) * 0.62 * s, 0.5, z + Math.cos(ry) * 0.62 * s, ry);
+}
+// on the sport's own plot: a row on the front lawn at the plot's left end, facing the street, clear of the entrance queue
+const STATUE_DZ = { basketball: -1.4, baseball: -1.4 }; // these two face the back of the arenas in front, so their row sits just inside the plot
+function addStatueDecor(nv, sp) {
+  const us = sportUnits(sp).filter(statueOwned); if (!us.length) return;
+  const p = PLOTS[sp], B = new Builder(), GL = new Builder(), x0 = p.x - p.w / 2 + 3, z = p.z + p.d / 2 + (STATUE_DZ[sp] || 1.1);
+  us.forEach((u, i) => statueAt(B, GL, u, x0 + i * 2.3, z, 0.9, 0));
+  nv.group.add(B.build(MAT.venue)); nv.group.add(GL.build(MAT.glow, false));
+}
+// outside the Hall of Fame: down both sides of the hall, facing the plaza
+function addHallStatues(B, GL, x, z, w, d) {
+  const us = goatUnits().filter(statueOwned); if (!us.length) return;
+  us.forEach((u, i) => { const side = i % 2 ? 1 : -1, k = Math.floor(i / 2), sx = x + side * (w / 2 + 2.4), sz = z - d / 2 + 0.6 + k * 1.05; statueAt(B, GL, u, sx, sz, 0.72, side * -Math.PI / 2); });
+}
+
+// ---- the album finish: a long fullscreen moment ----
+function albumFinale(sp, lg) {
+  auInit(); const ov = document.createElement('div'), team = SPORT[sp].team === 'Pixel Plex' ? 'Hockey' : SPORT[sp].team, [tc, tc2] = teamCols(sp);
+  ov.id = 'albOv'; ov.className = 'albOv';
+  const ids = albumIds(sp).slice().sort((a, b) => ATH[b].r - ATH[a].r || ((S.athletes[b] || {}).s ? 1 : 0) - ((S.athletes[a] || {}).s ? 1 : 0) || athleteSP(b) - athleteSP(a));
+  const top = ids.slice(0, 3), rest = ids.slice(3), half = Math.ceil(rest.length / 2);
+  const strip = (list, cls) => `<div class="aStrip ${cls}"><div class="aTrack">${list.concat(list).map(id => `<div class="aMini">${athleteCard(id)}</div>`).join('')}</div></div>`;
+  ov.style.setProperty('--tc', tc); ov.style.setProperty('--tc2', tc2);
+  ov.innerHTML = `<div class="aBeams"></div><div class="aTitle"><small>${esc(team)}</small>${'ALBUM'.split('').map((ch, i) => `<span style="--i:${i}">${ch}</span>`).join('')}<em>COMPLETE</em></div>
+    <div class="aTop">${top.map((id, i) => `<div class="aBig" style="--i:${i}">${athleteCard(id)}</div>`).join('')}</div>
+    <div class="aSweep">${strip(rest.slice(0, half), 'l')}${strip(rest.slice(half), 'r')}</div>
+    <div class="aRew"><div class="albDone">${icon('book', 56)}</div><b>All ${ids.length} ${SPORT[sp].name.toLowerCase()} cards are yours!</b>
+      <div class="aRewL"><span><i class="g">+${Math.round(ALBUM_INC * 100)}%</i>${SPORT[sp].name.toLowerCase()} income for good</span><span><i>${icon('spirit', 20)} +${ALBUM_SPIRIT}</i>Spirit</span><span><i>${icon('star', 20)} +${lg}</i>Legacy</span></div>
+      <div class="sub">Your ${SPORT[sp].name.toLowerCase()} cards now wear the gold album frame, and the album adds ${SCORE_ALBUM} to your Collection Score.</div></div>
+    <div class="gBtns"><button class="btn navy" id="aSkip">Skip</button><button class="btn wide" id="aDone" style="display:none">What a collection!</button></div>`;
+  body.appendChild(ov);
+  const T = [], at = (ms, fn) => T.push(setTimeout(fn, ms)), step = n => ov.dataset.st = n;
+  const final = () => { T.forEach(clearTimeout); step(3); $('#aSkip').style.display = 'none'; $('#aDone').style.display = 'flex'; };
+  step(0); sfx('charge');
+  at(1300, () => { step(1); fxFlash('#ffffff', 450); sfx('legend'); });
+  top.forEach((_, i) => at(1500 + i * 900, () => { const el = ov.querySelectorAll('.aBig')[i]; if (el) fxBurst(el, 2); sfx('pack'); }));
+  at(4700, () => { step(2); sfx('levelup'); spawnConfetti(70); });
+  at(8600, () => { final(); fxFlash('rgba(255,216,77,.55)', 700); spawnConfetti(140); sfx('levelup'); });
+  $('#aSkip').onclick = final;
+  $('#aDone').onclick = () => { ov.classList.add('out'); setTimeout(() => { ov.remove(); colMoments(); }, 300); };
 }
 
 // ===== VENUES + UI =====
@@ -7366,7 +7558,9 @@ function rebuildVenue(sp, anim, reset) {
   if (!owns(sp)) return;
   const old = venues[sp], tierChanged = !old || old.t !== S[sp].tier;
   if (old) { scene.remove(old.group); old.group.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
-  const nv = SPORT[sp].build(S[sp].tier, clampLv(sp, S[sp].tier, S[sp].lv)); nv.sp = sp; nv.group.matrixAutoUpdate = true; addLegacyDecor(nv, sp); addLightsDecor(nv, sp); scene.add(nv.group);
+  let nv; COL_MAP = venueColMap(sp); // v2.1.2: team colours on the venue accents
+  try { nv = SPORT[sp].build(S[sp].tier, clampLv(sp, S[sp].tier, S[sp].lv)); nv.sp = sp; nv.group.matrixAutoUpdate = true; addLegacyDecor(nv, sp); addLightsDecor(nv, sp); } finally { COL_MAP = null; }
+  addStatueDecor(nv, sp); scene.add(nv.group);
   if (old && !tierChanged) { for (const k of ['fans', 'walkers', 'queue', 'qPts', 'spawnAcc', 'gateAcc', 'players', 'balls', 'zam', 'zamS', 'drill', 'staffFigs']) nv[k] = old[k]; }
   else if (old) clearVenuePeople(old);
   nv.fans = nv.fans || []; nv.balls = nv.balls || [];
@@ -7697,7 +7891,7 @@ const SHEETS = {
   roster: () => ['Roster', 'Your athletes', rosterHTML],
   staff: () => ['Staff', 'Hire help and train them up', staffHTML],
   draft: () => ['Draft', 'Sign new athletes with gems', draftHTML],
-  book: () => ['Collection', 'Albums, Spirit and shiny cards', bookHTML],
+  book: () => ['Collection', 'Albums, kits, shiny cards and statues', bookHTML],
   pass: () => ['Season Pass', seasonName(), passHTML],
   missions: () => ['Objectives', 'Finish goals, earn gems', missionsHTML],
   settings: () => ['Settings', '', settingsHTML],
@@ -7977,6 +8171,9 @@ $('#shBody').addEventListener('click', e => {
     case 'ctab': colTab = b.dataset.t; renderSheet(); sfx('click'); break; // v2.1 Collection page
     case 'polish': polish(b.dataset.id, b); break;
     case 'hofpack': openHofPack(b); break;
+    case 'kitbuy': kitBuy(b.dataset.sp, b.dataset.k, b); break; // v2.1.2 kits and statues
+    case 'kitwear': kitWear(b.dataset.sp, b.dataset.k); break;
+    case 'statue': buyStatue(b.dataset.id, b); break;
     case 'notes': openSheet('notes'); break;
     case 'help': openSheet('help'); break;
     case 'debug': debugCopy(); sfx('click'); break;

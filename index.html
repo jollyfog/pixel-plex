@@ -356,7 +356,15 @@ body.notch .side{top:calc(var(--sat) + 62px)}
 @keyframes jrise{from{transform:translateY(62vh) scale(.6);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
 .cerTxt{text-align:center;color:#fff}.cerT{font-size:30px;font-weight:800;color:#ffd23f}.cerN{font-size:40px;font-weight:800}.cerSub{color:#c6d4f5}
 
-#mgWind{position:fixed;left:0;top:0;z-index:31;display:none;align-items:center;gap:4px;padding:3px 9px;border:3px solid var(--navy);border-radius:9px;color:var(--navy);font-weight:800;font-size:17px;box-shadow:0 3px 0 rgba(0,0,0,.35);pointer-events:none;white-space:nowrap}#mgWind b{font-size:14px}
+/* v2.2.2 follow-up: the wind gets its own HUD element on the left (field goal mini game only): the wind number over a 3D arrow coloured by strength, with a shimmer */
+#mgWind{position:absolute;left:calc(env(safe-area-inset-left,0px) + 6px);top:29%;z-index:31;display:none;flex-direction:column;align-items:center;width:76px;pointer-events:none;font-family:'Pixelify Sans',sans-serif}
+#mgWind .wnum{font-weight:700;font-size:30px;line-height:1;color:#fff;-webkit-text-stroke:5px var(--navy);paint-order:stroke fill;text-shadow:0 3px 0 rgba(0,0,0,.4)}
+#mgWind .wnum small{font-size:12px;margin-left:2px;-webkit-text-stroke:3px var(--navy)}
+#mgWind .arw{width:72px;height:40px;margin-top:-2px;transform:perspective(190px) rotateX(36deg) scaleX(var(--wd,1));filter:drop-shadow(0 4px 0 rgba(0,0,0,.35))}
+#mgWind .arw svg{display:block;width:100%;height:100%;overflow:visible}
+#mgWind .shine{animation:wshine var(--ws,1.9s) linear infinite}
+#mgWind .calm{width:30px;height:30px;margin-top:4px;border-radius:50%;border:3px solid var(--navy);background:radial-gradient(circle at 35% 30%,#b9ffc9,var(--wc,#3ad15a) 60%);box-shadow:0 3px 0 rgba(0,0,0,.35)}
+@keyframes wshine{0%{transform:translateX(-26px) skewX(-22deg)}100%{transform:translateX(96px) skewX(-22deg)}}
 .plabel{flex-direction:column;gap:2px;background:none;border:0;box-shadow:none;padding:0}
 .plabel .lk{animation:lkbob 1.8s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(255,77,77,.9)) drop-shadow(0 3px 0 rgba(0,0,0,.35))}
 .plabel.grn .lk{filter:drop-shadow(0 0 7px rgba(61,220,106,.95)) drop-shadow(0 3px 0 rgba(0,0,0,.35))}
@@ -1112,6 +1120,11 @@ function passReward(i) { // i = 0-based level index (packs rotate through the sp
 }
 const PATCH_NOTES = [
   { v: '2.2.2', date: 'Dec 15, 2026', items: [
+    ['update', 'Lifetime stats grew. Mini games adds Best Rally, Best 100m Hurdles, Hurdles cleared, Hurdle wins and Times on fire. There is a new League Play section (titles, seasons played, win-loss record, playoff runs), new Collection rows (kits owned, GOAT statues bought, Album sets finished, Spirit spent) and your Favourite sport, the one earning the most right now. Spirit spent and playoff runs count from this update on; everything else shows what you already have.'],
+    ['tweak', 'Field Goals: the wind now has its own spot on the left of the screen. The wind number sits over a 3D arrow that points the way it blows and shimmers, green for light, yellow for medium and red for strong wind. It only shows during the field goal mini game.'],
+    ['tweak', 'The volleyball now looks like a real one, with white, blue and yellow panels.'],
+    ['fix', 'The big seat bowl at the Track no longer covers the road. The Track moved a little north and its car park a little east. Your save is untouched.'],
+    ['fix', 'Volleyball seats: the bowl is turned the same way as the other sports, shrunk, and wraps only the indoor court, so it no longer sits on the beach court. Tier 2 has no seat bowl (the indoor court arrives at tier 3).'],
     ['update', 'New top bar: the same dark panel as the bottom bar. Your level badge changes with your level (bronze, silver, gold, platinum, diamond), big cash shows as 1.2M or 3.4B, and Pass, Objectives and League are now icon buttons with alert dots. Numbers change instantly and pop when they jump. On iPhones with a notch or Dynamic Island the badge and cash sit left, gems right, and the buttons stack below.'],
     ['update', 'Every venue now has one big oval seat bowl for all six sports. Tier 2 starts the bowl, every side is the same height, and tier 6 is the tallest. Seats wear your team colours with aisles, and the sections nearest the camera are see-through so the game stays in view.'],
     ['update', 'Draft page: the Spirit meter is now the purple Spirit shard with your number in the top right, the Hall of Fame pack sits under the sport buttons on every sport, and the page has a dark space look with a slowly drifting nebula and twinkling stars (still while you scroll, and off in Calm effects).'],
@@ -2366,7 +2379,7 @@ function mergeState(base, saved) {
 function migrate(o) {
   if (!o) return o;
   // v1.7.6: the tutorial was rebuilt; anyone part way through the old one skips ahead
-  // v2.2.2: venue plots grew for the oval seat bowls. Saves hold no positions, so nothing converts; the marker only records that this save has met the new layout
+  // v2.2.2: venue plots grew for the oval seat bowls (and in the follow-up the Track plot moved 10 north, the volleyball bowl shrank). Saves hold no positions, so nothing converts; the marker only records that this save has met the new layout
   if (o.townV !== 2) o.townV = 2;
   if (o.tutV !== 2) { if (o.tut > 0 && o.tut < 99) o.tut = 99; o.tutV = 2; }
   // v1.8.2: ranks were stretched; keep the rank a player had already earned on the old scale
@@ -3034,7 +3047,8 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x6fb85e);
 const cam = new THREE.OrthographicCamera(-10, 10, 10, -10, 1, 700);
 const CAM = { tx: 4, tz: 3, zoom: 30, yaw: 0.6, pitch: 0.84, vx: 0, vz: 0, goal: null };
-const CAM_LIM = { x0: -110, x1: 90, z0: -166, z1: 55, zMin: 12, zMax: 105 }; // v2.0: north limit moved out so the back of the track is reachable
+const TRACK_SHIFT = 10; // v2.2.2 follow-up: the Track plot moved this far north so the biggest seat bowl clears the access road (saves hold no positions, so old saves load as they were)
+const CAM_LIM = { x0: -110, x1: 90, z0: -166 - TRACK_SHIFT, z1: 55, zMin: 12, zMax: 105 }; // v2.0: north limit moved out so the back of the track is reachable
 let rt = null, lowW = 200, lowH = 400;
 const postScene = new THREE.Scene(), postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 const postMat = new THREE.ShaderMaterial({
@@ -3203,7 +3217,7 @@ const PLOTS = {
   basketball: { x: 0, z: -48, w: 44, d: 34, name: 'Basketball' },
   baseball: { x: -59, z: -48, w: 48, d: 34, name: 'Baseball' },
   volleyball: { x: -73, z: -98, w: 36, d: 28, name: 'Volleyball' }, // v1.8: the beach plot in the pond district (same as DPLOTS.volleyball)
-  track: { x: -20, z: -140, w: 52, d: 31, name: 'Track', oval: true }, // v2.0: the oval plot north of the lake (same as DPLOTS.track)
+  track: { x: -20, z: -140 - TRACK_SHIFT, w: 52, d: 31, name: 'Track', oval: true }, // v2.0: the oval plot north of the lake (same as DPLOTS.track)
 };
 const worldGlow = { mesh: null };
 const lotMeshes = {};
@@ -3754,7 +3768,7 @@ const BOWL_CAM = () => [Math.sin(CAM.yaw), Math.cos(CAM.yaw)];
 // bn is a second builder for the seats that would hide the game from the camera: it is drawn about half see-through.
 // returns { top (height of the top row), A, B (outer ellipse), h }
 function ovalBowl(B, bn, GL, seats, o) {
-  const rows = o.rows, rowH = o.rowH || BOWL_ROW_H, rowD = o.rowD || BOWL_ROW_D, cx = o.cx, cz = o.cz, a0 = o.a, b0 = o.b;
+  const K = o.k || 1, rows = o.rows, rowH = o.rowH || BOWL_ROW_H, rowD = o.rowD || BOWL_ROW_D, cx = o.cx, cz = o.cz, a0 = o.a, b0 = o.b;
   const per = ellPerim(a0 + rows * rowD * 0.5, b0 + rows * rowD * 0.5), N = Math.max(32, Math.round(per / 1.25 / 4) * 4), dth = Math.PI * 2 / N;
   const seatC = o.seat, struct = o.struct, ads = o.ads && o.ads.length ? o.ads : ['#1c2541', '#e63946', '#ffffff'], aisleEvery = o.aisle || 8;
   const cam = BOWL_CAM(), tp = Math.tan(CAM.pitch), base = o.base || 0;
@@ -3779,26 +3793,26 @@ function ovalBowl(B, bn, GL, seats, o) {
       else {
         const sc = alt ? seatC : shade(seatC, 0.9);
         T.quad([pa[0], y1, pa[1]], [pb[0], y1, pb[1]], [pc[0], y1, pc[1]], [pd[0], y1, pd[1]], sc, [0, 1, 0]);
-        const e0 = ellP(cx, cz, aj - 0.12, bj - 0.12, t0), e1 = ellP(cx, cz, aj - 0.12, bj - 0.12, t1);
-        T.quad([e0[0], y1, e0[1]], [e1[0], y1, e1[1]], [e1[0], y1 + 0.26, e1[1]], [e0[0], y1 + 0.26, e0[1]], shade(seatC, 0.78), [-nx, 0, -nz]);
+        const e0 = ellP(cx, cz, aj - 0.12 * K, bj - 0.12 * K, t0), e1 = ellP(cx, cz, aj - 0.12 * K, bj - 0.12 * K, t1);
+        T.quad([e0[0], y1, e0[1]], [e1[0], y1, e1[1]], [e1[0], y1 + 0.26 * K, e1[1]], [e0[0], y1 + 0.26 * K, e0[1]], shade(seatC, 0.78), [-nx, 0, -nz]);
         if (seats && (k % 2 === 0)) { const m = ellP(cx, cz, ai + rowD * 0.55, bi + rowD * 0.55, tm), gx = m[0] / 1, g = [(m[0] - cx) / (a0 * a0), (m[1] - cz) / (b0 * b0)], gl = Math.hypot(g[0], g[1]) || 1; seats.push({ x: m[0], y: y1 + 0.05, z: m[1], ry: Math.atan2(-g[0] / gl, -g[1] / gl), row: i }); }
       }
     }
     // front wall with the ad boards around the field
     const fa = A(0) - 0.04, fb = Bz(0) - 0.04, q0 = ellP(cx, cz, fa, fb, t0), q1 = ellP(cx, cz, fa, fb, t1);
-    (bn && hides(q0[0], q0[1], H(1)) ? bn : B).quad([q0[0], base, q0[1]], [q1[0], base, q1[1]], [q1[0], base + 0.5, q1[1]], [q0[0], base + 0.5, q0[1]], ads[Math.floor(k / 3) % ads.length], [-nx, 0, -nz]);
+    (bn && hides(q0[0], q0[1], H(1)) ? bn : B).quad([q0[0], base, q0[1]], [q1[0], base, q1[1]], [q1[0], base + 0.5 * K, q1[1]], [q0[0], base + 0.5 * K, q0[1]], ads[Math.floor(k / 3) % ads.length], [-nx, 0, -nz]);
     // outer wall: plain concrete with a team colour band under the top rim, and a coping on top
-    const top = H(rows), wa = A(rows) + 0.02, wb = Bz(rows) + 0.02, w0 = ellP(cx, cz, wa, wb, t0), w1 = ellP(cx, cz, wa, wb, t1), cap = ellP(cx, cz, wa + 0.3, wb + 0.3, t0), cap1 = ellP(cx, cz, wa + 0.3, wb + 0.3, t1);
+    const top = H(rows), wa = A(rows) + 0.02, wb = Bz(rows) + 0.02, w0 = ellP(cx, cz, wa, wb, t0), w1 = ellP(cx, cz, wa, wb, t1), cap = ellP(cx, cz, wa + 0.3 * K, wb + 0.3 * K, t0), cap1 = ellP(cx, cz, wa + 0.3 * K, wb + 0.3 * K, t1);
     const WT = bn && hides(w0[0], w0[1], top + 0.8) ? bn : B;
-    WT.quad([w0[0], 0, w0[1]], [w1[0], 0, w1[1]], [w1[0], top - 0.55, w1[1]], [w0[0], top - 0.55, w0[1]], shade(struct, 0.82), [nx, 0, nz]);
-    WT.quad([w0[0], top - 0.55, w0[1]], [w1[0], top - 0.55, w1[1]], [w1[0], top + 0.7, w1[1]], [w0[0], top + 0.7, w0[1]], ads[(Math.floor(k / 5) + 1) % ads.length], [nx, 0, nz]);
-    WT.quad([w0[0], top + 0.7, w0[1]], [w1[0], top + 0.7, w1[1]], [cap1[0], top + 0.7, cap1[1]], [cap[0], top + 0.7, cap[1]], shade(struct, 1.25), [0, 1, 0]);
+    WT.quad([w0[0], 0, w0[1]], [w1[0], 0, w1[1]], [w1[0], top - 0.55 * K, w1[1]], [w0[0], top - 0.55 * K, w0[1]], shade(struct, 0.82), [nx, 0, nz]);
+    WT.quad([w0[0], top - 0.55 * K, w0[1]], [w1[0], top - 0.55 * K, w1[1]], [w1[0], top + 0.7 * K, w1[1]], [w0[0], top + 0.7 * K, w0[1]], ads[(Math.floor(k / 5) + 1) % ads.length], [nx, 0, nz]);
+    WT.quad([w0[0], top + 0.7 * K, w0[1]], [w1[0], top + 0.7 * K, w1[1]], [cap1[0], top + 0.7 * K, cap1[1]], [cap[0], top + 0.7 * K, cap[1]], shade(struct, 1.25), [0, 1, 0]);
     // rim wall inside face (behind the top row)
-    const ia = A(rows) - 0.12, ib = Bz(rows) - 0.12, i0 = ellP(cx, cz, ia, ib, t0), i1 = ellP(cx, cz, ia, ib, t1);
-    B.quad([i0[0], top, i0[1]], [i1[0], top, i1[1]], [i1[0], top + 0.7, i1[1]], [i0[0], top + 0.7, i0[1]], shade(struct, 0.9), [-nx, 0, -nz]);
+    const ia = A(rows) - 0.12 * K, ib = Bz(rows) - 0.12 * K, i0 = ellP(cx, cz, ia, ib, t0), i1 = ellP(cx, cz, ia, ib, t1);
+    B.quad([i0[0], top, i0[1]], [i1[0], top, i1[1]], [i1[0], top + 0.7 * K, i1[1]], [i0[0], top + 0.7 * K, i0[1]], shade(struct, 0.9), [-nx, 0, -nz]);
     out.push({ k, tm, nx, nz });
   }
-  return { top: H(rows), A: A(rows) + 0.3, B: Bz(rows) + 0.3, N, rows, cx, cz };
+  return { top: H(rows), A: A(rows) + 0.3 * K, B: Bz(rows) + 0.3 * K, N, rows, cx, cz };
 }
 // light towers and other pieces that belong outside the bowl: a point on the outer ellipse pushed out by d, at angle th (radians, 0 = +x, PI/2 = +z)
 const bowlOut = (bw, th, d = 1.2) => ellP(bw.cx, bw.cz, bw.A + d, bw.B + d, th);
@@ -3810,13 +3824,15 @@ const BOWL_SPEC = {
   football:   t => { const F = FIELDS[t]; return { cx: F.cx, cz: F.cz, hw: F.w / 2 + 0.4, hd: F.d / 2 + 0.4, r: 0, seat: ORANGE, ads: [BLACK, '#ffc93c', ORANGE, '#ffffff'] }; },
   basketball: t => { const C = COURTS[t]; return { cx: C.cx, cz: C.cz, hw: C.w / 2 + 0.4, hd: C.d / 2 + 0.4, r: 0, seat: PURPLE, ads: ['#1b1f3b', GOLD, PURPLE, '#ffffff'] }; },
   baseball:   t => { const H = BB_HOME[t], R = BB_R[t]; return { cx: H[0], cz: H[1] - R * 0.45, hw: R * 0.72, hd: R * 0.45 + 1, r: R * 0.5, seat: OWL_NAVY, ads: [OWL_NAVY, OWL_GOLD, '#ffffff'] }; },
-  volleyball: t => ({ cx: -72.7, cz: -99, hw: 6, hd: 9.5, r: 3, seat: SH_TEAL, ads: [SH_DEEP, SH_TEAL, '#ffd23f', SH_WHITE] }),
+  volleyball: t => ({ cx: VB.gx, cz: VB.gz, hw: VB.gL / 2 + 0.4, hd: VB.gW / 2 + 0.4, r: 2, gap: 0.5, maxB: 4.9, seat: SH_TEAL, ads: [SH_DEEP, SH_TEAL, '#ffd23f', SH_WHITE] }), // v2.2.2 follow-up: indoor court only; maxB keeps the whole bowl inside the gym walls (rows shrink with the tier)
   track:      t => ({ cx: TK.cx, cz: TK.cz, hw: TK.a + TK.ri + TK.nl * TK.lw + 0.6, hd: TK.ri + TK.nl * TK.lw + 0.6, r: TK.ri + TK.nl * TK.lw, seat: TK_CRIMSON, ads: [TK_CRIMSON, TK_SILVER, TK_WHITE] }),
 };
 function sportBowl(sp, t, lv, B, GL, seats, max) {
-  const o = BOWL_SPEC[sp](t), ef = fitEllipse(o.hw, o.hd, o.r, 2.2), BN = new Builder();
+  const o = BOWL_SPEC[sp](t), ef = fitEllipse(o.hw, o.hd, o.r, o.gap || 2.2), BN = new Builder();
   const rows = bowlRows(T6_BUILD ? 5 : t, lv.seats, max);
-  const bw = ovalBowl(B, BN, GL, seats, { cx: o.cx, cz: o.cz, a: ef.a, b: ef.b, rows, seat: o.seat, struct: t === 1 ? '#8f9aa8' : '#b8c0cc', ads: o.ads, aisle: 9 });
+  // a sport whose seats must stay inside a space (maxB = the most the bowl may reach from the court centre, sideways) scales its rows down to fit; the others keep k = 1
+  const k = o.maxB ? Math.max(0.08, Math.min(1, (o.maxB - ef.b) / (rows * BOWL_ROW_D + 0.3))) : 1;
+  const bw = ovalBowl(B, BN, GL, seats, { cx: o.cx, cz: o.cz, a: ef.a, b: ef.b, rows, k, rowH: BOWL_ROW_H * k, rowD: BOWL_ROW_D * k, seat: o.seat, struct: t === 1 ? '#8f9aa8' : '#b8c0cc', ads: o.ads, aisle: 9 });
   LAST_BW = bw; LAST_DZ = 0; BOWL_BN = BN; return bw;
 }
 function sportBowlMesh(group) { if (BOWL_BN && BOWL_BN.p.length) { const m = BOWL_BN.build(MAT.venueD); m.receiveShadow = false; group.add(m); } BOWL_BN = null; }
@@ -4525,7 +4541,7 @@ function buildVolleyball_in(t, lv) {
   spots.spawns = [[-32, -29, -81, -79], [-46, -42, -80, -78]];
   spots.plaza = [[-80, -85.4], [-72, -85.4], [-64, -85.4], [-58.5, -91], [-76, -88.5]];
   spots.sideline = []; for (let i = 0; i < 8; i++) spots.sideline.push({ x: bx - 4.2 + i * 1.2, z: bz + cW / 2 + 0.55 });
-  if (t >= 1) { sportBowl('volleyball', t, lv, B, GL, seats, max); }
+  if (t >= 2) { sportBowl('volleyball', t, lv, B, GL, seats, max); } // v2.2.2 follow-up: the bowl wraps the indoor court only, so tier 2 (beach only) has none
   const group = new THREE.Group();
   if (t >= 1) sportBowlMesh(group);
   group.add(B.build(MAT.venue)); const glow = GL.build(MAT.glow, false); group.add(glow); group.add(T.build(MAT.court, false));
@@ -4550,7 +4566,19 @@ function t6Volleyball(B, GL, GB, lv, base) {
 }
 
 // ---- people: 2-on-2 rallies on the beach court (and in the gym from tier 3) ----
-const vbGeo = new THREE.SphereGeometry(0.17, 8, 6), vbMat = new THREE.MeshLambertMaterial({ color: 0xfff6d8 });
+// v2.2.2 follow-up: a real-looking volleyball, tri-colour white, blue and yellow. Twisted panels (three colours, two rounds of them) are painted
+// on the sphere as vertex colours, so it stays one cheap mesh with one material like before. Art only: the ball moves exactly as it did.
+const vbGeo = (() => {
+  const g = new THREE.SphereGeometry(0.17, 12, 8).toNonIndexed(), pos = g.attributes.position, col = new Float32Array(pos.count * 3), pal = [new THREE.Color('#fffaf0'), new THREE.Color('#2f6fe0'), new THREE.Color('#ffd23f')], tmp = new THREE.Vector3();
+  for (let i = 0; i < pos.count; i += 3) {
+    tmp.set(0, 0, 0); for (let k = 0; k < 3; k++) tmp.x += pos.getX(i + k) / 3, tmp.y += pos.getY(i + k) / 3, tmp.z += pos.getZ(i + k) / 3;
+    const a = Math.atan2(tmp.z, tmp.x) / (Math.PI * 2) + 0.5, pl = Math.acos(Math.max(-1, Math.min(1, tmp.y / tmp.length()))) / Math.PI;
+    const c = pal[((Math.floor(a * 6 + (pl - 0.5) * 2.2) % 3) + 3) % 3];
+    for (let k = 0; k < 3; k++) { col[(i + k) * 3] = c.r; col[(i + k) * 3 + 1] = c.g; col[(i + k) * 3 + 2] = c.b; }
+  }
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3)); return g;
+})();
+const vbMat = new THREE.MeshLambertMaterial({ vertexColors: true });
 const vbPos = (c, side, slot) => { const d = side > 0 ? 1 : -1, back = slot === 0; return [c.x + d * (back ? c.L * 0.36 : c.L * 0.14), c.z + (back ? 0 : (slot === 1 ? -0.9 : 0.9))]; };
 function setupVolleyball(v) {
   (v.players || []).forEach(k => despawn(k.p)); v.players = []; (v.balls || []).forEach(m => scene.remove(m)); v.balls = []; v.rallies = [];
@@ -4590,7 +4618,7 @@ function updateVolleyball(v, dt, T) {
 // Kennel Field with bleachers, the covered stand of the Hound Fieldhouse, the roofed Silver Stadium with floodlights,
 // the crest grandstand of the Crimson Coliseum with its car park, and the Greyhound Games Park (tier 6: torch,
 // podium, flags and fireworks at night). Hurdles sit on the straight nearest the camera, the stands behind.
-const TK = { cx: -20, cz: -137, a: 9.5, ri: 5.6, lw: 0.56, nl: 6 };
+const TK = { cx: -20, cz: -137 - TRACK_SHIFT, a: 9.5, ri: 5.6, lw: 0.56, nl: 6 };
 TK.ro = TK.ri + TK.lw * TK.nl; TK.rf = TK.ro + 0.9;
 const TK_RED = '#c4452f', TK_RED2 = '#b03a27', TK_DIRT = '#c69a63', TK_DIRT2 = '#b5895a', TK_WHITE = '#f4f6f8', TK_GRASS = '#5fae4c', TK_GRASS2 = '#55a344';
 const TK_HURDLE_X = k => TK.cx - TK.a + 1.9 * k; // hurdle rows on the near straight (k = 1..9)
@@ -4768,11 +4796,12 @@ function buildTrack_in(t, lv) {
   if (t >= 1 && t <= 3) { const x = cx - a - ro - 3.4, z = cz + 4.2; B.box(2.8, 2, 2.2, '#d5dbe2', x, 0, z); B.add(G.roof, TK_CRIMSON, x, 2, z, 0, 3.1, 0.8, 2.5); B.box(1, 1.4, 0.06, '#8a5a32', x + 0.5, 0, z + 1.12); }
   // car park east of the oval (Crimson Coliseum on)
   if (t >= 4) {
-    B.box(13, 0.05, 15, '#5a5f6b', 14.5, 0.01, -141.5);
-    for (let i = 0; i < 6; i++) { B.box(0.15, 0.02, 4, '#eef1f5', 9.2 + i * 2.3, 0.07, -146.5); B.box(0.15, 0.02, 4, '#eef1f5', 9.2 + i * 2.3, 0.07, -137); }
+    const CPX = 3; // v2.2.2 follow-up: 3 east, clear of the tier 6 bowl
+    B.box(13, 0.05, 15, '#5a5f6b', 14.5 + CPX, 0.01, -141.5);
+    for (let i = 0; i < 6; i++) { B.box(0.15, 0.02, 4, '#eef1f5', 9.2 + CPX + i * 2.3, 0.07, -146.5); B.box(0.15, 0.02, 4, '#eef1f5', 9.2 + CPX + i * 2.3, 0.07, -137); }
     const cc = ['#e63946', '#3a7bd5', TK_SILVER, '#ffd23f', TK_CRIMSON, '#2fbf63', '#f4f6f8', '#1c2541'];
-    for (let i = 0; i < 10; i++) car(B, 10.3 + (i % 5) * 2.3, i < 5 ? -146.5 : -137, i < 5 ? 0 : Math.PI, cc[i % cc.length]);
-    B.box(2.2, 2, 6.5, TK_CRIMSON, 18.6, 0.25, -133.4); B.box(2.25, 0.6, 6.1, '#bfe8ff', 18.6, 1.25, -133.4); // team bus
+    for (let i = 0; i < 10; i++) car(B, 10.3 + CPX + (i % 5) * 2.3, i < 5 ? -146.5 : -137, i < 5 ? 0 : Math.PI, cc[i % cc.length]);
+    B.box(2.2, 2, 6.5, TK_CRIMSON, 18.6 + CPX, 0.25, -133.4); B.box(2.25, 0.6, 6.1, '#bfe8ff', 18.6 + CPX, 1.25, -133.4); // team bus
   }
   // spots for the people systems: fans come up from the lake path to the south gate
   spots.ent = { x: cx + 1.2, z: cz + rf + 2.9 }; spots.inside = { x: cx + 1.2, z: cz + rf + 0.8 }; spots.qTurn = cz + rf + 6.9; spots.qDir = 1;
@@ -6010,16 +6039,25 @@ function mgWindSetup() {
   const piv = new THREE.Object3D(); piv.position.set(M.gx, 3.75, pz); scene.add(piv); MG.meshes.push(piv);
   const flag = new THREE.Object3D(); piv.add(flag); // v1.7.3: the striped pennant (mgpFootball) replaces the flat flag
   M.flag = { piv, flag };
-  const el = $('#mgWind'); el.style.display = 'flex'; el.style.background = WIND_COL(mph);
-  el.innerHTML = mph < 2 ? 'Calm' : `${dir > 0 ? '' : '<b>◀</b>'}${mph} mph${dir > 0 ? '<b>▶</b>' : ''}`;
+  mgWindHud(mph, dir);
+}
+// v2.2.2 follow-up: the wind HUD. A 3D arrow (drawn as a thick, tilted arrow with a darker underside and a moving glare) coloured by strength, with the wind number above it.
+function windShade(hex, f) { const n = parseInt(hex.slice(1), 16); return '#' + [16, 8, 0].map(sh => Math.max(0, Math.min(255, Math.round(((n >> sh) & 255) * f))).toString(16).padStart(2, '0')).join(''); }
+function mgWindHud(mph, dir) {
+  const el = $('#mgWind'), c = WIND_COL(mph), pts = '2,13 38,13 38,2 68,20 38,38 38,27 2,27';
+  el.style.setProperty('--wc', c); el.style.setProperty('--wd', dir > 0 ? 1 : -1); el.style.setProperty('--ws', (2.3 - mph * 0.07).toFixed(2) + 's');
+  el.innerHTML = mph < 2 ? `<div class="wnum">Calm</div><div class="calm"></div>`
+    : `<div class="wnum">${mph}<small>mph</small></div><div class="arw"><svg viewBox="0 0 72 44" shape-rendering="crispEdges"><defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${windShade(c, 1.28)}"/><stop offset="1" stop-color="${c}"/></linearGradient><linearGradient id="wsh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="wcp"><polygon points="${pts}"/></clipPath></defs>
+      <polygon points="${pts}" transform="translate(0 6)" fill="${windShade(c, 0.5)}" stroke="#1c2541" stroke-width="3" stroke-linejoin="round"/><polygon points="${pts}" transform="translate(0 3)" fill="${windShade(c, 0.72)}"/>
+      <polygon points="${pts}" fill="url(#wg)" stroke="#1c2541" stroke-width="3" stroke-linejoin="round"/><g clip-path="url(#wcp)"><rect class="shine" x="0" y="0" width="16" height="44" fill="url(#wsh)"/></g></svg></div>`;
+  el.style.display = 'flex';
 }
 function mgWindUpdate() {
   const M = MG; if (!M || !M.flag) return;
   const w = M.wind, s = w.mph / 20, droop = (1 - s) * 1.25, flap = Math.sin(M.t * (3 + w.mph * 0.35)) * (0.06 + 0.1 * s);
   M.flag.piv.rotation.set(-w.dir * droop + flap, Math.sin(M.t * (5 + w.mph * 0.4)) * 0.12 * s, 0);
-  const el = $('#mgWind'), sc = mgScreen(new THREE.Vector3(M.gx, 3.25, M.cz + 1.5)), show = M.phase !== 'res' && M.camOn;
+  const el = $('#mgWind'), show = M.phase !== 'res' && M.camOn; // it stays put on the left now; the pennant on the post still waves
   el.style.display = show ? 'flex' : 'none';
-  if (show) el.style.transform = `translate(${clamp(sc.x, 60, innerWidth - 60).toFixed(0)}px, ${clamp(sc.y, 120, innerHeight - 200).toFixed(0)}px) translate(-50%, -100%)`;
 }
 // ---- v1.7.3 mini game polish: a real hockey net and goalie gear, a waving wind pennant, wind streaks, holder and tee ----
 const MGP = { white: new THREE.MeshLambertMaterial({ color: 0xf4f6f8 }), net: new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 }), back: new THREE.MeshBasicMaterial({ color: 0xdfe6ee, transparent: true, opacity: 0.35 }), red: new THREE.MeshLambertMaterial({ color: 0xe63946 }), navy: new THREE.MeshLambertMaterial({ color: 0x1c2541 }), cage: new THREE.MeshLambertMaterial({ color: 0x2b2f3d }), orange: new THREE.MeshLambertMaterial({ color: 0xff8c1a }), streak: new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.6 }), yellow: new THREE.MeshBasicMaterial({ color: 0xffd23f, transparent: true, opacity: 0.8 }) };
@@ -6828,12 +6866,24 @@ function statsHTML() {
   const st = S.stats, n = x => Math.round(x || 0).toLocaleString(), have = Object.keys(S.athletes).filter(id => ATH[id]).length, all = Object.keys(ATH).length;
   const venues = ownedSports().reduce((a, sp) => a + S[sp].tier + 1, 0), ms = ['O', 'H', 'F', 'B', 'D', 'V', 'T', 'M'].reduce((a, w) => a + msIdx(w), 0);
   const sec = (title, items) => `<div class="sec">${title}</div><div class="stgrid">${items.map(([k, v]) => `<div><b>${v}</b><span>${k}</span></div>`).join('')}</div>`;
-  return sec('Your complex', [['Owner level', lvlInfo().level], ['Play time', fmtTime(st.playSec)], ['Playing since', new Date(S.created).toLocaleDateString(undefined, new Date(S.created).getFullYear() === new Date().getFullYear() ? { month: 'short', day: 'numeric' } : { month: 'short', year: 'numeric' })], ['Income now', money(C.inc) + '/s'], ['Total earned', money(st.earned)], ['Teams', ownedSports().length]])
+  return sec('Your complex', [['Owner level', lvlInfo().level], ['Play time', fmtTime(st.playSec)], ['Playing since', new Date(S.created).toLocaleDateString(undefined, new Date(S.created).getFullYear() === new Date().getFullYear() ? { month: 'short', day: 'numeric' } : { month: 'short', year: 'numeric' })], ['Income now', money(C.inc) + '/s'], ['Favourite sport', favSportName()], ['Total earned', money(st.earned)], ['Teams', ownedSports().length]])
     + sec('Building', [['Upgrades bought', n(st.upgrades)], ['Times collected', n(st.collects)], ['Venues built', venues], ['Staff hires + training', n(st.staffActions)]])
     + (S.legacy && (S.legacy.retires || S.legacy.seen) ? sec('Legacy', [['Retires', n(S.legacy.retires)], ['Legacy earned', n(S.legacy.earned)], ['Rank', RANKS[lgRank()].name], ['This run', money(lgRunEarned())]]) : '')
-    + sec('Draft', [['Packs opened', n(st.packs)], ['Athletes', `${have} / ${all}`], ['Rare pulls', n(st.rare)], ['Epic pulls', n(st.epic)], ['Legendary pulls', n(st.legend)], ['GOATs', `${goatsOwnedN()} / ${goatUnits().length}`], ['Shiny cards', n(st.shiny)], ['Spirit earned', n(colState().spiritAll)], ['Collection Score', n(scoreTotal())]])
+    + sec('Draft', [['Packs opened', n(st.packs)], ['Athletes', `${have} / ${all}`], ['Rare pulls', n(st.rare)], ['Epic pulls', n(st.epic)], ['Legendary pulls', n(st.legend)], ['GOATs', `${goatsOwnedN()} / ${goatUnits().length}`], ['Shiny cards', n(st.shiny)], ['Spirit earned', n(colState().spiritAll)], ['Spirit spent', n(colState().spiritSpent)], ['Kits owned', n(kitsOwnedN())], ['GOAT statues bought', n(statuesBoughtN())], ['Album sets finished', n(albumsDoneN())], ['Collection Score', n(scoreTotal())]])
+    + lpStatsSec(sec, n)
     + sec('Objectives', [['Daily objectives', n(st.dailyDone)], ['Pass rewards', n(st.passClaims)], ['Milestones', n(ms)]])
-    + sec('Mini games', [['Games played', n(st.mgPlays)], ['Stars earned', n(st.mgStars)], ['Best Shootout', `${S.mg.best.so || 0} goals`], ['Longest field goal', `${S.mg.fgLong || 0} yd`], ['Field goal streak', S.mg.best.fg || 0], ['Best Shootaround', `${S.mg.best.bb || 0} pts`], ['Best Home Run Derby', `${S.mg.best.hr || 0} homers`], ['Derby homers', n(st.mgHomers)]]);
+    + sec('Mini games', [['Games played', n(st.mgPlays)], ['Stars earned', n(st.mgStars)], ['Best Shootout', `${S.mg.best.so || 0} goals`], ['Longest field goal', `${S.mg.fgLong || 0} yd`], ['Field goal streak', S.mg.best.fg || 0], ['Best Shootaround', `${S.mg.best.bb || 0} pts`], ['Best Home Run Derby', `${S.mg.best.hr || 0} homers`], ['Derby homers', n(st.mgHomers)], ['Best Rally', `${S.mg.best.vb || 0} touches`], ['Best 100m Hurdles', `${S.mg.best.hu || 0} pts`], ['Hurdles cleared', n(st.mgHurdles)], ['Hurdle wins', n(st.mgHuWins)], ['Times on fire', n(st.mgFire)]]);
+}
+// v2.2.2 follow-up: the sport with the most income right now (loops over the sport list)
+function favSportName() { let best = null; for (const sp of ownedSports()) if (C.v[sp] && (!best || C.v[sp].inc > C.v[best].inc)) best = sp; return best ? SPORT[best].name : 'None yet'; }
+const kitsOwnedN = () => SPORTS.reduce((a, sp) => a + ((S.kits && S.kits.own && S.kits.own[sp]) || []).length, 0); // bought kits (the free Mix and Home looks are not counted)
+const statuesBoughtN = () => Object.keys((S.col && S.col.statues) || {}).length;
+const albumsDoneN = () => SPORTS.filter(sp => colState().albums[sp]).length;
+// League Play totals across every sport. Playoff runs count from this update on (older saves never stored them).
+function lpStatsSec(sec, n) {
+  const L = lpState(), qs = SPORTS.map(sp => L.sp[sp]), sum = f => qs.reduce((a, q) => a + (f(q) || 0), 0), seasons = sum(q => q.n);
+  if (!seasons && !lpAnyOpen()) return '';
+  return sec('League Play', [['Titles', n(sum(q => (q.titles || []).length))], ['Seasons played', n(seasons)], ['Win-loss record', `${n(sum(q => q.tw))}-${n(sum(q => q.tl))}`], ['Playoff runs', n(sum(q => q.runs))]]);
 }
 
 // ---- what's new (once after each update) ----
@@ -7174,7 +7224,7 @@ function addLegacyDecor(nv, sp) {
 // and, after the first retire, the purple Hall of Fame pack: one new GOAT from any sport, priced on a fixed ladder.
 function colState() {
   if (!S.col) S.col = {};
-  const c = S.col; if (!c.albums) c.albums = {}; if (!c.floor) c.floor = {}; if (!c.spirit) c.spirit = 0; if (!c.spiritAll) c.spiritAll = 0; if (!c.hofPacks) c.hofPacks = 0;
+  const c = S.col; if (!c.albums) c.albums = {}; if (!c.floor) c.floor = {}; if (!c.spirit) c.spirit = 0; if (!c.spiritAll) c.spiritAll = 0; if (!c.spiritSpent) c.spiritSpent = 0; if (!c.hofPacks) c.hofPacks = 0;
   return c;
 }
 const owned = id => !!S.athletes[id];
@@ -7225,7 +7275,7 @@ const shinyCost = id => Math.max(1, Math.round(SHINY_COST[ATH[id].r] * (1 - SHIN
 function polish(id, btn) {
   const o = S.athletes[id], c = colState(); if (!o || o.s) return;
   const cost = shinyCost(id); if (c.spirit < cost) { if (btn) deny(btn); toast(`Need ${cost} Spirit. Duplicates from packs give Spirit.`); sfx('err'); return; }
-  c.spirit -= cost; o.s = 1; S.stats.shiny = (S.stats.shiny || 0) + 1;
+  c.spirit -= cost; c.spiritSpent = (c.spiritSpent || 0) + cost; o.s = 1; S.stats.shiny = (S.stats.shiny || 0) + 1;
   calc(); save(); sfx('legend'); spawnConfetti(40); toast(`${ATH[id].name} is shiny! +20% star power`);
   if (venues[ATH[id].sport]) SPORT[ATH[id].sport].setup(venues[ATH[id].sport]);
   if (sheetId) renderSheet(); updateHUD();
@@ -7237,7 +7287,7 @@ function openHofPack(btn) {
   if (!hofPackUnlocked()) { toast('The Hall of Fame pack opens after your first retire.'); sfx('err'); return; }
   const left = goatsLeft(); if (!left.length) { toast('You own every GOAT!'); return; }
   const price = hofPackPrice(); if (c.spirit < price) { if (btn) deny(btn); toast(`Need ${price} Spirit. Duplicates from packs give Spirit.`); sfx('err'); return; }
-  c.spirit -= price; c.hofPacks++;
+  c.spirit -= price; c.spiritSpent = (c.spiritSpent || 0) + price; c.hofPacks++;
   const unit = left[Math.floor(Math.random() * left.length)];
   for (const id of unit) { S.athletes[id] = {}; colCheckAlbum(ATH[id].sport); }
   S.stats.goats = (S.stats.goats || 0) + 1; S.stats.packs++; addXp(25); addPass(10);
@@ -7422,14 +7472,14 @@ function extraClaimable() { ensureWeekly(); return S.missions.weekly.filter(w =>
 // its plot is a construction site with crews and bobcats.
 const DPLOTS = {
   volleyball: { x: -73, z: -98, w: 36, d: 28, name: 'Volleyball', rank: 0, gate: 'e' }, // v1.8: bigger, it reaches the pond's west shore
-  track: { x: -20, z: -140, w: 52, d: 31, name: 'Track', rank: 1, gate: 's', oval: true }, // v2.0: an oval, a bit bigger, growing north
+  track: { x: -20, z: -140 - TRACK_SHIFT, w: 52, d: 31, name: 'Track', rank: 1, gate: 's', oval: true }, // v2.0: an oval, a bit bigger, growing north
   swimming: { x: 54, z: -100, w: 30, d: 26, name: 'Swimming', rank: 2, gate: 'w' },
   soccer: { x: -75, z: -136, w: 38, d: 26, name: 'Soccer', rank: 3, gate: 'e' },
 };
 const POND = LAKE; // v1.8.1: the city park lake (shape in js3.js)
 const dOpen = k => { const L = S.legacy || {}; return (L.retires || 0) >= 1 && lgRank() >= DPLOTS[k].rank; };
 // v2.0: the access road from Plex Avenue and the track's car park stay clear of trees
-const DIST_CLEAR = [[2, 35, -133, -124], [6, 23, -151, -129]];
+const DIST_CLEAR = [[2, 35, -133, -124], [9, 27, -151, -129]]; // (the second box is the Track car park, 3 east of where it was)
 function districtBlocked(x, z) {
   for (const [x0, x1, z0, z1] of DIST_CLEAR) if (x > x0 && x < x1 && z > z0 && z < z1) return true;
   for (const k in DPLOTS) { const p = DPLOTS[k]; if (Math.abs(x - p.x) < p.w / 2 + 2 && Math.abs(z - p.z) < p.d / 2 + 2) return true; }
@@ -7516,9 +7566,9 @@ function buildDistrict() {
   B.box(30, 0.06, 5, '#4b505d', 19, 0, -128); for (let x = 6; x < 32; x += 5) B.box(2.2, 0.02, 0.28, '#ffd23f', x, 0.06, -128);
   B.box(30, 0.16, 1.2, '#c9ced6', 19, 0, -131.1);
   { const R = rng(777), tp = DPLOTS.track, spots = [];
-    for (let x = -50; x <= 8; x += 2.6) for (let r = 0; r < 3; r++) spots.push([x + R() * 1.6, -157.5 - r * 3.2 - R() * 2]);
-    for (let z = -152; z <= -128; z += 3) spots.push([-50 + R() * 2.5, z + R()], [-53 + R() * 1.5, z + 1.5 + R()]);
-    for (let z = -152; z <= -134; z += 3.2) spots.push([23.5 + R() * 2, z + R()]);
+    for (let x = -50; x <= 8; x += 2.6) for (let r = 0; r < 3; r++) spots.push([x + R() * 1.6, -157.5 - TRACK_SHIFT - r * 3.2 - R() * 2]);
+    for (let z = -152 - TRACK_SHIFT; z <= -128 - TRACK_SHIFT; z += 3) spots.push([-50 + R() * 2.5, z + R()], [-53 + R() * 1.5, z + 1.5 + R()]);
+    for (let z = -152; z <= -134; z += 3.2) spots.push([27.5 + R() * 2, z + R()]);
     for (const [x, z] of spots) if (!ovalIn(tp, x, z, 2.2) && !districtBlocked(x, z) && R() < 0.85) pine(B, x, z, 0.85 + R() * 0.5); }
   g.add(B.build(MAT.std)); if (GL.p.length) g.add(GL.build(MAT.glow, false));
   if (GB.p.length) { const gm = GB.build(MAT.glass, false); gm.castShadow = false; g.add(gm); }
@@ -7791,7 +7841,7 @@ function statuesTab(sp) {
 function buyStatue(id, btn) {
   const u = goatUnits().find(x => x[0] === id), c = colState(); if (!u || statueOwned(u) || !u.every(owned)) return;
   const cost = statueCost(); if (c.spirit < cost) { if (btn) deny(btn); toast(`Need ${cost} Spirit. Duplicates from packs give Spirit.`); sfx('err'); return; }
-  c.spirit -= cost; if (!c.statues) c.statues = {}; c.statues[id] = Date.now();
+  c.spirit -= cost; c.spiritSpent = (c.spiritSpent || 0) + cost; if (!c.statues) c.statues = {}; c.statues[id] = Date.now();
   const sp = ATH[id].sport; sfx('legend'); spawnConfetti(60); fxFlash('rgba(255,216,77,.45)', 500); toast(`${ATH[id].name} statue raised!`);
   if (venues[sp]) rebuildVenue(sp, null, false); buildHall(); save(); renderSheet();
 }
@@ -7870,7 +7920,7 @@ const LP_GAP = 330, LP_FIRST = 75, LP_LIVE = 40, LP_STAGGER = 45; // seconds: be
 const LP_TITLE_GEMS = 15, LP_TITLE_PACK = 'pro', LP_PACK_DAYS = 0; // a title pays gems and that sport's Pro pack (Kian, Dec 15: the second tier, not the All-Star; sims/sim14.js). LP_PACK_DAYS > 0 would limit the pack to one title per sport per that many days
 const LP_AUTO_WAIT = 60;                            // v2.2.1: seconds between a finished season and the next one when Auto-start is on
 const LP_REVENGE_SECS = 90, LP_REVENGE_SPIRIT = 2, LP_INBOX_MAX = 40;
-const LP_SP0 = () => ({ n: 0, st: 'off', g: 0, w: 0, l: 0, next: 0, sched: [], po: 0, faced: [], opp: -1, titles: [], rv: {}, rvPaid: {}, plan: 'bal', live: null, tw: 0, tl: 0, packAt: 0 });
+const LP_SP0 = () => ({ n: 0, st: 'off', g: 0, w: 0, l: 0, next: 0, sched: [], po: 0, faced: [], opp: -1, titles: [], rv: {}, rvPaid: {}, plan: 'bal', live: null, tw: 0, tl: 0, packAt: 0, runs: 0 });
 let lpRef = null, lpAway = { w: 0, l: 0 };
 function lpState() {
   if (S.league && S.league === lpRef) return lpRef;
@@ -8000,7 +8050,7 @@ function lpApply(sp, res, quiet) {
   if (!res.po) {
     q.g++; if (res.win) q.w++; else q.l++;
     if (q.g >= LP_REG) {
-      if (q.w >= LP_QUAL) { q.st = 'po'; q.po = 0; q.opp = lpPlayoffOpp(1, q.faced, Math.random); q.faced.push(q.opp); e.end = 'po'; }
+      if (q.w >= LP_QUAL) { q.st = 'po'; q.po = 0; q.runs = (q.runs || 0) + 1; q.opp = lpPlayoffOpp(1, q.faced, Math.random); q.faced.push(q.opp); e.end = 'po'; }
       else { q.st = 'done'; e.end = 'miss'; }
     }
   } else if (res.win) {

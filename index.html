@@ -241,7 +241,7 @@ input.cname{width:100%;font:inherit;font-size:20px;padding:10px 12px;border:3px 
 #gems{font-size:21px;font-weight:700;display:inline-block}
 #gear{width:46px;height:44px;flex:none;display:grid;place-items:center;padding:0;margin-top:6px}
 /* iPhones with a notch or Dynamic Island: the HUD tucks in beside it. Level badge and cash on the left, gems (and the gear) on the right, side buttons stacked below. */
-body.notch #top{display:grid;grid-template-columns:minmax(0,1fr) 122px minmax(0,1fr);gap:0;padding:6px 8px 0}
+body.notch #top{display:grid;grid-template-columns:minmax(0,1fr) 122px minmax(0,1fr);gap:0;padding:calc(var(--sat) + 6px) 8px 0}
 body.notch #top .tl,body.notch #top .tr{display:flex;align-items:flex-start;gap:6px;min-width:0}
 body.notch #top .tl{grid-column:1}body.notch #top .tr{grid-column:3;justify-content:flex-end}
 body.notch #lvl,body.notch .obadge,body.notch .obadge img{width:42px}
@@ -256,7 +256,7 @@ body.notch #gemB .ico svg{width:20px;height:20px}
 body.notch #gems{font-size:17px}
 body.notch #gear{width:36px;height:36px;margin-top:2px}
 .side{position:fixed;top:calc(var(--sat) + 80px);z-index:15;display:flex;flex-direction:column;gap:12px;transition:opacity .2s}
-body.notch .side{top:calc(var(--sat) + 10px)}
+body.notch .side{top:calc(var(--sat) + 62px)}
 #sideL{left:10px}#sideR{right:10px}
 .sw{position:relative}
 .sbtn{width:58px;height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:14px;font-weight:700;padding:0}
@@ -1116,6 +1116,8 @@ const PATCH_NOTES = [
     ['update', 'Every venue now has one big oval seat bowl for all six sports. Tier 2 starts the bowl, every side is the same height, and tier 6 is the tallest. Seats wear your team colours with aisles, and the sections nearest the camera are see-through so the game stays in view.'],
     ['update', 'Draft page: the Spirit meter is now the purple Spirit shard with your number in the top right, the Hall of Fame pack sits under the sport buttons on every sport, and the page has a dark space look with a slowly drifting nebula and twinkling stars (still while you scroll, and off in Calm effects).'],
     ['tweak', 'Switching sports slides smoothly in every tab with sport buttons. The button you tap squashes, far jumps glide past every sport in between in about half a second, and the town keeps running. Calm effects skips the slide.'],
+    ['fix', 'The top bar now sits below the iPhone clock and battery. New Notched iPhone setting: On keeps cash left and gems right, Off makes cash and gems bigger side by side.'],
+    ['fix', 'Sport buttons no longer slide on the Roster and Collection pages (they have the most to draw), so they switch instantly there.'],
     ['fix', 'Stalls, light towers and entrances moved to sit outside the new bowls so nothing pokes into the seats.'],
   ] },
   { v: '2.2.1', date: 'Dec 15, 2026', items: [
@@ -8367,7 +8369,8 @@ const lvlBand = L => Math.min(4, Math.floor(L / 10)); // 1-9 bronze, 10-19 silve
 const BADGE_ART = ['badge_bronze', 'badge_silver', 'badge_gold', 'badge_platinum', 'badge_diamond'];
 let hudCash = null, hudGems = null, hudBand = -1;
 function hudPop(el) { if (el.animate) el.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.3)' }, { transform: 'scale(1)' }], { duration: 240, easing: 'ease-out' }); }
-function hudLayout() { const sat = $('#satProbe').getBoundingClientRect().top || 0; body.classList.toggle('notch', sat >= 40 && innerHeight > innerWidth); }
+function notchOn() { return document.body.classList.contains('notch') || (S.settings.notch === undefined ? false : S.settings.notch); }
+function hudLayout() { const sat = $('#satProbe').getBoundingClientRect().top || 0, auto = sat >= 40, pref = S && S.settings && S.settings.notch; body.classList.toggle('notch', (pref === undefined ? auto : pref) && innerHeight > innerWidth); } // v2.2.2: Notched iPhone setting (unset = detect); the whole HUD sits below the status bar
 addEventListener('resize', hudLayout);
 function updateHUD() {
   const ct = hudMoney(S.cash); if (ct !== lastCashTxt) { $('#cash').textContent = ct; lastCashTxt = ct; }
@@ -8688,7 +8691,7 @@ function segSwitch(btn) {
   if (from === to) return;
   const b = $('#shBody'), old = b.querySelector('.swpIn');
   if (btn.animate && !S.settings.calm) btn.animate([{ transform: 'scale(1,1)' }, { transform: 'scale(1.18,.78)' }, { transform: 'scale(.94,1.08)' }, { transform: 'scale(1,1)' }], { duration: 240, easing: 'ease-out' });
-  if (S.settings.calm || !old) { sheetSport = to; resetScroll = true; renderSheet(); return; }
+  if (S.settings.calm || !old || ['roster', 'book'].includes(sheetId)) { sheetSport = to; resetScroll = true; renderSheet(); return; }
   const i0 = SPORTS.indexOf(from), i1 = SPORTS.indexOf(to), dir = i1 > i0 ? 1 : -1, seq = [old.innerHTML.replace(/ id="[^"]*"/g, '')];
   for (let i = i0 + dir; i !== i1; i += dir) seq.push(paneHTML(SPORTS[i]));
   sheetSport = to; resetScroll = true; renderSheet();
@@ -8905,6 +8908,7 @@ function settingsHTML() {
   <div class="row"><div class="tile">${icon('whistle', 28)}</div><div class="mid"><div class="nm">Sound effects</div><div class="slider"><input type="range" min="0" max="100" value="${Math.round(S.settings.sfx * 100)}" data-set="sfx" aria-label="Sound effects volume"></div></div></div>
   <div class="row"><div class="tile">${icon('moon', 28)}</div><div class="mid"><div class="nm">Time of day</div><div class="sub">${dm === 'real' ? 'Matches your clock' : dm === 'day' ? 'Always day' : 'Always night'}</div></div><button class="btn navy" data-act="daymode">${dm === 'real' ? 'Real time' : dm === 'day' ? 'Day' : 'Night'}</button></div>
   <div class="row"><div class="tile">${icon('star', 28)}</div><div class="mid"><div class="nm">Number style</div><div class="sub">${S.settings.sci ? 'Scientific, like 1.5e12' : 'Letters, like 1.5T'}</div></div><button class="btn navy" data-act="numstyle">${S.settings.sci ? 'Scientific' : 'Letters'}</button></div>
+  <div class="row"><div class="tile">${icon('gear', 28)}</div><div class="mid"><div class="nm">Notched iPhone</div><div class="sub">${notchOn() ? 'Cash on the left, gems on the right, below the status bar' : 'Bigger cash and gems side by side'}</div></div><button class="btn navy" data-act="notch">${notchOn() ? 'On' : 'Off'}</button></div>
   <div class="row"><div class="tile">${icon('whistle', 28)}</div><div class="mid"><div class="nm">Calm effects</div><div class="sub">${S.settings.calm ? 'No screen flashes or shaking' : 'Flashes and shaking on big moments'}</div></div><button class="btn navy" data-act="calm">${S.settings.calm ? 'On' : 'Off'}</button></div>
   <button class="btn wide blue" data-act="help">${ico('clip', 20)} Help and glossary</button><div style="height:10px"></div>
   <button class="btn wide blue" data-act="notes">${ico('clip', 20)} Patch Notes</button><div style="height:10px"></div>
@@ -9238,6 +9242,7 @@ $('#shBody').addEventListener('click', e => {
     case 'help': openSheet('help'); break;
     case 'debug': debugCopy(); sfx('click'); break;
     case 'numstyle': S.settings.sci = !S.settings.sci; SCI = !!S.settings.sci; updateHUD(); renderSheet(); sfx('click'); break;
+    case 'notch': S.settings.notch = !notchOn(); hudLayout(); renderSheet(); sfx('click'); save && save(); break;
     case 'calm': S.settings.calm = !S.settings.calm; renderSheet(); sfx('click'); break;
     case 'daymode': { const m = ['real', 'day', 'night'], cur = S.settings.day || 'real'; S.settings.day = m[(m.indexOf(cur) + 1) % 3]; dayMode = S.settings.day; applyDayNight(); renderSheet(); sfx('click'); break; }
     case 'retut': S.tut = 0; coachStep = -1; closeSheet(); renderCoach(); break;

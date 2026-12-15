@@ -87,6 +87,82 @@ input.cname{width:100%;font:inherit;font-size:20px;padding:10px 12px;border:3px 
 #misBtn{width:82px;font-size:11.5px;letter-spacing:-.02em} /* v1.8: OBJECTIVES fits */
 </style>
 </head>
+
+<style>
+/* ===== v2.2 Lineup board + League Play ===== */
+#lpBtn{font-size:14px}
+.trt{display:inline-block;font-size:12px;font-weight:700;line-height:1;padding:3px 6px 2px;border-radius:6px;background:var(--tc);color:#fff;border:2px solid rgba(0,0,0,.35);text-shadow:0 1px 0 rgba(0,0,0,.35);margin:2px 3px 0 0;white-space:nowrap}
+.trt.lg{font-size:14px;padding:4px 8px 3px}.trt.cap{background:#ffd23f;color:var(--navy);text-shadow:none}
+.trs{margin-top:1px}.trline{text-align:center;margin:4px 0}.sub.tight{margin:3px 0}
+.lpst{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 2px}.lpst div{background:#fff;border:2px solid var(--navy);border-radius:10px;padding:5px 6px;text-align:center}.lpst b{display:block;font-size:13px;color:var(--muted)}.lpst span{font-size:15px}
+.luhd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 8px}.luhd b{display:block;font-size:18px}.luhd span{font-size:14px;color:var(--muted)}.luhd span.g{color:#1f9d4f;font-weight:700}.luhd .btn{margin:0;min-width:0;padding:7px 10px;font-size:15px}.luhd .btn.on{background:var(--navy2)}
+.luboard{position:relative;height:380px;border:3px solid var(--navy);border-radius:14px;overflow:hidden;box-shadow:0 3px 0 rgba(28,37,65,.3);image-rendering:pixelated;margin-bottom:6px}
+.luboard .lbm{position:absolute;inset:0;pointer-events:none}
+.lb-rink{background:#eef7ff}.lb-rink .lbm{border:6px solid #f4f8fb;border-radius:40px;margin:8px;background:linear-gradient(#0000 calc(50% - 2px),#e63946 calc(50% - 2px) calc(50% + 2px),#0000 0),linear-gradient(#0000 31%,#3a7bd5 31% 33%,#0000 0 67%,#3a7bd5 67% 69%,#0000 0);box-shadow:inset 0 0 0 3px #9fb7cf}
+.lb-field{background:repeating-linear-gradient(#3aa35a 0 22px,#34964f 22px 44px)}.lb-field .lbm{background:linear-gradient(#0000 calc(55% - 2px),#ffd23f calc(55% - 2px) calc(55% + 1px),#0000 0),repeating-linear-gradient(#0000 0 43px,rgba(255,255,255,.55) 43px 45px);margin:0 6%;border-left:3px solid #fff;border-right:3px solid #fff}
+.lb-court{background:linear-gradient(90deg,#1c2541 0 16%,#d9a066 16% 84%,#1c2541 84%)}.lb-court .lbm{left:16%;right:16%;background:radial-gradient(circle at 50% 100%,#0000 0 58px,#fff 58px 61px,#0000 61px),linear-gradient(90deg,#0000 calc(50% - 30px),rgba(0,0,0,.08) calc(50% - 30px) calc(50% + 30px),#0000 0);border:3px solid #fff;border-top:0;border-bottom:0}
+.lb-diamond{background:#3aa35a}.lb-diamond .lbm{inset:auto;left:50%;top:50%;width:42%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(45deg);background:#c98a4b;border:4px solid #fff;box-shadow:0 0 0 18px #c98a4b33}
+.lb-beach{background:#ecd59a}.lb-beach .lbm{inset:52% 24% 4% 24%;border:3px solid #1fa3a3;background:linear-gradient(#1c2541 0 4px,#0000 4px)}
+.lb-oval{background:#3aa35a}.lb-oval .lbm{margin:6px;border:22px solid #c8553d;border-radius:120px;box-shadow:inset 0 0 0 2px #fff,0 0 0 2px #fff}
+.lus{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:0;padding:0;background:none;border:0;cursor:pointer;z-index:1}
+.lus .lua{width:40px;height:48px;border-radius:8px;border:3px solid var(--navy);display:grid;place-items:center;overflow:hidden;box-shadow:0 2px 0 rgba(0,0,0,.4)}
+.lus .lua svg{width:36px;height:45px}
+.lus b{margin-top:-6px;font-size:12px;line-height:1;padding:2px 5px 1px;border-radius:5px;background:var(--navy);color:#fff;border:2px solid #fff}
+.lus.fit .lua{border-color:#22c55e;box-shadow:0 0 0 2px #22c55e,0 2px 0 rgba(0,0,0,.4)}.lus.fit b{background:#1f9d4f}
+.lus.empty .lua{background:rgba(255,255,255,.35);border-style:dashed}
+.lus em{position:absolute;top:-6px;right:-8px;font-style:normal;font-size:12px;font-weight:800;width:20px;height:20px;border-radius:50%;background:#ffd23f;color:var(--navy);border:2px solid var(--navy);display:grid;place-items:center}
+.lupks{max-height:52vh;overflow:auto;display:flex;flex-direction:column;gap:6px;margin:6px 0}
+.lupk{display:flex;gap:8px;align-items:center;text-align:left;background:#fff;border:2px solid var(--navy);border-radius:10px;padding:5px;font-family:inherit;color:var(--ink)}.lupk.on{background:#fff3c4}
+.lupk .tile{width:40px;height:46px}.lupk .mid{display:flex;flex-direction:column;min-width:0}.lupk b{font-size:16px}.lupk small{font-size:13px;color:var(--muted)}.lupk i.g{color:#1f9d4f;font-style:normal;font-weight:700}.lupk em{font-style:normal;font-size:12px;font-weight:700;margin-left:4px;color:var(--navy2)}
+.lphead{border:3px solid var(--navy);border-radius:14px;padding:8px 10px;margin-bottom:10px;text-align:center;color:#fff;background:linear-gradient(160deg,var(--c1),color-mix(in srgb,var(--c1) 50%,#0b1024));box-shadow:0 3px 0 var(--navy)}
+.lphead small{display:block;font-size:13px;letter-spacing:.06em;opacity:.9}.lphead b{display:block;font-size:40px;line-height:1;color:#ffd23f;text-shadow:0 3px 0 rgba(0,0,0,.4)}.lphead span{font-size:16px}
+.lpnext .lpRb{width:50px;height:50px;flex:none;border-radius:10px;border:2px solid var(--navy);display:grid;place-items:center;font-weight:800;font-size:15px;color:var(--r2);background:var(--r1)}
+.lpnext b.live{color:#e63946}.tag.rvl{background:#e63946}.tag.w{background:#1f9d4f}.tag.l{background:#8a94a6}.tag.new{background:#e63946}.tag.gold{background:#f4b400;color:var(--navy)}
+.lpplan{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 2px}.lpplan button{font-family:inherit;font-size:16px;font-weight:700;padding:8px 4px;border:3px solid var(--navy);border-radius:10px;background:#fff;color:var(--navy)}.lpplan button.on{background:var(--navy);color:#ffd23f}
+.lpldr{background:#fff;border:2px solid var(--navy);border-radius:10px;padding:6px 10px;margin:0 0 8px;font-size:14px}.lpldr b{display:block;font-size:13px;color:var(--muted)}.lpldr span{display:block}
+.lpih{margin:14px 2px 6px;font-size:18px}.lpih small{font-size:13px;color:var(--muted);font-weight:400}
+.lpres{padding-bottom:10px}.lpres.new{background:#fffbe8}.lpres .tile{width:44px;height:44px}
+.lpshelf{background:radial-gradient(circle at 50% 0,#3a2a12,#1b1209);border:3px solid var(--navy);border-radius:14px;padding:8px 10px;margin:10px 0 4px;color:#ffe9b0}.lpshelf>b{font-size:15px}
+.lpcups{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 2px;border-bottom:6px solid #7a4b2a}.lpc{display:flex;flex-direction:column;align-items:center;min-width:62px;filter:drop-shadow(0 0 6px rgba(255,210,63,.5))}.lpc i{font-style:normal;font-size:14px;display:flex;align-items:center;gap:2px}.lpc small{font-size:11px;opacity:.75}
+#lpToasts{position:fixed;right:8px;bottom:calc(var(--sab) + 100px);z-index:64;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.lpT{display:flex;align-items:center;gap:8px;text-align:left;font-family:inherit;color:#fff;background:#0d1326;border:3px solid var(--tc);border-radius:12px;padding:6px 10px 6px 6px;box-shadow:0 3px 0 rgba(0,0,0,.45);animation:lpin .3s ease-out;max-width:72vw}
+.lpT b{display:block;font-size:17px;color:#ffd23f;font-family:'Jersey 15',monospace;letter-spacing:.04em}.lpT.loss b{color:#cfd6de}.lpT small{font-size:13px;opacity:.85}.lpT .lpTi{width:32px;height:32px;border-radius:8px;background:var(--tc);display:grid;place-items:center}.lpT.out{opacity:0;transform:translateX(30px);transition:.3s}
+@keyframes lpin{from{transform:translateX(40px);opacity:0}}
+.lpCard,.lpTitle{position:fixed;inset:0;z-index:78;background:rgba(5,8,18,.72);display:flex;align-items:center;justify-content:center;padding:16px;animation:lpfade .2s}.lpCard.out,.lpTitle.out{opacity:0;transition:.22s}
+@keyframes lpfade{from{opacity:0}}
+.lpBox{width:100%;max-width:370px;background:#0b1020;border:4px solid #2b3a67;border-radius:16px;box-shadow:0 0 0 3px #05070f,0 6px 0 #05070f,0 0 30px rgba(111,224,255,.25);padding:12px 12px 14px;color:#fff;text-align:center;transform-origin:50% 50%;animation:lpzoom .35s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes lpzoom{from{transform:scale(.8)}}
+.po1 .lpBox{max-width:385px;border-color:#6fe0ff}.po2 .lpBox{max-width:400px;border-color:#ffd23f}.po3 .lpBox{max-width:420px;border-color:#ffd23f;box-shadow:0 0 0 3px #05070f,0 6px 0 #05070f,0 0 40px rgba(255,210,63,.55)}
+.lpTop{font-family:'Pixelify Sans',sans-serif;font-size:15px;letter-spacing:.08em;color:#6fe0ff;margin-bottom:6px}.po2 .lpTop,.po3 .lpTop{color:#ffd23f;font-size:18px}
+.lpBoard{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:4px;background:#05070f;border:3px solid #1c2541;border-radius:10px;padding:8px 6px;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:4px 4px}
+.lpTeam b{display:block;font-size:14px;line-height:1.1;padding:3px 4px;border-radius:6px;min-height:32px;display:grid;place-items:center}.lpTeam.us b{background:var(--c1);color:#fff}.lpTeam.them b{background:var(--r1);color:var(--r2)}
+.lpNum{display:block;font-family:'Jersey 15',monospace;font-size:64px;line-height:1;color:#ffd23f;text-shadow:0 0 10px rgba(255,210,63,.7),0 0 2px #fff}.po1 .lpNum{font-size:70px}.po2 .lpNum{font-size:78px}.po3 .lpNum{font-size:88px}
+.loss .lpTeam.us .lpNum{color:#cfd6de;text-shadow:0 0 6px rgba(207,214,222,.4)}.win .lpTeam.them .lpNum{color:#cfd6de;text-shadow:0 0 6px rgba(207,214,222,.4)}
+.lpDash{font-family:'Jersey 15',monospace;font-size:40px;color:#6b7280;padding-bottom:12px}
+.lpFinal{font-family:'Pixelify Sans',sans-serif;font-size:18px;letter-spacing:.1em;margin:8px 0 2px;opacity:0}.lpFinal.on{opacity:1}.lpOT{color:#ff4d6d;animation:lpflash .35s steps(2) 6}
+@keyframes lpflash{50%{opacity:0}}
+.lpSets{font-size:15px;color:#9fe7ff}
+.lpPerf{display:flex;align-items:center;gap:10px;text-align:left;background:#141b36;border:2px solid #2b3a67;border-radius:10px;padding:6px;margin:8px 0 4px}.lpPerf .tile{width:44px;height:52px}.lpPerf small{display:block;font-size:12px;color:#ffd23f;letter-spacing:.08em}.lpPerf b{display:block;font-size:18px}.lpPerf i{font-style:normal;font-size:15px;color:#9fe7ff}
+.lpFlav{font-size:15px;color:#e4e9f2;margin:4px 0}
+.lpRec{font-size:14px;color:#9aa3ad}.lpRev{margin:6px 0;font-size:17px;color:#ffd23f;font-family:'Pixelify Sans',sans-serif}.lpEnd{margin:6px 0;font-size:15px;color:#fff;background:#141b36;border-radius:8px;padding:5px}.lpEnd.gold{color:#1b1f3b;background:#ffd23f;font-weight:700}
+.lpReact{height:0;overflow:visible}.lpReact .shrug{display:inline-block;font-size:26px;color:#cfd6de;opacity:0}.lpReact.on .shrug{animation:shrug .9s ease-out forwards}
+@keyframes shrug{0%{opacity:0;transform:translateY(-34px) scale(.6)}40%{opacity:1;transform:translateY(-44px) rotate(-6deg)}70%{transform:translateY(-44px) rotate(6deg)}100%{opacity:.9;transform:translateY(-44px)}}
+.lpBox .btn.wide{margin-top:14px}
+.lpTB{width:100%;max-width:380px;background:var(--paper);border:4px solid var(--navy);border-radius:18px;box-shadow:0 6px 0 var(--navy),0 0 40px rgba(255,210,63,.6);padding:14px;text-align:center;animation:lpzoom .45s cubic-bezier(.2,.9,.3,1.3)}
+.lpTH{font-family:'Pixelify Sans',sans-serif;font-size:40px;color:#ffd23f;text-shadow:0 3px 0 var(--navy),2px 2px 0 var(--navy),-2px 2px 0 var(--navy);letter-spacing:.06em}.lpTS{font-size:16px;color:var(--muted)}
+.lpTV{display:flex;justify-content:center;align-items:flex-end;gap:18px;margin:10px 0}
+.lpPen{width:70px;height:96px;background:var(--c1);color:#fff;border:3px solid var(--navy);clip-path:polygon(0 0,100% 0,100% 82%,50% 100%,0 82%);display:flex;flex-direction:column;align-items:center;padding-top:8px;box-shadow:inset 0 6px 0 var(--c2);animation:lpsway 2.4s ease-in-out infinite;transform-origin:50% 0}
+.lpPen b{font-family:'Jersey 15',monospace;font-size:28px;line-height:1;color:#ffd23f}.lpPen small{font-size:11px;letter-spacing:.08em}
+@keyframes lpsway{50%{transform:rotate(4deg)}}
+.lpCup{animation:lpbob 1.6s ease-in-out infinite;filter:drop-shadow(0 0 10px rgba(255,210,63,.8))}@keyframes lpbob{50%{transform:translateY(-6px)}}
+.lpTM{display:flex;gap:10px;align-items:center;text-align:left;background:#fff;border:2px solid var(--navy);border-radius:12px;padding:6px 8px;font-size:15px}.lpTM b{display:block;font-size:13px;color:var(--muted)}.lpTM .face{flex:none;width:50px;display:grid;place-items:center}
+.lpTR{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;margin:10px 0 4px;font-size:16px;font-weight:700}.lpTR span{display:flex;align-items:center;gap:4px}.lpTR .g{color:#1f9d4f}
+.btn.gold{background:#ffc93c;color:var(--navy);text-shadow:none}
+.mgpick{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x mandatory}
+.mgpa{flex:none;width:84px;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border:3px solid var(--navy);border-radius:12px;background:#fff;font-family:inherit;color:var(--ink)}.mgpa.on{background:#fff3c4;box-shadow:0 0 0 3px #ffc93c}
+.mgpa .tile{width:46px;height:54px}.mgpa b{font-size:14px;max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mgpa small{font-size:11px;color:var(--muted)}
+.mgpp{min-height:40px}
+</style>
 <body>
 <style>
 #game{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;background:#6fb85e}
@@ -148,7 +224,7 @@ input.cname{width:100%;font:inherit;font-size:20px;padding:10px 12px;border:3px 
   <button id="gear" class="board" aria-label="Settings"><span class="ico" data-i="gear" data-s="28"></span></button>
 </div>
 <div id="sideL" class="side"><div class="sw"><button id="passBtn" class="sbtn board stub"><span class="ico" data-i="ticket" data-s="34"></span>PASS<small id="passLv">Lv 1</small></button><span class="dot" id="passDot">!</span></div><div class="sw" id="mgSw" style="display:none"><button id="mgBtn" class="sbtn board mgb"><span class="mgbIco" id="mgbIco"><span class="ico" data-i="puck" data-s="30"></span></span><b>PLAY</b><span class="mgpips" id="mgbPips"><i></i><i></i><i></i></span></button><span class="mgbT" id="mgbT"></span></div></div>
-<div id="sideR" class="side"><div class="sw"><button id="misBtn" class="sbtn board"><span class="ico" data-i="clip" data-s="30"></span>OBJECTIVES</button><span class="dot" id="misDot">!</span></div></div>
+<div id="sideR" class="side"><div class="sw"><button id="misBtn" class="sbtn board"><span class="ico" data-i="clip" data-s="30"></span>OBJECTIVES</button><span class="dot" id="misDot">!</span></div><div class="sw" id="lpSw" style="display:none"><button id="lpBtn" class="sbtn board lpb"><span class="ico" data-i="cup" data-s="30"></span>LEAGUE</button><span class="dot" id="lpDot">!</span></div></div>
 
 <style>
 #tabs{position:fixed;left:6px;right:6px;bottom:calc(var(--sab) + 6px);z-index:30;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;gap:3px;padding:7px 5px 10px;overflow:visible;background:linear-gradient(#27386a,#141c3a);border:3px solid #05070f;border-radius:6px;box-shadow:0 3px 0 #05070f,inset 0 0 0 2px #4d73c4,inset 0 -4px 0 #0c1228}
@@ -944,6 +1020,18 @@ function passReward(i) { // i = 0-based level index (packs rotate through the sp
   return { type: 'cash', mins: (2 + i * 0.15) * 0.7 }; // v2.0.2: about 30% less Season Pass cash
 }
 const PATCH_NOTES = [
+  { v: '2.2', name: 'Banner Season', date: 'Dec 15, 2026', items: [
+    ['update', 'League Play: from a sport\'s third venue, your team plays a season of 8 games in the background, one every few minutes, about an hour a season. Win 4 to make the playoffs: three rounds, and only the Final pays out. When a season ends, the league waits until you tap Start next season.'],
+    ['update', 'Every game lands as a retro arcade scoreboard card with the top performer and a word about them. Cards pop up in the corner (tap to open) and collect on the new LEAGUE button, with a counter for the ones you have not seen. No ties: overtime is sudden death.'],
+    ['update', 'Each venue gets a league tower. On game days its jumbotron shows the live score and the rival\'s name; the rest of the time it shows your record and your captain\'s name in lights. In the playoffs the venue is taken over: spotlights sweep the sky and the house fills up.'],
+    ['update', 'Win the Final for a championship banner on the tower (season number and sport icon in your team colours, +1% income in that sport each, up to +5%), a cup on the Hall of Fame shelf, 15 gems and a Pro pack for that sport. Max Deals has a few words about it.'],
+    ['update', 'Rivals: a team that knocks you out of the playoffs becomes your rival. Beat them in a later season for a revenge bonus: a burst of cash and 2 Spirit, once per rival per season.'],
+    ['update', 'The Roster tab is now a Lineup board: a pixel rink, field, court, diamond, beach or track with a spot for every position. Athletes playing their own position add up to +5% income to their sport. Auto-fill places your best athletes for you and keeps up as you sign new ones, until you change a spot. Pick a captain to wear the C.'],
+    ['update', 'Traits: every athlete has one of six traits (Clutch, Speedster, Wall, Sniper, Veteran, Rookie), and GOATs have two. Rookies grow into Veterans after 24 league games. Cards now show season and career stats: goals and assists, yards and touchdowns, points and rebounds, hits and home runs, kills and aces, points and event wins.'],
+    ['update', 'Mini games: pick who plays before you start (your last pick is ready to go). They take the field, and their trait gives a small perk: Sniper a wider target, Speedster 3 more seconds, Wall saves your streak once, Veteran +10% cash, Clutch +15% cash on a 3-star run, Rookie +50% XP and pass points.'],
+    ['tweak', 'Game plans: choose Attack, Balanced or Defend for the next game. Attack makes games wild, the underdog\'s best shot; Defend keeps them tight when you are favoured.'],
+    ['tweak', 'Welcome back adds one line for league games played while you were away. League titles, athlete stats and your lineup stay when you retire.'],
+  ] },
   { v: '2.1.2', date: 'Dec 14, 2026', items: [
     ['update', 'Kits: a new Kits tab for every sport on the Collection page. Buy Away, Third, Retro and a black-and-gold GOAT kit with gems (hockey also has Winter, Heritage, Blackout and Golden). The kit you wear shows on every card of that sport, in its mini game and on the venue. The GOAT kit opens once you own one of that sport\'s GOATs.'],
     ['update', 'GOAT statues: a new Statues tab. Spend Spirit (about a third of a Hall of Fame pack) to raise a gold statue of a GOAT you own, in their signature pose with a plaque. It stands on the front lawn of that sport\'s plot, with a matching one beside the Hall of Fame.'],
@@ -1799,6 +1887,150 @@ const XP_OFF = { hockey: 0, football: 2, basketball: 3, baseball: 4, volleyball:
 function upgradeXp(t, sp = 'hockey') { return 15 + 12 * (t + (XP_OFF[sp] || 0)); }
 // v1.7.2: XP for building the next venue tier (nt = the new tier number, 1 = second venue); doubled from 150 per step
 function tierXp(sp, nt) { return 300 * (nt + (XP_OFF[sp] || 0)); }
+// ===== v2.2 LEAGUE CORE (shared by game + sim): lineup slots, athlete traits and the League Play game model =====
+// Pure data and maths only (no DOM, no three.js, no save), so sims/sim14.js runs the exact same rules as the game.
+// Every table is keyed by sport and the code loops over it: no sport is ever named in the logic.
+
+// ---- income boosts (decided Dec 15): lineup up to +5%, banners up to +5% per sport, about +10% together at most ----
+const LU_MAX_BOOST = 0.05;                       // every lineup slot filled by a matching position
+const LP_BANNER_STEP = 0.01, LP_BANNER_CAP = 0.05; // +1% income per championship banner in that sport, capped at +5%
+const LP_TOTAL_CAP = 0.10;
+
+// ---- lineup slots: real positions per sport, matching the card position names. A tier with N roster spots uses the first N ----
+const LU_SLOTS = {
+  hockey: ['C', 'G', 'LW', 'RW', 'D', 'D', 'C', 'LW', 'RW', 'D', 'D', 'G'],
+  football: ['QB', 'RB', 'WR', 'OL', 'DL', 'LB', 'WR', 'TE', 'CB', 'S', 'OL', 'DL', 'K', 'LB'],
+  basketball: ['PG', 'SG', 'C', 'SF', 'PF', 'PG', 'SG', 'SF', 'PF', 'C', 'PG', 'SG', 'SF', 'PF'],
+  baseball: ['P', 'C', 'SS', '1B', 'CF', '2B', '3B', 'LF', 'RF', 'P', 'SS', 'CF', '1B', 'P'],
+  volleyball: ['B', 'D', 'B', 'D', 'B', 'D', 'B', 'D', 'B', 'D', 'B', 'D', 'B', 'D'],
+  track: ['SP', 'HU', 'DI', 'LJ', 'HJ', 'PV', 'TH', 'SP', 'RE', 'DI', 'HU', 'LJ', 'TH', 'SP'],
+};
+// Auto-fill: the same top athletes by star power as before 2.2 (so nobody's income drops), arranged so as many as possible
+// stand in their own position. ids are sorted best first; pos(id) gives the card position. Returns n slots (null = empty).
+function luArrange(slotPos, ids, n, pos) {
+  const want = slotPos.slice(0, n), out = Array(n).fill(null), left = ids.slice(0, n);
+  for (let i = 0; i < n; i++) { const j = left.findIndex(id => pos(id) === want[i]); if (j >= 0) out[i] = left.splice(j, 1)[0]; }
+  for (let i = 0; i < n; i++) if (!out[i] && left.length) out[i] = left.shift();
+  return out;
+}
+function luFitCount(slotPos, slots, pos) { let k = 0; slots.forEach((id, i) => { if (id && pos(id) === slotPos[i]) k++; }); return k; }
+const luBoostFor = (fit, n) => n > 0 ? LU_MAX_BOOST * Math.min(1, fit / n) : 0;
+const lpBannerBoost = titles => Math.min(LP_BANNER_CAP, LP_BANNER_STEP * (titles || 0));
+const lpTotalBoost = (lu, ban) => Math.min(LP_TOTAL_CAP, lu + ban);
+
+// ---- traits (decided Dec 15): six shared traits. Flavour for game results; the only perk is a small one in mini games ----
+const ATH_TRAITS = {
+  clutch: { name: 'Clutch', col: '#ff5d73', mg: '+15% cash on a 3-star mini game run', win: ['{n} came up clutch late.', '{n} took over when it mattered.'], loss: ['{n} nearly pulled it out at the end.'] },
+  speedster: { name: 'Speedster', col: '#3ad1ff', mg: '+3 seconds on the clock (a slightly bigger target in untimed games)', win: ['{n} was a blur all game.', 'Nobody could catch {n}.'], loss: ['{n} kept racing to the end.'] },
+  wall: { name: 'Wall', col: '#8a94a6', mg: 'Your first miss keeps your streak alive', win: ['{n} shut the door.', 'Nothing got past {n}.'], loss: ['{n} held firm, the rest did not.'] },
+  sniper: { name: 'Sniper', col: '#ffb020', mg: 'A wider target in every mini game', win: ['{n} picked the corners.', '{n} could not miss.'], loss: ['{n} found the target, but not enough.'] },
+  veteran: { name: 'Veteran', col: '#c9a35a', mg: '+10% mini game cash', win: ['{n} steadied the room.', 'Old pro {n} showed the way.'], loss: ['{n} kept the room calm.'] },
+  rookie: { name: 'Rookie', col: '#5fd068', mg: '+50% XP and pass points from the run', win: ['Rookie {n} played like a vet.', 'What a night for rookie {n}!'], loss: ['Rookie {n} learned a lot tonight.'] },
+};
+const LP_ROOKIE_GP = 24; // a Rookie becomes a Veteran after 24 league games (about three regular seasons)
+// each position leans toward one trait; a card keeps the same trait forever (Rookie grows into Veteran)
+const TRAIT_LEAN = {
+  hockey: { C: 'sniper', LW: 'sniper', RW: 'speedster', D: 'wall', G: 'wall' },
+  football: { QB: 'clutch', RB: 'speedster', WR: 'speedster', TE: 'wall', OL: 'wall', DL: 'wall', LB: 'wall', CB: 'speedster', S: 'wall', K: 'clutch' },
+  basketball: { PG: 'speedster', SG: 'sniper', SF: 'clutch', PF: 'wall', C: 'wall' },
+  baseball: { P: 'clutch', C: 'wall', '1B': 'sniper', '2B': 'speedster', '3B': 'wall', SS: 'speedster', LF: 'sniper', CF: 'speedster', RF: 'sniper' },
+  volleyball: { B: 'wall', D: 'speedster' },
+  track: { SP: 'speedster', HU: 'speedster', DI: 'veteran', LJ: 'sniper', HJ: 'sniper', PV: 'clutch', TH: 'sniper', RE: 'clutch' },
+};
+function traitHash(id) { let h = 2166136261; for (let i = 0; i < id.length; i++) { h ^= id.charCodeAt(i); h = Math.imul(h, 16777619); } h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995); return (h ^ (h >>> 15)) >>> 0; }
+// base traits for a card (GOATs have two). a = { id, sport, pos, r }
+function traitsBase(a) {
+  const h = traitHash('tr' + a.id), lean = (TRAIT_LEAN[a.sport] || {})[a.pos] || 'clutch', pool = ['clutch', 'speedster', 'wall', 'sniper'];
+  let t;
+  if (a.r === 0 && h % 100 < 34) t = 'rookie';
+  else if (a.r >= 3 && h % 100 < 30) t = 'veteran';
+  else t = (h >>> 8) % 100 < 55 ? lean : pool[(h >>> 16) % 4];
+  if (a.r < 4) return [t];
+  const second = t === lean ? (lean === 'clutch' ? 'veteran' : 'clutch') : lean;
+  return [t, second];
+}
+
+// ---- League Play: one plain league per sport, seven punny rivals each (pun themes picked Dec 15, easy to change) ----
+// rivals: [name, short, colour, colour 2], listed weakest to strongest. Rival strength never changes (decided Dec 15).
+const LP_RIVAL_R = [2.0, 2.2, 2.4, 2.6, 2.8, 3.0, 3.2]; // tuned in sims/sim14.js
+const LP_DEF = {
+  hockey: { theme: 'the freezer aisle', score: { parts: [[2.9, 1]] }, ot: 'OVERTIME', otAdd: 1,
+    stats: [['G', 'goals', g => g.us, { C: 1.3, LW: 1.2, RW: 1.2, D: 0.35, G: 0.02 }], ['A', 'assists', (g, R) => Math.round(g.us * (1.45 + 0.4 * R())), { C: 1.4, LW: 1, RW: 1, D: 0.9, G: 0.08 }]],
+    rivals: [['Ice Pops', 'POP', '#ff6fb5', '#ffffff'], ['Fish Stix', 'FSH', '#f2a93b', '#1c2541'], ['Snow Cones', 'SNO', '#59c3ff', '#ffffff'], ['Slush Puppies', 'SLP', '#8b5cf6', '#c9f2ff'], ['Brain Freezers', 'BRN', '#ff4d6d', '#ffe3ea'], ['Frost Bites', 'FRB', '#2fd0c9', '#0b2a3a'], ['Freezer Burns', 'FZB', '#c8102e', '#e8f6ff']] },
+  football: { theme: 'breakfast', score: { parts: [[2.3, 7], [1.3, 3]] }, ot: 'OVERTIME', otAdd: 3,
+    stats: [['YDS', 'yards', (g, R) => Math.round((230 + 130 * R()) * g.m + 8 * g.us), { QB: 2.2, RB: 1.6, WR: 1.6, TE: 0.9, OL: 0.02, DL: 0.03, LB: 0.05, CB: 0.1, S: 0.08, K: 0.01 }], ['TD', 'touchdowns', g => g.parts[0] || 0, { QB: 0.6, RB: 1.4, WR: 1.4, TE: 0.8, OL: 0.02, DL: 0.05, LB: 0.05, CB: 0.15, S: 0.1, K: 0.01 }]],
+    rivals: [['Fumble Muffins', 'MUF', '#c98c5e', '#fff1d6'], ['Scrambled Legs', 'EGG', '#ffd23f', '#ffffff'], ['Punt Cakes', 'PNC', '#e0a24a', '#7a4b2a'], ['Blitz Biscuits', 'BIS', '#d9b27c', '#c8102e'], ['Bacon Blockers', 'BAC', '#c8102e', '#ffb3a7'], ['Waffle Stompers', 'WAF', '#f4b400', '#1c2541'], ['Hash Browns', 'HSH', '#8a5a2b', '#ff9f1c']] },
+  basketball: { theme: 'outer space', score: { normal: [98, 10] }, ot: 'OVERTIME', otAdd: 2,
+    stats: [['PTS', 'points', g => g.us, { PG: 1.1, SG: 1.3, SF: 1.2, PF: 1.0, C: 0.9 }], ['REB', 'rebounds', (g, R) => Math.round(36 + 14 * R()), { PG: 0.4, SG: 0.5, SF: 0.8, PF: 1.3, C: 1.6 }]],
+    rivals: [['Moon Ballers', 'MNB', '#cfd6de', '#1b1f3b'], ['Swish Satellites', 'SAT', '#3a86ff', '#e0e7ff'], ['Alley-Oop Aliens', 'ALN', '#46c35a', '#1b1f3b'], ['Rebound Rovers', 'ROV', '#e07a2e', '#fff1d6'], ['Brick Holes', 'BRK', '#1b1f3b', '#8b5cf6'], ['Dunk Matter', 'DNK', '#3b1f6b', '#ffd23f'], ['Astro Nets', 'AST', '#0a3161', '#ff4d6d']] },
+  baseball: { theme: 'musical instruments', score: { parts: [[4.4, 1]] }, ot: 'EXTRA INNINGS', otAdd: 1,
+    stats: [['H', 'hits', (g, R) => Math.round(g.us * 1.5 + 3 + 4 * R()), { P: 0.05, C: 0.8, '1B': 1.1, '2B': 1, '3B': 1, SS: 1, LF: 1, CF: 1.1, RF: 1 }], ['HR', 'home runs', (g, R) => Math.max(0, Math.min(g.us, Math.round(g.us * 0.22 + R() * 1.2 - 0.3))), { P: 0.01, C: 0.7, '1B': 1.4, '2B': 0.6, '3B': 1.1, SS: 0.6, LF: 1.1, CF: 0.9, RF: 1.3 }]],
+    rivals: [['Fly Ball Flutes', 'FLT', '#c0c7d1', '#203a74'], ['Curveball Cellos', 'CEL', '#8a4b2a', '#ffe08a'], ['Bullpen Banjos', 'BNJ', '#d9b27c', '#3b2a1a'], ['Perfect Pitches', 'PCH', '#ff7a1a', '#1c2541'], ['Steal Drums', 'STL', '#9aa3ad', '#e63946'], ['Grand Slam Pianos', 'PNO', '#111111', '#ffffff'], ['Base Guitars', 'BAS', '#e63946', '#111111']] },
+  volleyball: { theme: 'sea creatures', score: { sets: 2 }, ot: '', otAdd: 0,
+    stats: [['K', 'kills', (g, R) => Math.round(14 + 9 * g.us + 6 * R()), { B: 1.3, D: 0.8 }], ['ACE', 'aces', (g, R) => Math.round(1 + 5 * R()), { B: 0.8, D: 1.2 }]],
+    rivals: [['Sand Dollars', 'SND', '#e8d9b0', '#1fa3a3'], ['Dig Clams', 'CLM', '#d9a6c9', '#5b2a4a'], ['Set Squids', 'SQD', '#ff8fa3', '#3b1f6b'], ['Spikefish', 'SPF', '#ffd23f', '#2b6cb0'], ['Ace Rays', 'RAY', '#4a6fa5', '#e0f4ff'], ['Block Lobsters', 'LOB', '#e63946', '#ffd9c9'], ['Kill-er Whales', 'ORC', '#111111', '#ffffff']] },
+  track: { theme: 'dog breeds', score: { normal: [62, 8] }, ot: 'PHOTO FINISH', otAdd: 1,
+    stats: [['PTS', 'points', g => g.us, { SP: 1.2, HU: 1, DI: 1, LJ: 0.9, HJ: 0.9, PV: 1, TH: 0.9, RE: 1.1 }], ['W', 'event wins', (g, R) => Math.max(0, Math.round(g.us / 11 + 2 * R() - 1)), { SP: 1.2, HU: 1, DI: 1, LJ: 0.9, HJ: 0.9, PV: 1, TH: 0.9, RE: 1.1 }]],
+    rivals: [['Pace Pugs', 'PUG', '#e0c79a', '#1b1f3b'], ['Beagle Bolts', 'BGL', '#c98c5e', '#ffffff'], ['Lap Dogs', 'LAP', '#ff9fb8', '#5c3a1a'], ['Hurdling Huskies', 'HSK', '#9aa3ad', '#1fa3d9'], ['Relay Retrievers', 'RTV', '#f4b400', '#7a4b2a'], ['Sprint Setters', 'SET', '#c8102e', '#ffffff'], ['Dash-hunds', 'DSH', '#7a3b1a', '#ffd23f']] },
+};
+const LP_PLANS = { att: { name: 'Attack', sd: 1.35, m: 1.18 }, bal: { name: 'Balanced', sd: 1, m: 1 }, def: { name: 'Defend', sd: 0.75, m: 0.85 } };
+const LP_PLAN_KEYS = ['att', 'bal', 'def'];
+const LP_SPREAD = 1.8;          // how much luck there is in a game (tuned in sims/sim14.js)
+const LP_REG = 8, LP_ROUNDS = 3, LP_QUAL = 4; // 8 regular games, playoffs at 4 wins or more, 3 playoff rounds (only the final pays)
+const LP_ROUND_NAME = ['', 'Playoffs: round 1', 'Semifinal', 'The Final'];
+
+// team rating: average card quality in the lineup (log scale, so Common 0, Rare 1.3, Epic 2.5, Legendary 3.5, GOAT 4.5),
+// empty slots count -1, plus a little for players standing in their own position. sps = star power per slot (0 = empty)
+function lpRating(sps, fitShare) {
+  if (!sps.length) return -1;
+  let s = 0; for (const v of sps) s += v > 0 ? Math.log2(v / 4) : -1;
+  return s / sps.length + 0.4 * (fitShare || 0);
+}
+// chance to win against a rival rating with a game plan (Attack makes games wilder, Defend tighter)
+function lpWinP(r, rr, plan) {
+  const z = (r - rr) / (LP_SPREAD * (LP_PLANS[plan] || LP_PLANS.bal).sd), p = 1 / (1 + Math.exp(-1.7 * z));
+  return Math.min(0.96, Math.max(0.04, p));
+}
+function lpPoisson(l, R) { let k = 0, p = Math.exp(-l), s = p; const u = R(); while (u > s && k < 40) { k++; p *= l / k; s += p; } return k; }
+function lpNormal(R) { return Math.sqrt(-2 * Math.log(1 - R())) * Math.cos(2 * Math.PI * R()); }
+// one side's score: { pts, parts:[count of each scoring kind] }
+function lpSide(def, m, R) {
+  const sc = def.score;
+  if (sc.parts) { const parts = sc.parts.map(([l]) => lpPoisson(l * m, R)); return { pts: parts.reduce((a, c, i) => a + c * sc.parts[i][1], 0), parts }; }
+  if (sc.normal) return { pts: Math.max(0, Math.round(sc.normal[0] * m + lpNormal(R) * sc.normal[1])), parts: [] };
+  return { pts: 0, parts: [] };
+}
+// a full game result with the winner already decided: { us, them, ot, parts, sets? }
+function lpScoreGame(def, win, plan, R) {
+  const m = (LP_PLANS[plan] || LP_PLANS.bal).m;
+  if (def.score.sets) { // best of 3 sets: the winner takes the last set
+    const close = R() < 0.45, w = win ? 1 : 0, order = close ? (R() < 0.5 ? [w, 1 - w, w] : [1 - w, w, w]) : [w, w], sets = [];
+    order.forEach((won, i) => { const to = i === 2 ? 15 : 21, lose = Math.max(0, to - 2 - Math.floor(R() * 9)), deuce = R() < 0.18 ? 2 + 2 * Math.floor(R() * 3) : 0; sets.push(won ? [to + deuce, lose + deuce] : [lose + deuce, to + deuce]); });
+    const us = order.filter(x => x).length, them = order.length - us;
+    return { us, them, ot: false, parts: [], sets, m };
+  }
+  let a = lpSide(def, m, R), b = lpSide(def, m, R);
+  if ((a.pts > b.pts) !== win && a.pts !== b.pts) { const t = a; a = b; b = t; }
+  let ot = false;
+  if (a.pts === b.pts) { ot = true; if (win) { a.pts += def.otAdd; if (def.score.parts && def.otAdd === def.score.parts[def.score.parts.length - 1][1]) a.parts[a.parts.length - 1]++; else if (a.parts.length) a.parts[0]++; } else b.pts += def.otAdd; }
+  return { us: a.pts, them: b.pts, ot, parts: a.parts, m };
+}
+// split a team total over the lineup by position weight and star power; the top performer gets a bigger share
+function lpSplit(total, ids, w, top, pos, sp, R) {
+  const out = {}; if (!ids.length || total <= 0) return out;
+  const ws = ids.map(id => (w[pos(id)] || 0.3) * (0.6 + Math.sqrt(sp(id) / 10)) * (id === top ? 3 : 1) * (0.5 + R()));
+  const sum = ws.reduce((a, b) => a + b, 0) || 1; let given = 0;
+  const share = ids.map((id, i) => { const v = total * ws[i] / sum, f = Math.floor(v); given += f; return [id, f, v - f]; });
+  share.sort((x, y) => y[2] - x[2]); for (let i = 0; given < total && i < share.length; i++) { share[i][1]++; given++; }
+  for (const [id, v] of share) if (v > 0) out[id] = v;
+  return out;
+}
+// top performer: random, weighted by star power (decided Dec 15)
+function lpPickTop(ids, sp, R) { const tot = ids.reduce((a, id) => a + sp(id), 0); let x = R() * tot; for (const id of ids) { x -= sp(id); if (x <= 0) return id; } return ids[0] || null; }
+// rivals faced in a season: every rival once plus one return game, shuffled; playoff opponents come from the top of the league
+function lpSchedule(R) { const s = [0, 1, 2, 3, 4, 5, 6, Math.floor(R() * 7)]; for (let i = s.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [s[i], s[j]] = [s[j], s[i]]; } for (let i = 1; i < s.length; i++) if (s[i] === s[i - 1]) { const j = (i + 2) % s.length; [s[i], s[j]] = [s[j], s[i]]; } return s; }
+function lpPlayoffOpp(round, faced, R) { const pools = [null, [3, 4, 5, 6], [4, 5, 6], [5, 6]], p = pools[round].filter(i => !faced.includes(i)); return round === 3 ? Math.max(...(p.length ? p : [6])) : (p.length ? p[Math.floor(R() * p.length)] : 6); }
+if (typeof module !== 'undefined') module.exports = { LU_MAX_BOOST, LP_BANNER_STEP, LP_BANNER_CAP, LP_TOTAL_CAP, LU_SLOTS, luArrange, luFitCount, luBoostFor, lpBannerBoost, lpTotalBoost, ATH_TRAITS, LP_ROOKIE_GP, TRAIT_LEAN, traitsBase, LP_RIVAL_R, LP_DEF, LP_PLANS, LP_PLAN_KEYS, LP_SPREAD, LP_REG, LP_ROUNDS, LP_QUAL, lpRating, lpWinP, lpScoreGame, lpSplit, lpPickTop, lpSchedule, lpPlayoffOpp };
 // ===== v1.5.0 STAFF: rarity, traits and perks =====
 // Every hire is picked from 3 candidates. Rarity (same colours as athletes) sets max level and trait strength.
 // Each training level offers 2 random perks; the pick is final.
@@ -1910,13 +2142,14 @@ function newState() {
     volleyball: { owned: false, tier: 0, lv: emptyLv(), pile: 0, staff: emptyStaff() },
     track: { owned: false, tier: 0, lv: emptyLv(), pile: 0, staff: emptyStaff() },
     athletes: {}, colV: 1, col: { spirit: 0, spiritAll: 0, floor: {}, albums: {}, hofPacks: 0, seen: false },
-    mg: { best: { so: 0, fg: 0, bb: 0, hr: 0 }, three: { so: false, fg: false, bb: false, hr: false }, fgLong: 0, plays: 0, next: 0, seen: false, gemDay: '', gemN: 0 },
+    mg: { best: { so: 0, fg: 0, bb: 0, hr: 0 }, three: { so: false, fg: false, bb: false, hr: false }, fgLong: 0, plays: 0, next: 0, seen: false, gemDay: '', gemN: 0, pick: {} },
     stats: { mgPlays: 0, mgStars: 0, collects: 0, upgrades: 0, packs: 0, staffActions: 0, playSec: 0, earned: 0, rare: 0, epic: 0, legend: 0 },
     missions: { day: '', daily: [], ms: 0, msF: 0, msB: 0, msc: {} },
     pass: { month: '', xp: 0, claimed: [], v: 3 },
     tut: 0, nameIdx: 0, tutV: 2, cname: '', hints: {},
     ach: {}, custom: { colors: {}, names: {} }, kits: { own: {}, sel: {} },
     legacy: { pts: 0, earned: 0, retires: 0, nodes: {}, moment: {}, runMg: {}, seen: false, run0: null },
+    league: { sp: {}, ath: {}, inbox: [] }, lineup: {}, // v2.2: League Play and the Lineup board (old saves fill in from here)
     settings: { music: 0.45, sfx: 0.8 },
   };
 }
@@ -2087,7 +2320,7 @@ function duosDone() { let n = 0; for (let d = 0; d < 23; d++) if (S.athletes['v'
 const SHINY_X = 1.2;
 function athleteSP(id) { const o = S.athletes[id]; if (!o) return 0; return RARITY[ATH[id].r].sp * (o.s ? SHINY_X : 1) * (1 + duoBonus(id)); }
 function rosterSorted(sp) { return Object.keys(S.athletes).filter(id => ATH[id] && ATH[id].sport === sp).sort((a, b) => athleteSP(b) - athleteSP(a) || ATH[b].r - ATH[a].r); }
-function playingIds(sp) { return rosterSorted(sp).slice(0, tierOf(sp).roster); }
+function playingIds(sp) { return luSlots(sp).filter(Boolean); } // v2.2: the Lineup board (auto-fill = the same best athletes as before)
 function ownedCount(sp, r) { return Object.keys(S.athletes).filter(id => ATH[id] && ATH[id].sport === sp && (r === undefined || ATH[id].r === r)).length; }
 function staffBoosts(sp) { return staffFx(sp); }
 // v1.8.2: complex rating = every upgrade level built in every sport this run (past-max levels count too)
@@ -2103,7 +2336,7 @@ function floorActive(sp) { const ids = playingIds(sp), f = (S.col && S.col.floor
 function incomeFor(sp, t, lvIn) {
   const b = staffBoosts(sp), spw = lineupSP(sp) * starMul(sp);
   let m = crMul(); if (lvIn !== S[sp].lv) { let d = 0; for (const k of LINE_KEYS) d += (lvIn[k] || 0) - (S[sp].lv[k] || 0); m += d * CR_K; } // previews count the extra level too
-  return venueIncome(sp, t, lvIn, (1 + spw / 100 * (1 + b.coach)) * (1 + b.tk), 1 + b.vend, 1 + b.mgr) * lgIncMul(sp) * m * colIncMul(sp);
+  return venueIncome(sp, t, lvIn, (1 + spw / 100 * (1 + b.coach)) * (1 + b.tk), 1 + b.vend, 1 + b.mgr) * lgIncMul(sp) * m * colIncMul(sp) * lpIncMul(sp); // v2.2: lineup fit + banners
 }
 function calc() {
   C = { inc: 0, v: {} }; colCalc();
@@ -2550,6 +2783,7 @@ function sfx(name, arg) {
     case 'buzzer': tone(180, t, 0.75, 'square', 0.12); tone(183, t, 0.75, 'square', 0.08); break;
     case 'whistle': tone(2300, t, 0.12, 'square', 0.06); tone(2300, t + 0.15, 0.28, 'square', 0.06, AU.fx, 2150); break;
     case 'star': tone(midi(84 + (arg || 0) * 4), t, 0.2, 'square', 0.14); tone(midi(91 + (arg || 0) * 4), t + 0.08, 0.22, 'triangle', 0.12); break;
+    case 'blip': tone(midi(84 + (arg || 0)), t, 0.035, 'square', 0.045); break; // v2.2: scoreboard digits
     case 'tock': tone(1400 + Math.random() * 400, t, 0.03, 'triangle', 0.035); break;
     case 'crack': noise(t, 0.07, 0.42, 'bandpass', 3200, AU.fx, 0.001); tone(880, t, 0.04, 'square', 0.07); tone(1320, t + 0.01, 0.05, 'triangle', 0.05); break;
     case 'pop': noise(t, 0.25, 0.2, 'lowpass', 900, AU.fx, 0.002); tone(180, t, 0.18, 'triangle', 0.08, AU.fx, -120); break;
@@ -4594,10 +4828,10 @@ function clearVenuePeople(v) {
 }
 
 // ---- fans in seats ----
-const FAN_CAP = 280; // v2.0.2: seated fans per venue (was 440): about 1,750 people with every sport maxed, for a steady 60 FPS on iPhone
+const FAN_CAP = 280, FAN_CAP_PO = 330; // v2.0.2: seated fans per venue (was 440): about 1,750 people with every sport maxed, for a steady 60 FPS on iPhone
 function seatFans(v) {
   (v.fans || []).forEach(despawn); v.fans = [];
-  const seats = v.seats, cv = C.v[v.sp], n = Math.min(seats.length, FAN_CAP, Math.max(2, Math.round(seats.length * (cv ? cv.att : 0.6))));
+  const seats = v.seats, cv = C.v[v.sp], n = v.lpPO ? Math.min(seats.length, FAN_CAP_PO) : Math.min(seats.length, FAN_CAP, Math.max(2, Math.round(seats.length * (cv ? cv.att : 0.6)))); // v2.2: a full house for the playoffs
   const order = seats.map((s, i) => i).sort((a, b) => (hashStr('s' + a) % 997) - (hashStr('s' + b) % 997));
   for (let k = 0; k < n; k++) { const st = seats[order[k]]; const p = spawn('fan', Object.assign(personCols(rng(hashStr('f' + order[k] + v.t + v.sp)), v.sp), { v, x: st.x, y: st.y - 0.36, z: st.z, ry: st.ry, seated: true })); if (!p) break; v.fans.push(p); }
 }
@@ -5193,16 +5427,17 @@ function mgKit(sp, id) {
   const L = athleteLook(id), k = pool[L.kit] || pool.home;
   return { shirt: k.J, pants: k.P, skin: L.skin, hair: sp === 'basketball' || sp === 'volleyball' || sp === 'track' ? L.hair : (k.H || '#1c2541'), trim: k.T, numCol: k.N, helmet: k.H, socks: sp === 'track' ? L.skin : k.p, num: L.num, style: L.style, beard: L.beard, glove: sp === 'baseball' ? null : null, stickCol: L.stick };
 }
-function mgStart(sp) {
+function mgStart(sp, pickId) {
   if (MG || !venues[sp] || !mgUnlocked(sp)) return;
   auInit(); sfx('whistle'); closeSheet(); mgHideCall();
   S.mg.seen = true; $('#hand').style.display = 'none';
-  const ros = rosterSorted(sp), id = (sp === 'baseball' ? ros.find(i => ATH[i].pos !== 'P') : sp === 'track' ? ros.find(i => ['HU', 'SP'].includes(ATH[i].pos)) : null) || ros[0] || null, r = id ? ATH[id].r : 0, def = MG_DEF[sp]; // the derby sends up your best hitter
+  const ros = rosterSorted(sp), own = x => x && S.athletes[x] && ATH[x] && ATH[x].sport === sp ? x : null, id = own(pickId) || own(S.mg.pick && S.mg.pick[sp]) || mgDefaultPick(sp, ros), r = id ? ATH[id].r : 0, def = MG_DEF[sp]; // v2.2: the athlete you picked (the derby defaults to your best hitter)
   MG = { sp, v: venues[sp], def, id, r, perk: 1 + 0.06 * r, phase: 'in', t: 0, score: 0, streak: 0, fire: false, time: def.timed, n: 0, cool: 0, shots: [], parts: [], figs: [], meshes: [], camOn: false, D: 20, made: 0, long: 0, endT: 0 };
+  mgTraitSetup(MG); // v2.2: the athlete's trait gives a small perk
   $('#mg').style.setProperty('--tc', teamCols(sp)[0]); // v1.9: team colour on the jumbotron
   body.classList.add('mg'); $('#mg').classList.add('on'); $('#mgRes').classList.remove('on'); $('#mgFire').classList.remove('on');
   $('#mgName').textContent = def.name; $('#mgUnit').textContent = def.unit; $('#mgScore').textContent = '0';
-  $('#mgClock').textContent = def.timed ? def.timed : sp === 'track' ? '0.0s' : '20 yd'; $('#mgSub').textContent = id ? `${ATH[id].name} (${RARITY[r].name})` : SPORT[sp].team;
+  $('#mgClock').textContent = def.timed ? MG.time : sp === 'track' ? '0.0s' : '20 yd'; $('#mgSub').textContent = id ? `${ATH[id].name} (${RARITY[r].name}) · ${MG.tr.map(t => ATH_TRAITS[t].name).join(' · ')}` : SPORT[sp].team;
   $('#mgHow').innerHTML = `${ico('hand', 30)}<span>${def.how}</span>`; $('#mgHow').classList.add('on'); $('#mgHow').classList.toggle('top', sp === 'baseball' || sp === 'volleyball' || sp === 'track');
   mgFade(() => { try { mgSetup(); MG.camOn = true; } catch (e) { console.error(e); mgAbort(); } }); // v1.9.1: a game that fails to set up closes cleanly and keeps your play
 }
@@ -5307,21 +5542,21 @@ function mgFinish() {
   const best0 = S.mg.best[key] || 0, pb = score > best0; if (pb) S.mg.best[key] = score;
   if (sp === 'football') S.mg.fgLong = Math.max(S.mg.fgLong || 0, M.long);
   if (stars === 3) S.mg.three[key] = true;
-  const inc = C.inc || 0, cash = Math.ceil(inc * 170 * MG_PAY * Math.max(0.1, Math.min(MG_CAP, score / def.stars[2])) * lgMgMul(sp)); // banked plays pay MG_PAY (4.5x)
+  const inc = C.inc || 0, tp = mgTraitPay(M, stars), tx = mgTraitXp(M), cash = Math.ceil(inc * 170 * MG_PAY * Math.max(0.1, Math.min(MG_CAP, score / def.stars[2])) * lgMgMul(sp) * tp); // banked plays pay MG_PAY (4.5x); v2.2 trait perks (Clutch, Veteran)
   if (S.legacy) { const rm = S.legacy.runMg || (S.legacy.runMg = {}); rm[key] = Math.max(rm[key] || 0, score); if (stars === 3) (S.legacy.runMg3 || (S.legacy.runMg3 = {}))[key] = true; }
   const day = localDay(); if (S.mg.gemDay !== day) { S.mg.gemDay = day; S.mg.gemN = 0; }
   const gems = stars === 3 && S.mg.gemN < MG_GEM_CAP ? MG_GEMS : 0; if (gems) S.mg.gemN++;
-  S.cash += cash; S.stats.earned += cash; S.gems += gems; addPass(stars === 3 ? 20 : 12); addXp(30 + stars * 15); S.mg.lastPay = cash; S.mg.lastPayT = Date.now(); // v1.9.5: shown in the income card
+  const passPts = Math.round((stars === 3 ? 20 : 12) * tx); S.cash += cash; S.stats.earned += cash; S.gems += gems; addPass(passPts); addXp(Math.round((30 + stars * 15) * tx)); S.mg.lastPay = cash; S.mg.lastPayT = Date.now(); // v1.9.5: shown in the income card
   S.mg.plays++; S.stats.mgPlays = (S.stats.mgPlays || 0) + 1; S.stats.mgStars = (S.stats.mgStars || 0) + stars;
   const sk = { hockey: 'mgGoals', football: 'mgFG', basketball: 'mgBuckets', baseball: 'mgHomers', volleyball: 'mgRally', track: 'mgHuPts' }[sp]; S.stats[sk] = (S.stats[sk] || 0) + score;
   if (stars === 3) S.stats.mg3 = (S.stats.mg3 || 0) + 1;
   S.mg.next = Date.now() + MG_COOLDOWN * 1000;
-  const sub = sp === 'track' ? `${['1st', '2nd', '3rd', '4th', '5th', '6th'][(M.place || 6) - 1]} place · ${M.clean || 0}/${HU.n} clean hurdles${M.time ? ` · ${M.time.toFixed(2)}s` : ''}` : sp === 'volleyball' ? `${M.score} touches before the drop` : sp === 'football' ? (M.long ? `Longest: ${M.long} yards` : 'No makes this time') : `${def.unit[0].toUpperCase() + def.unit.slice(1)} in 30 seconds`;
+  const sub = sp === 'track' ? `${['1st', '2nd', '3rd', '4th', '5th', '6th'][(M.place || 6) - 1]} place · ${M.clean || 0}/${HU.n} clean hurdles${M.time ? ` · ${M.time.toFixed(2)}s` : ''}` : sp === 'volleyball' ? `${M.score} touches before the drop` : sp === 'football' ? (M.long ? `Longest: ${M.long} yards` : 'No makes this time') : `${def.unit[0].toUpperCase() + def.unit.slice(1)} in ${def.timed + (M.tr && M.tr.includes('speedster') ? 3 : 0)} seconds`;
   const res = $('#mgRes');
   res.innerHTML = `<h3>${def.name}</h3><div class="mgstars">${[0, 1, 2].map(i => `<span class="st" data-i="${i}">${ico('star', 44)}</span>`).join('')}</div>
     <div class="mgbig">${score}<small>${def.unit}</small></div><div class="mgsub">${sub}</div>
     ${pb ? '<div class="mgpb">NEW BEST!</div>' : `<div class="mgsub">Best: ${best0} ${def.unit}</div>`}
-    <div class="mgrw"><span>${ico('cash', 20)}+${money(cash)}</span>${gems ? `<span>${ico('gem', 18)}+${gems}</span>` : ''}<span>${ico('ticket', 20)}+${stars === 3 ? 20 : 12}</span></div>
+    <div class="mgrw"><span>${ico('cash', 20)}+${money(cash)}</span>${gems ? `<span>${ico('gem', 18)}+${gems}</span>` : ''}<span>${ico('ticket', 20)}+${passPts}</span></div>${tp > 1 || tx > 1 ? `<div class="mgsub tiny">${M.tr.filter(t => (t === 'clutch' && stars === 3) || t === 'veteran' || t === 'rookie').map(t => `${ATH_TRAITS[t].name}: ${ATH_TRAITS[t].mg}`).join(' · ')}</div>` : ''}
     <div class="mgsub tiny">Next: ${def.stars.map((s, i) => `${'★'.repeat(i + 1)} ${s}`).join(' · ')}${stars === 3 && !gems ? ' · daily gem limit reached' : ''}</div>
     <button class="btn wide" id="mgDone">Collect</button>`;
   res.classList.add('on'); sfx('buzzer');
@@ -5359,7 +5594,8 @@ function mgAddScore(pts, at, label, plain) {
   if (M.sp !== 'volleyball' || /SPIKE/.test(label)) stgMoment(total > 1 || (M.fire && !wasFire) || M.sp === 'football' || M.sp === 'volleyball' || /MOON/.test(label)); // v1.9: the house jumps, cameras flash
 }
 function mgMiss(at, label) {
-  const M = MG; if (M.fire) $('#mgFire').classList.remove('on');
+  const M = MG; if (M.wall > 0 && M.streak > 0) { M.wall = 0; mgFloat(at, `${label ? label + ' · ' : ''}WALL! STREAK SAFE`, 'g'); return; } // v2.2: the Wall trait saves the first miss
+  if (M.fire) $('#mgFire').classList.remove('on');
   M.streak = 0; M.fire = false; if (label) mgFloat(at, label, '');
 }
 function mgTrail(pos) {
@@ -6028,8 +6264,11 @@ function mgPlayBanked(sp) {
   const m = mgBank(); if (m.bank <= 0) { toast(`Next mini game in ${mmss(mgBankLeft())}`); sfx('err'); return; }
   if (!mgUnlocked(sp)) { mgLockedToast(sp); return; }
   if (MG) return;
-  mgStart(sp); if (!MG || MG.sp !== sp) return; // v1.9.1: a play is only spent once the game has really started
-  if (m.bank >= BANK_MAX) m.bankT = Date.now(); m.bank--; MG.banked = true; save(); mgBtnUpdate();
+  mgPickAthlete(sp, id => { // v2.2: pick who plays first (your last pick is ready)
+    const mb = mgBank(); if (MG || mb.bank <= 0) return;
+    mgStart(sp, id); if (!MG || MG.sp !== sp) return; // v1.9.1: a play is only spent once the game has really started
+    if (mb.bank >= BANK_MAX) mb.bankT = Date.now(); mb.bank--; MG.banked = true; save(); mgBtnUpdate();
+  });
 }
 function mgLockedToast(sp) { sfx('err'); toast(owns(sp) ? `${MG_DEF[sp].name} opens when ${tiersOf(sp)[1].name} is built` : `Build the ${SPORT[sp].name} venue to play ${MG_DEF[sp].name}`); }
 function mgPicker() {
@@ -6518,7 +6757,7 @@ function lgRetireNow(gain) {
   for (const sp of SPORTS) S[sp] = fresh[sp];
   S.cash = fresh.cash; S.xp = 0; S.mg.next = 0;
   L.run0 = { earned: S.stats.earned, playSec: S.stats.playSec, upgrades: S.stats.upgrades, packs: S.stats.packs, mgPlays: S.stats.mgPlays || 0, mgFire: S.stats.mgFire || 0, t: Date.now() };
-  L.runMg = {}; lgNewRunCh();
+  L.runMg = {}; lgNewRunCh(); lpOnRetire(); // v2.2: titles, stats and rivals stay; the season in progress ends
   S.stats.retires = L.retires;
   save(); onStateReplaced(); buildHall();
   toast(`Run ${L.retires + 1} starts now. Spend your Legacy points in the Hall of Fame!`);
@@ -6569,7 +6808,7 @@ function hofHTML() {
   const L = lgState(), rk = lgRank(), v = lgRunValue(), nx = RANKS[rk + 1];
   let h = `<div class="hofTop"><div class="hofPts"><b>${icon('star', 22)} ${L.pts || 0}</b><span>Legacy to spend</span></div>
     <div class="hofRank" style="--rc:${RANKS[rk].col}"><b>${RANKS[rk].name}</b><span>${L.earned || 0} earned${nx ? ` · ${nx.name} at ${nx.at}` : ''}</span></div></div>
-    <button class="btn wide ${lgCanRetire() ? 'red' : 'no'}" data-act="retire">${lgCanRetire() ? `Retire now for +${v + lgRunBonus()} Legacy` : `Retire at ${LG_MIN} Legacy (this run: ${v})`}</button>
+    ${lpShelfHTML()}<button class="btn wide ${lgCanRetire() ? 'red' : 'no'}" data-act="retire">${lgCanRetire() ? `Retire now for +${v + lgRunBonus()} Legacy` : `Retire at ${LG_MIN} Legacy (this run: ${v})`}</button>
     <div class="note tiny" style="margin-top:10px">Scroll around the tree. Tap a node to see it and buy it.</div><div class="hofWrap"><div class="hofTree" style="width:${LG_BRANCHES().length * LG_BRW}px;height:${5 * LG_ROWH + 70}px">`;
   let lines = '';
   LG_BRANCHES().forEach((br, bi) => {
@@ -7285,6 +7524,381 @@ function albumFinale(sp, lg) {
   $('#aSkip').onclick = final;
   $('#aDone').onclick = () => { ov.classList.add('out'); setTimeout(() => { ov.remove(); colMoments(); }, 300); };
 }
+// ===== v2.2 LINEUP BOARD + LEAGUE PLAY (game side; the rules and numbers live in leaguecore.js) =====
+// Lineup board: position slots, auto-fill until you edit a slot, a captain (looks only), up to +5% income for a matched lineup.
+// League Play: a season for every sport from its third venue. Games land every few minutes as arcade result cards, playoffs take over
+// the venue, and titles hang a banner (+1% income, capped at +5% per sport), put a cup on the Hall of Fame shelf and pay gems and a Pro pack.
+ICONS.cup = ['yyyyyyyyyyy', 'ywyyyyyyyoy', 'y.ywyyyyo.y', 'y.ywyyyyo.y', '.yywyyyyoy.', '...ywyyo...', '....yyo....', '.....o.....', '.....o.....', '...ooooo...', '..nnnnnnn..', '..nNNNNNn..'];
+const LP_TIER = 2;                                 // League Play opens at a sport's third venue
+const LP_GAP = 330, LP_FIRST = 75, LP_LIVE = 40, LP_STAGGER = 45; // seconds: between games, to the first game, live on the jumbotron, between sports
+const LP_TITLE_GEMS = 15, LP_TITLE_PACK = 'pro', LP_PACK_DAYS = 0; // a title pays gems and that sport's Pro pack (Kian, Dec 15: the second tier, not the All-Star; sims/sim14.js). LP_PACK_DAYS > 0 would limit the pack to one title per sport per that many days
+const LP_REVENGE_SECS = 90, LP_REVENGE_SPIRIT = 2, LP_INBOX_MAX = 40;
+const LP_SP0 = () => ({ n: 0, st: 'off', g: 0, w: 0, l: 0, next: 0, sched: [], po: 0, faced: [], opp: -1, titles: [], rv: {}, rvPaid: {}, plan: 'bal', live: null, tw: 0, tl: 0, packAt: 0 });
+let lpRef = null, lpAway = { w: 0, l: 0 };
+function lpState() {
+  if (S.league && S.league === lpRef) return lpRef;
+  const L = S.league && typeof S.league === 'object' ? S.league : (S.league = {});
+  if (!L.sp || typeof L.sp !== 'object') L.sp = {};
+  for (const sp of SPORTS) { const q = L.sp[sp]; L.sp[sp] = Object.assign(LP_SP0(), q && typeof q === 'object' ? q : {}); }
+  if (!L.ath || typeof L.ath !== 'object') L.ath = {};
+  if (!Array.isArray(L.inbox)) L.inbox = [];
+  return lpRef = L;
+}
+const lpSp = sp => lpState().sp[sp];
+const lpOpen = sp => owns(sp) && S[sp].tier >= LP_TIER && S.tut >= 99;
+const lpAnyOpen = () => SPORTS.some(lpOpen);
+const lpTeam = sp => SPORT[sp].team;
+const lpAbbr = sp => lpTeam(sp).replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase();
+const lpLeague = sp => `${SPORT[sp].name} League`;
+const lpRival = (sp, i) => LP_DEF[sp].rivals[i] || LP_DEF[sp].rivals[0];
+const lpActive = q => q.st === 'reg' || q.st === 'po';
+const lpNextOpp = q => q.st === 'po' ? q.opp : q.sched[q.g];
+
+// ---------- lineup board ----------
+const luPos = id => (ATH[id] && ATH[id].pos) || '';
+function luState(sp) {
+  const L = S.lineup && typeof S.lineup === 'object' ? S.lineup : (S.lineup = {});
+  const q = L[sp]; if (!q || typeof q !== 'object' || !Array.isArray(q.slots)) L[sp] = { auto: true, slots: [], cap: null };
+  return L[sp];
+}
+// the lineup by slot (null = empty). Auto-fill plays the same best athletes as before, placed in their own positions where possible.
+function luSlots(sp) {
+  if (!owns(sp)) return [];
+  const n = tierOf(sp).roster, ros = rosterSorted(sp), st = luState(sp), want = LU_SLOTS[sp];
+  if (st.auto) return luArrange(want, ros, n, luPos);
+  const used = new Set(), out = [];
+  for (let i = 0; i < n; i++) { const id = st.slots[i]; if (id && S.athletes[id] && ATH[id] && ATH[id].sport === sp && !used.has(id)) { out.push(id); used.add(id); } else out.push(null); }
+  for (let i = 0; i < n; i++) if (!out[i]) { const j = ros.find(id => !used.has(id) && luPos(id) === want[i]) || ros.find(id => !used.has(id)); if (j) { out[i] = j; used.add(j); } } // a bigger venue or a missing card: fill from the bench
+  return out;
+}
+function luFit(sp) { const sl = luSlots(sp); return { fit: luFitCount(LU_SLOTS[sp], sl, luPos), n: sl.length, slots: sl }; }
+function luBoost(sp) { if (!owns(sp)) return 0; const f = luFit(sp); return luBoostFor(f.fit, f.n); }
+const lpTitles = sp => (lpSp(sp).titles || []).length;
+function lpIncMul(sp) { return 1 + lpTotalBoost(luBoost(sp), lpBannerBoost(lpTitles(sp))); }
+function luCaptain(sp) { const sl = luSlots(sp).filter(Boolean), st = luState(sp); if (st.cap && sl.includes(st.cap)) return st.cap; return sl.slice().sort((a, b) => athleteSP(b) - athleteSP(a))[0] || null; }
+function luChanged(sp) { calc(); if (venues[sp]) SPORT[sp].setup(venues[sp]); renderSheet(); saveSoon(); }
+function luSet(sp, i, id) {
+  const st = luState(sp), cur = luSlots(sp), j = cur.indexOf(id); st.auto = false;
+  if (j >= 0 && j !== i) cur[j] = cur[i]; cur[i] = id; st.slots = cur; sfx('click'); luChanged(sp);
+}
+function luAuto(sp) { const st = luState(sp); st.auto = true; st.slots = []; sfx('click'); toast('Auto-fill is on'); luChanged(sp); }
+// tap a slot: pick who plays there (same position first), or make them captain
+function luPick(sp, i) {
+  const want = LU_SLOTS[sp][i], cur = luSlots(sp), now = cur[i], cap = luCaptain(sp);
+  const ros = rosterSorted(sp).slice().sort((a, b) => (luPos(b) === want) - (luPos(a) === want) || athleteSP(b) - athleteSP(a));
+  const rows = ros.map(id => { const a = ATH[id], at = cur.indexOf(id), R = RARITY[a.r];
+    return `<button class="lupk${id === now ? ' on' : ''}" data-lupk="${id}"><span class="tile ath" style="background:${R.col}">${athleteArt(id)}</span><span class="mid"><b>${esc(a.name)}</b><small>${a.pos}${luPos(id) === want ? ' <i class="g">fits</i>' : ''} · ${R.name} · +${athleteSP(id).toFixed(0)}%</small><span>${athTraits(id).map(t => traitChip(t)).join('')}${at >= 0 ? `<em>${at === i ? 'HERE' : 'IN ' + LU_SLOTS[sp][at]}</em>` : ''}</span></span></button>`; }).join('');
+  const btns = [{ label: 'Close', cls: 'navy' }];
+  if (now && now !== cap) btns.unshift({ label: `Make ${esc(ATH[now].name.split(' ').slice(-1)[0])} captain`, cls: 'blue', fn: () => { luState(sp).cap = now; sfx('click'); toast(`${ATH[now].name} wears the C`); luChanged(sp); } });
+  modal(`${want} slot`, `<p class="sub">A ${want} here adds to your lineup fit. Pick anyone you like: star power still counts the same.</p><div class="lupks">${rows}</div>`, btns);
+  document.querySelectorAll('#mBody [data-lupk]').forEach(el => el.onclick = () => { $('#modal').classList.remove('on'); luSet(sp, i, el.dataset.lupk); });
+}
+// the board: a pixel field, court or rink with a chip on every slot
+const LU_BOARD = {
+  hockey: { look: 'rink', on: [[50, 17], [38, 85], [17, 17], [83, 17], [22, 55], [41, 55], [50, 36], [17, 36], [83, 36], [59, 55], [78, 55], [62, 85]] },
+  football: { look: 'field', on: [[50, 76], [50, 91], [9, 60], [37, 60], [37, 44], [26, 28], [91, 60], [76, 62], [9, 32], [50, 11], [63, 60], [63, 44], [83, 90], [74, 28]] },
+  basketball: { look: 'court', on: [[50, 82], [27, 66], [63, 42], [73, 66], [37, 46], [8, 10], [8, 28], [8, 46], [8, 64], [8, 82], [92, 10], [92, 28], [92, 46], [92, 64]] },
+  baseball: { look: 'diamond', on: [[50, 58], [50, 89], [37, 40], [71, 55], [50, 12], [63, 40], [29, 55], [17, 22], [83, 22], [8, 88], [8, 72], [92, 72], [92, 88], [8, 56]] },
+  volleyball: { look: 'beach', on: [[38, 70], [62, 82], [10, 14], [26, 14], [74, 14], [90, 14], [10, 34], [26, 34], [74, 34], [90, 34], [10, 54], [26, 54], [74, 54], [90, 54]] },
+  track: { look: 'oval', on: [[22, 88], [40, 88], [12, 46], [32, 44], [50, 34], [68, 44], [50, 58], [58, 88], [88, 46], [30, 11], [76, 88], [32, 64], [68, 64], [70, 11]] },
+};
+function luBoardHTML(sp) {
+  const f = luFit(sp), cap = luCaptain(sp), st = luState(sp), B = LU_BOARD[sp], [c1, c2] = teamCols(sp), boost = luBoostFor(f.fit, f.n);
+  let h = `<div class="luhd"><div><b>Lineup fit ${f.fit}/${f.n}</b><span class="${boost > 0 ? 'g' : ''}">+${(boost * 100).toFixed(1).replace('.0', '')}% ${SPORT[sp].name.toLowerCase()} income</span></div><button class="btn ${st.auto ? 'on navy' : 'blue'}" data-act="lu" data-do="auto">${st.auto ? 'Auto-fill: ON' : 'Auto-fill'}</button></div>`;
+  h += `<div class="luboard lb-${B.look}" style="--c1:${c1};--c2:${c2}"><i class="lbm"></i>`;
+  f.slots.forEach((id, i) => { const [x, y] = B.on[i] || [50, 50], want = LU_SLOTS[sp][i], ok = id && luPos(id) === want;
+    h += `<button class="lus${id ? '' : ' empty'}${ok ? ' fit' : ''}${id && id === cap ? ' cap' : ''}" style="left:${x}%;top:${y}%" data-act="lu" data-do="slot" data-i="${i}">${id ? `<span class="lua" style="background:${RARITY[ATH[id].r].col}">${athleteArt(id)}</span>` : '<span class="lua"></span>'}<b>${want}</b>${id && id === cap ? '<em>C</em>' : ''}</button>`; });
+  h += `</div><div class="note tiny">${st.auto ? 'Auto-fill plays your best athletes and moves them into their own positions. It keeps up as you sign new ones.' : 'Your lineup stays as you set it. Empty spots fill from the bench. Tap Auto-fill to hand it back.'} Green = a matching position. Tap a spot to swap who plays there.</div>`;
+  if (cap) h += `<div class="crline">Captain · <b>${esc(ATH[cap].name)}</b> <span class="sub">(armband and name in lights; tap their spot to change)</span></div>`;
+  return h;
+}
+
+// ---------- traits ----------
+function athTraits(id) { const a = ATH[id]; if (!a) return []; const q = lpState().ath[id], gp = q ? q.gp || 0 : 0; return traitsBase(a).map(t => t === 'rookie' && gp >= LP_ROOKIE_GP ? 'veteran' : t); }
+const traitChip = (t, big) => { const T = ATH_TRAITS[t]; return T ? `<span class="trt${big ? ' lg' : ''}" style="--tc:${T.col}">${T.name}</span>` : ''; };
+function lpCardBits(id) {
+  const a = ATH[id], tr = athTraits(id), q = lpState().ath[id], def = LP_DEF[a.sport], qs = lpSp(a.sport), sk = def.stats.map(s => s[0]);
+  let h = `<div class="trline">${tr.map(t => traitChip(t, true)).join('')}${luCaptain(a.sport) === id ? '<span class="trt lg cap">Captain</span>' : ''}</div><p class="sub tight">Mini game perk: ${tr.map(t => ATH_TRAITS[t].mg).join('; ')}.</p>`;
+  if (traitsBase(a).includes('rookie')) h += tr.includes('rookie') ? `<p class="sub tight">Becomes a <b>Veteran</b> after ${LP_ROOKIE_GP} league games (${q ? q.gp || 0 : 0} played).</p>` : '<p class="sub tight">Grew from a Rookie into a <b>Veteran</b>.</p>';
+  const cur = q && q.sn === qs.n && qs.n > 0;
+  h += `<div class="lpst"><div><b>Season ${qs.n || 1}</b><span>${cur ? `${q.sg || 0} GP · ${q.s[0]} ${sk[0]} · ${q.s[1]} ${sk[1]}` : 'No games yet'}</span></div><div><b>Career</b><span>${q && q.gp ? `${q.gp} GP · ${q.c[0]} ${sk[0]} · ${q.c[1]} ${sk[1]}` : 'No games yet'}</span></div></div>`;
+  return h;
+}
+
+// ---------- the season ----------
+function lpStart(sp, first) {
+  const q = lpSp(sp); q.n++; q.st = 'reg'; q.g = 0; q.w = 0; q.l = 0; q.po = 0; q.faced = []; q.opp = -1; q.live = null;
+  q.sched = lpSchedule(Math.random); q.next = Date.now() + (LP_FIRST + (first ? SPORTS.indexOf(sp) * LP_STAGGER : 0)) * 1000;
+}
+function lpStartTap(sp) { const q = lpSp(sp); if (!lpOpen(sp) || lpActive(q)) return; lpStart(sp, false); sfx('click'); renderSheet(); updateHUD(); saveSoon(); }
+function lpRoll(sp) {
+  const q = lpSp(sp), def = LP_DEF[sp], tm = lpNextOpp(q), slots = luSlots(sp), ids = slots.filter(Boolean);
+  const fit = luFitCount(LU_SLOTS[sp], slots, luPos), r = lpRating(slots.map(id => id ? athleteSP(id) : 0), slots.length ? fit / slots.length : 0);
+  const p = lpWinP(r, LP_RIVAL_R[tm], q.plan), win = !!DEV.lpWin || Math.random() < p, g = lpScoreGame(def, win, q.plan, Math.random);
+  const top = ids.length ? lpPickTop(ids, athleteSP, Math.random) : null, stats = {};
+  def.stats.forEach(([, , fn, w], si) => { const tot = fn(g, Math.random), got = lpSplit(tot, ids, w, top, luPos, athleteSP, Math.random); for (const id in got) (stats[id] || (stats[id] = [0, 0]))[si] = got[id]; });
+  return { sp, tm, win, us: g.us, them: g.them, ot: g.ot, sets: g.sets || null, ids, top, stats, po: q.st === 'po' ? q.po + 1 : 0, gi: q.g + 1, n: q.n, plan: q.plan, trait: top ? pick(athTraits(top)) : null };
+}
+function lpApply(sp, res, quiet) {
+  const q = lpSp(sp), L = lpState(), now = Date.now(), def = LP_DEF[sp]; q.live = null;
+  for (const id of res.ids) { // stats on the cards: season and career
+    const a = L.ath[id] || (L.ath[id] = { gp: 0, c: [0, 0], sn: 0, sg: 0, s: [0, 0] });
+    if (a.sn !== q.n) { a.sn = q.n; a.sg = 0; a.s = [0, 0]; }
+    const v = res.stats[id] || [0, 0]; a.gp++; a.sg++; a.c[0] += v[0] || 0; a.c[1] += v[1] || 0; a.s[0] += v[0] || 0; a.s[1] += v[1] || 0;
+  }
+  if (res.win) { q.tw++; } else q.tl++;
+  const e = { k: now + '' + Math.floor(Math.random() * 1e4), sp, n: res.n, gi: res.gi, po: res.po, tm: res.tm, w: res.win ? 1 : 0, us: res.us, them: res.them, ot: res.ot ? 1 : 0, sets: res.sets, top: res.top, plan: res.plan, t: now, read: 0, end: '' };
+  if (res.top) { const v = res.stats[res.top] || [0, 0]; e.tl = `${v[0]} ${def.stats[0][0]} · ${v[1]} ${def.stats[1][0]}`; const T = ATH_TRAITS[res.trait]; if (T) { const pool = res.win ? T.win : T.loss; e.fl = pick(pool).replace('{n}', ATH[res.top].name); e.tr = res.trait; } }
+  // revenge: beat a team that knocked you out of an earlier playoff (once per rival per season)
+  if (res.win && q.rv[res.tm] !== undefined && q.rv[res.tm] < q.n && q.rvPaid[res.tm] !== q.n) {
+    const cash = Math.max(50, Math.ceil((C.inc || 0) * LP_REVENGE_SECS)); q.rvPaid[res.tm] = q.n; S.cash += cash; S.stats.earned += cash; colAddSpirit(LP_REVENGE_SPIRIT); e.rv = [cash, LP_REVENGE_SPIRIT];
+  }
+  if (!res.po) {
+    q.g++; if (res.win) q.w++; else q.l++;
+    if (q.g >= LP_REG) {
+      if (q.w >= LP_QUAL) { q.st = 'po'; q.po = 0; q.opp = lpPlayoffOpp(1, q.faced, Math.random); q.faced.push(q.opp); e.end = 'po'; }
+      else { q.st = 'done'; e.end = 'miss'; }
+    }
+  } else if (res.win) {
+    q.po = res.po;
+    if (res.po >= LP_ROUNDS) { // champions
+      q.st = 'done'; q.titles.push(q.n); e.end = 'title'; S.gems += LP_TITLE_GEMS; e.gems = LP_TITLE_GEMS;
+      if (!LP_PACK_DAYS || now - (q.packAt || 0) >= LP_PACK_DAYS * 86400e3) { q.packAt = now; e.pack = 1; }
+      e.mom = 1; lpBannerKey[sp] = ''; // Max's big moment waits until nothing else is on screen (kept in the save)
+    } else { q.opp = lpPlayoffOpp(res.po + 1, q.faced, Math.random); q.faced.push(q.opp); }
+  } else { q.st = 'done'; e.end = 'out'; if (q.rv[res.tm] === undefined) q.rv[res.tm] = q.n; e.rvNew = 1; }
+  e.rec = `${q.w}-${q.l}`;
+  q.next = lpActive(q) ? q.next + LP_GAP * 1000 : 0;
+  L.inbox.unshift(e); if (L.inbox.length > LP_INBOX_MAX) L.inbox.length = LP_INBOX_MAX;
+  if (quiet) { if (res.win) lpAway.w++; else lpAway.l++; } else if (!e.mom) lpToast(e); // a title pops its own card
+  return e;
+}
+// runs every second (and on return): plays every game that is due, quietly if it was due a while ago
+function lpTick() {
+  if (!S.tut || S.tut < 99) return;
+  const now = Date.now(); let any = false;
+  for (const sp of SPORTS) {
+    if (!lpOpen(sp)) continue;
+    const q = lpSp(sp);
+    if (q.st === 'off' && q.n === 0) { lpStart(sp, true); any = true; if (!S.hints || !S.hints.league) setTimeout(() => hintOnce('league', `<strong>League Play</strong> is open! Your ${lpTeam(sp)} play a season of ${LP_REG} games in the background, one every few minutes. Win ${LP_QUAL} to make the playoffs, then win the Final for a banner (+1% income), gems and a Pro pack. Results land on the <strong>LEAGUE</strong> button.`), 900); continue; }
+    let guard = 0;
+    while (lpActive(q) && q.next && now >= q.next && guard++ < 24) { lpApply(sp, q.live || lpRoll(sp), now - q.next > 20000); any = true; }
+    if (lpActive(q) && !q.live && q.next && now >= q.next - LP_LIVE * 1000) q.live = lpRoll(sp); // game day: the jumbotron goes live
+  }
+  if (any) { calc(); updateHUD(); if (sheetId === 'league' || sheetId === 'roster') renderSheet(); saveSoon(); }
+}
+function lpOnRetire() { const L = lpState(); for (const sp of SPORTS) { const q = L.sp[sp]; q.st = q.n > 0 ? 'done' : 'off'; q.live = null; q.next = 0; q.g = q.w = q.l = 0; q.po = 0; } }
+function lpAwayLine() { const a = lpAway; lpAway = { w: 0, l: 0 }; if (!a.w && !a.l) return ''; return `<p class="sub">League games while you were away: <b>${a.w} win${a.w === 1 ? '' : 's'}, ${a.l} loss${a.l === 1 ? '' : 'es'}</b>. Results are on the LEAGUE button.</p>`; }
+
+// ---------- HUD: the LEAGUE button, its inbox counter and the corner toasts ----------
+function lpUnread() { return lpState().inbox.filter(e => !e.read).length; }
+function lpReady() { return SPORTS.some(sp => lpOpen(sp) && lpSp(sp).st === 'done'); }
+function lpHud() {
+  const sw = $('#lpSw'); if (!sw) return;
+  const show = lpAnyOpen() || lpState().inbox.length > 0; sw.style.display = show ? '' : 'none'; if (!show) return;
+  const u = lpUnread(); dot('#lpDot', u || (lpReady() ? '!' : 0));
+  if (sheetId === 'league') document.querySelectorAll('[data-lpcd]').forEach(el => { const t = +el.dataset.lpcd - Date.now(); el.textContent = t > 0 ? mmss(t) : 'any second'; });
+  lpMomCheck();
+}
+function lpToast(e) {
+  if (MG || lpCardOpen) return; let box = $('#lpToasts'); if (!box) { box = document.createElement('div'); box.id = 'lpToasts'; body.appendChild(box); }
+  const el = document.createElement('button'), r = lpRival(e.sp, e.tm), [c1] = teamCols(e.sp);
+  el.className = 'lpT ' + (e.w ? 'win' : 'loss'); el.style.setProperty('--tc', c1);
+  el.innerHTML = `<span class="lpTi">${icon(SPORT[e.sp].icon, 22)}</span><span><b>${e.w ? 'WIN' : 'LOSS'} ${e.us}-${e.them}${e.ot ? ' (OT)' : ''}</b><small>vs ${esc(r[0])}${e.po ? ' · ' + LP_ROUND_NAME[e.po] : ''}</small></span>`;
+  el.onclick = () => { el.remove(); lpCard(e); };
+  box.prepend(el); while (box.children.length > 2) box.lastChild.remove(); sfx('blip', 0);
+  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 300); }, 6000);
+}
+
+// ---------- the result card: a retro arcade scoreboard ----------
+let lpCardOpen = false;
+function lpCard(e, then) {
+  auInit(); e.read = 1; lpCardOpen = true; updateHUD(); saveSoon();
+  const sp = e.sp, r = lpRival(sp, e.tm), def = LP_DEF[sp], [c1, c2] = teamCols(sp), ov = document.createElement('div'), a = e.top && ATH[e.top];
+  ov.id = 'lpCard'; ov.className = `lpCard on po${e.po || 0}${e.w ? ' win' : ' loss'}`;
+  const head = e.po ? LP_ROUND_NAME[e.po].toUpperCase() : `${lpLeague(sp).toUpperCase()} · GAME ${e.gi} OF ${LP_REG}`;
+  const endTxt = e.end === 'title' ? `<div class="lpEnd gold">CHAMPIONS! Season ${e.n} is yours.</div>` : e.end === 'po' ? `<div class="lpEnd">Into the playoffs at ${e.rec}!</div>` : e.end === 'miss' ? `<div class="lpEnd">Season over at ${e.rec}: ${LP_QUAL} wins make the playoffs.</div>` : e.end === 'out' ? `<div class="lpEnd">Knocked out by the ${esc(r[0])}. They are your <b>rival</b> now: beat them next season for a revenge bonus.</div>` : '';
+  ov.innerHTML = `<div class="lpBox" style="--c1:${c1};--c2:${c2};--r1:${r[2]};--r2:${r[3]}"><div class="lpTop">${head}</div>
+    <div class="lpBoard"><div class="lpTeam us"><b>${esc(lpTeam(sp).toUpperCase())}</b><span class="lpNum" data-to="${e.us}">0</span></div><div class="lpDash">-</div><div class="lpTeam them"><b>${esc(r[0].toUpperCase())}</b><span class="lpNum" data-to="${e.them}">0</span></div></div>
+    <div class="lpFinal">${e.ot ? `<span class="lpOT">${def.ot}</span>` : 'FINAL'}</div>${e.sets ? `<div class="lpSets">${e.sets.map(s => s.join('-')).join(' · ')}</div>` : ''}
+    ${a ? `<div class="lpPerf"><span class="tile ath" style="background:${RARITY[a.r].col}">${athleteArt(e.top)}</span><span><small>TOP PERFORMER</small><b>${esc(a.name)}</b><i>${e.tl || ''}</i></span></div>` : ''}
+    ${e.fl ? `<div class="lpFlav">${traitChip(e.tr)} ${esc(e.fl)}</div>` : ''}
+    <div class="lpRec">${e.po ? 'Playoffs' : `Record ${e.rec}`}${!e.po && !e.end ? ` · ${LP_QUAL} wins make the playoffs` : ''}</div>
+    ${e.rv ? `<div class="lpRev">REVENGE! +${money(e.rv[0])} · +${e.rv[1]} Spirit</div>` : ''}${endTxt}
+    <div class="lpReact">${e.w ? '' : '<span class="shrug">¯\\_(ツ)_/¯</span>'}</div>
+    <button class="btn wide" id="lpGo">${e.end === 'title' ? 'Celebrate!' : 'Continue'}</button></div>`;
+  body.appendChild(ov);
+  const nums = [...ov.querySelectorAll('.lpNum')], t0 = performance.now(), dur = 1150; // the digits count up on a clock, with a light blip per step
+  const iv = setInterval(() => { const f = Math.min(1, (performance.now() - t0) / dur); nums.forEach((n, i) => { const to = +n.dataset.to, v = Math.min(to, Math.ceil(to * f)); if (n.textContent !== String(v)) { n.textContent = v; if (i === 0) sfx('blip', Math.min(12, v % 13)); } }); if (f >= 1) { clearInterval(iv); ov.querySelector('.lpFinal').classList.add('on'); if (e.w) spawnConfetti(e.po >= LP_ROUNDS ? 90 : 40); else ov.querySelector('.lpReact').classList.add('on'); } }, 85);
+  ov.querySelector('#lpGo').onclick = () => { clearInterval(iv); ov.classList.add('out'); setTimeout(() => { ov.remove(); lpCardOpen = false; if (e.end === 'title' && e.mom) lpTitleMoment(e); else if (then) then(); else if (sheetId === 'league') renderSheet(); }, 220); };
+}
+// Max Deals' big moment card for a league title
+const LP_MAX = ['Champions! I already ordered the T-shirts. All twelve of them.', 'A title! My agent fee just went up. Kidding. Mostly.', 'Banner day! Literally. I am hanging it up myself.', 'Champions! The parade route is the parking lot. Bring snacks.', 'That is a trophy. I have never touched one. Can I touch it?'];
+const lpBusy = () => !!MG || lpCardOpen || S.tut < 99 || ['modal', 'packOv', 'retireOv'].some(i => $('#' + i).classList.contains('on')) || !!$('#albOv') || !!$('#goatOv') || !!$('#lpTitle');
+function lpMomCheck() {
+  if (lpBusy()) return; const e = lpState().inbox.find(x => x.mom); if (!e) return;
+  if (e.read) lpTitleMoment(e); else lpCard(e);
+}
+function lpTitleMoment(e) {
+  const sp = e.sp, [c1, c2] = teamCols(sp), n = lpTitles(sp), ban = lpBannerBoost(n), ov = document.createElement('div'), pack = PACKS.find(p => p.id === PACK_PRE[sp] + LP_TITLE_PACK);
+  ov.id = 'lpTitle'; ov.className = 'lpTitle on'; lpCardOpen = true; e.read = 1;
+  ov.innerHTML = `<div class="lpTB" style="--c1:${c1};--c2:${c2}"><div class="lpTH">CHAMPIONS</div><div class="lpTS">${esc(lpLeague(sp))} · Season ${e.n}</div>
+    <div class="lpTV"><div class="lpPen"><span>${icon(SPORT[sp].icon, 30)}</span><b>${e.n}</b><small>CHAMPS</small></div><div class="lpCup">${icon('cup', 64)}</div></div>
+    <div class="lpTM"><span class="face">${maxPortrait(48)}</span><span><b>${MAX_NAME}</b>${esc(pick(LP_MAX))}</span></div>
+    <div class="lpTR"><span>${icon('gem', 20)} +${e.gems || LP_TITLE_GEMS} gems</span>${e.pack ? `<span>${icon('pack', 20)} ${SPORT[sp].name} ${pack ? pack.name : 'pack'}</span>` : ''}<span class="g">Banner ${Math.min(n, 5)}/5 · +${Math.round(ban * 100)}% ${SPORT[sp].name.toLowerCase()} income</span></div>
+    ${e.pack || !LP_PACK_DAYS ? '' : `<div class="sub">The pack comes with your first ${SPORT[sp].name.toLowerCase()} title every ${LP_PACK_DAYS} days.</div>`}<div class="sub">The cup goes on your Hall of Fame shelf.</div>
+    <button class="btn wide gold" id="lpTGo">${e.pack ? `Open the ${pack ? pack.name : 'pack'}` : 'Collect'}</button></div>`;
+  body.appendChild(ov); spawnConfetti(80); sfx('blip', 7); setTimeout(() => sfx('blip', 12), 120);
+  $('#lpTGo').onclick = () => { e.mom = 0; saveSoon(); ov.classList.add('out'); setTimeout(() => { ov.remove(); lpCardOpen = false; if (e.pack && pack) openPackFlow(pack, true); updateHUD(); }, 220); };
+}
+
+// ---------- the League sheet ----------
+function lpHTML() {
+  const sp = sheetSport; let h = segHTML();
+  if (!owns(sp)) return h + lockedNote(sp, `${SPORT[sp].team} league games`);
+  const q = lpSp(sp), T = TIERS_BY[sp][LP_TIER], [c1, c2] = teamCols(sp), now = Date.now();
+  if (!lpOpen(sp)) h += `<div class="note">The ${esc(lpLeague(sp))} opens when you build the <b>${esc(T.name)}</b>. Your ${esc(lpTeam(sp))} then play a season of ${LP_REG} games in the background, with playoffs and a championship.</div>`;
+  else {
+    const st = q.st === 'po' ? (q.live ? `LIVE · ${LP_ROUND_NAME[q.po + 1]}` : `${LP_ROUND_NAME[q.po + 1]} next`) : q.st === 'reg' ? (q.live ? `LIVE · game ${q.g + 1} of ${LP_REG}` : `Game ${q.g + 1} of ${LP_REG} next`) : q.n ? 'Season over' : 'Starting soon';
+    h += `<div class="lphead" style="--c1:${c1};--c2:${c2}"><small>${esc(lpLeague(sp).toUpperCase())} · SEASON ${Math.max(1, q.n)}</small><b>${q.w}-${q.l}</b><span>${st}</span></div>`;
+    if (lpActive(q)) {
+      const tm = lpNextOpp(q), r = lpRival(sp, tm), rv = q.rv[tm] !== undefined && q.rv[tm] < q.n, rvd = q.rvPaid[tm] === q.n, sl = luSlots(sp), fit = luFitCount(LU_SLOTS[sp], sl, luPos);
+      const rt = lpRating(sl.map(id => id ? athleteSP(id) : 0), sl.length ? fit / sl.length : 0), d = rt - LP_RIVAL_R[tm], lean = d > 0.25 ? 'Favoured' : d < -0.25 ? 'Underdog' : 'Even match';
+      h += `<div class="row lpnext" style="--r1:${r[2]};--r2:${r[3]}"><span class="lpRb">${r[1]}</span><div class="mid"><div class="nm">vs ${esc(r[0])}${rv ? ` <span class="tag rvl">RIVAL${rvd ? ' · BEATEN' : ''}</span>` : ''}</div><div class="sub">${q.live ? `<b class="live">LIVE NOW</b> on the jumbotron` : `in <b data-lpcd="${q.next}">${mmss(q.next - now)}</b>`} · ${lean}</div></div></div>`;
+      h += `<div class="lpplan">${LP_PLAN_KEYS.map(k => `<button class="${q.plan === k ? 'on' : ''}" data-act="lp" data-do="plan" data-k="${k}">${LP_PLANS[k].name}</button>`).join('')}</div><div class="note tiny">Game plan${q.live ? ' (from the next game)' : ''}: <b>Attack</b> makes games wild, the underdog's best shot. <b>Defend</b> keeps them tight when you are favoured. Balanced is always fine.</div>`;
+    } else if (q.n) h += `<button class="btn wide" data-act="lp" data-do="start">Start season ${q.n + 1}</button><div class="note tiny">The league waits for you. Games appear as soon as you start.</div>`;
+    const nT = lpTitles(sp), ban = lpBannerBoost(nT), lu = luBoost(sp);
+    h += `<div class="vhead"><div class="stat"><b>${nT}</b><span>title${nT === 1 ? '' : 's'}</span></div><div class="stat"><b>+${Math.round(ban * 100)}%</b><span>banners</span></div><div class="stat"><b>+${(lu * 100).toFixed(1).replace('.0', '')}%</b><span>lineup fit</span></div></div>`;
+    h += `<div class="note tiny">Each title hangs a banner: +1% ${SPORT[sp].name.toLowerCase()} income, up to +5%. A title also pays ${LP_TITLE_GEMS} gems and a ${SPORT[sp].name.toLowerCase()} Pro pack. Regular games pay nothing.</div>`;
+    const L = lpState(), def = LP_DEF[sp], mine = Object.keys(L.ath).filter(id => ATH[id] && ATH[id].sport === sp && L.ath[id].sn === q.n && S.athletes[id]);
+    if (mine.length && q.n) h += `<div class="lpldr"><b>Season leaders</b>${def.stats.map(([k, nm], i) => { const best = mine.slice().sort((a, b) => L.ath[b].s[i] - L.ath[a].s[i])[0]; return best && L.ath[best].s[i] ? `<span>${nm}: <b>${esc(ATH[best].name)}</b> ${L.ath[best].s[i]}</span>` : ''; }).join('')}</div>`;
+    const rvs = Object.keys(q.rv).map(Number); if (rvs.length) h += `<div class="lpldr"><b>Rivals</b>${rvs.map(t => `<span>${esc(lpRival(sp, t)[0])} · ${q.rvPaid[t] === q.n ? 'beaten this season' : 'beat them for a revenge bonus'}</span>`).join('')}</div>`;
+  }
+  const L = lpState(); h += `<h4 class="lpih">Results ${L.inbox.length ? `<small>all sports, newest first</small>` : ''}</h4>`;
+  if (!L.inbox.length) h += '<div class="note">No games played yet. Results land here and on the LEAGUE button.</div>';
+  for (let i = 0; i < L.inbox.length; i++) { const e = L.inbox[i], r = lpRival(e.sp, e.tm);
+    h += `<div class="row lpres${e.read ? '' : ' new'}" data-act="lp" data-do="res" data-i="${i}"><span class="tile" style="background:${teamCols(e.sp)[0]}">${icon(SPORT[e.sp].icon, 30)}</span><div class="mid"><div class="nm"><span class="tag ${e.w ? 'w' : 'l'}">${e.w ? 'W' : 'L'}</span> ${e.us}-${e.them}${e.ot ? ' OT' : ''} vs ${esc(r[0])}${e.read ? '' : ' <span class="tag new">NEW</span>'}${e.end === 'title' ? ' <span class="tag gold">CHAMPS</span>' : ''}</div><div class="sub">${e.po ? LP_ROUND_NAME[e.po] : `${SPORT[e.sp].name} · game ${e.gi}`} · season ${e.n}${e.rv ? ' · revenge!' : ''}</div></div></div>`; }
+  if (L.inbox.some(e => !e.read)) h += `<button class="btn wide navy" data-act="lp" data-do="readall">Mark all as read</button>`;
+  return h;
+}
+function lpAction(b) {
+  const sp = b.dataset.sp || sheetSport;
+  switch (b.dataset.do) {
+    case 'auto': luAuto(sp); break;
+    case 'slot': luPick(sp, +b.dataset.i); sfx('click'); break;
+    case 'start': lpStartTap(sp); break;
+    case 'plan': lpSp(sp).plan = b.dataset.k; sfx('click'); renderSheet(); saveSoon(); break;
+    case 'res': { const e = lpState().inbox[+b.dataset.i]; if (e) lpCard(e); sfx('click'); break; }
+    case 'readall': lpState().inbox.forEach(e => e.read = 1); sfx('click'); renderSheet(); updateHUD(); saveSoon(); break;
+  }
+}
+// the trophy shelf in the Hall of Fame sheet
+function lpShelfHTML() {
+  if (!SPORTS.some(sp => lpSp(sp).n > 0)) return '';
+  const cups = SPORTS.filter(sp => lpTitles(sp) > 0);
+  return `<div class="lpshelf"><b>Trophy shelf</b><div class="lpcups">${cups.length ? cups.map(sp => `<span class="lpc" style="--tc:${teamCols(sp)[0]}">${icon('cup', 34)}<i>${icon(SPORT[sp].icon, 16)} ×${lpTitles(sp)}</i><small>S${lpSp(sp).titles.slice(-3).join(', S')}</small></span>`).join('') : '<span class="sub">Win a league title to put a cup here.</span>'}</div></div>`;
+}
+
+// ---------- the venue: a league tower with the jumbotron, championship banners, and the playoff takeover ----------
+const LPD = {}, lpBannerKey = {};
+function lpTexFor(sp) {
+  if (LPD[sp]) return LPD[sp];
+  const mk = (w, h) => { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const t = new THREE.CanvasTexture(cv); t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; return [cv, t]; };
+  const [cv, tex] = mk(192, 96), [bcv, btex] = mk(160, 64); return LPD[sp] = { cv, tex, bcv, btex, key: '' };
+}
+const LP_TOWER = { hockey: [-4, -2.6], football: [-4, -2.6], basketball: [-4, -2.6], baseball: [-4, -2.6], volleyball: [-4, -2.4], track: [-4, -2.4] }; // from the plot's front-right corner
+function addLeagueDecor(nv, sp) {
+  if (!lpOpen(sp)) return;
+  const p = PLOTS[sp], D = lpTexFor(sp), [c1, c2] = teamCols(sp), o = LP_TOWER[sp] || [-3, -2.2], x = p.x + p.w / 2 + o[0], z = p.z + p.d / 2 + o[1], ry = CAM.yaw, B = new Builder(), GL = new Builder();
+  const cs = Math.cos(ry), sn = Math.sin(ry), at = (lx, lz) => [x + lx * cs + lz * sn, z - lx * sn + lz * cs];
+  for (const lx of [-2.3, 2.3]) { const [px, pz] = at(lx, -0.2); B.box(0.4, 10.9, 0.4, '#3b4252', px, 0, pz, ry); }
+  B.box(7.7, 4.1, 0.32, '#1b1f3b', x, 6.95, z, ry); { const [px, pz] = at(0, -0.02); B.box(7.9, 0.32, 0.38, c1, px, 10.9, pz, ry); B.box(7.9, 0.26, 0.38, c1, px, 6.8, pz, ry); B.box(7.9, 0.1, 0.4, c2, px, 7.06, pz, ry); }
+  { const [px, pz] = at(0, -0.1); B.box(6.8, 0.14, 0.14, '#8f9aa8', px, 6.55, pz, ry); } // banner rail
+  for (const lx of [-4.05, 4.05]) { const [px, pz] = at(lx, 0.05); glowBox(B, GL, 0.22, 3.6, 0.14, '#ffd23f', '#fff3a0', px, 7.2, pz, ry); }
+  nv.group.add(B.build(MAT.venue)); nv.group.add(GL.build(MAT.glow, false));
+  const [sx, sz] = at(0, 0.18), scr = new THREE.Mesh(new THREE.PlaneGeometry(7.3, 3.65), new THREE.MeshBasicMaterial({ map: D.tex }));
+  scr.position.set(sx, 9.0, sz); scr.rotation.y = ry; nv.group.add(scr);
+  const [bx, bz] = at(0, 0.0), ban = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 2.56), new THREE.MeshBasicMaterial({ map: D.btex, transparent: true, alphaTest: 0.5, side: THREE.DoubleSide }));
+  ban.position.set(bx, 5.3, bz); ban.rotation.y = ry; nv.group.add(ban);
+  nv.lp = { scr, ban, beams: null, acc: 9 }; D.key = ''; lpBannerKey[sp] = '';
+}
+function lpBeams(nv, sp, on) {
+  const L = nv.lp; if (!L) return;
+  if (on && !L.beams) {
+    const R = nv.R, [c1, c2] = teamCols(sp), geo = new THREE.ConeGeometry(1.5, 16, 10, 1, true); geo.translate(0, -8, 0); geo.rotateX(Math.PI);
+    L.beams = [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b], i) => { const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: i % 2 ? c2 : c1, transparent: true, opacity: 0.3, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
+      m.position.set(R.cx + a * R.w * 0.45, 0.2, R.cz + b * R.d * 0.45); m.userData.ph = i * 1.7; nv.group.add(m); return m; });
+  }
+  if (L.beams) L.beams.forEach(m => m.visible = on);
+}
+function lpDrawScreen(sp, D, key, lines) {
+  const g = D.cv.getContext('2d'), W = D.cv.width, H = D.cv.height, [c1, c2] = teamCols(sp);
+  g.fillStyle = '#070b18'; g.fillRect(0, 0, W, H);
+  g.fillStyle = 'rgba(255,255,255,0.05)'; for (let y = 0; y < H; y += 3) g.fillRect(0, y, W, 1); // scan lines
+  g.fillStyle = c1; g.fillRect(0, 0, W, 4); g.fillRect(0, H - 4, W, 4);
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  lines.forEach(([txt, y, size, col, glow]) => { let s = size; g.font = `${s}px "Jersey 15", monospace`; while (g.measureText(txt).width > W - 10 && s > 9) { s--; g.font = `${s}px "Jersey 15", monospace`; }
+    if (glow) { g.shadowColor = col; g.shadowBlur = 6; } g.fillStyle = col; g.fillText(txt, W / 2, y); g.shadowBlur = 0; });
+  D.tex.needsUpdate = true; D.key = key;
+}
+function lpScreenLines(sp, now) {
+  const q = lpSp(sp), us = lpAbbr(sp), cap = luCaptain(sp), capTxt = cap ? '★ ' + ATH[cap].name.toUpperCase() + ' ★' : '★ ' + lpTeam(sp).toUpperCase() + ' ★', alt = Math.floor(now / 4000) % 2;
+  if (lpActive(q) && q.live) {
+    const L = q.live, t0 = q.next - LP_LIVE * 1000, f = Math.max(0, Math.min(1, (now - t0) / (LP_LIVE * 1000) * 1.06)), r = lpRival(sp, L.tm);
+    const a = Math.floor(L.us * f), b = Math.floor(L.them * f), blink = Math.floor(now / 600) % 2;
+    return [[(blink ? '● LIVE ' : '  LIVE ') + (L.po ? LP_ROUND_NAME[L.po].toUpperCase() : 'GAME ' + L.gi), 16, 17, '#ff4d6d', true], [`${us} ${a} - ${b} ${r[1]}`, 50, 34, '#ffd23f', true], ['vs ' + r[0].toUpperCase(), 81, 16, '#9fe7ff', false]];
+  }
+  if (lpActive(q)) { const r = lpRival(sp, lpNextOpp(q)), s = Math.max(0, Math.ceil((q.next - now) / 1000));
+    return [[q.st === 'po' ? '★ PLAYOFFS ★' : `${lpLeague(sp).toUpperCase()} ${q.w}-${q.l}`, 16, 17, q.st === 'po' ? '#ffd23f' : '#9fe7ff', q.st === 'po'], ['NEXT: ' + r[1], 48, 30, '#ffffff', false], [alt ? capTxt : `${r[0].toUpperCase()} · ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`, 80, 16, alt ? '#ffd23f' : '#ffb3c1', alt]]; }
+  const nT = lpTitles(sp);
+  return [[q.n ? `SEASON ${q.n} · ${q.w}-${q.l}` : lpLeague(sp).toUpperCase(), 16, 17, '#9fe7ff', false], [nT ? `${nT}x CHAMPS` : lpTeam(sp).toUpperCase(), 48, 28, '#ffffff', false], [capTxt, 80, 16, '#ffd23f', true]];
+}
+function lpDrawBanners(sp, D) {
+  const g = D.bcv.getContext('2d'), W = D.bcv.width, H = D.bcv.height, t = lpSp(sp).titles.slice(-5), [c1, c2] = teamCols(sp); g.clearRect(0, 0, W, H);
+  const n = t.length, w = 26, gap = 6, x0 = (W - (n * w + (n - 1) * gap)) / 2;
+  t.forEach((s, i) => { const x = Math.round(x0 + i * (w + gap)); g.fillStyle = '#1b1f3b'; g.fillRect(x - 1, 0, w + 2, 50); g.beginPath(); g.moveTo(x - 1, 50); g.lineTo(x + w / 2, 62); g.lineTo(x + w + 1, 50); g.fill();
+    g.fillStyle = c1; g.fillRect(x, 1, w, 48); g.beginPath(); g.moveTo(x, 49); g.lineTo(x + w / 2, 60); g.lineTo(x + w, 49); g.fill();
+    g.fillStyle = c2; g.fillRect(x, 1, w, 4); lpIconPx(g, SPORT[sp].icon, x + w / 2, 16, w - 4);
+    g.fillStyle = '#ffffff'; g.font = '15px "Jersey 15", monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('S' + s, x + w / 2, 34); });
+  D.btex.needsUpdate = true;
+}
+// a pixel icon drawn straight onto a canvas (the sport icon on each championship banner)
+function lpIconPx(g, name, cx, cy, maxW) {
+  const grid = outline(ICONS[name] || ICONS.star), h = grid.length, w = grid[0].length, sc = Math.max(1, Math.floor(maxW / w)), x0 = Math.round(cx - w * sc / 2), y0 = Math.round(cy - h * sc / 2);
+  grid.forEach((row, y) => row.forEach((c, x) => { if (c !== '.' && PAL[c]) { g.fillStyle = PAL[c]; g.fillRect(x0 + x * sc, y0 + y * sc, sc, sc); } }));
+}
+function lpDecorUpdate(dt) {
+  const now = Date.now();
+  for (const sp of SPORTS) {
+    const v = venues[sp]; if (!v || !v.lp) continue; const L = v.lp, q = lpSp(sp), po = q.st === 'po';
+    if (L.beams && po) for (const m of L.beams) { m.userData.ph += dt; m.rotation.x = Math.sin(m.userData.ph * 0.9) * 0.35; m.rotation.z = Math.cos(m.userData.ph * 0.7) * 0.35; }
+    if ((L.acc += dt) < 0.25) continue; L.acc = 0;
+    if (!!v.lpPO !== po) { v.lpPO = po; lpBeams(v, sp, po); seatFans(v); } // the playoff takeover: lights and a full house
+    const D = lpTexFor(sp), lines = lpScreenLines(sp, now), key = lines.map(l => l[0]).join('|') + teamCols(sp)[0];
+    if (key !== D.key) lpDrawScreen(sp, D, key, lines);
+    const bk = lpSp(sp).titles.join(',') + teamCols(sp)[0]; if (lpBannerKey[sp] !== bk) { lpBannerKey[sp] = bk; lpDrawBanners(sp, D); }
+  }
+}
+
+// ---------- mini games: pick your athlete; their trait gives a small perk ----------
+function mgDefaultPick(sp, ros) { return (sp === 'baseball' ? ros.find(i => ATH[i].pos !== 'P') : sp === 'track' ? ros.find(i => ['HU', 'SP'].includes(ATH[i].pos)) : null) || ros[0] || null; }
+function mgPickAthlete(sp, go) {
+  const ros = rosterSorted(sp); if (ros.length <= 1) { go(ros[0] || null); return; }
+  const lu = new Set(playingIds(sp)), last = S.mg.pick && S.mg.pick[sp], order = ros.slice().sort((a, b) => (lu.has(b) - lu.has(a)) || athleteSP(b) - athleteSP(a));
+  let sel = last && S.athletes[last] ? last : mgDefaultPick(sp, ros);
+  const perk = id => athTraits(id).map(t => `${traitChip(t)} ${ATH_TRAITS[t].mg}`).join('<br>');
+  modal(`${MG_DEF[sp].name}: who plays?`, `<div class="mgpick">${order.map(id => `<button class="mgpa${id === sel ? ' on' : ''}" data-mgpa="${id}"><span class="tile ath" style="background:${RARITY[ATH[id].r].col}">${athleteArt(id)}</span><b>${esc(ATH[id].name.split(' ').slice(-1)[0])}</b><small>${athTraits(id).map(t => ATH_TRAITS[t].name).join(' · ')}</small></button>`).join('')}</div><p class="sub mgpp" id="mgpPerk">${perk(sel)}</p><p class="sub tight">Rarer athletes get a slightly bigger target too.</p>`,
+    [{ label: 'Play', fn: () => { (S.mg.pick || (S.mg.pick = {}))[sp] = sel; go(sel); } }, { label: 'Back', cls: 'navy' }]);
+  document.querySelectorAll('#mBody [data-mgpa]').forEach(el => el.onclick = () => { sel = el.dataset.mgpa; document.querySelectorAll('#mBody .mgpa').forEach(x => x.classList.toggle('on', x === el)); $('#mgpPerk').innerHTML = perk(sel); sfx('click'); });
+  const on = document.querySelector('#mBody .mgpa.on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
+}
+function mgTraitSetup(M) {
+  M.tr = M.id ? athTraits(M.id) : []; M.wall = M.tr.includes('wall') ? 1 : 0;
+  if (M.tr.includes('sniper')) M.perk += 0.08;
+  if (M.tr.includes('speedster')) { if (M.def.timed) M.time += 3; else M.perk += 0.04; }
+}
+const mgTraitPay = (M, stars) => 1 + (M.tr && M.tr.includes('clutch') && stars === 3 ? 0.15 : 0) + (M.tr && M.tr.includes('veteran') ? 0.10 : 0);
+const mgTraitXp = M => M.tr && M.tr.includes('rookie') ? 1.5 : 1;
 
 // ===== VENUES + UI =====
 const body = document.body;
@@ -7365,7 +7979,7 @@ function updateHUD() {
   dot('#passDot', passClaimable()); dot('#misDot', claimableCount());
   dot('#staffDot', S.tut >= 99 ? staffAvailable() : 0);
   dot('#draftDot', S.tut >= 99 && draftNew() ? '!' : 0);
-  passLateCheck(); lvPopCheck();
+  passLateCheck(); lvPopCheck(); lpHud();
 }
 
 // ---- world overlays ----
@@ -7560,7 +8174,7 @@ function rebuildVenue(sp, anim, reset) {
   if (old) { scene.remove(old.group); old.group.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
   let nv; COL_MAP = venueColMap(sp); // v2.1.2: team colours on the venue accents
   try { nv = SPORT[sp].build(S[sp].tier, clampLv(sp, S[sp].tier, S[sp].lv)); nv.sp = sp; nv.group.matrixAutoUpdate = true; addLegacyDecor(nv, sp); addLightsDecor(nv, sp); } finally { COL_MAP = null; }
-  addStatueDecor(nv, sp); scene.add(nv.group);
+  addStatueDecor(nv, sp); addLeagueDecor(nv, sp); scene.add(nv.group);
   if (old && !tierChanged) { for (const k of ['fans', 'walkers', 'queue', 'qPts', 'spawnAcc', 'gateAcc', 'players', 'balls', 'zam', 'zamS', 'drill', 'staffFigs']) nv[k] = old[k]; }
   else if (old) clearVenuePeople(old);
   nv.fans = nv.fans || []; nv.balls = nv.balls || [];
@@ -7602,7 +8216,7 @@ function focusVenue(sp, home) {
 let sheetId = null, sheetSport = 'hockey', resetScroll = false;
 const pips = (l, m, base) => base && m > base ? Array.from({ length: base }, (_, i) => `<i class="${i < l ? 'f' : ''}"></i>`).join('') + `<b class="pmx ${l > base ? 'on' : ''}">+${Math.max(0, l - base)}/${m - base}</b>` : Array.from({ length: m }, (_, i) => `<i class="${i < l ? 'f' : ''}"></i>`).join('');
 // v1.9.7: while a page or pop-up is open the map behind it is frozen: no panning, zooming, coasting or taps get through
-const uiOpen = () => !!sheetId || ['modal', 'packOv', 'retireOv'].some(i => $('#' + i).classList.contains('on'));
+const uiOpen = () => !!sheetId || ['modal', 'packOv', 'retireOv'].some(i => $('#' + i).classList.contains('on')) || !!$('#lpCard') || !!$('#lpTitle');
 function freezeMap() { ptrs.clear(); pinch = null; CAM.vx = CAM.vz = 0; }
 function openSheet(id, sp) {
   const nsp = sp || (['roster', 'staff', 'book', 'draft'].includes(id) ? (sheetId && ['roster', 'staff', 'book', 'draft', 'venue'].includes(sheetId) ? sheetSport : nearestSport()) : sheetSport);
@@ -7688,7 +8302,7 @@ function showCard(id) {
   const a = ATH[id], o = S.athletes[id], R = RARITY[a.r]; if (!o) return; sfx('click');
   const role = a.sport === 'volleyball' ? (a.pos === 'B' ? 'blocker' : 'defender') : posName(a), pts = SCORE_PTS[a.r] * (o.s ? 2 : 1), cost = shinyCost(id);
   const duo = a.duo !== undefined ? (() => { const p = duoPartner(id), pb = Math.round(DUO_BONUS[Math.min(a.r, ATH[p].r)] * 100); return `<p class="sub">Duo partner: <b>${ATH[p].name}</b> (${RARITY[ATH[p].r].name}). ${S.athletes[p] ? `Pair complete: <b>+${pb}%</b> star power for both.` : `Sign them too for a <b>+${pb}%</b> pair bonus.`}</p>`; })() : '';
-  modal(a.name, `<div class="bigcard">${athleteCard(id)}</div><p class="sub">#${athleteNumber(id)} · ${R.name} ${role}${o.s ? ' · <b>Shiny</b>' : ''}</p><p>Adds <b>+${athleteSP(id).toFixed(1)}%</b> star power to ${a.sport === 'hockey' ? 'hockey' : SPORT[a.sport].team} ticket sales while playing. On the bench, adds a little income through the Depth bonus.</p>${duo}<p class="sub">Collection Score: <b>${pts}</b>${a.r < 4 ? ` · A duplicate gives <b>${SPIRIT[a.r]} Spirit</b>` : ' · A 1 of 1 from the Hall of Fame pack'}</p>`,
+  modal(a.name, `<div class="bigcard">${athleteCard(id)}</div><p class="sub">#${athleteNumber(id)} · ${R.name} ${role}${o.s ? ' · <b>Shiny</b>' : ''}</p>${lpCardBits(id)}<p>Adds <b>+${athleteSP(id).toFixed(1)}%</b> star power to ${a.sport === 'hockey' ? 'hockey' : SPORT[a.sport].team} ticket sales while playing. On the bench, adds a little income through the Depth bonus.</p>${duo}<p class="sub">Collection Score: <b>${pts}</b>${a.r < 4 ? ` · A duplicate gives <b>${SPIRIT[a.r]} Spirit</b>` : ' · A 1 of 1 from the Hall of Fame pack'}</p>`,
     o.s ? [{ label: 'Close' }] : [{ label: `✦ Polish shiny · ${cost} Spirit`, cls: 'purple', fn: () => polish(id) }, { label: 'Close', cls: 'navy' }]);
 }
 function rosterHTML() {
@@ -7696,13 +8310,13 @@ function rosterHTML() {
   if (!owns(sp)) return h + lockedNote(sp, `${SPORT[sp].team} rosters`);
   const ids = rosterSorted(sp), slots = tierOf(sp).roster, play = new Set(playingIds(sp)), cv = C.v[sp];
   if (!ids.length) return h + `<div class="note">No ${SPORT[sp].name.toLowerCase()} athletes yet. Open a ${SPORT[sp].name.toLowerCase()} draft pack to sign your first player. Athletes add star power to ticket sales.</div><button class="btn wide blue" data-act="tab" data-tab="draft">${ico('pack', 20)} Go to Draft</button>`;
-  h += `<div class="vhead"><div class="stat"><b>${play.size}/${slots}</b><span>playing</span></div><div class="stat"><b>+${Math.round(cv.sp)}%</b><span>athletes</span></div><div class="stat"><b>+${Math.round(cv.star)}%</b><span>with boosts</span></div></div><div class="note">Your best athletes play automatically. Bigger venues have more roster spots.</div>${chemPct(sp) > 0 ? `<div class="crline">Chemistry · <b class="g">+${Math.round(chemPct(sp) * 100)}% star power</b></div><div class="note tiny">From your Epic (+2%), Legendary and GOAT (+5%) athletes in older sports.</div>` : ''}`;
+  h += `<div class="vhead"><div class="stat"><b>${play.size}/${slots}</b><span>playing</span></div><div class="stat"><b>+${Math.round(cv.sp)}%</b><span>athletes</span></div><div class="stat"><b>+${Math.round(cv.star)}%</b><span>with boosts</span></div></div>${luBoardHTML(sp)}${chemPct(sp) > 0 ? `<div class="crline">Chemistry · <b class="g">+${Math.round(chemPct(sp) * 100)}% star power</b></div><div class="note tiny">From your Epic (+2%), Legendary and GOAT (+5%) athletes in older sports.</div>` : ''}`;
   { const fl = floorActive(sp), dp = (COLC && COLC.sp[sp] || {}).depth || 0; // v2.1
     if (fl) h += `<div class="crline">Veteran floor · <b class="g">+${Math.round(fl)}% star power</b></div><div class="note tiny">Your lineup counts at least what it did with the old card levels. New cards, shiny polish and GOATs take over once they beat it.</div>`;
     if (dp > 0) h += `<div class="crline">Depth bonus · <b class="g">+${dp.toFixed(1).replace('.0', '')}% income</b></div><div class="note tiny">Every card on the bench adds a little, up to ${DEPTH_CAP}%.</div>`; }
   for (const id of ids) {
     const a = ATH[id], o = S.athletes[id], R = RARITY[a.r];
-    h += `<div class="row" data-act="card" data-id="${id}"><div class="tile ath${o.s ? ' shiny' : ''}${a.r === 4 ? ' goat' : ''}" style="background:${R.col}">${athleteArt(id)}</div><div class="mid"><div class="nm">${esc(a.name)} ${play.has(id) ? '<span class="tag play">PLAYING</span>' : '<span class="tag bench">BENCH</span>'}${o.s ? ' <span class="tag shy">SHINY</span>' : ''}</div><div class="sub">${R.name} · ${a.pos} · <b>+${athleteSP(id).toFixed(1)}%</b>${play.has(id) ? '' : ` · bench +${DEPTH_PCT[a.r]}% income`}</div></div></div>`;
+    h += `<div class="row" data-act="card" data-id="${id}"><div class="tile ath${o.s ? ' shiny' : ''}${a.r === 4 ? ' goat' : ''}" style="background:${R.col}">${athleteArt(id)}</div><div class="mid"><div class="nm">${esc(a.name)} ${play.has(id) ? '<span class="tag play">PLAYING</span>' : '<span class="tag bench">BENCH</span>'}${o.s ? ' <span class="tag shy">SHINY</span>' : ''}</div><div class="sub">${R.name} · ${a.pos} · <b>+${athleteSP(id).toFixed(1)}%</b>${play.has(id) ? '' : ` · bench +${DEPTH_PCT[a.r]}% income`}</div><div class="trs">${athTraits(id).map(t => traitChip(t)).join('')}</div></div></div>`;
   }
   return h;
 }
@@ -7867,10 +8481,12 @@ function helpHTML() {
   return t('Money', 'Your venues earn money every second, even when the game is closed. Upgrade a venue or build the next one to earn faster.')
     + t('Gems and packs', 'Gems buy packs in the Draft tab. You earn gems from objectives, the Season Pass and building new venues.')
     + t('Athletes', 'Athletes boost the income of their sport. Your best play; the rest sit on the bench and add a small Depth bonus. A duplicate card turns into Spirit, which polishes cards shiny (+20% star power) and, after your first retire, buys the Hall of Fame pack: a new GOAT from any sport.')
+    + t('Lineup', 'The Roster tab is your Lineup board: a spot for each position. Athletes standing in their own position add up to +5% income to that sport. Auto-fill does it for you until you change a spot. Every athlete has a trait that gives a small perk when you pick them for a mini game.')
+    + t('League Play', `From a sport's third venue your team plays a season of ${LP_REG} games in the background, one every few minutes. ${LP_QUAL} wins make the playoffs. Win the Final for a banner (+1% income in that sport, up to +5%), ${LP_TITLE_GEMS} gems and a Pro pack. Regular games pay nothing. Results land on the LEAGUE button.`)
     + t('Staff', 'Each sport has vendors, coaches and a manager. Staff earn levels and you pick their perks.')
     + t('Mini games', 'Play a sport\'s mini game for bonus money. You can bank up to 3 plays and one comes back every 20 minutes. Better scores pay more.')
     + t('Season Pass', 'A new pass starts every month. Any rewards you did not claim are claimed for you when the month ends.')
-    + t('Retire and Legacy', 'When a run is worth enough Legacy you can retire. Venues, upgrades, cash and staff reset. Athlete cards, gems, Legacy points and the Hall of Fame tree stay. Spend Legacy in the Hall of Fame for permanent boosts.')
+    + t('Retire and Legacy', 'When a run is worth enough Legacy you can retire. Venues, upgrades, cash and staff reset. Athlete cards, gems, Legacy points, the Hall of Fame tree, league titles and athlete stats stay. Spend Legacy in the Hall of Fame for permanent boosts.')
     + t('Big numbers', 'K is a thousand, M a million, B a billion and T a trillion. After that the letters count up: aa, ab, ac and so on. Each step is 1,000 times bigger. You can switch to scientific numbers in Settings.')
     + t('Something wrong?', 'Open Settings and tap Copy debug info, then send it to Claude. It lists your version, your phone and any errors the game caught.');
 }
@@ -7888,7 +8504,8 @@ function debugCopy() {
 function notesHTML() { return PATCH_NOTES.map(n => `<div class="pnote"><h4>v${n.v}${n.name ? ` <span class="pname">${esc(n.name)}</span>` : ''} <span class="sub">· ${n.date}</span></h4><ul>${n.items.map(([tg, tx]) => `<li><span class="tag ${tg}">${tg.toUpperCase()}</span> ${esc(tx)}</li>`).join('')}</ul></div>`).join(''); }
 const SHEETS = {
   venue: () => [venueName(sheetSport), `${SPORT[sheetSport].team} · upgrade it, then build the next venue`, () => venueHTML(sheetSport)],
-  roster: () => ['Roster', 'Your athletes', rosterHTML],
+  roster: () => ['Lineup', 'Your athletes and who plays where', rosterHTML],
+  league: () => ['League', 'Seasons, results and titles', lpHTML], // v2.2
   staff: () => ['Staff', 'Hire help and train them up', staffHTML],
   draft: () => ['Draft', 'Sign new athletes with gems', draftHTML],
   book: () => ['Collection', 'Albums, kits, shiny cards and statues', bookHTML],
@@ -8127,6 +8744,7 @@ $('#sheetBack').addEventListener('pointerdown', () => closeSheet());
 $('#passBtn').addEventListener('click', () => { auInit(); openSheet('pass'); });
 $('#mgBtn').addEventListener('click', () => { sfx('click'); mgPicker(); }); // v1.9: banked mini games
 $('#misBtn').addEventListener('click', () => { auInit(); openSheet('missions'); });
+$('#lpBtn').addEventListener('click', () => { auInit(); sfx('click'); openSheet('league'); }); // v2.2
 $('#goal').addEventListener('click', () => { auInit(); sfx('click'); const sp = $('#goal').dataset.sp; if (sp) openSheet('venue', sp); else openSheet('venue', 'hockey'); });
 $('#gemB').addEventListener('click', () => { auInit(); openSheet('missions'); });
 $('#gear').addEventListener('click', () => { auInit(); openSheet('settings'); });
@@ -8168,6 +8786,7 @@ $('#shBody').addEventListener('click', e => {
     case 'msfold': msFold[b.dataset.w] = !msFold[b.dataset.w]; renderSheet(); sfx('click'); break;
     case 'tab': openSheet(b.dataset.tab); break;
     case 'card': showCard(b.dataset.id); break;
+    case 'lu': case 'lp': lpAction(b); break; // v2.2 Lineup board and League Play
     case 'ctab': colTab = b.dataset.t; renderSheet(); sfx('click'); break; // v2.1 Collection page
     case 'polish': polish(b.dataset.id, b); break;
     case 'hofpack': openHofPack(b); break;
@@ -8196,7 +8815,8 @@ $('#shBody').addEventListener('input', e => { const k = e.target.dataset.set; if
 // ---- offline + lifecycle ----
 const OFFLINE_RATE = 0.6; // offline pay is 60% of normal income (v1.3.7)
 function welcomeBack() {
-  if (offlineSecs < 180 || S.stats.collects === 0) { offlineSecs = 0; return; }
+  lpTick(); // v2.2: league games played while away come in first
+  if (offlineSecs < 180 || S.stats.collects === 0) { offlineSecs = 0; lpAway = { w: 0, l: 0 }; return; }
   calc(); const away = offlineSecs; offlineSecs = 0;
   let amt = 0, capped = false;
   let full = 0;
@@ -8204,7 +8824,7 @@ function welcomeBack() {
   const rate = full > 0 ? amt / full : OFFLINE_RATE;
   if (amt < 1) return;
   const give = a => { S.cash += a; S.stats.earned += a; sfx('coin'); flyCoins(innerWidth / 2, innerHeight / 2, 9); save(); };
-  modal(`Welcome back to ${complexName()}!`, `<p>You were away for ${fmtTime(away)}. Your complex earned:</p><div class="big">${icon('cash', 34)} ${money(amt)}</div><p class="sub">Offline pay was ${Math.round(rate * 100)}% of your normal income${rate < 1 ? '. Night Watchman and Manager perks raise it' : ''}.</p>${capped ? `<p class="sub">Offline earnings stop after a few hours. A Night Watchman at each venue keeps them going longer.</p>` : ''}${mgAnyUnlocked() && mgBank().bank ? `<p class="sub"><b>${mgBank().bank} mini game${mgBank().bank > 1 ? 's' : ''}</b> ready to play. Tap PLAY on the left.</p>` : ''}`,
+  modal(`Welcome back to ${complexName()}!`, `<p>You were away for ${fmtTime(away)}. Your complex earned:</p><div class="big">${icon('cash', 34)} ${money(amt)}</div>${lpAwayLine()}<p class="sub">Offline pay was ${Math.round(rate * 100)}% of your normal income${rate < 1 ? '. Night Watchman and Manager perks raise it' : ''}.</p>${capped ? `<p class="sub">Offline earnings stop after a few hours. A Night Watchman at each venue keeps them going longer.</p>` : ''}${mgAnyUnlocked() && mgBank().bank ? `<p class="sub"><b>${mgBank().bank} mini game${mgBank().bank > 1 ? 's' : ''}</b> ready to play. Tap PLAY on the left.</p>` : ''}`,
     [{ label: `${ico('gem', 18)} Double it · 15 gems`, cls: 'blue', fn: () => { if (S.gems >= 15) { S.gems -= 15; give(amt * 2); toast('Doubled!'); } else { toast('Not enough gems'); give(amt); } } }, { label: 'Collect', fn: () => give(amt) }]);
   setTimeout(() => hintOnce('away', 'Welcome back! A <strong>Manager</strong> keeps your complex earning more while you are gone. Hire one in Staff when you can.'), 400);
 }
@@ -8259,7 +8879,8 @@ function frameBody(now) {
   updateVenueAnims(dt); updateTraffic(dt); updateGoal(dt); updateLightsDecor(performance.now() / 1000);
   for (const sp of SPORTS) { const v = venues[sp]; if (!v) continue; updateFans(v, dt, T); updateWalkers(v, dt); SPORT[sp].update(v, dt, T); updateStaff(v, dt, T); }
   updateSmoke(dt); updateShirts(dt); updateHotdogs(dt); updateEmos(dt); renderPeople(); updateOverlays(dt); updateHall(dt); updateDistrict(dt); tutUpdate();
-  if ((lgAcc += dt) > 1) { lgAcc = 0; lgCheckHall(); runChCheck(); }
+  if ((lgAcc += dt) > 1) { lgAcc = 0; lgCheckHall(); runChCheck(); lpTick(); }
+  lpDecorUpdate(dt); // v2.2: jumbotrons, banners and the playoff takeover
   if ((hudAcc += dt) > 0.15) { hudAcc = 0; updateHUD(); }
   if ((refAcc += dt) > 0.3) { refAcc = 0; refreshSheet(); }
   if ((dnAcc += dt) > 20) { dnAcc = 0; applyDayNight(); }
@@ -8286,7 +8907,7 @@ function boot() {
   window.__ppStarted = true;
   requestAnimationFrame(t => { last = t; frame(t); });
   const ld = $('#load'); ld.style.transition = 'opacity .4s'; ld.style.opacity = '0'; setTimeout(() => ld.remove(), 450);
-  setTimeout(welcomeBack, 600);
+  lpTick(); setTimeout(welcomeBack, 600);
   setTimeout(whatsNew, 700);
   setTimeout(cloudInit, 800);
   setTimeout(installInit, 1500);
@@ -8407,6 +9028,7 @@ function devRender() {
   } else {
     h += dvRow('Play free', own.map(sp => dvB('mg', sp, MG_DEF[sp] ? MG_DEF[sp].name : sn(sp))).join(''));
     h += dvRow('Mini games', dvB('three', '', DEV.three ? '3 stars: ON' : '3 stars: off', DEV.three) + dvB('bank', '', 'Fill bank'));
+    h += dvRow('League', dvB('lpnext', '', 'Next games now') + dvB('lpfin', '', 'Play out seasons') + dvB('lpwin', '', DEV.lpWin ? 'Always win: ON' : 'Always win: off', DEV.lpWin)); // v2.2
     h += dvRow('Preview', dvB('lvup', '', 'Level up') + dvB('away', '', 'Welcome back') + dvB('news', '', "What's New") + dvB('retire', '', 'Retire'));
     h += dvRow('Start', dvB('fresh', '', 'New game + tutorial'));
     h += dvRow('Views', dvB('hud', '', DEV.hud ? 'Hide HUD' : 'Show HUD', !DEV.hud) + dvB('stats', '', 'FPS + people', DEV.stats));
@@ -8459,6 +9081,9 @@ function devAct(a, arg) {
     // triggers and views
     case 'mg': devOpenMenu(false); keepOpen = false; mgStart(arg); devLog(`Played ${MG_DEF[arg].name} free`); break;
     case 'three': DEV.three = !DEV.three; devLog(`Force 3 stars ${DEV.three ? 'on' : 'off'}`); break;
+    case 'lpnext': { let k = 0; for (const s of SPORTS) { if (!lpOpen(s)) continue; const q = lpSp(s); if (!lpActive(q)) lpStart(s, false); q.next = Date.now() + 2000 + k * 1500; q.live = null; k++; } devLog(k ? `Next league games in a few seconds (${k} sports)` : 'No league open yet (needs a third venue)'); break; }
+    case 'lpfin': { let k = 0; for (const s of SPORTS) { if (!lpOpen(s)) continue; const q = lpSp(s); if (!lpActive(q)) lpStart(s, false); for (let g = 0; g < 12 && lpActive(q); g++) { q.next = Date.now() - 30000; q.live = null; lpTick(); k++; } } devLog(`Played out ${k} league games`); break; }
+    case 'lpwin': DEV.lpWin = !DEV.lpWin; devLog(`League always win ${DEV.lpWin ? 'on' : 'off'}`); break;
     case 'bank': mgBank(); S.mg.bank = BANK_MAX; S.mg.bankT = Date.now(); mgBtnUpdate(); devLog('Filled the mini game bank'); break;
     case 'lvup': { const L = lvlInfo().level + 1; addXp(xpToLevel(L) - S.xp); devLog(`Level up to ${L}`); break; }
     case 'away': if (!S.stats.collects) S.stats.collects = 1; offlineSecs = 3 * 3600; devOpenMenu(false); keepOpen = false; welcomeBack(); devLog('Previewed welcome back (3 hours)'); break;

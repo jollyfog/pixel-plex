@@ -151,21 +151,33 @@ input.cname{width:100%;font:inherit;font-size:20px;padding:10px 12px;border:3px 
 <div id="sideR" class="side"><div class="sw"><button id="misBtn" class="sbtn board"><span class="ico" data-i="clip" data-s="30"></span>OBJECTIVES</button><span class="dot" id="misDot">!</span></div></div>
 
 <style>
-#tabs{position:fixed;left:6px;right:6px;bottom:calc(var(--sab) + 6px);z-index:30;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;padding:6px 4px 11px;overflow:visible}
+#tabs{position:fixed;left:6px;right:6px;bottom:calc(var(--sab) + 6px);z-index:30;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;gap:3px;padding:7px 5px 10px;overflow:visible;background:linear-gradient(#27386a,#141c3a);border:3px solid #05070f;border-radius:6px;box-shadow:0 3px 0 #05070f,inset 0 0 0 2px #4d73c4,inset 0 -4px 0 #0c1228}
 #tabs.board{overflow:visible}
-.tab{height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:14px;font-weight:700;border-radius:10px;position:relative}
-.tab.on{background:var(--navy);color:#fff}
-.tab.home{height:56px}
-.puck{width:70px;height:70px;margin-top:-34px;border-radius:50%;background:radial-gradient(circle at 50% 38%,#3a3f52,#15171f 70%);border:4px solid #fff;box-shadow:0 4px 0 var(--navy),inset 0 -7px 0 #0a0b10;display:grid;place-items:center}
+#tabs.board::after{left:18px;right:18px;bottom:2px;height:3px;background:#6fe0ff;border:0;box-shadow:0 0 8px #6fe0ff;opacity:.9}
+#tabs::before{content:"";position:absolute;left:10px;right:10px;top:-3px;height:3px;background:repeating-linear-gradient(90deg,#6fe0ff 0 6px,transparent 6px 10px);opacity:.55;pointer-events:none}
+.tab{height:64px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;font-size:12px;font-weight:700;letter-spacing:.3px;color:#cfe6ff;position:relative;padding-bottom:3px;z-index:0}
+.tab::before,.tab::after{content:"";position:absolute;z-index:-1;clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px)}
+.tab::before{left:3px;right:3px;top:0;bottom:0;background:#4d8fe0}
+.tab::after{left:5px;right:5px;top:2px;bottom:2px;background:linear-gradient(#1d2c58,#111a38)}
+.tab:not(.home) .ico{filter:drop-shadow(0 2px 0 rgba(0,0,0,.45))}
+.tab.on{color:#fff}
+.tab.on::before{background:#8cf0ff;box-shadow:0 0 10px #6fe0ff}
+.tab.on::after{background:linear-gradient(#2d5fae,#183570)}
+.tab.home{height:64px;overflow:visible}
+.tab.home::before,.tab.home::after{display:none}
+.puck{width:72px;height:72px;margin-top:-34px;position:relative;display:grid;place-items:center;background:#8cf0ff;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);filter:drop-shadow(0 0 6px #6fe0ff)}
+.puck::before{content:"";position:absolute;inset:4px;background:linear-gradient(#2d5fae,#14214a 75%);clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+.puck .ico{position:relative;filter:drop-shadow(0 2px 0 rgba(0,0,0,.5))}
+.tab.home{filter:drop-shadow(0 3px 0 #05070f)}
 .tab.home span.l{margin-top:1px}
-.tab .dot{top:-4px;right:6px}
+.tab .dot{top:-4px;right:6px;z-index:2}
 </style>
 <nav id="tabs" class="board">
-  <button class="tab" data-tab="roster"><span class="ico" data-i="jersey" data-s="28"></span>Roster</button>
-  <button class="tab" data-tab="staff"><span class="ico" data-i="whistle" data-s="28"></span>Staff<span class="dot" id="staffDot">!</span></button>
-  <button class="tab home" data-tab="home"><span class="puck"><span class="ico" data-i="home" data-s="32"></span></span><span class="l">Home</span></button>
-  <button class="tab" data-tab="draft"><span class="ico" data-i="pack" data-s="28"></span>Draft<span class="dot" id="draftDot">!</span></button>
-  <button class="tab" data-tab="book"><span class="ico" data-i="book" data-s="28"></span>Collection</button>
+  <button class="tab" data-tab="roster"><span class="ico" data-i="jersey" data-s="34"></span>Roster</button>
+  <button class="tab" data-tab="staff"><span class="ico" data-i="whistle" data-s="34"></span>Staff<span class="dot" id="staffDot">!</span></button>
+  <button class="tab home" data-tab="home"><span class="puck"><span class="ico" data-i="home" data-s="42"></span></span><span class="l">Home</span></button>
+  <button class="tab" data-tab="draft"><span class="ico" data-i="pack" data-s="34"></span>Draft<span class="dot" id="draftDot">!</span></button>
+  <button class="tab" data-tab="book"><span class="ico" data-i="book" data-s="34"></span>Collection</button>
 </nav>
 
 <style>
@@ -651,7 +663,7 @@ function localDay(d = new Date()) { return d.getFullYear() + '-' + String(d.getM
 function localMonth(d = new Date()) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
 
 // ---------- pixel icons ----------
-const PAL = { k: '#1b1f3b', w: '#ffffff', g: '#46c35a', G: '#23863a', y: '#ffd23f', o: '#f39c32', r: '#e63946', R: '#a3202b', b: '#3a7bd5', B: '#24356b', p: '#8b5cf6', P: '#c9b8ff', c: '#8be3ff', s: '#f5c49a', n: '#9a6532', N: '#5c3a1a', l: '#cfd6de', d: '#6b7280' };
+const PAL = { k: '#1b1f3b', w: '#ffffff', g: '#46c35a', G: '#23863a', y: '#ffd23f', o: '#f39c32', r: '#e63946', R: '#a3202b', b: '#3a7bd5', B: '#24356b', p: '#8b5cf6', P: '#c9b8ff', c: '#8be3ff', s: '#f5c49a', n: '#9a6532', N: '#5c3a1a', l: '#cfd6de', d: '#6b7280', C: '#2fa8e0', i: '#d9f6ff', u: '#1e5fa8', Q: '#efe8ff', V: '#5b34c4' };
 function outline(rows) {
   const h = rows.length + 2, w = Math.max(...rows.map(r => r.length)) + 2;
   const g = [...Array(h)].map(() => Array(w).fill('.'));
@@ -674,15 +686,16 @@ function gearGrid() {
 }
 const ICONS = {
   cash: ['GGGGGGGGGGGG', 'GggggwwggggG', 'GgGgwGGwgGgG', 'GgggwwGggggG', 'GggggGwwgggG', 'GgGgwGGwgGgG', 'GggggwwggggG', 'GGGGGGGGGGGG'],
-  gem: ['..PPPPP..', '.PwPPPPp.', 'PwPPPPPpp', 'ppppppppp', '.pppppPp.', '..pppPp..', '...ppp...', '....p....'],
+  gem: ['.....i.......', '....iiC....c.', '...iiwCC...cw', '..iiiiCCC....', '.iiiwiCCCC...', '.ciiiiCCCCC..', '.iciiiCCCCC..', '.iicciCCCCC..', '.iicccCCCCC..', '..icccuCCC...', '..icwcuuCC...', '..icccuuuC...', '..ccccuuuu...', '..ccccuuuu...', '...cccuuu....', 'c...ccuu.....', 'cw...cu......', '.............', '.............'],
+  spirit: ['.....Q.......', '....QQp....P.', '...QQwpp...Pw', '..QQQQppp....', '.QQQwQpppp...', '.PQQQQppppp..', '.QPQQQppppp..', '.QQPPQppppp..', '.QQPPPppppp..', '..QPPPVppp...', '..QPwPVVpp...', '..QPPPVVVp...', '..PPPPVVVV...', '..PPPPVVVV...', '...PPPVVV....', 'P...PPVV.....', 'Pw...PV......', '.............', '.............'],
   gear: gearGrid(),
   ticket: ['yyyyyyyyyyyy', 'yyyyyroyyyyy', '.yyyrrroyyy.', '..yyyrrryy..', '.yyyrryrryy.', 'yyyyyyyyyyyy', 'yyyyyyyyyyyy'],
   clip: ['...lll...', 'nnnlllnnn', 'nwwwwwwwn', 'nwgwdddwn', 'nwwwwwwwn', 'nwgwdddwn', 'nwwwwwwwn', 'nwrwdddwn', 'nwwwwwwwn', 'nnnnnnnnn'],
-  jersey: ['..rrw.wrr..', '.rrrwwwrrr.', 'rrrrrrrrrrr', 'rrwrrrrrwrr', 'ww.rrrrr.ww', '...wwwww...', '...rrrrr...', '...rrrrr...', '...rrrrr...'],
-  whistle: ['.....nn....', '....n..n...', 'yyyyyyyy...', 'ywwyyyyyyy.', 'yyyyyyyyyyy', 'yyyyyNNyyyy', '.yyyyyyyyy.', '..yyyyyyy..'],
-  home: ['....rrr....', '...rrrrr...', '..rrrrrrr..', '.rrrrrrrrr.', 'rrrrrrrrrrr', '.wwwwwwwww.', '.wccwwwccw.', '.wccwnwccw.', '.wwwwnwwww.', '.wwwwnwwww.'],
-  pack: ['.bbbbbbb.', 'bBbbbbbBb', 'bbbbybbbb', 'bbbyyybbb', 'byyyyyyyb', 'bbyyyyybb', 'bbybbbybb', 'bbbbbbbbb', 'bwbwbwbwb', 'bBbbbbbBb', '.bbbbbbb.'],
-  book: ['RRRRR.RRRRR', 'RwwwwRwwwwR', 'RwddwRwddwR', 'RwwwwRwwwwR', 'RwddwRwddwR', 'RwwwwRwwwwR', 'RRRRRRRRRRR'],
+  jersey: ['................', '..w..bb..bb.....', '.wwbwwbbbbwlbw..', 'wwwbwwwbbwwlbww.', 'wwwbwwwwwwwlbwww', 'wwwbwwbwbbblbwww', 'bbbbwbbwbwblbbbb', 'bbbbwwbwbwblbbbb', '...bwwbwbwblb...', '...bwwbwbbblb...', '...bwwwwwwwlb...', '...bbbbbbbbbb...', '...bbbbbbbbbb...', '................'],
+  whistle: ['....ddd.........', '....dld.........', '.nnndldnnn......', '.nnndddnnn......', '.nwwwwwwwn......', '.nwbwbwwwn......', '.nwwbwwwwn......', '.nwbwbwwwbbb....', '.nwwwwrwbbbbbb..', '.nwwwwwrbbccbb..', '.nwbwbwbbbccbub.', 'yywwwwwbbbbbbbb.', 'ywyywwBBBBBBBBBB', 'yyyynBBBBBBBBBB.', '................'],
+  home: ['................', 'yyy..........yyy', 'yyy.y......y.yyy', '.d..dlllllld..d.', '.dlldwwwwwwdlld.', '.dwwdwggggwdwwd.', 'ldwwggggngggwwdl', 'ldwggggngngggwdl', 'ldwwggggngggwwdl', 'BlwwwggggggwwwlB', 'BBllwwwwwwwwllBB', '.BBBllwwwwllBBB.', '..BBBBbkkbBBBB..', '....BBbkkbBB....', '................'],
+  pack: ['........PPPPPPP', '........PpPpppp', '........pPPPpBB', '.wcwcwcwcwPPpBB', '.cccccccuupppBB', '.bbbbbbbuupppBB', '.bbyyybbuupppBB', '.byyyyyyuupppBB', '.byyyyyyuupppBB', '.bywwwwyuupppBB', '.byywwyyuupppBB', '.bbwyywbuupppBB', '.bbbyybbuupppBB', '.BBBBBBBuu.....', '.BBBBBBBuu.....', '.wcwcwcwcw.....'],
+  book: ['................', '.www........www.', 'ywwwwwwllwwwwwwy', 'uwccwccllwccwccu', 'uwccwccllwccwccu', 'uwwwwwwllwwwwwwu', 'uwccwkkkkkccwccu', 'uwccwkyyooccwccu', 'uwwwwkyyoowwwwwu', 'uwwwwkyyoowwwwwu', 'uBBBBBkyokBBBBBu', 'yBBBBBBkkBBBBBBy', '................'],
   lock: ['..dddd..', '.d....d.', '.d....d.', 'yyyyyyyy', 'yyyNNyyy', 'yyyNNyyy', 'yyyyyyyy', 'oooooooo'],
   lockr: ['..dddd..', '.d....d.', '.d....d.', 'rrrrrrrr', 'rrrkkrrr', 'rrrkkrrr', 'rrrrrrrr', 'RRRRRRRR'],
   unlock: ['.dddd...', 'd....d..', 'd....d..', 'd.......', 'd.......', 'gggggggg', 'gggGGggg', 'gggGGggg', 'gggggggg', 'GGGGGGGG'],
@@ -825,8 +838,8 @@ const ATH = Object.fromEntries(ATHLETES.map(a => [a.id, a]));
 // v2.1 Collection (card levels removed). Numbers tuned in sims/sim11.js (income) and sims/sim12.js (Spirit and GOAT pace).
 const SPIRIT = [3, 6, 15, 35, 0];             // Spirit for a duplicate, by rarity
 const SHINY_COST = [25, 60, 150, 350, 600];   // Spirit to polish a card shiny (+20% star power)
-const COL_GRANT = 12;                          // one-time Spirit for saves that had card levels (about one GOAT: the first costs 5)
-const GOAT_LADDER = [5, 8, 12, 16, 20, 25, 30, 35, 40, 50, 60, 70, 80, 90, 100, 110, 120]; // Hall of Fame pack price by GOATs owned
+const COL_GRANT = 12;                          // one-time Spirit for saves that had card levels (close to the first GOAT, which costs 15)
+const GOAT_LADDER = [15, 24, 36, 48, 60, 75, 90, 105, 120, 150, 180, 210, 240, 270, 300, 330, 360]; // Hall of Fame pack price by GOATs owned
 const SCORE_PTS = [1, 3, 8, 20, 60], SCORE_ALBUM = 100;  // Collection Score per card (shiny doubles) and per finished album
 const SCORE_TIERS = [{ at: 250, name: 'Scout' }, { at: 600, name: 'Collector' }, { at: 1100, name: 'Curator' }, { at: 1800, name: 'Archivist' }, { at: 2800, name: 'Historian' }, { at: 4200, name: 'Legend Keeper' }];
 const SCORE_STEP = 0.025;                      // +2.5% income per score tier (6 tiers, +15% in all)
@@ -896,6 +909,11 @@ function passReward(i) { // i = 0-based level index (packs rotate through the sp
   return { type: 'cash', mins: (2 + i * 0.15) * 0.7 }; // v2.0.2: about 30% less Season Pass cash
 }
 const PATCH_NOTES = [
+  { v: '2.1.1', date: 'Dec 14, 2026', items: [
+    ['tweak', 'New look for gems: a tall ice-blue AI shard. Spirit has its own purple shard to match.'],
+    ['tweak', 'The bottom menu bar is redrawn: a dark panel with a glowing edge, new pixel icons for Roster, Staff, Home, Draft and Collection, and a bigger Home button.'],
+    ['tweak', 'Hall of Fame packs cost 3 times as much: 15 Spirit for your first GOAT up to 360 for the last.'],
+  ] },
   { v: '2.1', name: 'Collectors Update', date: 'Dec 14, 2026', items: [
     ['update', 'Card levels are gone. A card you already own now turns into Spirit: Common 3, Rare 6, Epic 15, Legendary 35. Spirit is one pool for every sport and shows on the Draft and Collection pages.'],
     ['update', 'GOATs: a new tier above Legendary. 17 one-of-one cards (3 per sport, plus 2 Sharks duos) worth +90% star power, with a moving foil frame, sparkles and a gold aura on the field.'],
@@ -6647,14 +6665,14 @@ function goatReveal(unit) {
 // ---- page pieces ----
 function spiritMeter() {
   const c = colState(), p = hofPackPrice(), left = goatsLeft().length;
-  if (!left) return `<div class="spm"><div class="spl">${icon('star', 22)}<b>${fmt(c.spirit)}</b> Spirit</div><div class="sub">Every GOAT is in your Hall of Fame.</div></div>`;
-  return `<div class="spm"><div class="spl">${icon('star', 22)}<b>${fmt(c.spirit)}</b> Spirit <span>${Math.min(c.spirit, p)}/${p} for the next Hall of Fame pack</span></div><div class="prog sp"><i style="width:${Math.min(100, c.spirit / p * 100)}%"></i></div></div>`;
+  if (!left) return `<div class="spm"><div class="spl">${icon('spirit', 24)}<b>${fmt(c.spirit)}</b> Spirit</div><div class="sub">Every GOAT is in your Hall of Fame.</div></div>`;
+  return `<div class="spm"><div class="spl">${icon('spirit', 24)}<b>${fmt(c.spirit)}</b> Spirit <span>${Math.min(c.spirit, p)}/${p} for the next Hall of Fame pack</span></div><div class="prog sp"><i style="width:${Math.min(100, c.spirit / p * 100)}%"></i></div></div>`;
 }
 function hofPackRow() {
   const left = goatsLeft().length, p = hofPackPrice();
-  if (!left) return `<div class="row hofp done"><div class="tile">${icon('star', 34)}</div><div class="mid"><div class="nm">Hall of Fame Pack</div><div class="sub">All 17 GOATs signed. What a Hall!</div></div></div>`;
+  if (!left) return `<div class="row hofp done"><div class="tile">${icon('spirit', 34)}</div><div class="mid"><div class="nm">Hall of Fame Pack</div><div class="sub">All 17 GOATs signed. What a Hall!</div></div></div>`;
   if (!hofPackUnlocked()) return `<div class="row hofp lk"><div class="tile">${icon('lock', 30)}</div><div class="mid"><div class="nm">Hall of Fame Pack</div><div class="sub">Opens after your first retire. One new GOAT from any sport, bought with Spirit.</div></div></div>`;
-  return `<div class="row hofp"><div class="tile">${icon('star', 34)}</div><div class="mid"><div class="nm">Hall of Fame Pack</div><div class="sub">1 new GOAT you do not own, from any sport · ${left} left</div><div class="sub">GOATs: +${RARITY[4].sp}% star power, a gold aura on the field</div></div><button class="btn tk purple" data-act="hofpack" data-cost="${p}" data-cur="spirit">${ico('star', 16)}${p}</button></div>`;
+  return `<div class="row hofp"><div class="tile">${icon('spirit', 34)}</div><div class="mid"><div class="nm">Hall of Fame Pack</div><div class="sub">1 new GOAT you do not own, from any sport · ${left} left</div><div class="sub">GOATs: +${RARITY[4].sp}% star power, a gold aura on the field</div></div><button class="btn tk purple" data-act="hofpack" data-cost="${p}" data-cur="spirit">${ico('spirit', 18)}${p}</button></div>`;
 }
 let colTab = 'album';
 function bookHTML() {
@@ -6687,7 +6705,7 @@ function shinyTab(sp) {
   if (!ids.length) return h + `<div class="note">No ${SPORT[sp].name.toLowerCase()} cards yet.</div>`;
   for (const id of ids) {
     const a = ATH[id], R = RARITY[a.r], sh = S.athletes[id].s, cost = shinyCost(id);
-    h += `<div class="row" data-act="card" data-id="${id}"><div class="tile ath${sh ? ' shiny' : ''}" style="background:${R.col}">${athleteArt(id)}</div><div class="mid"><div class="nm">${esc(a.name)}${sh ? ' <span class="tag shy">SHINY</span>' : ''}</div><div class="sub">${R.name} · +${athleteSP(id).toFixed(1)}% star power</div></div>${sh ? '' : `<button class="btn tk purple" data-act="polish" data-id="${id}" data-cost="${cost}" data-cur="spirit">${ico('star', 16)}${cost}</button>`}</div>`;
+    h += `<div class="row" data-act="card" data-id="${id}"><div class="tile ath${sh ? ' shiny' : ''}" style="background:${R.col}">${athleteArt(id)}</div><div class="mid"><div class="nm">${esc(a.name)}${sh ? ' <span class="tag shy">SHINY</span>' : ''}</div><div class="sub">${R.name} · +${athleteSP(id).toFixed(1)}% star power</div></div>${sh ? '' : `<button class="btn tk purple" data-act="polish" data-id="${id}" data-cost="${cost}" data-cur="spirit">${ico('spirit', 18)}${cost}</button>`}</div>`;
   }
   return h;
 }
@@ -7736,7 +7754,7 @@ function revealCards(pack, cards) {
   ov.innerHTML = `<h3>${best >= 3 ? 'Something special is in here…' : best === 2 ? 'Ooh, a glowing card!' : 'Tap each card'}</h3><div id="packCards" class="${cls}">${cards.map(c => {
     const a = ATH[c.id], tag = c.isNew ? '<span class="newtag">NEW!</span>' : `<span class="newtag spt">+${c.spirit} SPIRIT</span>`;
     return `<div class="flip" data-r="${a.r}" style="--gl:${RARITY[a.r].glow};--rc:${RARITY[a.r].col}"><div class="in"><div class="bk">${icon(pack.sport === 'hockey' ? 'puck' : SPORT[pack.sport].icon, 46)}</div>${athleteCard(c.id, tag)}</div></div>`;
-  }).join('')}</div><div class="spTot" id="spTot" style="display:none">${icon('star', 22)} Duplicates: <b>+${cards.reduce((a, c) => a + (c.spirit || 0), 0)} Spirit</b> · ${fmt(colState().spirit)} total</div><div style="width:100%;max-width:400px"><button class="btn wide navy" id="revealAll">Reveal all</button><button class="btn wide" id="packDone" style="display:none">Nice!</button></div>`;
+  }).join('')}</div><div class="spTot" id="spTot" style="display:none">${icon('spirit', 22)} Duplicates: <b>+${cards.reduce((a, c) => a + (c.spirit || 0), 0)} Spirit</b> · ${fmt(colState().spirit)} total</div><div style="width:100%;max-width:400px"><button class="btn wide navy" id="revealAll">Reveal all</button><button class="btn wide" id="packDone" style="display:none">Nice!</button></div>`;
   const flips = [...ov.querySelectorAll('.flip')], left = () => flips.filter(f => !f.classList.contains('shown')).length;
   let busy = false;
   const show = async f => {

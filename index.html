@@ -492,6 +492,7 @@ body.sheet-open:has(#sheet:not(.full)) #top #lvl,body.sheet-open:has(#sheet:not(
 .btn.no,.btn.no.blue,.btn.no.red,.btn.no.navy,.btn.no.yel{background:#a6afba}
 .btn.wide{width:100%;padding:13px;font-size:19px}
 .btn.tk::before,.btn.tk::after{content:"";position:absolute;top:50%;width:9px;height:9px;margin-top:-6px;border-radius:50%;background:#fff;border:3px solid var(--navy)}
+.btn.mx{min-width:0;padding:9px 9px;font-size:15px;margin-right:6px;background:#3a7bd5}.btn.mx.no{background:#a6afba}
 .btn.tk::before{left:-8px}.btn.tk::after{right:-8px}
 .btn:disabled{opacity:.55}
 .note{font-size:15px;color:var(--muted);text-align:center;margin:6px 8px 12px;line-height:1.35}
@@ -1120,6 +1121,7 @@ function passReward(i) { // i = 0-based level index (packs rotate through the sp
 }
 const PATCH_NOTES = [
   { v: '2.2.2', date: 'Dec 15, 2026', items: [
+    ['tweak', 'Upgrades have a Max button next to Buy. One tap buys as many levels of that line as your cash allows.'],
     ['update', 'Lifetime stats grew. Mini games adds Best Rally, Best 100m Hurdles, Hurdles cleared, Hurdle wins and Times on fire. There is a new League Play section (titles, seasons played, win-loss record, playoff runs), new Collection rows (kits owned, GOAT statues bought, Album sets finished, Spirit spent) and your Favourite sport, the one earning the most right now. Spirit spent and playoff runs count from this update on; everything else shows what you already have.'],
     ['tweak', 'Field Goals: the wind now has its own spot on the left of the screen. The wind number sits over a 3D arrow that points the way it blows and shimmers, green for light, yellow for medium and red for strong wind. It only shows during the field goal mini game.'],
     ['tweak', 'The volleyball now looks like a real one, with white, blue and yellow panels.'],
@@ -8527,6 +8529,18 @@ function buyUpgrade(sp, k, btn) {
   renderSheet(); tutEvent('buy:' + k);
   if (allMaxed(sp) && t < tiersOf(sp).length - 1) toast(`All upgrades maxed! Time to build the ${tiersOf(sp)[t + 1].name}.`);
 }
+// v2.2.2: Buy max. Buys levels of one line until the cash or the cap runs out. Only the buy sound and the sheet update, no popup.
+function buyUpgradeMax(sp, k, btn) {
+  const V = S[sp], t = V.tier, cap = lineCap(sp); let n = 0;
+  while (V.lv[k] < cap) {
+    const c = upgradeCostS(sp, t, k, V.lv[k]); if (S.cash < c) break;
+    S.cash -= c; V.lv[k]++; n++; S.stats.upgrades++; S.stats['up_' + sp] = (S.stats['up_' + sp] || 0) + 1; addXp(upgradeXp(t, sp));
+  }
+  if (!n) { deny(btn); return; }
+  calc(); rebuildVenue(sp, 'bump', k === 'ice'); sfx('buy'); cheerT = 1;
+  renderSheet(); tutEvent('buy:' + k);
+  if (allMaxed(sp) && t < tiersOf(sp).length - 1) toast(`All upgrades maxed! Time to build the ${tiersOf(sp)[t + 1].name}.`);
+}
 function doTransform(sp, btn) {
   const V = S[sp], t = V.tier, tiers = tiersOf(sp); if (t >= tiers.length - 1) return;
   if (!allMaxed(sp)) { deny(btn); toast('Max all 6 upgrades first'); return; }
@@ -8769,7 +8783,7 @@ function venueHTML(sp) {
   for (const k of LINE_KEYS) {
     const l = lv[k], mx = T.max + xtra, maxed = l >= mx, cost = maxed ? 0 : upgradeCostS(sp, t, k, l);
     const gain = maxed ? 0 : incomeFor(sp, t, Object.assign({}, lv, { [k]: l + 1 })) - cv.inc + (C.inc - cv.inc) * CR_K / crMul(); // v1.8.2: the complex rating lifts every other venue too
-    h += `<div class="row"><div class="tile">${icon(SPORT[sp].lineIcon[k], 32)}</div><div class="mid"><div class="nm">${lineName(sp, k, t)}</div><div class="sub">${maxed ? 'Maxed out' : `${LINE_DESC_BY[sp][k]} · <b class="shim">+${money(gain)}/s</b>`}</div><div class="pips">${pips(l, mx, T.max)}</div></div>${maxed ? '<button class="btn max" disabled>MAX</button>' : `<button class="btn tk" data-act="up" data-sp="${sp}" data-k="${k}" data-cost="${cost}">${ico('cash', 18)}${money(cost)}</button>`}</div>`;
+    h += `<div class="row"><div class="tile">${icon(SPORT[sp].lineIcon[k], 32)}</div><div class="mid"><div class="nm">${lineName(sp, k, t)}</div><div class="sub">${maxed ? 'Maxed out' : `${LINE_DESC_BY[sp][k]} · <b class="shim">+${money(gain)}/s</b>`}</div><div class="pips">${pips(l, mx, T.max)}</div></div>${maxed ? '<button class="btn max" disabled>MAX</button>' : `<button class="btn mx" data-act="upmax" data-sp="${sp}" data-k="${k}" data-cost="${cost}">Max</button><button class="btn tk" data-act="up" data-sp="${sp}" data-k="${k}" data-cost="${cost}">${ico('cash', 18)}${money(cost)}</button>`}</div>`;
   }
   if (t < tiersOf(sp).length - 1) {
     const nx = tiersOf(sp)[t + 1], c = transformCostS(sp, t), L = lvlInfo().level, okA = allMaxed(sp), okL = L >= nx.req;
@@ -9252,6 +9266,7 @@ $('#shBody').addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return; auInit(); const sp = b.dataset.sp || sheetSport;
   switch (b.dataset.act) {
     case 'up': buyUpgrade(sp, b.dataset.k, b); break;
+    case 'upmax': buyUpgradeMax(sp, b.dataset.k, b); break;
     case 'collect': collect(sp); renderSheet(); break;
     case 'transform': doTransform(sp, b); break;
     case 'hire': hire(sp, b.dataset.role); break;

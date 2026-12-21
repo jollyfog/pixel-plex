@@ -92,7 +92,6 @@ input.cname{width:100%;font:inherit;font-size:20px;padding:10px 12px;border:3px 
 .swPane{flex:1 1 0;min-width:0}
 .swPane.snap{pointer-events:none}
 /* v2.2.2 Draft page: the Spirit shard and its number at the top right, dark space theme for this page only */
-.dtop{display:flex;justify-content:flex-end;margin:-4px 2px 6px}
 .spChip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 7px;border-radius:999px;background:#17123a;border:2px solid #8b6cff;box-shadow:0 0 8px rgba(139,108,255,.55);color:#ffd84d;font-size:18px;font-weight:700}
 #spaceBg{position:absolute;inset:0;z-index:0;display:none;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 50% 0,#10183f 0,#070b20 60%,#04061a 100%)}
 #sheet.space #spaceBg{display:block}
@@ -459,6 +458,10 @@ body.sheet-open:has(#sheet:not(.full)) #top #lvl,body.sheet-open:has(#sheet:not(
 #sheet{position:fixed;left:6px;right:6px;bottom:calc(var(--sab) + 84px);height:min(54%,calc(100% - var(--sat) - 170px));z-index:25;display:flex;flex-direction:column;background:var(--paper);border:3px solid var(--navy);border-radius:16px;box-shadow:0 5px 0 var(--navy);transform:translateY(calc(100% + 120px));transition:transform .3s cubic-bezier(.2,.9,.3,1.12);overflow:hidden}
 #sheet.tall{height:calc(100% - var(--sat) - 160px)}
 #sheet{transition:transform .3s cubic-bezier(.2,.9,.3,1.12),height .25s ease}
+#sheet.hudh{height:calc(100% - var(--hudb,130px) - var(--sab) - 92px)}
+#sheet.hudh .sh-body{padding-top:0}#sheet.hudh .ctabs{margin-top:0}
+#sheet.hudh .seg{position:sticky;top:0;z-index:6;background:var(--paper);margin:0 -10px 6px;padding:12px 10px 8px}
+#sheet.hudh.space .seg{background:#0c1132}
 #sheet.full{height:calc(100% - var(--sat) - var(--sab) - 92px)}
 .sh-hd{touch-action:none;cursor:grab}
 .sh-hd::before{content:"";position:absolute;left:50%;top:4px;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:rgba(255,255,255,.45)}
@@ -593,12 +596,39 @@ textarea.code{width:100%;height:92px;resize:none;border:3px solid var(--navy);bo
 .spm .spl{display:flex;align-items:center;gap:6px;font-size:16px;flex-wrap:wrap}.spm .spl b{font-size:21px;color:#ffd84d}.spm .spl span{margin-left:auto;font-size:13px;color:#d6c8ff}.spm .sub{color:#d6c8ff}
 .prog.sp{margin-top:6px;border-color:#1a0d40;background:#251350}.prog.sp i{background:linear-gradient(90deg,#8b3dff,#ff4fb0,#ffd84d)}
 .row.hofp{background:linear-gradient(160deg,#f6efff,#fff)}.row.hofp .tile{background:linear-gradient(160deg,#8b3dff,#e0218a);color:#ffd84d}.row.hofp.lk{opacity:.75}.row.hofp.lk .tile{background:#8792a2}
-.colHead{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px}.colHead .stat:first-child b{color:#7f5bff}
-.scoreLine{display:flex;align-items:center;gap:8px;margin:2px 2px 6px;flex-wrap:wrap}.prog.sc{margin-bottom:12px}.prog.sc i{background:linear-gradient(90deg,#3a86ff,#7f5bff)}
+.scoreLine{display:flex;align-items:center;gap:7px;margin:8px 2px 12px}.scoreLine .prog{flex:1}.sbadge.nx{background:none;border-style:dashed;opacity:.65}.prog.sc i{background:linear-gradient(90deg,#3a86ff,#7f5bff)}
 .sbadge{font-weight:800;font-size:14px;padding:2px 9px;border-radius:999px;border:2px solid var(--navy);background:#e4e9ef;color:var(--navy)}
 .sbadge.t1{background:#cfe3ff}.sbadge.t2{background:#b9f0cf}.sbadge.t3{background:#e2d3ff}.sbadge.t4{background:#ffe7a6}.sbadge.t5{background:linear-gradient(135deg,#ffd84d,#ff9de2)}.sbadge.t6{background:linear-gradient(135deg,#ffd84d,#ff4fb0,#7f5bff);color:#fff}
 .ctabs{display:flex;gap:6px;margin:-4px 0 10px}.ctabs button{flex:1;padding:7px;border:3px solid var(--navy);border-radius:10px;background:#fff;font:inherit;font-weight:700;font-size:16px;color:var(--navy)}.ctabs button.on{background:var(--navy);color:#fff}
-.albHd{background:#fff;border:3px solid var(--navy);border-radius:12px;padding:8px 10px 10px;margin-bottom:6px}.albHd .nm{display:flex;justify-content:space-between;font-weight:700;margin-bottom:5px}.albHd .sub{margin-top:5px}
+.albHd{background:#fff;border:3px solid var(--navy);border-radius:12px;padding:8px 10px 10px;margin-bottom:6px}.albHd .nm{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:5px}.albHd .sub{margin-top:5px}
+.hofR{display:flex;flex-direction:column;align-items:center;gap:8px;flex:none}.hofR .spChip{font-size:16px;padding:2px 9px 2px 6px}
+.qm{width:21px;height:21px;padding:0;margin-left:3px;border:2px solid var(--navy);border-radius:50%;background:#fff;color:var(--navy);font:inherit;font-size:13px;font-weight:800;line-height:1;vertical-align:2px;position:relative}.qm::after{content:"";position:absolute;inset:-12px}
+#qTip{position:fixed;z-index:66;max-width:min(290px,86vw);background:var(--navy);color:#fff;border:2px solid #fff;border-radius:12px;padding:9px 12px;font-size:15px;line-height:1.3;box-shadow:0 6px 18px rgba(0,0,0,.4);animation:pin .18s ease-out}#qTip p{margin:3px 0}#qTip b{color:#7dffa5}#qTip::before{content:"";position:absolute;left:var(--ax);top:-8px;width:12px;height:12px;margin-left:-6px;background:var(--navy);border:solid #fff;border-width:2px 0 0 2px;transform:rotate(45deg)}
+/* v2.2.3 3D card view */
+.cv{position:fixed;inset:0;z-index:64;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;touch-action:none;user-select:none;-webkit-user-select:none}
+.cvbg{position:absolute;inset:0;background:rgba(6,9,22,.8);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);opacity:0;transition:opacity .2s}
+.cvst{position:relative;perspective:950px;opacity:0;transform:scale(.6);transition:transform .32s cubic-bezier(.2,.9,.3,1.25),opacity .16s}
+.cv.on .cvbg{opacity:1}.cv.on .cvst{opacity:1;transform:none}
+.cvt{--cw:min(78vw,310px,calc((100vh - 190px)/1.5));position:relative;width:var(--cw);transform-style:preserve-3d;will-change:transform;--ec:#1c2541}
+.cvt.r1{--ec:#1d4fb8}.cvt.r2{--ec:#5b2fb3}.cvt.r3{--ec:#a87700}.cvt.r4{--ec:#7a0a4a}
+.cve{position:absolute;inset:0;border-radius:18px;background:var(--ec)}
+.cvF,.cvB{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cvF{position:relative;transform:translateZ(4px)}.cvB{position:absolute;inset:0;transform:rotateY(180deg) translateZ(4px)}
+.cvF .card{border-width:5px;border-radius:18px;box-shadow:none!important;cursor:default}
+.cvF .card .cn{font-size:25px;padding:9px 12px 2px;min-height:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cvF .card .cs{font-size:18px;padding:0 12px 11px}
+.cvF .card .pos{font-size:21px;padding:3px 10px;top:9px;left:9px;border-radius:9px}.cvF .card .lv{font-size:21px;padding:1px 9px;top:9px;right:9px;border-radius:9px}
+.cvF .card.r4::before{border-radius:16px}.cvF .card.alb::after{font-size:24px;bottom:9px;right:12px}
+.cvgl{position:absolute;inset:0;border-radius:18px;pointer-events:none;z-index:4;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.3),rgba(255,255,255,.06) 34%,transparent 58%)}
+.cvB .cvgl{opacity:.45;transform:scaleX(-1)}
+.cvB{display:flex;flex-direction:column;border:5px solid var(--ec);border-radius:18px;background:#fff;overflow:hidden;color:var(--navy)}
+.cvB.r2{background:linear-gradient(#f3ecff,#fff 60%)}.cvB.r3{background:linear-gradient(#fff3c4,#fff 60%)}.cvB.r4{background:linear-gradient(#ffe3f3,#fff8d6)}
+.cvhd{background:var(--rc);border-bottom:4px solid var(--ec);color:#fff;padding:9px 12px 8px;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.cvn{display:block;font-size:22px;font-weight:700;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cvs{font-size:15px}
+.cvbd{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;padding:8px 11px 11px}
+.cvtr{text-align:center}.cvg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cvg div{border:3px solid var(--ec);border-radius:11px;background:#fff;text-align:center;padding:4px 4px 5px}.cvg b{display:block;font-size:23px;line-height:1.1}.cvg span{font-size:13px;color:var(--muted)}
+.cvl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15px;line-height:1.2;border-bottom:1px solid rgba(28,37,65,.13);padding-bottom:3px}.cvl span{color:var(--muted);flex:none}.cvl b{font-weight:700;text-align:right}.cvl .g{color:var(--green);font-style:normal}
+.cvp{width:100%;padding:8px}
+.cvh{position:relative;color:#c4d2f2;font-size:15px;opacity:0;transition:opacity .3s .25s}.cv.on .cvh{opacity:.85}
 .albHd.done{background:linear-gradient(160deg,#fff6cf,#fff);border-color:#a87700}.albHd.done .prog i{background:var(--gold)}
 .grid3.goats{padding:8px;border-radius:12px;background:radial-gradient(circle at 50% 0,#4a1640,#1a0b26)}
 .albDone{display:grid;place-items:center;width:96px;height:96px;margin:0 auto 8px;border-radius:50%;background:radial-gradient(#fff3b0,#ffd84d);border:3px solid var(--navy);animation:pulse 1.2s ease-in-out infinite}
@@ -1012,7 +1042,7 @@ const ATHLETES = [
 ].map(([name, pos, r], i) => ({ id: 't' + (i + 1), name, pos, r, sport: 'track' })));
 // v2.1 Collection: 15 new cards per sport and 8 new Sharks duos (approved Dec 14). r 4 = GOAT. kit = team colours as data (shown from 2.1.1).
 const TEAM_KIT = {
-  Oilers: ['#041e42', '#ff4c00'], Capitals: ['#c8102e', '#041e42'], Penguins: ['#111111', '#fcb514'], 'Maple Leafs': ['#00205b', '#ffffff'], Avalanche: ['#6f263d', '#236192'], Wild: ['#154734', '#a6192e'],
+  Oilers: ['#041e42', '#ff4c00'], Capitals: ['#c8102e', '#041e42'], Penguins: ['#111111', '#fcb514'], Bruins: ['#111111', '#ffb81c'], 'Maple Leafs': ['#00205b', '#ffffff'], Avalanche: ['#6f263d', '#236192'], Wild: ['#154734', '#a6192e'],
   Blackhawks: ['#cf0a2c', '#111111'], Panthers: ['#c8102e', '#b9975b'], Sharks: ['#006d75', '#ea7200'], Stars: ['#006847', '#8f8f8c'], 'Golden Knights': ['#b4975a', '#333f42'], Ducks: ['#f47a38', '#b9975b'],
   Bengals: ['#fb4f14', '#111111'], Chiefs: ['#e31837', '#ffb81c'], Vikings: ['#4f2683', '#ffc62f'], Rams: ['#003594', '#ffa300'], Bears: ['#0b162a', '#c83803'], '49ers': ['#aa0000', '#b3995d'],
   Ravens: ['#241773', '#9e7c0c'], Cowboys: ['#003594', '#869397'], Bills: ['#00338d', '#c60c30'], Eagles: ['#004c54', '#a5acaf'], Steelers: ['#ffb612', '#101820'],
@@ -1026,7 +1056,8 @@ const TEAM_KIT = {
 const NEW_ATH = {
   hockey: [['McJesus', 'C', 4, 'Oilers'], ['Oven Chicken', 'LW', 4, 'Capitals'], ['Sid The Squid', 'C', 4, 'Penguins'], ['Papi', 'RW', 3, 'Maple Leafs'], ['Leo Drycycle', 'C', 3, 'Oilers'], ['Nate McChicken', 'C', 3, 'Avalanche'],
     ['The Thrill', 'LW', 2, 'Wild'], ['Connor Bedazzled', 'C', 2, 'Blackhawks'], ['Sasha Barker', 'C', 2, 'Panthers'], ['Kale Maker', 'D', 2, 'Avalanche'], ['Macklin Fettuccine', 'C', 2, 'Sharks'],
-    ['The Moose', 'D', 1, 'Stars'], ['Mitch Martini', 'RW', 1, 'Golden Knights'], ['Macarooner', 'LW', 1, 'Ducks'], ['Rupert Hintsworth', 'C', 1, 'Stars']],
+    ['The Moose', 'D', 1, 'Stars'], ['Mitch Martini', 'RW', 1, 'Golden Knights'], ['Macarooner', 'LW', 1, 'Ducks'], ['Rupert Hintsworth', 'C', 1, 'Stars'],
+    ['Garment Grabber', 'LW', 3, 'Bruins']], // v2.2.3, last so every older card keeps its id
   football: [['Toe Burreaux', 'QB', 4, 'Bengals'], ['Patrick Mahomeless', 'QB', 4, 'Chiefs'], ['Justin Jeffstein', 'WR', 4, 'Vikings'], ['Pukachu', 'WR', 3, 'Rams'], ["Ja'Martian Chase", 'WR', 3, 'Bengals'], ['Miles Carrot', 'DL', 3, 'Rams'],
     ['Caleb Will.I.Am', 'QB', 2, 'Bears'], ['Cristian Caffeine', 'RB', 2, '49ers'], ['Lamar Action', 'QB', 2, 'Ravens'], ['CD Ham', 'WR', 2, 'Cowboys'], ['Joshua Allensworth III', 'QB', 2, 'Bills'],
     ['Deebo Sandals', 'WR', 1, '49ers'], ['Saquon Barking', 'RB', 1, 'Eagles'], ['T.J Waffle', 'DL', 1, 'Steelers'], ['Derek Hungry', 'RB', 1, 'Ravens']],
@@ -1120,6 +1151,13 @@ function passReward(i) { // i = 0-based level index (packs rotate through the sp
   return { type: 'cash', mins: (2 + i * 0.15) * 0.7 }; // v2.0.2: about 30% less Season Pass cash
 }
 const PATCH_NOTES = [
+  { v: '2.2.3', date: 'Dec 21, 2026', items: [
+    ['update', 'New 3D card view. Tap any athlete card and it floats up on its own. Drag to tilt it, tap to flip it. The back has star power, traits, league stats and the Polish shiny button.'],
+    ['update', 'New hockey athlete: Garment Grabber, a Legendary left wing in packs now. If you already finished the hockey album it stays complete and keeps its bonus.'],
+    ['tweak', 'Roster, Staff, Draft and Collection now open right up to the money bar, and the sport buttons stay at the top while you scroll.'],
+    ['tweak', 'Collection is cleaner: the three boxes are gone, the album is just its name, count and bar with a small ? for the details, and your collector badge bar sits right under it.'],
+    ['tweak', 'Draft: your Spirit count moved into the Hall of Fame pack box. Draft and Staff also lost some extra text.'],
+  ] },
   { v: '2.2.2', date: 'Dec 15, 2026', items: [
     ['tweak', 'Upgrades have a Max button next to Buy. One tap buys as many levels of that line as your cash allows.'],
     ['update', 'Lifetime stats grew. Mini games adds Best Rally, Best 100m Hurdles, Hurdles cleared, Hurdle wins and Times on fire. There is a new League Play section (titles, seasons played, win-loss record, playoff runs), new Collection rows (kits owned, GOAT statues bought, Album sets finished, Spirit spent) and your Favourite sport, the one earning the most right now. Spirit spent and playoff runs count from this update on; everything else shows what you already have.'],
@@ -7319,36 +7357,39 @@ function goatReveal(unit) {
 
 // ---- page pieces ----
 // v2.2.2: the Spirit meter is a small icon with the number beside it, top right of the Draft page
-function spiritChip() { return `<div class="dtop"><div class="spChip" aria-label="Spirit">${icon('spirit', 20)}<b>${fmt(colState().spirit)}</b></div></div>`; }
-function hofPackRow() {
-  const left = goatsLeft().length, p = hofPackPrice();
-  if (!left) return `<div data-static="1" class="row hofp done"><div class="tile">${icon('spirit', 34)}</div><div class="mid"><div class="nm">Hall of Fame Pack</div><div class="sub">All 17 GOATs signed. What a Hall!</div></div></div>`;
-  if (!hofPackUnlocked()) return `<div data-static="1" class="row hofp lk"><div class="tile">${icon('lock', 30)}</div><div class="mid"><div class="nm">Hall of Fame Pack</div><div class="sub">Opens after your first retire. One new GOAT from any sport, bought with Spirit.</div></div></div>`;
-  return `<div data-static="1" class="row hofp"><div class="tile">${icon('spirit', 34)}</div><div class="mid"><div class="nm">Hall of Fame Pack</div><div class="sub">1 new GOAT you do not own, from any sport · ${left} left</div><div class="sub">GOATs: +${RARITY[4].sp}% star power, a gold aura on the field</div></div><button class="btn tk purple" data-act="hofpack" data-cost="${p}" data-cur="spirit">${ico('spirit', 18)}${p}</button></div>`;
+const spiritChip = () => `<div class="spChip" aria-label="Spirit">${icon('spirit', 18)}<b>${fmt(colState().spirit)}</b></div>`;
+function hofPackRow() { // v2.2.3: the Spirit count lives in here, above the buy button
+  const left = goatsLeft().length, p = hofPackPrice(), side = b => `<div class="hofR">${spiritChip()}${b || ''}</div>`;
+  if (!left) return `<div data-static="1" class="row hofp done"><div class="tile">${icon('spirit', 34)}</div><div class="mid"><div class="nm">Hall of Fame Pack</div><div class="sub">All 17 GOATs signed. What a Hall!</div></div>${side()}</div>`;
+  if (!hofPackUnlocked()) return `<div data-static="1" class="row hofp lk"><div class="tile">${icon('lock', 30)}</div><div class="mid"><div class="nm">Hall of Fame Pack</div><div class="sub">Opens after your first retire. One new GOAT from any sport, bought with Spirit.</div></div>${side()}</div>`;
+  return `<div data-static="1" class="row hofp"><div class="tile">${icon('spirit', 34)}</div><div class="mid"><div class="nm">Hall of Fame Pack</div><div class="sub">1 new GOAT you do not own, from any sport · ${left} left</div><div class="sub">GOATs: +${RARITY[4].sp}% star power, a gold aura on the field</div></div>${side(`<button class="btn tk purple" data-act="hofpack" data-cost="${p}" data-cur="spirit">${ico('spirit', 18)}${p}</button>`)}</div>`;
 }
 let colTab = 'album';
 function bookHTML() {
-  const sp = sheetSport, c = colState(); if (!COLC) colCalc();
-  const sc = COLC.score, tr = COLC.tier, nx = SCORE_TIERS[tr];
-  let h = `<div class="colHead"><div class="stat"><b>${fmt(c.spirit)}</b><span>Spirit</span></div><div class="stat"><b>${fmt(sc)}</b><span>Collection Score</span></div><div class="stat"><b class="g">+${(tr * SCORE_STEP * 100).toFixed(1).replace('.0', '')}%</b><span>all income</span></div></div>`;
-  h += `<div class="scoreLine">${tr ? `<span class="sbadge t${tr}">${SCORE_TIERS[tr - 1].name}</span>` : '<span class="sbadge">No badge yet</span>'}${nx ? `<span class="sub">${fmt(nx.at - sc)} to ${nx.name} (+${SCORE_STEP * 100}% income)</span>` : '<span class="sub">Top score tier!</span>'}</div>`;
-  h += `<div class="prog sc"><i style="width:${nx ? Math.min(100, (sc - (tr ? SCORE_TIERS[tr - 1].at : 0)) / (nx.at - (tr ? SCORE_TIERS[tr - 1].at : 0)) * 100) : 100}%"></i></div>`;
-  h += segHTML();
+  const sp = sheetSport; if (!COLC) colCalc();
+  let h = segHTML();
   h += `<div class="ctabs"><button data-act="ctab" data-t="album" class="${colTab === 'album' ? 'on' : ''}">Album</button><button data-act="ctab" data-t="kits" class="${colTab === 'kits' ? 'on' : ''}">Kits</button><button data-act="ctab" data-t="shiny" class="${colTab === 'shiny' ? 'on' : ''}">Shiny</button><button data-act="ctab" data-t="statues" class="${colTab === 'statues' ? 'on' : ''}">Statues</button></div>`;
   return h + (colTab === 'shiny' ? shinyTab(sp) : colTab === 'kits' ? kitsTab(sp) : colTab === 'statues' ? statuesTab(sp) : albumTab(sp));
 }
+// v2.2.3: just the name, counter and bar; the reward and Depth bonus text sits behind the "?"
+function albumTip(sp) {
+  const done = colState().albums[sp], nm = SPORT[sp].name.toLowerCase(), dp = owns(sp) ? (COLC.sp[sp] || {}).depth || 0 : 0;
+  return `<p>${done ? `Album complete: <b>+${ALBUM_INC * 100}% ${nm} income</b> for good.` : `Finish the album for <b>+${ALBUM_INC * 100}% ${nm} income</b>, ${ALBUM_SPIRIT} Spirit and Legacy points.`}</p><p>Depth bonus: <b>+${dp.toFixed(1).replace('.0', '')}% income</b> from bench cards (up to ${DEPTH_CAP}%).</p>`;
+}
+function scoreBar() { // badge you have, progress, next badge
+  const sc = COLC.score, tr = COLC.tier, nx = SCORE_TIERS[tr], at = tr ? SCORE_TIERS[tr - 1].at : 0;
+  return `<div class="scoreLine"><span class="sbadge t${tr}">${tr ? SCORE_TIERS[tr - 1].name : 'No badge'}</span><div class="prog sc"><i style="width:${nx ? Math.min(100, (sc - at) / (nx.at - at) * 100) : 100}%"></i></div>${nx ? `<span class="sbadge nx">${nx.name}</span>` : ''}</div>`;
+}
 function albumTab(sp) {
-  const ids = albumIds(sp), have = ids.filter(owned).length, done = colState().albums[sp], dp = owns(sp) ? (COLC.sp[sp] || {}).depth || 0 : 0;
-  let h = `<div class="albHd${done ? ' done' : ''}"><div class="nm">${SPORT[sp].team === 'Pixel Plex' ? 'Hockey' : SPORT[sp].team} album <b>${have}/${ids.length}</b></div><div class="prog"><i style="width:${have / ids.length * 100}%"></i></div>
-    <div class="sub">${done ? `Complete! <b class="g">+${ALBUM_INC * 100}% ${SPORT[sp].name.toLowerCase()} income</b> for good.` : `Finish it for +${ALBUM_INC * 100}% ${SPORT[sp].name.toLowerCase()} income, ${ALBUM_SPIRIT} Spirit and Legacy points.`}</div>
-    <div class="sub">Depth bonus: <b class="g">+${dp.toFixed(1).replace('.0', '')}% income</b> from bench cards (up to ${DEPTH_CAP}%)</div></div>`;
+  const ids = albumIds(sp), have = ids.filter(owned).length, done = colState().albums[sp];
+  let h = `<div class="albHd${done ? ' done' : ''}"><div class="nm"><span>${SPORT[sp].team === 'Pixel Plex' ? 'Hockey' : SPORT[sp].team} album <button class="qm" data-act="albq" aria-label="About the album">?</button></span><b>${have}/${ids.length}</b></div><div class="prog"><i style="width:${have / ids.length * 100}%"></i></div></div>${scoreBar()}`;
   const g = goatIds(sp);
-  h += `<div class="sec">GOATs <span>${g.filter(owned).length}/${g.length} · Hall of Fame pack only</span></div><div class="grid3 goats">${g.map(id => athleteCard(id, '', !owned(id))).join('')}</div>`;
+  h += `<div class="sec">GOATs <span>${g.filter(owned).length}/${g.length}</span></div><div class="grid3 goats">${g.map(id => athleteCard(id, '', !owned(id))).join('')}</div>`;
   for (let r = 3; r >= 0; r--) {
     const rs = ATHLETES.filter(a => a.sport === sp && a.r === r);
     h += `<div class="sec">${RARITY[r].name} <span>${rs.filter(a => owned(a.id)).length}/${rs.length}</span></div><div class="grid3">${rs.map(a => athleteCard(a.id, '', !owned(a.id))).join('')}</div>`;
   }
-  return h + '<div class="note">Tap a card to see it big. Duplicates turn into Spirit.</div>';
+  return h;
 }
 function shinyTab(sp) {
   const c = colState(), ids = Object.keys(S.athletes).filter(id => ATH[id] && ATH[id].sport === sp).sort((a, b) => ATH[b].r - ATH[a].r || athleteSP(b) - athleteSP(a));
@@ -8012,15 +8053,6 @@ function lpAthRec(id) {
 }
 function athTraits(id) { const a = ATH[id]; if (!a) return []; const q = lpState().ath[id], gp = q ? q.gp || 0 : 0; return traitsBase(a).map(t => t === 'rookie' && gp >= LP_ROOKIE_GP ? 'veteran' : t); }
 const traitChip = (t, big) => { const T = ATH_TRAITS[t]; return T ? `<span class="trt${big ? ' lg' : ''}" style="--tc:${T.col}">${T.name}</span>` : ''; };
-function lpCardBits(id) {
-  const a = ATH[id], tr = athTraits(id), q = lpAthRec(id), def = LP_DEF[a.sport], qs = lpSp(a.sport), sk = lpLabels(a.sport, a.pos, def).map(s => s[0]); // v2.2.1: positions have their own stat labels
-  let h = `<div class="trline">${tr.map(t => traitChip(t, true)).join('')}${luCaptain(a.sport) === id ? '<span class="trt lg cap">Captain</span>' : ''}</div><p class="sub tight">Mini game perk: ${tr.map(t => ATH_TRAITS[t].mg).join('; ')}.</p>`;
-  if (traitsBase(a).includes('rookie')) h += tr.includes('rookie') ? `<p class="sub tight">Becomes a <b>Veteran</b> after ${LP_ROOKIE_GP} league games (${q ? q.gp || 0 : 0} played).</p>` : '<p class="sub tight">Grew from a Rookie into a <b>Veteran</b>.</p>';
-  const cur = q && q.sn === qs.n && qs.n > 0;
-  h += `<div class="lpst"><div><b>Season ${qs.n || 1}</b><span>${cur ? `${q.sg || 0} GP · ${q.s[0]} ${sk[0]} · ${q.s[1]} ${sk[1]}` : 'No games yet'}</span></div><div><b>Career</b><span>${q && q.gp ? `${q.gp} GP · ${q.c[0]} ${sk[0]} · ${q.c[1]} ${sk[1]}` : 'No games yet'}</span></div></div>`;
-  return h;
-}
-
 // ---------- the season ----------
 function lpStart(sp, first) {
   const q = lpSp(sp); q.n++; q.st = 'reg'; q.g = 0; q.w = 0; q.l = 0; q.po = 0; q.faced = []; q.opp = -1; q.live = null;
@@ -8302,6 +8334,85 @@ function mgTraitSetup(M) {
 }
 const mgTraitPay = (M, stars) => 1 + (M.tr && M.tr.includes('clutch') && stars === 3 ? 0.15 : 0) + (M.tr && M.tr.includes('veteran') ? 0.10 : 0);
 const mgTraitXp = M => M.tr && M.tr.includes('rookie') ? 1.5 : 1;
+// ===== v2.2.3: 3D card view =====
+// Any card tap opens this: dark background, one card floating in 3D. Drag tilts it, a tap flips it, a tap outside closes it.
+// The back carries what the old pop-up said: star power, traits, league stats, duo, Collection Score and the Polish button.
+let CV = null; // { id, ov, tx, ty, x, y, flip, raf, t0 }
+const cvRole = a => a.sport === 'volleyball' ? (a.pos === 'B' ? 'blocker' : 'defender') : posName(a);
+function cvBack(id) {
+  const a = ATH[id], o = S.athletes[id], R = RARITY[a.r], tr = athTraits(id), q = lpAthRec(id), def = LP_DEF[a.sport], qs = lpSp(a.sport);
+  const sk = lpLabels(a.sport, a.pos, def).map(s => s[0]), cur = q && q.sn === qs.n && qs.n > 0, pts = SCORE_PTS[a.r] * (o.s ? 2 : 1), cost = shinyCost(id);
+  const box = (b, s) => `<div><b>${b}</b><span>${s}</span></div>`, line = (l, v) => `<div class="cvl"><span>${l}</span><b>${v}</b></div>`;
+  let h = `<div class="cvhd"><span class="cvn">${esc(a.name)}</span><span class="cvs">#${athleteNumber(id)} · ${R.name} ${cvRole(a)}${o.s ? ' · Shiny' : ''}</span></div><div class="cvbd">`;
+  h += `<div class="cvtr">${tr.map(t => traitChip(t, true)).join('')}${luCaptain(a.sport) === id ? '<span class="trt lg cap">Captain</span>' : ''}</div>`;
+  h += `<div class="cvg">${box(`+${athleteSP(id).toFixed(1).replace('.0', '')}%`, 'star power')}${box(pts, 'Collection Score')}</div>`;
+  h += line('Mini game', tr.map(t => ATH_TRAITS[t].mg).join('; '));
+  if (tr.includes('rookie')) h += line('Veteran in', `${Math.max(0, LP_ROOKIE_GP - (q ? q.gp || 0 : 0))} league games`);
+  h += line(`Season ${qs.n || 1}`, cur ? `${q.sg || 0} GP · ${q.s[0]} ${sk[0]} · ${q.s[1]} ${sk[1]}` : 'No games yet');
+  h += line('Career', q && q.gp ? `${q.gp} GP · ${q.c[0]} ${sk[0]} · ${q.c[1]} ${sk[1]}` : 'No games yet');
+  if (a.duo !== undefined) { const p = duoPartner(id), pb = Math.round(DUO_BONUS[Math.min(a.r, ATH[p].r)] * 100); h += line('Duo', `${ATH[p].name} ${S.athletes[p] ? `<i class="g">+${pb}%</i>` : `(+${pb}%)`}`); }
+  h += line('Duplicate', a.r < 4 ? `${SPIRIT[a.r]} Spirit` : '1 of 1');
+  if (!o.s) h += `<button class="btn purple cvp" data-cv="polish">✦ Polish shiny · ${cost} Spirit</button>`;
+  return h + '</div>';
+}
+function cvFaces(id) {
+  const a = ATH[id], o = S.athletes[id], R = RARITY[a.r];
+  return `<div class="cvF">${athleteCard(id)}<i class="cvgl"></i></div><div class="cvB r${a.r}${o.s ? ' shiny' : ''}" style="--rc:${R.col}">${cvBack(id)}<i class="cvgl"></i></div>`;
+}
+function showCard(id) {
+  if (!S.athletes[id]) return; sfx('click');
+  if (CV) closeCard(true);
+  const ov = document.createElement('div'); ov.id = 'cardView'; ov.className = 'cv';
+  let edge = ''; for (let i = -3; i <= 3; i++) edge += `<i class="cve" style="transform:translateZ(${i}px)"></i>`;
+  ov.innerHTML = `<div class="cvbg"></div><div class="cvst"><div class="cvt r${ATH[id].r}">${edge}${cvFaces(id)}</div></div><div class="cvh">Drag to tilt · Tap to flip</div>`;
+  document.body.appendChild(ov); freezeMap();
+  CV = { id, ov, x: 0, y: S.settings.calm ? 0 : -70, tx: 0, ty: 0, flip: 0, f: 0, d: null, last: performance.now(), t: 0, raf: 0 };
+  ov.addEventListener('pointerdown', cvDown); ov.addEventListener('pointermove', cvMove); ov.addEventListener('pointerup', cvUp); ov.addEventListener('pointercancel', cvUp);
+  requestAnimationFrame(() => ov.classList.add('on')); cvTick(performance.now());
+}
+function closeCard(now) {
+  if (!CV) return; const { ov, raf } = CV; cancelAnimationFrame(raf); CV = null;
+  if (now) { ov.remove(); return; }
+  ov.style.pointerEvents = 'none'; ov.classList.remove('on'); setTimeout(() => ov.remove(), 200);
+}
+function cvDown(e) {
+  if (!CV || CV.d) return; auInit(); e.preventDefault();
+  CV.d = { id: e.pointerId, x: e.clientX, y: e.clientY, on: !!e.target.closest('.cvt'), btn: e.target.closest('[data-cv]'), mv: 0 };
+  try { CV.ov.setPointerCapture(e.pointerId); } catch (err) {}
+}
+function cvMove(e) {
+  const d = CV && CV.d; if (!d || d.id !== e.pointerId) return;
+  const dx = e.clientX - d.x, dy = e.clientY - d.y; d.mv = Math.max(d.mv, Math.hypot(dx, dy)); if (d.mv < 8) return;
+  CV.ty = clamp(dx * 0.22, -32, 32); CV.tx = clamp(-dy * 0.2, -26, 26);
+}
+function cvUp(e) {
+  const d = CV && CV.d; if (!d || d.id !== e.pointerId) return; CV.d = null; CV.tx = CV.ty = 0;
+  if (d.mv >= 8 || e.type === 'pointercancel') return;
+  if (d.btn) { const id = CV.id; polish(id, d.btn); if (CV && S.athletes[id].s) cvRedraw(); return; }
+  if (!d.on) { sfx('click'); closeCard(); return; }
+  const r = CV.ov.querySelector('.cvst').getBoundingClientRect(); CV.flip += e.clientX < r.left + r.width / 2 ? -180 : 180; sfx('click');
+}
+function cvRedraw() { const t = CV.ov.querySelector('.cvt'); t.querySelectorAll('.cvF,.cvB').forEach(n => n.remove()); t.insertAdjacentHTML('beforeend', cvFaces(CV.id)); }
+function cvTick(now) {
+  if (!CV) return; const c = CV, dt = Math.min(0.05, (now - c.last) / 1000); c.last = now; c.t += dt;
+  const k = 1 - Math.exp(-dt * 11), kf = 1 - Math.exp(-dt * 9), idle = c.d || S.settings.calm ? 0 : 1;
+  c.x += (c.tx + idle * Math.sin(c.t * 1.1) * 2.5 - c.x) * k; c.y += (c.ty + idle * Math.sin(c.t * 0.8) * 5 - c.y) * k;
+  c.f = S.settings.calm ? c.flip : c.f + (c.flip - c.f) * kf;
+  const t = c.ov.querySelector('.cvt'); t.style.transform = `rotateX(${c.x.toFixed(2)}deg) rotateY(${(c.y + c.f).toFixed(2)}deg)`;
+  t.style.setProperty('--gx', (50 + c.y * 1.7).toFixed(1) + '%'); t.style.setProperty('--gy', (30 - c.x * 1.7).toFixed(1) + '%');
+  c.raf = requestAnimationFrame(cvTick);
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && CV) closeCard(); });
+
+// ---- the small "?" button: tap it for a bubble, tap anywhere to close it ----
+function qTip(btn, html) {
+  const old = $('#qTip'); if (old) { old.remove(); if (old._b === btn) return; }
+  const t = document.createElement('div'); t.id = 'qTip'; t._b = btn; t.innerHTML = html; document.body.appendChild(t); sfx('click');
+  const r = btn.getBoundingClientRect(), w = t.offsetWidth, l = clamp(r.left + r.width / 2 - w / 2, 10, innerWidth - w - 10);
+  t.style.left = l + 'px'; t.style.top = r.bottom + 9 + 'px'; t.style.setProperty('--ax', r.left + r.width / 2 - l + 'px');
+  const off = e => { if (e.type === 'pointerdown' && e.target.closest && e.target.closest('.qm') === btn) return; t.remove(); document.removeEventListener('pointerdown', off, true); document.removeEventListener('scroll', off, true); };
+  document.addEventListener('pointerdown', off, true); document.addEventListener('scroll', off, true);
+}
 // ===== v2.2.1 FEEL: buttons sink when a finger lands, and menu sounds start on touch-down =====
 // 1) Every button gets a very subtle push: it sinks to about 94% size and a touch darker the moment a finger lands, then springs back on release.
 // 2) The iPhone audio engine falls asleep when it has nothing to play, so the first sound after a pause lagged. A silent tone keeps it awake while a menu is open,
@@ -8685,13 +8796,18 @@ function focusVenue(sp, home) {
 let sheetId = null, sheetSport = 'hockey', resetScroll = false;
 const pips = (l, m, base) => base && m > base ? Array.from({ length: base }, (_, i) => `<i class="${i < l ? 'f' : ''}"></i>`).join('') + `<b class="pmx ${l > base ? 'on' : ''}">+${Math.max(0, l - base)}/${m - base}</b>` : Array.from({ length: m }, (_, i) => `<i class="${i < l ? 'f' : ''}"></i>`).join('');
 // v1.9.7: while a page or pop-up is open the map behind it is frozen: no panning, zooming, coasting or taps get through
-const uiOpen = () => !!sheetId || ['modal', 'packOv', 'retireOv'].some(i => $('#' + i).classList.contains('on')) || !!$('#lpCard') || !!$('#lpTitle');
+const uiOpen = () => !!sheetId || ['modal', 'packOv', 'retireOv'].some(i => $('#' + i).classList.contains('on')) || !!$('#lpCard') || !!$('#lpTitle') || !!CV;
 function freezeMap() { ptrs.clear(); pinch = null; CAM.vx = CAM.vz = 0; }
+// v2.2.3: the four bottom tabs open right up to the bottom of the money bar, whatever its size
+const HUD_TABS = ['roster', 'staff', 'draft', 'book'];
+function hudFit() { const m = Math.max(...['#cashB', '#gemB', '#lvl', '#gear'].map(q => $(q).getBoundingClientRect().bottom)); if (m > 0) $('#sheet').style.setProperty('--hudb', Math.ceil(m) + 'px'); }
+addEventListener('resize', () => { if (sheetId) hudFit(); });
 function openSheet(id, sp) {
   const nsp = sp || (['roster', 'staff', 'book', 'draft'].includes(id) ? (sheetId && ['roster', 'staff', 'book', 'draft', 'venue'].includes(sheetId) ? sheetSport : nearestSport()) : sheetSport);
   if (sheetId === id && id !== 'venue' && !sp) { closeSheet(); return; }
   sheetId = id; sheetSport = nsp; resetScroll = true; body.classList.add('sheet-open'); freezeMap();
-  $('#sheet').classList.toggle('tall', ['book', 'pass', 'notes', 'settings', 'missions', 'stats', 'help'].includes(id));
+  $('#sheet').classList.toggle('tall', ['pass', 'notes', 'settings', 'missions', 'stats', 'help'].includes(id));
+  $('#sheet').classList.toggle('hudh', HUD_TABS.includes(id) && S.tut >= TUT_DONE); hudFit(); // v2.2.3 (the tutorial keeps the short page: its speech bubble needs the room above)
   renderSheet(); highlightTab(); sfx('click'); tutEvent('sheet:' + id);
   if (id === 'venue') focusVenue(sheetSport, false);
 }
@@ -8805,13 +8921,6 @@ function athleteCard(id, extra = '', locked = false) {
   const sh = o && o.s, alb = S.col && S.col.albums && S.col.albums[a.sport]; // v2.1: shiny and finished-album frames
   return `<div class="card r${a.r}${sh ? ' shiny' : ''}${alb ? ' alb' : ''}" data-act="card" data-id="${id}" style="--rc:${R.col}"><span class="pos">${a.pos}</span>${a.r === 4 ? '<span class="lv one">1/1</span>' : sh ? '<span class="lv shy">✦</span>' : ''}<div class="art">${athleteArt(id)}</div><div class="cn">${esc(a.name)}</div><div class="cs"><b style="color:${a.r === 4 ? '#ff4fb0' : R.col}">${R.name}</b> · +${(R.sp * (sh ? SHINY_X : 1)).toFixed(0)}%</div>${extra}</div>`;
 }
-function showCard(id) {
-  const a = ATH[id], o = S.athletes[id], R = RARITY[a.r]; if (!o) return; sfx('click');
-  const role = a.sport === 'volleyball' ? (a.pos === 'B' ? 'blocker' : 'defender') : posName(a), pts = SCORE_PTS[a.r] * (o.s ? 2 : 1), cost = shinyCost(id);
-  const duo = a.duo !== undefined ? (() => { const p = duoPartner(id), pb = Math.round(DUO_BONUS[Math.min(a.r, ATH[p].r)] * 100); return `<p class="sub">Duo partner: <b>${ATH[p].name}</b> (${RARITY[ATH[p].r].name}). ${S.athletes[p] ? `Pair complete: <b>+${pb}%</b> star power for both.` : `Sign them too for a <b>+${pb}%</b> pair bonus.`}</p>`; })() : '';
-  modal(a.name, `<div class="bigcard">${athleteCard(id)}</div><p class="sub">#${athleteNumber(id)} · ${R.name} ${role}${o.s ? ' · <b>Shiny</b>' : ''}</p>${lpCardBits(id)}<p>Adds <b>+${athleteSP(id).toFixed(1)}%</b> star power to ${a.sport === 'hockey' ? 'hockey' : SPORT[a.sport].team} ticket sales while playing. On the bench, adds a little income through the Depth bonus.</p>${duo}<p class="sub">Collection Score: <b>${pts}</b>${a.r < 4 ? ` · A duplicate gives <b>${SPIRIT[a.r]} Spirit</b>` : ' · A 1 of 1 from the Hall of Fame pack'}</p>`,
-    o.s ? [{ label: 'Close' }] : [{ label: `✦ Polish shiny · ${cost} Spirit`, cls: 'purple', fn: () => polish(id) }, { label: 'Close', cls: 'navy' }]);
-}
 function rosterHTML() {
   const sp = sheetSport; let h = segHTML();
   if (!owns(sp)) return h + lockedNote(sp, `${SPORT[sp].team} rosters`);
@@ -8853,18 +8962,17 @@ function pickHTML(sp, role) {
 function staffHTML() {
   const sp = sheetSport; let h = segHTML();
   if (!owns(sp)) return h + lockedNote(sp, `${SPORT[sp].team} staff`);
-  const sl = staffSlots(sp), st = S[sp].staff, sec = (a, b) => `<div class="sec">${a}<span>${b}</span></div>`, fx = staffFx(sp);
-  h += `<div class="note">Here: offline pay ${Math.round(fx.off * 100)}% for up to ${Math.round(fx.cap / 360) / 10}h. Tap anyone for their card.</div>`;
+  const sl = staffSlots(sp), st = S[sp].staff, sec = (a, b) => `<div class="sec">${a}<span>${b}</span></div>`;
   h += sec('Manager', 'Collects cash for you') + staffRow(sp, 'manager', st.manager, 0);
   h += sec('Vendors', `${st.vendors.length}/${sl.vendor} slots`); for (let i = 0; i < sl.vendor; i++) h += staffRow(sp, 'vendor', st.vendors[i], i);
   h += sec('Coaches', sl.coach ? `${st.coaches.length}/${sl.coach} slots` : 'Opens at the next tier');
   if (sl.coach) for (let i = 0; i < sl.coach; i++) h += staffRow(sp, 'coach', st.coaches[i], i);
   else h += `<div class="row dim"><div class="tile">${icon('lock', 26)}</div><div class="mid"><div class="nm">Coach</div><div class="sub">${STAFF_ROLES.coach.desc}</div></div></div>`;
   h += sec('Front office', 'Earn while you are away') + staffRow(sp, 'watchman', st.watchman, 0);
-  return h + `<div class="note">Each venue hires its own staff. Rarer staff train higher and have stronger traits. Staff stay when you upgrade.</div>`;
+  return h;
 }
 function draftHTML() {
-  let h = spiritChip() + segHTML() + hofPackRow() + `<div class="note">Packs cost gems. Earn gems from objectives, the Season Pass and building new venues.</div>`;
+  let h = segHTML() + hofPackRow();
   { const sp = sheetSport;
     h += `<div class="sec">${SPORT[sp].name} packs <span>${albumHave(sp)}/${albumIds(sp).length} collected</span></div>`;
     if (!owns(sp)) h += lockedNote(sp, `${SPORT[sp].team} packs`);
@@ -9296,6 +9404,7 @@ $('#shBody').addEventListener('click', e => {
     case 'msfold': msFold[b.dataset.w] = !msFold[b.dataset.w]; renderSheet(); sfx('click'); break;
     case 'tab': openSheet(b.dataset.tab); break;
     case 'card': showCard(b.dataset.id); break;
+    case 'albq': qTip(b, albumTip(sheetSport)); break;
     case 'lu': case 'lp': lpAction(b); break; // v2.2 Lineup board and League Play
     case 'ctab': colTab = b.dataset.t; renderSheet(); sfx('click'); break; // v2.1 Collection page
     case 'polish': polish(b.dataset.id, b); break;

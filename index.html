@@ -23,7 +23,7 @@
    COLOUR and TYPE: navy boards, goal-light red, kickplate yellow, ice white; Jersey 15 (clear digits), Pixelify Sans logo.
    LAYOUT: Tiny Tower style: buttons hug the edges, the world stays in the middle. */
 :root{--navy:#1c2541;--navy2:#2b3a67;--red:#e63946;--kick:#ffc93c;--ice:#e4f4ff;--green:#2fbf63;--paper:#fffaf0;--gold:#f4b400;--ink:#1b1f3b;--muted:#46536a;
---sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+--sat:env(safe-area-inset-top,0px);--vbx:0px;--sab:calc(env(safe-area-inset-bottom,0px) - var(--vbx))}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#6fb85e;font-family:'Jersey 15','Pixelify Sans',ui-rounded,system-ui,sans-serif;font-synthesis:none;letter-spacing:.3px;color:var(--ink);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
 body{position:fixed;inset:0}
@@ -195,7 +195,7 @@ input.cname{width:100%;font:inherit;font-size:20px;padding:10px 12px;border:3px 
 </style>
 <body>
 <style>
-#game{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;background:#6fb85e}
+#game{position:fixed;inset:0;width:100%;height:calc(100% + var(--vbx));display:block;touch-action:none;background:#6fb85e}
 #load{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 35%,#34477d,#141b33);color:#fff;text-align:center;padding:20px}
 .logo{font-family:'Pixelify Sans',sans-serif;font-size:46px;font-weight:700;line-height:.95;letter-spacing:1px;color:#fff;text-shadow:0 4px 0 var(--red),3px 3px 0 var(--navy),-3px 3px 0 var(--navy),3px -3px 0 var(--navy),-3px -3px 0 var(--navy),0 8px 0 var(--navy)}
 .logo span{color:var(--kick)}
@@ -266,7 +266,7 @@ body.notch .side{top:calc(var(--sat) + 62px)}
 .sheet-open .side{opacity:0;pointer-events:none}
 </style>
 <div id="top">
-  <div class="tl"><button id="lvl" aria-label="Owner level"><div class="obadge" id="lvlBadge"><img id="lvlImg" alt=""><b id="lvlN">1</b></div><div class="xpbar"><i id="xpFill"></i></div></button>
+  <div class="tl"><button id="lvl" aria-label="Owner level"><div class="obadge" id="lvlBadge"><canvas id="lvlFx" width="44" height="44" style="display:none"></canvas><img id="lvlImg" alt=""><b id="lvlN">1</b></div><div class="xpbar"><i id="xpFill"></i></div></button>
   <div id="cashB" class="hudp"><span class="ico" data-i="art:cash" data-s="36"></span><div class="t"><span id="cash">$0</span><span id="rate">+$0/s</span></div></div></div>
   <div class="tr"><button id="gemB" class="hudp" aria-label="Gems"><span class="ico" data-i="gem" data-s="24"></span><span id="gems">0</span></button>
   <button id="gear" class="hudp" aria-label="Settings"><span class="ico" data-i="gear" data-s="28"></span></button></div>
@@ -329,14 +329,6 @@ body.notch .side{top:calc(var(--sat) + 62px)}
 .hofPts,.hofRank{background:#fff;border:3px solid var(--navy);border-radius:12px;padding:8px;text-align:center}
 .hofPts b{font-size:24px;display:flex;justify-content:center;align-items:center;gap:6px}.hofPts span,.hofRank span{font-size:13px;color:var(--muted);display:block}
 .hofRank{background:var(--rc)}.hofRank b{font-size:22px;color:var(--navy)}.hofRank span{color:var(--navy);opacity:.75}
-.hofWrap{overflow:auto;-webkit-overflow-scrolling:touch;max-height:60vh;border:3px solid var(--navy);border-radius:14px;background:radial-gradient(circle at 30% 0,#2a3566,#121834);margin-top:6px}
-.hofTree{position:relative}
-.hofLines{position:absolute;left:0;top:0;pointer-events:none}.hofLines line{stroke:#47507a;stroke-width:5;stroke-linecap:round}.hofLines line.on{stroke:#ffc93c}
-.hofBr{position:absolute;top:10px;width:218px;text-align:center;font-weight:800;color:#fff;background:var(--bc);border:2px solid rgba(255,255,255,.5);border-radius:9px;padding:3px 0;font-size:15px}
-.hofN{position:absolute;width:58px;height:58px;border-radius:50%;border:4px solid #47507a;background:#262e55;display:flex;align-items:center;justify-content:center;padding:0;z-index:1;box-shadow:0 3px 0 rgba(0,0,0,.4)}
-.hofN i{position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;font-style:normal;font-size:12px;font-weight:800;border-radius:7px;padding:1px 6px;border:2px solid #47507a;white-space:nowrap}
-.hofN.open{border-color:#fff;background:#3a4478}.hofN.own{border-color:#ffc93c;background:var(--bc)}.hofN.max{border-color:#ffc93c;background:#ffc93c}
-.hofN.lock{opacity:.55}.hofN.key{width:66px;height:66px;margin:-4px 0 0 -4px;border-radius:14px}.hofN.buy{animation:hbuy 1.4s ease-in-out infinite}
 @keyframes hbuy{50%{box-shadow:0 0 0 5px rgba(61,220,106,.55),0 3px 0 rgba(0,0,0,.4)}}
 .rtl{display:flex;gap:8px;align-items:flex-start;text-align:left;background:#fff3f3;border:2px solid #ffb3b3;border-radius:10px;padding:7px 9px;margin:6px 0;font-size:14px}.rtl b{min-width:52px;color:#c62f3c}.rtl.keep{background:#f2fff6;border-color:#9de0b0}.rtl.keep b{color:#1c9a43}
 .pips3{display:flex;justify-content:center;gap:8px;margin:8px 0 2px}.pips3 i{width:14px;height:14px;border-radius:50%;background:#d6dce4;border:2px solid var(--navy)}.pips3 i.on{background:var(--red)}
@@ -457,6 +449,7 @@ body.sheet-open:has(#sheet:not(.full)) #top{z-index:26}
 body.sheet-open:has(#sheet:not(.full)) #top #lvl,body.sheet-open:has(#sheet:not(.full)) #top #gear{opacity:.45;pointer-events:none}
 #sheet{position:fixed;left:6px;right:6px;bottom:calc(var(--sab) + 84px);height:min(54%,calc(100% - var(--sat) - 170px));z-index:25;display:flex;flex-direction:column;background:var(--paper);border:3px solid var(--navy);border-radius:16px;box-shadow:0 5px 0 var(--navy);transform:translateY(calc(100% + 120px));transition:transform .3s cubic-bezier(.2,.9,.3,1.12);overflow:hidden}
 #sheet.tall{height:calc(100% - var(--sat) - 160px)}
+#sheet.tall.hudh{height:calc(100% - var(--hudb,130px) - var(--sab) - 92px)}#sheet.tall.hudh .sh-body{padding-top:12px}#sheet.tall.hudh:has(.seg) .sh-body{padding-top:0}
 #sheet{transition:transform .3s cubic-bezier(.2,.9,.3,1.12),height .25s ease}
 #sheet.hudh{height:calc(100% - var(--hudb,130px) - var(--sab) - 92px)}
 #sheet.hudh .sh-body{padding-top:0}#sheet.hudh .ctabs{margin-top:0}
@@ -832,6 +825,269 @@ ul.devlog{text-align:left;margin:6px 0 8px;padding:8px 10px 8px 26px;max-height:
 <div id="hand"><span class="ico" data-i="hand" data-s="46"></span></div>
 <div id="goal"></div><div id="coach"><div class="face" id="coachFace"></div><div class="ct" id="coachTxt"></div></div>
 <script>setTimeout(function(){if(!window.__ppStarted){var m=document.getElementById('loadMsg');if(m)m.textContent="Couldn't load the 3D engine. Check your connection and reopen the game.";}},20000);</script>
+<style>
+/* ===== v2.3: the new Hall of Fame tree, the Style section, plaza bits ===== */
+#sheetBack,#modal,#packOv,#retireOv,#mg,#mgFade,.cv,.goatOv,.lpCard,.lpTitle{bottom:calc(-1 * var(--vbx,0px))}
+.lgtabs{position:sticky;top:-12px;z-index:7;display:flex;gap:5px;margin:10px -10px 0;padding:8px 10px;background:var(--paper)}
+.lgtabs button{position:relative;flex:1 1 0;height:46px;display:flex;align-items:center;justify-content:center;gap:5px;border:3px solid var(--navy);border-radius:11px;background:#fff;font-weight:700;font-size:15px;white-space:nowrap;box-shadow:0 3px 0 rgba(28,37,65,.3)}
+.lgtabs button span{display:none}.lgtabs button.on{flex:0 0 auto;padding:0 10px;background:var(--bc);color:#fff}.lgtabs button.on span{display:inline;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.lgtabs button em{position:absolute;top:-5px;right:-4px;width:13px;height:13px;border-radius:50%;background:#2fbf63;border:2px solid #fff}
+.lgTree{position:relative;margin:4px -4px 0;border:3px solid var(--navy);border-radius:14px;background:radial-gradient(circle at 50% 0,#2a3566,#121834);overflow:hidden}
+.lgTree svg{position:absolute;left:0;top:0;width:100%;height:100%}.lgTree>svg line{stroke:#47507a;stroke-width:5;stroke-linecap:round}.lgTree>svg line.on{stroke:#ffc93c}
+.lgN{position:absolute;width:33%;margin-left:-16.5%;display:flex;flex-direction:column;align-items:center;z-index:1;color:#dbe4ff;line-height:1.05}
+.lgN .c{position:relative;width:58px;height:58px;border-radius:50%;border:4px solid #47507a;background:#262e55;display:grid;place-items:center;box-shadow:0 3px 0 rgba(0,0,0,.4)}
+.lgN .c svg{position:static;width:auto;height:auto}
+.lgN .c i{position:absolute;right:-12px;top:-7px;background:var(--navy);color:#fff;font-style:normal;font-size:12px;font-weight:800;border-radius:7px;padding:1px 5px;border:2px solid #6b78ad}
+.lgN b{font-size:14px;margin-top:4px;text-align:center;text-shadow:0 2px 0 rgba(0,0,0,.6)}
+.lgN small,.soN small{display:inline-flex;align-items:center;gap:3px;margin-top:3px;font-size:13px;font-weight:700;border-radius:8px;padding:1px 7px 2px;background:rgba(5,8,20,.75);color:#9fb0dc;white-space:nowrap}
+.lgN small svg,.soN small svg{position:static;width:auto;height:auto}
+.lgN small.ok,.soN small.ok{background:#1c9a43;color:#fff}.lgN small.mx,.soN small.mx{background:#ffc93c;color:#3a2600}.lgN small.far,.soN small.far{color:#ffd9a0}
+.lgN.open .c{border-color:#fff;background:#3a4478}.lgN.own .c{border-color:#ffc93c;background:var(--bc)}.lgN.max .c{border-color:#ffc93c;background:#ffe9a8}.lgN.lock .c,.lgN.lock b{opacity:.6}
+.lgN.key .c{border-radius:14px;width:64px;height:62px}
+.lgN.next .c,.soN.next{animation:lgGlow 1.3s ease-in-out infinite}
+@keyframes lgGlow{0%,100%{box-shadow:0 0 0 2px rgba(255,216,77,.35),0 3px 0 rgba(0,0,0,.4)}50%{box-shadow:0 0 0 5px rgba(255,216,77,.75),0 0 22px 6px rgba(255,216,77,.7),0 3px 0 rgba(0,0,0,.4)}}
+.soG{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.soN{display:flex;flex-direction:column;align-items:center;padding:9px 4px 8px;border:3px solid var(--navy);border-radius:12px;background:linear-gradient(#2a3566,#161d40);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.35);line-height:1.05}
+.soN .a{height:62px;display:grid;place-items:center}.soN b{font-size:14.5px;margin-top:5px;text-align:center}.soN.own{border-color:#ffc93c}.soN.lock{opacity:.6}
+.thsw{border-radius:9px;border:2px solid #05070f;display:block}.soBig{display:grid;place-items:center;min-height:100px}
+.bfxP{position:relative;display:inline-block}.bfxP img{position:absolute;inset:14%;width:72%;height:72%;image-rendering:pixelated}.bfxP canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}.bfxP canvas.ice,.bfxP canvas.bolt{z-index:1}
+.obadge{isolation:isolate}#lvlFx{position:absolute;left:-28%;top:-28%;width:156%;height:156%;image-rendering:pixelated;pointer-events:none;z-index:-1}#lvlFx.ice,#lvlFx.bolt{z-index:1}.obadge b{z-index:2}
+#lvlFx.fire{filter:drop-shadow(0 0 4px rgba(255,120,30,.75))}#lvlFx.bolt{filter:drop-shadow(0 0 3px rgba(111,230,255,.8))}
+.stbox{background:#fff;border:3px solid var(--navy);border-radius:12px;padding:8px 9px 10px;margin-bottom:9px;box-shadow:0 3px 0 rgba(28,37,65,.3)}.stbox>b{display:block;font-size:16px;margin:0 2px 6px}
+.stg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.stc{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px 5px;border:3px solid transparent;border-radius:11px;background:rgba(28,37,65,.08);font-size:14px;line-height:1}
+.stc.on{border-color:#2fbf63;background:rgba(47,191,99,.16)}.stc.lk>*:not(i){opacity:.45}.stc i{position:absolute;right:3px;top:3px}
+.dzone{border:3px dashed var(--red);border-radius:13px;padding:9px}
+#styleTry{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--sab) + 104px);z-index:90;background:#ffd23f;color:#1b1f3b;border:3px solid #05070f;border-radius:999px;padding:8px 16px 9px;font-size:16px;font-weight:700;box-shadow:0 4px 0 #05070f;white-space:nowrap}
+#gfan{position:fixed;left:0;top:0;width:64px;height:64px;z-index:12;pointer-events:auto}
+.lpldr.lead>div{display:flex;gap:8px;margin-top:3px}.lpldr.lead span{flex:1;min-width:0;border-left:3px solid var(--kick);padding-left:7px}.lpldr.lead em{display:block;font-style:normal;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lpldr.lead span b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lvPop .lvn2{display:flex;align-items:center;gap:10px;text-align:left;margin-top:9px;padding:7px;border-radius:11px;background:var(--navy);color:#fff}
+.lvpic{flex:none;width:118px;height:72px;border-radius:8px;border:2px solid #fff;overflow:hidden;background:#6fb85e;display:grid;place-items:center}.lvpic img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated;display:block}
+.lvn2 small{display:block;font-size:13px;color:#ffd23f}.lvn2 b{display:block;font-size:18px;line-height:1.05}.lvn2 i{font-style:normal;font-size:14px;color:#b9c8ec}
+.n23{font-size:18px;color:#1c9a43}.n23 b{display:inline!important;font-size:22px!important;color:inherit!important}
+
+/* ===== v2.3 MENU THEMES. The shared rules below read these variables; each theme then adds its own drawings =====
+   --t-frame/-bg sheet edge and page, --t-on/-on2 text on the page, --t-card/-cb/-ink/-sub/-good a box and its text,
+   --t-seg/-sb/-stx sport buttons, --t-segon/-sbon chosen one, --t-btn/-bb/-btx buttons, --t-hud/-hb/-htx/-hrate top bar, --t-bar/-tab/-tb/-tabon/-tbon/-ttx bottom tabs */
+body[data-theme="space"]{--t-frame:#6a5bff;--t-bg:#070b20;--t-hd:linear-gradient(100deg,#1a1250,#2a1560);--t-ttl:#fff;--t-on:#e8f0ff;--t-on2:#a9bde6;--t-card:linear-gradient(160deg,#1b1a55,#0d0f33);--t-cb:#6a6cf0;--t-ink:#e8f0ff;--t-sub:#a9bde6;--t-good:#7dffa5;--t-seg:#17164a;--t-sb:#5a5ccf;--t-stx:#fff;--t-segon:#3a2f9c;--t-sbon:#6fe0ff;--t-btn:linear-gradient(#3a7be0,#4b35c9);--t-bb:#8cf0ff;--t-btx:#fff;--t-bar:linear-gradient(#1c1a55,#0c0d30);--t-barb:#6a5bff;--t-tab:linear-gradient(#1b1f5c,#10123a);--t-tb:#4d66d8;--t-tabon:linear-gradient(#4b3cc4,#251d78);--t-tbon:#c08bff;--t-ttx:#d9e2ff;--t-puck:linear-gradient(#4334b0,#17134d 75%);--t-pb:linear-gradient(135deg,#6fe0ff,#b46bff);--t-track:#070b20}
+body[data-theme="football"]{--t-frame:#4a230f;--t-bg:#2c7a38;--t-hd:linear-gradient(#93502a,#73391a);--t-ttl:#ffd23f;--t-on:#fff;--t-on2:#e0f3dc;--t-card:linear-gradient(#1c4a2b,#143a20);--t-cb:#7d3f1d;--t-ink:#fff;--t-sub:#cfe6cd;--t-good:#8dff9a;--t-seg:linear-gradient(#9a552d,#74391a);--t-sb:#4a230f;--t-stx:#fff;--t-segon:linear-gradient(#1d5a30,#123f20);--t-sbon:#ffd23f;--t-btn:linear-gradient(#a5592c,#6f3516);--t-bb:#3f1c0a;--t-btx:#fff;--t-bar:#2f8a3d;--t-barb:#0f3318;--t-tab:rgba(12,48,22,.28);--t-tb:rgba(255,255,255,.28);--t-tabon:rgba(10,42,18,.7);--t-tbon:#ffd23f;--t-ttx:#fff;--t-puck:linear-gradient(#9a552d,#6b3315 80%);--t-pb:#ffc93c;--t-track:#0d2a15}
+body[data-theme="varsity"]{--t-frame:#17402b;--t-bg:#24583c;--t-hd:linear-gradient(#23593c,#1a4630);--t-ttl:#e8c987;--t-on:#fff;--t-on2:#dbe9dc;--t-card:linear-gradient(#fbf4e2,#f3e8cc);--t-cb:#c9a468;--t-ink:#2a2118;--t-sub:#6b5a45;--t-good:#1d7a3e;--t-seg:linear-gradient(#9a5a30,#7b4220);--t-sb:#4d2611;--t-stx:#fff;--t-segon:linear-gradient(#22365f,#17274a);--t-sbon:#d9b25f;--t-btn:linear-gradient(#9a5a30,#75401f);--t-bb:#4d2611;--t-btx:#fff6e0;--t-bar:linear-gradient(#22355c,#172747);--t-barb:#0d1730;--t-tab:linear-gradient(#95552c,#76401f);--t-tb:#d9a066;--t-tabon:linear-gradient(#b87038,#8c4c22);--t-tbon:#ffd98a;--t-ttx:#fff6e0;--t-puck:linear-gradient(#95552c,#6b3819 80%);--t-pb:#d9a84a;--t-track:#e0d2ae}
+body[data-theme="ice"]{--t-frame:#7fd4ff;--t-bg:#0c2547;--t-hd:linear-gradient(100deg,#2b6ea3,#1d4f86 60%,#1f7d86);--t-ttl:#e6fbff;--t-on:#eefaff;--t-on2:#bfe0f5;--t-card:linear-gradient(170deg,#4d86ad,#2b5f8c 45%,#214d78);--t-cb:#9fe0ff;--t-ink:#fff;--t-sub:#d3ecfa;--t-good:#8dffb9;--t-seg:linear-gradient(#7fb4d4,#4a86b0);--t-sb:#c4efff;--t-stx:#fff;--t-segon:linear-gradient(#38a9e8,#1f6fb8);--t-sbon:#fff;--t-btn:linear-gradient(#a5e6ff,#4fb4ea 45%,#2f8fd0);--t-bb:#e6fbff;--t-btx:#fff;--t-bar:linear-gradient(#3f78a3,#1e4a75);--t-barb:#bfeaff;--t-tab:linear-gradient(#5b93b8,#2f658f);--t-tb:#a5dcf5;--t-tabon:linear-gradient(#7fe0ff,#3a9fd8);--t-tbon:#fff;--t-ttx:#f0fbff;--t-puck:linear-gradient(#5fa8d0,#245682 80%);--t-pb:linear-gradient(#fff,#8ad8ff);--t-track:#16385f}
+body[data-theme="neon"]{--t-frame:#8a4bff;--t-bg:#0b0f2c;--t-hd:linear-gradient(100deg,#141a44,#2a1450);--t-ttl:#eaf6ff;--t-on:#eaf2ff;--t-on2:#a9b6e6;--t-card:linear-gradient(150deg,#161d4c,#0f1437);--t-cb:#3f86d8;--t-ink:#eef4ff;--t-sub:#a9b6e0;--t-good:#5dffa0;--t-seg:#141a42;--t-sb:#3a4a8c;--t-stx:#eaf6ff;--t-segon:#10284d;--t-sbon:#4fe3ff;--t-btn:linear-gradient(#12543f,#0c3a30);--t-bb:#3dff9d;--t-btx:#eafff3;--t-bar:linear-gradient(100deg,#0e1538,#1c1040);--t-barb:#38c6ff;--t-tab:linear-gradient(#151c49,#0e1334);--t-tb:#345f9e;--t-tabon:linear-gradient(#134a78,#0f2c55);--t-tbon:#4fe3ff;--t-ttx:#dff1ff;--t-puck:linear-gradient(#1d2a70,#0f1238 80%);--t-pb:linear-gradient(160deg,#4fe3ff,#c04bff);--t-track:#060922}
+body[data-theme="comic"]{--t-frame:#111;--t-bg:#fdf1d8;--t-hd:#e8322f;--t-ttl:#fff;--t-on:#1a1410;--t-on2:#4a3b2c;--t-card:#fffaf0;--t-cb:#111;--t-ink:#15110d;--t-sub:#54473a;--t-good:#12813a;--t-seg:#2f86d6;--t-sb:#111;--t-stx:#fff;--t-segon:#ffd21f;--t-sbon:#111;--t-btn:#e8322f;--t-bb:#111;--t-btx:#fff;--t-bar:#fff6df;--t-barb:#111;--t-tab:#2f86d6;--t-tb:#111;--t-tabon:#ffd21f;--t-tbon:#111;--t-ttx:#fff;--t-puck:#2aa5b8;--t-pb:#111;--t-track:#fff}
+body[data-theme="gold"]{--t-frame:#d9a23a;--t-bg:#101a40;--t-hd:linear-gradient(90deg,#1a2350,#6e1430 50%,#1a2350);--t-ttl:#ffe08a;--t-on:#fbf3dc;--t-on2:#cdbf98;--t-card:#f7eed8;--t-cb:#d09a35;--t-ink:#2b2214;--t-sub:#6b5a38;--t-good:#1b7a3a;--t-seg:linear-gradient(#ffe9a3,#e0a93c 55%,#b97a1c);--t-sb:#7a4d0c;--t-stx:#3a2600;--t-segon:linear-gradient(#fff3c4,#f0bd52 55%,#c98a22);--t-sbon:#fff3c4;--t-btn:linear-gradient(#ffe9a3,#e8b347 50%,#c08420);--t-bb:#7a4d0c;--t-btx:#fffdf2;--t-bar:linear-gradient(#17234f,#0c1434);--t-barb:#d9a23a;--t-tab:linear-gradient(#1b2a5e,#111b42);--t-tb:#d9a23a;--t-tabon:linear-gradient(#5d4a1e,#2f2a30);--t-tbon:#ffe79a;--t-ttx:#ffe9b0;--t-puck:linear-gradient(#1f3070,#0f1840 80%);--t-pb:linear-gradient(#ffe79a,#b97a1c);--t-track:#d8c79c}
+
+/* ---- shared: sheet, pop-ups, boxes ---- */
+body[data-theme] #sheet,body[data-theme] #modal .box,body[data-theme] #lvPop{background:var(--t-bg);border-color:var(--t-frame);box-shadow:0 5px 0 rgba(0,0,0,.45);color:var(--t-on)}
+body[data-theme] .sh-hd{background:var(--t-hd);color:var(--t-on)}
+body[data-theme] .sh-hd h2{color:var(--t-ttl);text-shadow:0 2px 0 rgba(0,0,0,.4)}
+body[data-theme] .sh-hd h2 small{color:#fff;opacity:.88;text-shadow:none}
+body[data-theme] .sh-body{position:relative;z-index:1}
+body[data-theme] :is(#sheet,#modal,#lvPop) :is(.sec,.scoreLine,.lpih,.steps,.lpteam,.luhd,.mgph,.trline,.lvs,.foldlink){color:var(--t-on)}
+body[data-theme] :is(#sheet,#modal) :is(.note,.sec span,.lpih small,.luhd span:not(.g),.mb>p.sub,.lvs){color:var(--t-on2)}
+body[data-theme] :is(#sheet,#modal,.tut) :is(.row,.stat,.pnote,.stgrid div,.sline,.albHd,.lpldr,.lpst div,.hofPts,.crline,.wn,.lupk,.mgpa,.pick,.stbox){background:var(--t-card);border-color:var(--t-cb);color:var(--t-ink);--muted:var(--t-sub);--navy2:var(--t-ink);box-shadow:0 3px 0 rgba(0,0,0,.35)}
+body[data-theme] :is(#sheet,#modal) :is(.row,.stat,.sline,.albHd,.lpldr,.stbox,.stgrid,.pnote,.crline,.pick) :is(b,h4,.nm,.pick-h):not(.shim):not(.g):not(.n23):not(.n23 b):not(.msrdy){color:var(--t-ink)}
+body[data-theme] #sheet .stgrid b{color:var(--t-ink)}
+body[data-theme] :is(#sheet,#modal) .sub{color:var(--t-sub)}body[data-theme] #modal .mb>.sub{color:var(--t-on2)}
+body[data-theme] :is(#sheet,#modal) :is(.sub b,.g,.msrdy,.sec.rdy){color:var(--t-good)!important}
+body[data-theme] .row::after{background:none;border:0;height:auto;pointer-events:none}
+body[data-theme] .row.hl{outline:3px solid var(--t-good);outline-offset:-3px}
+body[data-theme] .row.kitrow.on{outline:3px solid var(--t-sbon);outline-offset:-3px}
+body[data-theme] .row[style*="var(--navy)"]{background:var(--t-card)!important;color:var(--t-ink)!important}body[data-theme] .row[style*="var(--navy)"] .sub{color:var(--t-sub)!important}
+body[data-theme] .card{color:#1b1f3b;--muted:#46536a}body[data-theme] :is(.rtl,.lpnext .lpRb){color:#1b1f3b}
+body[data-theme] :is(#sheet,#modal) :is(.pips i,.prog){background:var(--t-track);border-color:color-mix(in srgb,var(--t-ink) 55%,transparent)}
+body[data-theme] :is(#sheet,#modal) .pips i.f{background:var(--red)}body[data-theme] .tab.home{filter:none}
+body[data-theme] .stat b.shim,body[data-theme] .sub b.shim{background-image:linear-gradient(100deg,var(--t-good) 0 38%,#fff 50%,var(--t-good) 62% 100%)}
+body[data-theme] .stat .shim:not(b){background:none;-webkit-text-fill-color:currentColor;color:var(--t-sub)!important}
+body[data-theme] #sheet .xform{background:rgba(0,0,0,.35);border-color:var(--t-cb);color:#fff}body[data-theme] #sheet .xform b{color:inherit}body[data-theme="comic"] #sheet .xform,body[data-theme="varsity"] #sheet .xform{background:#1c2541}
+body[data-theme] .stc{background:color-mix(in srgb,var(--t-ink) 10%,transparent);color:var(--t-ink)}body[data-theme] .stc.on{border-color:var(--t-good);background:color-mix(in srgb,var(--t-good) 22%,transparent)}
+body[data-theme] :is(#sheet.hudh .seg,.lgtabs){background:var(--t-bg)}
+body[data-theme] .soN,body[data-theme] .lgTree{border-color:var(--t-cb)}
+body[data-theme] #lvPop .lvh{color:var(--t-on)}body[data-theme] .mgph .mgpips i{border-color:var(--t-on)}
+body[data-theme] #modal .mb p b{color:inherit}
+body[data-theme] #sheet .spChip b{color:#ffd84d}body[data-theme] .sbadge.nx{color:var(--t-on);border-color:var(--t-on2);opacity:.85}
+body[data-theme="varsity"] #sheet .luhd .g,body[data-theme="gold"] #sheet .luhd .g,body[data-theme="varsity"] #sheet .sec.rdy,body[data-theme="gold"] #sheet .sec.rdy{color:#9dffb0!important}
+/* ---- shared: buttons ---- */
+body[data-theme] :is(.seg button,.ctabs button,.lpplan button,.lpmini,.lgtabs button){background:var(--t-seg);border-color:var(--t-sb);color:var(--t-stx);box-shadow:0 3px 0 rgba(0,0,0,.35)}
+body[data-theme] :is(.seg button.on,.ctabs button.on,.lpplan button.on,.lpmini.tg.on,.lgtabs button.on){background:var(--t-segon);border-color:var(--t-sbon);color:var(--t-stx)}
+body[data-theme] :is(#sheet,#modal) .btn:not(.red):not(.purple):not(.max):not(.yel):not(.gold):not(.navy){background:var(--t-btn);border-color:var(--t-bb);color:var(--t-btx)}
+body[data-theme] :is(#sheet,#modal) .btn.navy{background:var(--t-seg);border-color:var(--t-sb);color:var(--t-stx)}
+body[data-theme] :is(#sheet,#modal) .btn:is(.red,.purple,.max,.yel){border-color:var(--t-bb)}
+body[data-theme] :is(#sheet,#modal) .btn.no,body[data-theme] :is(#sheet,#modal) .btn:disabled:not(.max){filter:grayscale(.85) brightness(.8)}body[data-theme] .btn:disabled{opacity:1}
+/* ---- shared: top bar, side buttons ---- */
+body[data-theme] .hudp{background:var(--h-bg);border:3px solid var(--h-b);border-radius:var(--h-r,9px);box-shadow:0 3px 0 rgba(5,7,15,.75)}
+body[data-theme] .hudp::before{content:none}
+body[data-theme] #cashB{padding:3px 9px 3px 6px}body[data-theme] #gemB{padding:3px 8px 3px 6px}
+body[data-theme].notch #cashB,body[data-theme].notch #gemB{padding:1px 6px 1px 5px}
+body[data-theme] .mgbIco{box-shadow:0 0 0 2px rgba(5,7,15,.8)}
+/* ---- shared: bottom tabs ---- */
+body[data-theme] #tabs{background:var(--t-bar);border-color:var(--t-barb);border-radius:10px;box-shadow:0 3px 0 #05070f}
+body[data-theme] #tabs::before,body[data-theme] #tabs.board::after{display:none}
+body[data-theme] .tab{color:var(--t-ttx);text-shadow:0 2px 0 rgba(0,0,0,.45)}
+body[data-theme] .tab::before{background:var(--t-tb)}body[data-theme] .tab::after{background:var(--t-tab)}
+body[data-theme] .tab.on::before{background:var(--t-tbon);box-shadow:none}body[data-theme] .tab.on::after{background:var(--t-tabon)}
+body[data-theme] .puck{background:var(--t-pb);filter:drop-shadow(0 2px 0 rgba(5,7,15,.6))}body[data-theme] .puck::before{background:var(--t-puck)}
+/* ---- shared: League pop-ups ---- */
+body[data-theme] .lpBox{border-color:var(--t-frame)}body[data-theme] .lpBox .btn{background:var(--t-btn);border-color:var(--t-bb);color:var(--t-btx)}
+body[data-theme] .lpT{background:var(--h-bg);border-color:var(--h-b);color:var(--h-tx,#fff)}
+
+/* ===== SPACE (free) ===== */
+body[data-theme="space"]{--h-bg:linear-gradient(140deg,#1b1a5c,#0c0d30);--h-b:#7a6bff}
+body[data-theme="space"] #spaceBg{display:block}body[data-theme="space"] .sh-body{background:transparent}body[data-theme="space"] .sh-hd{z-index:2}
+body[data-theme="space"] .lpT.lpT{background:linear-gradient(140deg,#1d1b62,#0c0d30) padding-box,linear-gradient(120deg,#6fe0ff,#b46bff,#ff6bd8) border-box}
+body[data-theme="space"] :is(.hudp,.lpT){clip-path:none;border-radius:11px;border:0;padding-block:6px;box-shadow:0 0 0 2px #05070f,0 0 9px rgba(140,107,255,.7);background:var(--space-spark) center/100% 100%,linear-gradient(140deg,#1d1b62,#0c0d30) padding-box,linear-gradient(120deg,#6fe0ff,#b46bff,#ff6bd8) border-box;border:2.5px solid transparent}
+body[data-theme="space"] :is(.row,.stat,.stbox,.sline,.pnote,.stgrid div){box-shadow:0 0 9px rgba(122,107,255,.4),inset 0 0 0 1px rgba(111,224,255,.16)}
+body[data-theme="space"] :is(#sheet,#modal) .btn:not(.no){box-shadow:0 0 9px rgba(111,224,255,.5),0 3px 0 #05070f}
+body[data-theme="space"] #tabs{background:var(--space-spark),linear-gradient(#1c1a55,#0c0d30) padding-box,linear-gradient(100deg,#6fe0ff,#b46bff,#ff6bd8) border-box;border-color:transparent;box-shadow:0 3px 0 #05070f,0 0 10px rgba(140,107,255,.6)}
+body[data-theme="space"] #spaceBg .neb{background:radial-gradient(circle at 25% 30%,rgba(150,70,255,.42),transparent 40%),radial-gradient(circle at 78% 62%,rgba(30,130,255,.32),transparent 42%),radial-gradient(circle at 55% 90%,rgba(255,70,200,.26),transparent 38%)}
+body[data-theme="space"] :is(#sheet.hudh .seg,.lgtabs){background:#0d0f33}
+body[data-theme="space"] .sh-hd::after{height:4px;background:linear-gradient(90deg,#6fe0ff,#b46bff,#ff6bd8)}
+body[data-theme="space"] :is(#passBtn,#misBtn) .hart{filter:hue-rotate(150deg) saturate(1.15)}body[data-theme="space"] #misBtn .hart{filter:none}
+
+/* ===== FOOTBALL LEATHER ===== */
+body[data-theme="football"]{--h-bg:repeating-linear-gradient(90deg,#33893f 0 18px,#2c7a38 18px 36px);--h-b:#f1f7ee}
+body[data-theme="football"] .sh-body{background:var(--football-yard) center top/100% 120px,repeating-linear-gradient(#2f8240 0 30px,#297538 30px 60px);background-attachment:local}
+body[data-theme="football"] :is(#sheet.hudh .seg,.lgtabs){background:#297538}
+body[data-theme="football"] .sh-hd{background:var(--football-playd) right 58px center/auto 82% no-repeat,radial-gradient(rgba(0,0,0,.13) 1px,transparent 1.4px) 0 0/5px 5px,var(--t-hd)}
+body[data-theme="football"] #modal .sh-hd{background:radial-gradient(rgba(0,0,0,.13) 1px,transparent 1.4px) 0 0/5px 5px,var(--t-hd)}
+body[data-theme="football"] .sh-hd::after{height:0;bottom:4px;background:none;border-top:2px dashed #e8b98a}
+body[data-theme="football"] :is(#sheet,#modal) .row.row{border-width:4px;border-radius:13px;background:var(--football-play) right 4px center/112px 76px no-repeat,var(--t-card)}
+body[data-theme="football"] .row::after{inset:3px;border:1.5px dashed rgba(214,150,100,.8);border-radius:8px;background:var(--football-clip) left 16px top -5px no-repeat,var(--football-clip) right 16px bottom -5px no-repeat}
+body[data-theme="football"] .btn.tk{min-width:112px;padding:12px 16px;border-radius:50%/52%;background:linear-gradient(90deg,transparent 0 11%,#fff 11% 14.5%,transparent 14.5% 85.5%,#fff 85.5% 89%,transparent 89%),var(--t-btn)!important}
+body[data-theme="football"] .btn.tk::before{left:50%;top:-1px;margin:0 0 0 -23px;width:46px;height:9px;border:0;border-radius:0;background:var(--football-laces) center/100% 100% no-repeat}body[data-theme="football"] .btn.tk::after{display:none}
+body[data-theme="football"] #cashB{border-color:#3f1c0a;border-radius:50%/62%;padding-left:26px;padding-right:22px;background:linear-gradient(90deg,#8a4b27 0 9%,#fff 9% 12%,transparent 12% 88%,#fff 88% 91%,#8a4b27 91%),repeating-linear-gradient(90deg,#33893f 0 18px,#2c7a38 18px 36px)}
+body[data-theme="football"] #cashB .ico svg,body[data-theme="football"] #cashB .ico img{width:28px;height:28px}
+body[data-theme="football"].notch #cashB{padding-left:16px;padding-right:12px}
+body[data-theme="football"] #gemB{border-color:#3f1c0a;border-radius:50%/58%;padding:3px 13px;background:linear-gradient(90deg,transparent 0 9%,#fff 9% 12.5%,transparent 12.5% 87.5%,#fff 87.5% 91%,transparent 91%),linear-gradient(#a5592c,#6f3516)}
+body[data-theme="football"] #passBtn{border-color:#3f1c0a;background:linear-gradient(#a5592c,#6f3516)}
+body[data-theme="football"] :is(#cashB,#gemB,#passBtn)::after{content:"";display:block;position:absolute;left:50%;top:-7px;bottom:auto;right:auto;width:46px;height:9px;margin-left:-23px;border:0;background:var(--football-laces) center/100% 100% no-repeat}
+body[data-theme="football"] #misBtn{background:var(--football-play) center/130% no-repeat,#26332c;border-color:#e8efe6}
+body[data-theme="football"] #lpBtn{background:radial-gradient(ellipse 56% 40% at 50% 52%,#8f4c25 0 96%,#3f1c0a 97% 100%,transparent 100%),var(--h-bg)}
+body[data-theme="football"] #mgBtn{border-color:#f1f7ee;background:var(--football-post) center 1px/50px 42px no-repeat,var(--h-bg)}
+body[data-theme="football"] #tabs{border-color:#0f3318;background:var(--football-hash) 0 0/10px 6px repeat-x,var(--football-hash) 0 100%/10px 6px repeat-x,var(--football-play) -6px center/112px no-repeat,var(--football-playd) right -4px center/112px no-repeat,repeating-linear-gradient(90deg,#33903f 0 10%,#2c7d38 10% 20%);box-shadow:0 3px 0 #05070f,inset 0 0 0 2px rgba(255,255,255,.8)}
+body[data-theme="football"] .tab.on::after{background:var(--football-post) center 3px/88% 78% no-repeat,#1c5a2a}
+body[data-theme="football"] .lpT{background:linear-gradient(90deg,#8a4b27 0 44px,#fff 44px 46px,transparent 46px),var(--h-bg);gap:12px}
+
+/* ===== VARSITY ===== */
+body[data-theme="varsity"]{--h-bg:linear-gradient(#23593c,#1a4630);--h-b:#a06a35}
+body[data-theme="varsity"] .sh-body{background:var(--varsity-chalk),var(--t-bg);background-attachment:local}
+body[data-theme="varsity"] #sheet::before,body[data-theme="varsity"] .sh-hd::after{border-color:#e8c987}
+body[data-theme="varsity"] .sh-hd::after{inset:5px;height:auto;background:none;border:1.5px dashed rgba(232,201,135,.75);border-radius:9px;pointer-events:none}
+body[data-theme="varsity"] :is(#sheet,#modal) .row.row{padding-left:18px;background:var(--varsity-rib) 30px 0/26px 10px repeat-y,var(--t-card)}
+body[data-theme="varsity"] .row::after{inset:-1px;border-radius:10px;background:var(--varsity-c1) 0 0 no-repeat,var(--varsity-c2) 100% 0 no-repeat,var(--varsity-c3) 100% 100% no-repeat,var(--varsity-c4) 0 100% no-repeat;background-size:22px}
+body[data-theme="varsity"] .tile[data-act="scard"],body[data-theme="varsity"] .cand .tile{border-radius:50%;border-width:4px}
+body[data-theme="varsity"] :is(.tile[data-act="scard"],.cand .tile) svg{transform:scale(.8)}
+body[data-theme="varsity"] :is(#sheet,#modal) .btn:not(.max){outline:1.5px dashed rgba(255,224,170,.6);outline-offset:-6px}
+body[data-theme="varsity"] .btn.tk::before,body[data-theme="varsity"] .btn.tk::after{background:radial-gradient(circle at 35% 30%,#ffe7a8,#c98f2e);border-color:#6b430b}
+body[data-theme="varsity"] #cashB{background:linear-gradient(90deg,transparent calc(100% - 26px),#a3202b 0 calc(100% - 20px),#fff6e0 0 calc(100% - 17px),#e0a92e 0 calc(100% - 11px),transparent 0),var(--h-bg)}
+body[data-theme="varsity"] :is(#gear,.sbtn:not(.mgb)){background:linear-gradient(#95552c,#76401f);border-color:#4d2611}
+body[data-theme="varsity"] .hudp{outline:1.5px dashed rgba(232,190,125,.75);outline-offset:-6px}
+body[data-theme="varsity"] #mgBtn{background:linear-gradient(#a3202b 0 4px,#fff6e0 4px 6px,transparent 6px),var(--h-bg);border-color:#a06a35}
+body[data-theme="varsity"] #tabs{border-color:#0d1730;background:var(--varsity-c1) 0 0/20px no-repeat,var(--varsity-c2) 100% 0/20px no-repeat,var(--varsity-c3) 100% 100%/20px no-repeat,var(--varsity-c4) 0 100%/20px no-repeat,var(--t-bar);outline:1.5px dashed rgba(217,178,95,.55);outline-offset:-7px}
+body[data-theme="varsity"] .lpT{background:linear-gradient(#fbf4e2,#f3e8cc);border-color:#8a4b27;color:#2a2118;outline:1.5px dashed #c9a468;outline-offset:-6px}body[data-theme="varsity"] .lpT b{color:#9a5a10}body[data-theme="varsity"] .lpT.loss b{color:#6b5a45}
+
+/* ===== ICE ===== */
+body[data-theme="ice"]{--h-bg:linear-gradient(165deg,#6ea9cc,#336a96 50%,#24527d);--h-b:#c9f1ff}
+body[data-theme="ice"] .sh-body{background:var(--ice-flakes),radial-gradient(ellipse at 80% 8%,rgba(60,255,190,.32),transparent 45%),radial-gradient(ellipse at 25% 22%,rgba(140,90,255,.38),transparent 48%),radial-gradient(ellipse at 70% 60%,rgba(40,150,255,.25),transparent 50%),#0c2547;background-attachment:local,scroll,scroll,scroll,scroll}
+body[data-theme="ice"] #sheet{box-shadow:0 5px 0 #0a1c38,0 0 14px rgba(127,212,255,.55)}
+body[data-theme="ice"] .sh-hd{background:var(--ice-snow) 0 0/100% 9px no-repeat,var(--t-hd);z-index:3}
+body[data-theme="ice"] .sh-hd::after{bottom:-15px;height:18px;background:var(--ice-ici) 0 0/150px 18px repeat-x;pointer-events:none}
+body[data-theme="ice"] :is(.row,.stat,.stbox,.sline,.albHd,.pnote){box-shadow:0 3px 0 rgba(5,20,45,.5),inset 0 0 14px rgba(200,240,255,.28)}
+body[data-theme="ice"] .row::after{inset:-3px;border-radius:12px;background:var(--ice-snow) 0 0/100% 8px no-repeat,var(--ice-icis) 8px 5px/54px 11px no-repeat,var(--ice-icis) calc(100% - 6px) 5px/44px 10px no-repeat,var(--ice-frost) 100% 100%/42px no-repeat}
+body[data-theme="ice"] :is(#sheet,#modal) .btn:not(.max):not(.no){box-shadow:0 3px 0 #1a4b78,inset 0 2px 0 rgba(255,255,255,.75),0 0 8px rgba(130,220,255,.6)}
+body[data-theme="ice"] :is(#sheet,#modal) .btn{text-shadow:0 1px 0 #14456f,0 0 3px #14456f}
+body[data-theme="ice"] .btn.tk::before,body[data-theme="ice"] .btn.tk::after{content:"✻";width:auto;height:auto;margin-top:-10px;background:none;border:0;color:#fff;font-size:15px;line-height:20px;text-shadow:0 0 4px #4fc3ff}
+body[data-theme="ice"] .hudp{box-shadow:0 3px 0 rgba(10,35,65,.8),inset 0 0 10px rgba(225,248,255,.5);overflow:visible}
+body[data-theme="ice"] :is(.hudp,.lpT,#tabs)::after{content:"";display:block;position:absolute;left:0;right:0;top:-6px;height:9px;bottom:auto;background:var(--ice-snow) 0 0/100% 100% no-repeat;border:0;opacity:1;box-shadow:none;pointer-events:none;border-radius:6px}
+body[data-theme="ice"] :is(#cashB,#gemB,#gear,.sbtn)::before{content:"";display:block;position:absolute;z-index:0;inset:auto 3px -11px 3px;height:11px;border:0;background:var(--ice-icis) 0 0/70px 11px repeat-x;pointer-events:none}
+body[data-theme="ice"] #mgBtn::before{display:none}
+body[data-theme="ice"] #tabs{box-shadow:0 3px 0 #0a1c38,inset 0 0 16px rgba(220,247,255,.45)}body[data-theme="ice"] #tabs.board::after{left:-2px;right:-2px;bottom:auto;top:-7px;height:11px}
+body[data-theme="ice"] .tab.on::before{background:#fff}body[data-theme="ice"] .lpT{position:relative}
+
+/* ===== NEON CIRCUIT ===== */
+body[data-theme="neon"]{--h-bg:linear-gradient(120deg,#10183f,#1a1140);--h-b:#38c6ff}
+body[data-theme="neon"] .sh-body{background:var(--neon-circb) center top/240px 160px,var(--neon-grid),radial-gradient(circle at 90% 30%,rgba(192,75,255,.25),transparent 45%),#0b0f2c;background-attachment:local,local,scroll,scroll}
+body[data-theme="neon"] :is(#sheet.hudh .seg,.lgtabs){background:#0d1233}
+body[data-theme="neon"] #sheet,body[data-theme="neon"] #modal .box{border-color:transparent;background:linear-gradient(#0b0f2c,#0b0f2c) padding-box,linear-gradient(160deg,#38c6ff,#8a4bff 55%,#ff4fd8) border-box;box-shadow:0 0 16px rgba(100,110,255,.65)}
+body[data-theme="neon"] .sh-hd{background:var(--neon-circ) right 60px top/120px 54px no-repeat,var(--t-hd)}
+body[data-theme="neon"] .sh-hd::after{height:3px;background:linear-gradient(90deg,#8a4bff,#c04bff 60%,#ff4f7d);box-shadow:0 0 8px #c04bff}
+body[data-theme="neon"] .sh-x{background:rgba(255,60,90,.35);border-color:#ff5a78;box-shadow:0 0 8px rgba(255,80,110,.7)}
+body[data-theme="neon"] :is(#sheet,#modal) .row.row{border-width:2.5px;background:var(--neon-circ) right 4px top 4px/104px 46px no-repeat,var(--t-card);box-shadow:0 0 8px rgba(63,134,216,.55)}
+body[data-theme="neon"] :is(.stat,.stbox,.sline,.pnote,.albHd,.stgrid div){border-width:2px;box-shadow:0 0 7px rgba(63,134,216,.45)}
+body[data-theme="neon"] .seg button.on{box-shadow:0 0 10px rgba(79,227,255,.7)}
+body[data-theme="neon"] :is(#sheet,#modal) .btn:not(.max):not(.no){border-width:2px;box-shadow:0 0 9px rgba(61,255,157,.5)}
+body[data-theme="neon"] :is(#sheet,#modal) .btn.tk:not(.no){background:var(--neon-circg) center/100% 100% no-repeat,var(--t-btn)}
+body[data-theme="neon"] .btn.tk::before,body[data-theme="neon"] .btn.tk::after{display:none}
+body[data-theme="neon"] :is(#sheet,#modal) .btn.navy:not(.no){box-shadow:0 0 7px rgba(79,150,255,.45)}
+body[data-theme="neon"] :is(.hudp,.lpT,#tabs){border:2.5px solid transparent;background:var(--neon-circ) right -14px top -4px/90px 42px no-repeat,linear-gradient(120deg,#10183f,#1a1140) padding-box,linear-gradient(120deg,#4fe3ff 0 38%,#4b5fd0 50%,#c04bff 72%,#ff4fd8) border-box;box-shadow:0 0 0 1.5px #05070f,0 0 10px rgba(79,170,255,.6)}
+body[data-theme="neon"] :is(.sbtn,#gear){background:linear-gradient(120deg,#10183f,#161443) padding-box,linear-gradient(135deg,#4fe3ff 0 30%,#35509c 45% 60%,#4fe3ff 80%) border-box}
+body[data-theme="neon"] :is(#passBtn,#lpBtn) .hart{filter:hue-rotate(158deg) saturate(1.3) brightness(1.08)}body[data-theme="neon"] #misBtn .hart{filter:hue-rotate(175deg) saturate(1.2)}body[data-theme="neon"] #gear svg{filter:drop-shadow(0 0 3px #4fe3ff) sepia(1) hue-rotate(150deg) saturate(4)}
+body[data-theme="neon"] .tab.on::before{box-shadow:0 0 12px #4fe3ff}body[data-theme="neon"] .puck{filter:drop-shadow(0 0 7px #8a6bff)}
+body[data-theme="neon"] .lpT b{color:#6fe6ff}body[data-theme="neon"] :is(#cashB,.lpT){background-position:right -46px top -4px,0 0,0 0}
+
+/* ===== COMIC BOOK ===== */
+body[data-theme="comic"]{--h-bg:#fff6df;--h-b:#111;--h-tx:#fff}
+body[data-theme="comic"] .sh-body{background:var(--comic-dots),#fdf1d8;background-attachment:local}
+body[data-theme="comic"] :is(#sheet,#modal .box,#lvPop){border-width:4px}
+body[data-theme="comic"] :is(#sheet.hudh .seg,.lgtabs){background:var(--comic-dots),#fdf1d8}
+body[data-theme="comic"] .sh-hd{background:var(--comic-dotk),var(--comic-rays) center/100% 180% no-repeat,#e8322f}
+body[data-theme="comic"] .sh-hd h2{text-shadow:2px 2px 0 #111,-1px -1px 0 #111,1px -1px 0 #111,-1px 1px 0 #111}body[data-theme="comic"] .sh-hd h2 small{opacity:1;text-shadow:1px 1px 0 #111,-1px -1px 0 #111,1px -1px 0 #111,-1px 1px 0 #111}
+body[data-theme="comic"] .sh-hd::after{height:7px;background:linear-gradient(#111 0 3px,#fff 3px 5px,#111 5px)}
+body[data-theme="comic"] .sh-x{border-color:#111;box-shadow:3px 3px 0 #111}
+body[data-theme="comic"] :is(#sheet,#modal) .row.row{border-radius:3px;box-shadow:3px 4px 0 #111;background:var(--comic-slash) right 0 center/34% 100% no-repeat,var(--comic-dots),#fffaf0}
+body[data-theme="comic"] :is(.stat,.stbox,.sline,.pnote,.albHd,.crline,.stgrid div,.lpldr){border-radius:4px;box-shadow:3px 3px 0 #111}
+body[data-theme="comic"] .row .tile{border:3px solid #fff!important;box-shadow:0 0 0 3px #111,2px 3px 0 3px #111!important}
+body[data-theme="comic"] .seg button{border-radius:8px}body[data-theme="comic"] #sheet .seg button.on{color:#111;background:var(--comic-burst) center/100% 100% no-repeat;border-color:transparent;box-shadow:none;padding:0 13px;margin:0 -3px}body[data-theme="comic"] #sheet .seg button:not(.on){flex-basis:44px}
+body[data-theme="comic"] #sheet :is(.ctabs button.on,.lpplan button.on,.lpmini.tg.on,.lgtabs button.on){color:#111}body[data-theme="comic"] .lgtabs button.on span{text-shadow:none}
+body[data-theme="comic"] :is(#sheet,#modal) .btn{border-radius:4px;box-shadow:3px 3px 0 #111;text-shadow:1px 1px 0 #111,-1px -1px 0 #111,1px -1px 0 #111,-1px 1px 0 #111}
+body[data-theme="comic"] .btn.yel{text-shadow:none!important}
+body[data-theme="comic"] #sheet .btn.tk{isolation:isolate;background:none!important;border-color:transparent!important;box-shadow:none!important;color:#111!important;text-shadow:none!important;padding:12px 14px;min-width:112px}
+body[data-theme="comic"] .btn.tk::before{z-index:-1;inset:-7px -6px;left:-6px;width:auto;height:auto;margin:0;border:0;border-radius:0;background:var(--comic-burstw) center/100% 100% no-repeat;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.8))}body[data-theme="comic"] .btn.tk::after{display:none}
+body[data-theme="comic"] :is(.hudp,.lpT){border-radius:3px;box-shadow:3px 3px 0 #111}
+body[data-theme="comic"] #cashB{background:var(--comic-bubble) center/100% 100% no-repeat;border-color:transparent;box-shadow:none;color:#15110d;margin:0 -3px;padding:5px 14px 13px 14px;min-height:60px}body[data-theme="comic"] #rate{color:#12813a}
+body[data-theme="comic"].notch #cashB{padding:1px 10px 9px 11px;min-height:46px}
+body[data-theme="comic"] #gemB{background:var(--comic-dotk),#ffd21f;color:#15110d}
+body[data-theme="comic"] #gear{background:var(--comic-burstsw) center/118% 118% no-repeat;border-color:transparent;box-shadow:none}
+body[data-theme="comic"] #passBtn{background:var(--comic-bursts) center/114% 122% no-repeat;border-color:transparent;box-shadow:none}
+body[data-theme="comic"] #lpBtn{background:var(--comic-burstsw) center/114% 122% no-repeat;border-color:transparent;box-shadow:none}
+body[data-theme="comic"] #misBtn{background:var(--comic-dots),#fff6df}
+body[data-theme="comic"] #mgBtn{background:var(--comic-rays) center/200% 100% no-repeat,#e8322f;border-color:#111;outline:3px solid #ffd21f;outline-offset:-6px}
+body[data-theme="comic"] .tab{text-shadow:1px 1px 0 #111,-1px -1px 0 #111,1px -1px 0 #111,-1px 1px 0 #111}
+body[data-theme="comic"] #tabs{border-width:4px;border-radius:3px;gap:2px;box-shadow:3px 4px 0 #111}
+body[data-theme="comic"] .tab::before,body[data-theme="comic"] .tab::after{clip-path:none;transform:skewX(-5deg)}
+body[data-theme="comic"] .tab::before{left:0;right:0}body[data-theme="comic"] .tab::after{left:3px;right:3px;top:3px;bottom:3px;background:var(--comic-dotk),var(--ct)}
+body[data-theme="comic"] .tab[data-tab="roster"]{--ct:#e8322f}body[data-theme="comic"] .tab[data-tab="staff"]{--ct:#ffc21f}body[data-theme="comic"] .tab[data-tab="draft"]{--ct:#22a58a}body[data-theme="comic"] .tab[data-tab="book"]{--ct:#8a4b8f}
+body[data-theme="comic"] :is(.tab[data-tab="draft"],.tab[data-tab="book"])::before,body[data-theme="comic"] :is(.tab[data-tab="draft"],.tab[data-tab="book"])::after{transform:skewX(5deg)}
+body[data-theme="comic"] .tab.on::after{box-shadow:inset 0 0 0 3px #fff;filter:brightness(1.12)}
+body[data-theme="comic"] .puck{width:88px;height:82px;margin:-42px 0 -6px;clip-path:none;background:var(--comic-bursts) center/100% 100% no-repeat}body[data-theme="comic"] .puck::before{display:none}
+body[data-theme="comic"] .lpT{background:var(--comic-dotk),var(--tc);transform:skewX(-5deg);outline:3px solid #fff;outline-offset:-6px;padding:9px 14px 9px 11px;text-shadow:1px 1px 0 #111}body[data-theme="comic"] .lpT>*{transform:skewX(5deg)}body[data-theme="comic"] .lpT .lpTi{background:none}body[data-theme="comic"] .lpT small{opacity:1}
+
+/* ===== GOLD MARBLE ===== */
+body[data-theme="gold"]{--h-bg:linear-gradient(#1a2859,#0f1840);--h-b:#e2a93b}
+body[data-theme="gold"] .sh-body{background:radial-gradient(1.5px 1.5px at 20% 30%,#ffe79a 98%,transparent) 0 0/130px 150px,radial-gradient(1.5px 1.5px at 70% 75%,#ffe79a 98%,transparent) 0 0/170px 130px,radial-gradient(circle at 50% 0,#22357d,#101a40 70%)}
+body[data-theme="gold"] :is(#sheet.hudh .seg,.lgtabs){background:#15204d}
+body[data-theme="gold"] #sheet,body[data-theme="gold"] #modal .box{border-width:4px;border-color:transparent;background:linear-gradient(#101a40,#101a40) padding-box,linear-gradient(160deg,#ffe79a,#c08420 40%,#ffe08a 60%,#8a5a12) border-box}
+body[data-theme="gold"] .sh-hd{background:var(--gold-crest) right 62px top 3px/92px 20px no-repeat,var(--t-hd)}body[data-theme="gold"] .sh-hd::before{display:none}
+body[data-theme="gold"] .sh-hd::after{height:5px;background:linear-gradient(#8a5a12,#ffe79a 45%,#c08420)}
+body[data-theme="gold"] :is(#sheet,#modal) .row.row{border-width:3px;background:var(--gold-marble) center/220px 160px}
+body[data-theme="gold"] :is(.stat,.stbox,.sline,.pnote,.albHd,.stgrid div,.lpldr){background:var(--gold-marble) center/220px 160px!important}
+body[data-theme="gold"] .row::after{inset:1px;border-radius:8px;background:var(--gold-c1) 0 0 no-repeat,var(--gold-c2) 100% 0 no-repeat,var(--gold-c3) 100% 100% no-repeat,var(--gold-c4) 0 100% no-repeat;background-size:20px;opacity:.9}
+body[data-theme="gold"] :is(.tile[data-act="scard"],.cand .tile){overflow:visible;position:relative;border-color:#d9a23a!important;box-shadow:none!important}
+body[data-theme="gold"] :is(.tile[data-act="scard"],.cand .tile)::after{content:"";position:absolute;left:-10px;right:-10px;bottom:-9px;height:52px;background:var(--gold-laurel) center bottom/100% auto no-repeat;pointer-events:none}
+body[data-theme="gold"] :is(#sheet,#modal) .btn:not(.max):not(.no){box-shadow:0 3px 0 #6b430b,inset 0 2px 0 #fff6cf}
+body[data-theme="gold"] :is(#sheet,#modal) .btn:not(.red):not(.purple):not(.yel){color:#fff;text-shadow:0 0 3px #5c3a08,0 1px 0 #5c3a08,1px 0 0 #5c3a08,-1px 0 0 #5c3a08,0 -1px 0 #5c3a08}
+body[data-theme="gold"] :is(.seg button.on,.ctabs button.on,.lgtabs button.on,.lpplan button.on,.lpmini.tg.on){box-shadow:0 0 10px rgba(255,216,120,.75)}body[data-theme="gold"] .lgtabs button.on span{text-shadow:none}
+body[data-theme="gold"] .btn.tk::before,body[data-theme="gold"] .btn.tk::after{background:radial-gradient(circle at 35% 30%,#fff3b0,#d9971f);border-color:#7a4d0c}
+body[data-theme="gold"] :is(.hudp,.lpT){border-color:transparent;background:var(--gold-c1) -1px -1px/18px no-repeat,var(--gold-c2) calc(100% + 1px) -1px/18px no-repeat,var(--gold-c3) calc(100% + 1px) calc(100% + 1px)/18px no-repeat,var(--gold-c4) -1px calc(100% + 1px)/18px no-repeat,var(--hc,linear-gradient(#1a2859,#0f1840)) padding-box,linear-gradient(160deg,#ffe79a,#c08420 45%,#ffe08a 60%,#8a5a12) border-box}
+body[data-theme="gold"].notch :is(#cashB,#gemB){background:var(--hc,linear-gradient(#1a2859,#0f1840)) padding-box,linear-gradient(160deg,#ffe79a,#c08420 45%,#ffe08a 60%,#8a5a12) border-box}
+body[data-theme="football"].notch #gemB{padding:1px 9px 1px 8px}
+body[data-theme="gold"] #gemB{--hc:linear-gradient(#3b1f73,#241250)}body[data-theme="gold"] :is(#gear,#mgBtn){--hc:linear-gradient(#8a1c33,#5a0f22)}body[data-theme="gold"] #misBtn{--hc:linear-gradient(#f7eed8,#e6d8b4)}
+body[data-theme="gold"] #cashB::after{content:"";display:block;position:absolute;left:50%;top:-14px;bottom:auto;right:auto;margin-left:-44px;width:88px;height:20px;border:0;background:var(--gold-crest) center/100% 100% no-repeat}
+body[data-theme="gold"] #tabs{border-color:transparent;background:var(--gold-c1) 0 0/22px no-repeat,var(--gold-c2) 100% 0/22px no-repeat,var(--gold-c3) 100% 100%/22px no-repeat,var(--gold-c4) 0 100%/22px no-repeat,var(--t-bar) padding-box,linear-gradient(160deg,#ffe79a,#c08420 45%,#ffe08a 60%,#8a5a12) border-box}
+body[data-theme="gold"] :is(.tab,.puck) .ico svg,body[data-theme="gold"] #gear svg{filter:sepia(1) saturate(3.4) hue-rotate(-8deg) brightness(1.02)}
+body[data-theme="gold"] .tab.home::after{content:"";display:block;clip-path:none;z-index:1;left:50%;right:auto;top:-46px;bottom:auto;width:36px;height:18px;margin-left:-18px;background:var(--gold-crown) center/100% 100% no-repeat}
+body[data-theme="gold"] .tab.on::before{box-shadow:none;background:linear-gradient(#fff3b0,#e2a93b)}
+</style>
 <script type="module">
 // v2.2.2: approved HUD art (Dec 15), embedded as-is. 64x64 icons and badges, 96x32 panel for the 9-slice frame.
 const HUD_ART = {
@@ -857,6 +1113,14 @@ const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const lerp = (a, b, t) => a + (b - a) * t;
 const rand = (a, b) => a + Math.random() * (b - a);
 const randi = (a, b) => Math.floor(rand(a, b + 1));
+// v2.3: a Home Screen app on iPhone can report a page that stops short of the bottom of the screen (the strip under the tabs).
+// VBX is that missing height; everything pinned to the bottom, the map and the taps all use the real screen height.
+let VBX = 0; const viewH = () => innerHeight + VBX;
+function viewFit() {
+  const d = navigator.standalone === true && innerHeight > innerWidth ? Math.max(screen.width, screen.height) - innerHeight : 0;
+  VBX = d > 0 && d < 130 ? d : 0; document.documentElement.style.setProperty('--vbx', VBX + 'px');
+}
+viewFit(); addEventListener('resize', viewFit);
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const ease = t => 1 - Math.pow(1 - t, 3);
 const easeBack = t => { const c = 1.6; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
@@ -993,17 +1257,20 @@ function portrait(seed, opt = {}) {
     rows = ['...HHHHHH...', '..HHHHHHHH..', '.HHHHHHHHHH.', visor ? '.HVVVVVVVVH.' : '.HSSSSSSSSH.', '.HSSSSSSSSH.', '.ASESSSSESA.', '.ASSSSSSSSA.', beard ? '..AAAMMAAA..' : '..SSSMMSSS..', beard ? '..AAAAAAAA..' : '..SSSSSSSS..', '...SSSSSS...', '.JJJJwwJJJJ.', 'JJJJJJJJJJJJ'];
   }
   const pal = { H: helmet, S: skin, E: '#1b1f3b', M: '#9b3b3b', A: hair, J: jersey, w: '#ffffff', V: '#8be3ff', W: '#f4f6f8', d: '#3b4252' };
+  if (staff && opt.role) { const o = themeOutfit(rows, opt.role); return gridSvg(o.rows, opt.size || 48, Object.assign(pal, o.pal)); } // v2.3: staff dress up for the menu theme
   return gridSvg(rows.map(r => [...r]), opt.size || 48, pal);
 }
 function pick2(a, R) { return a[Math.floor(R() * a.length)]; }
 
 // ---------- game data ----------
+// v2.3: star power is about a third of what it was (a Legendary was +45%, a GOAT +90%), so a full lineup tops out near x3
+const SP_SCALE = 16 / 45;
 const RARITY = [
-  { name: 'Common', col: '#9aa5b1', glow: '#cfd6de', sp: 4 },
-  { name: 'Rare', col: '#3a86ff', glow: '#7fb2ff', sp: 10 },
-  { name: 'Epic', col: '#9b5de5', glow: '#c9a7ff', sp: 22 },
-  { name: 'Legendary', col: '#f4b400', glow: '#ffe27a', sp: 45 },
-  { name: 'GOAT', col: '#e0218a', glow: '#ffd84d', sp: 90 }, // v2.1: a 1 of 1 above Legendary, only from the Hall of Fame pack
+  { name: 'Common', col: '#9aa5b1', glow: '#cfd6de', sp: 1.4 },
+  { name: 'Rare', col: '#3a86ff', glow: '#7fb2ff', sp: 3.6 },
+  { name: 'Epic', col: '#9b5de5', glow: '#c9a7ff', sp: 7.8 },
+  { name: 'Legendary', col: '#f4b400', glow: '#ffe27a', sp: 16 },
+  { name: 'GOAT', col: '#e0218a', glow: '#ffd84d', sp: 32 }, // v2.1: a 1 of 1 above Legendary, only from the Hall of Fame pack
 ];
 const ATHLETES = [
   ['Rocket Rinkowski', 'C', 3], ['Big Wall Laframboise', 'G', 3],
@@ -1151,6 +1418,25 @@ function passReward(i) { // i = 0-based level index (packs rotate through the sp
   return { type: 'cash', mins: (2 + i * 0.15) * 0.7 }; // v2.0.2: about 30% less Season Pass cash
 }
 const PATCH_NOTES = [
+  { v: '2.3.0', name: 'Built to Last', date: 'Dec 21, 2026', items: [
+    ['update', 'Legacy is rebuilt to last. Every Hall of Fame upgrade is refunded and your points move to a new scale (about 220 a retire). Your rank, cards, gems, titles and albums stay.'],
+    ['update', 'The Hall of Fame tree now shows one branch at a time, with buttons on top and no sideways scrolling. The next upgrade you can afford glows, and the others say how much Legacy is left to go.'],
+    ['update', 'New upgrades: Golden Fan (tap the glowing fan for 2 minutes of income), Fourth Play (bank more mini games), Buy Max, a 5-level Dynasty and the endless Forever Fans.'],
+    ['update', 'Show-off tree, from Silver rank: six menu themes (Football Leather, Varsity, Ice, Neon Circuit, Comic Book, Gold Marble), fire, ice and lightning owner badges, an owner statue that grows with your rank, and a trophy fountain. Try any theme or badge before you buy it.'],
+    ['update', 'Space, a new free menu theme for everyone. Find it in Settings, under Style.'],
+    ['update', 'Staff dress up to match your theme.'],
+    ['update', 'The level-up card now shows a picture of what unlocks next.'],
+    ['tweak', 'Smaller boosts for a longer game: athletes top out near x3, the Legacy tree at x2, venues earn half as much, and Volleyball and Track cost more. Chemistry is gone.'],
+    ['tweak', 'Gold, Platinum, Diamond and Legend ranks need far less Legacy than before.'],
+    ['tweak', 'A finished album pays a tenth of what your current run is worth in Legacy.'],
+    ['tweak', 'Buy Max is now a Hall of Fame upgrade.'],
+    ['tweak', 'Settings is sorted into Style, Sound, Display, Saves, Help and Danger zone.'],
+    ['tweak', 'League results only pop up for the sport you are looking at, and season leaders sit side by side on one line.'],
+    ['tweak', 'About 7 in 10 fans wear the colours of the team they came to see.'],
+    ['fix', 'Legacy earned grew by 25% every time the game loaded, which pushed ranks up too fast.'],
+    ['fix', 'Lifetime stats and other tall pages no longer slide under the level badge and money bar.'],
+    ['fix', 'The green strip under the bottom tabs in the iPhone Home Screen app.'],
+  ] },
   { v: '2.2.3', date: 'Dec 21, 2026', items: [
     ['update', 'New 3D card view. Tap any athlete card and it floats up on its own. Drag to tilt it, tap to flip it. The back has star power, traits, league stats and the Polish shiny button.'],
     ['update', 'New hockey athlete: Garment Grabber, a Legendary left wing in packs now. If you already finished the hockey album it stays complete and keeps its bonus.'],
@@ -1968,6 +2254,9 @@ const SPORT_X = { hockey: 1, football: 1000, basketball: 1e6, baseball: 1e9, vol
 const GROW = [25, 18, 14, 12, 10, 8], STEP = 1.3, LV_R = 1.22;
 // v1.7.0: tier 6 is priced for players who have retired at least once (about +50% income and some staff)
 const T6_PRICE = 1.6;
+// v2.3: volleyball and track only open after a retire, so their steeper prices slow down boosted runs and never touch a first run (tuned in sims/sim15.js)
+const SPORT_PRICE = { volleyball: 3, track: 4 };
+const spPrice = sp => SPORT_PRICE[sp] || 1;
 // v1.7.0: Hall of Fame discounts plug in here (null in the sims)
 let COST_HOOK = null;
 // target seconds between purchases at the start and end of each tier, and minutes of income to build the next tier
@@ -2001,6 +2290,8 @@ const CRX = {
   track: [1.80, 1.86, 1.92, 1.97, 2.01, 2.18],
 };
 const crx = (sp, t) => (CRX[sp] || [])[Math.min(t, 5)] || 1;
+// v2.3 "Built to Last": every venue earns half of what it did. Prices stay on their old ladders, so the pacing is slower in every sport by the same share.
+const INC_X = 0.5;
 const LOT_PRICE = { football: 370000, basketball: 1.4e9, baseball: 1.8e13, volleyball: 1.8e16, track: 1.8e19 };
 function nice(c) { if (!isFinite(c)) return c; if (c < 100) return Math.ceil(c); const p = Math.pow(10, Math.floor(Math.log10(c)) - 2); return Math.ceil(c / p) * p; }
 const ECON = {};
@@ -2019,12 +2310,13 @@ for (const sp of Object.keys(TIERS_BY)) {
       E.cost[t][k] = rs.map((r, l) => {
         const own = A + U * SUM_W * (before + 0.5 * r); before += r;
         const gap = P.first[t] * Math.pow(P.last[t] / P.first[t], l / (M - 1));
-        return nice(gap * (own + OTHER[sp][t]) * LINE_W[k] / (SUM_W / 6) * (t === 5 ? T6_PRICE : 1) * crx(sp, t));
+        return nice(gap * (own + OTHER[sp][t]) * LINE_W[k] / (SUM_W / 6) * (t === 5 ? T6_PRICE : 1) * crx(sp, t) * spPrice(sp));
       });
     }
-    E.xf[t] = t + 1 < tiers.length ? nice(P.timeT[t] * (B + OTHER[sp][t]) * (t + 1 === 5 ? T6_PRICE : 1) * (crx(sp, t) + crx(sp, t + 1)) / 2) : Infinity;
+    E.xf[t] = t + 1 < tiers.length ? nice(P.timeT[t] * (B + OTHER[sp][t]) * spPrice(sp) * (t + 1 === 5 ? T6_PRICE : 1) * (crx(sp, t) + crx(sp, t + 1)) / 2) : Infinity;
     a = B * STEP;
   }
+  for (let t = 0; t < tiers.length; t++) { E.A[t] *= INC_X; E.B[t] *= INC_X; for (const k of LINE_KEYS) { E.gain[t][k] = E.gain[t][k].map(v => v * INC_X); E.cum[t][k] = E.cum[t][k].map(v => v * INC_X); } }
   ECON[sp] = E;
 }
 // income of one venue from its upgrade levels; boosts: star (ticket side) and vend (food & merch)
@@ -2044,7 +2336,7 @@ function upgradeGainS(sp, t, key, lvl) { return gainAt(sp, t, key, lvl) || 0; }
 function hookCost(sp, c) { const m = COST_HOOK ? COST_HOOK(sp) : 1; return m === 1 || !isFinite(c) ? c : nice(c * m); }
 function upgradeCostS(sp, t, key, lvl) { return hookCost(sp, costAt(sp, t, key, lvl)); }
 function transformCostS(sp, t) { return hookCost(sp, ECON[sp].xf[t]); }
-function lotCost(sp) { return nice(LOT_PRICE[sp] * crx(sp, 0)); }
+function lotCost(sp) { return nice(LOT_PRICE[sp] * crx(sp, 0) * spPrice(sp)); }
 // v1.7.2: flatter curve (was 70 * L^1.4): the old one left zero spare levels at every late gate
 function xpForLevel(L) { return Math.round(68.5 * Math.pow(L, 1.36)); } // v2.0.2: about 7% slower (was 64); old saves are rescaled to keep their level (js2.js)
 function levelFromXp(xp) { let L = 1, need = xpForLevel(1); while (xp >= need) { xp -= need; L++; need = xpForLevel(L); } return { level: L, into: xp, need }; }
@@ -2146,9 +2438,10 @@ const LP_ROUND_NAME = ['', 'Playoffs: round 1', 'Semifinal', 'The Final'];
 
 // team rating: average card quality in the lineup (log scale, so Common 0, Rare 1.3, Epic 2.5, Legendary 3.5, GOAT 4.5),
 // empty slots count -1, plus a little for players standing in their own position. sps = star power per slot (0 = empty)
+const LP_COMMON = 4 * 16 / 45; // a Common's star power (v2.3: every card shrank by the same share, so ratings and win odds stay as they were)
 function lpRating(sps, fitShare) {
   if (!sps.length) return -1;
-  let s = 0; for (const v of sps) s += v > 0 ? Math.log2(v / 4) : -1;
+  let s = 0; for (const v of sps) s += v > 0 ? Math.log2(v / LP_COMMON) : -1;
   return s / sps.length + 0.4 * (fitShare || 0);
 }
 // chance to win against a rival rating with a game plan (Attack makes games wilder, Defend tighter)
@@ -2208,7 +2501,7 @@ const LP_STAT_V = 2; // stat model version kept on each athlete's record
 function lpLabels(sport, pos, def) { return (LP_POS_LABELS[sport] && LP_POS_LABELS[sport][pos]) || def.stats; }
 // positions whose stat meaning changed in 2.2.1 (their old two numbers were a slice of a team total, so they start fresh; the games played stay)
 function lpStatsChanged(sport, pos) { return !!(LP_POS_LABELS[sport] && LP_POS_LABELS[sport][pos]) && !(sport === 'football' && ['QB', 'RB', 'WR', 'TE'].includes(pos)); }
-const lpK = sp => 0.7 + 0.12 * Math.log2(1 + sp / 4); // star power to a mild skill factor: Common 0.82, Rare 0.92, Epic 1.02, Legendary 1.13, GOAT 1.24
+const lpK = sp => 0.7 + 0.12 * Math.log2(1 + sp / LP_COMMON); // star power to a mild skill factor: Common 0.82, Rare 0.92, Epic 1.02, Legendary 1.13, GOAT 1.24
 function lpAlloc(total, ws, R) { // hand out whole numbers over weights (largest remainder); returns an array
   const out = ws.map(() => 0), sum = ws.reduce((a, b) => a + b, 0); if (total <= 0 || sum <= 0) return out;
   const parts = ws.map((w, i) => { const v = total * w / sum, f = Math.floor(v); out[i] = f; return [i, v - f]; }); let left = total - out.reduce((a, b) => a + b, 0);
@@ -2365,7 +2658,7 @@ function candidatesFor(sp, role, fresh) {
   return st.cand[role];
 }
 function staffPortrait(sp, role, s, size) {
-  return portrait(s.seed || hashStr(s.name + role), { staff: true, helmet: '#e63946', jersey: sp === 'football' ? '#ff7a1a' : sp === 'basketball' ? '#6b2fb3' : sp === 'baseball' ? '#203a74' : sp === 'volleyball' ? '#1fa3a3' : sp === 'track' ? '#b3263a' : STAFF_ROLES[role].col, size });
+  return portrait(s.seed || hashStr(s.name + role), { staff: true, role, helmet: '#e63946', jersey: sp === 'football' ? '#ff7a1a' : sp === 'basketball' ? '#6b2fb3' : sp === 'baseball' ? '#203a74' : sp === 'volleyball' ? '#1fa3a3' : sp === 'track' ? '#b3263a' : STAFF_ROLES[role].col, size });
 }
 const rarTile = (r, bg) => `style="background:${bg};border-color:${RARITY[r].col};box-shadow:0 0 0 2px ${RARITY[r].col}${r >= 2 ? `,0 0 10px ${RARITY[r].glow}` : ''}"`;
 const rarTag = r => `<span class="tag" style="background:${RARITY[r].col}">${RARITY[r].name.toUpperCase()}</span>`;
@@ -2404,6 +2697,7 @@ function newState() {
     pass: { month: '', xp: 0, claimed: [], v: 3 },
     tut: 0, nameIdx: 0, tutV: 2, cname: '', hints: {},
     ach: {}, custom: { colors: {}, names: {}, teams: {} }, kits: { own: {}, sel: {} },
+    style: { theme: '', badge: '', pose: 0 }, // v2.3: menu theme, owner badge effect and statue pose
     legacy: { pts: 0, earned: 0, retires: 0, nodes: {}, moment: {}, runMg: {}, seen: false, run0: null },
     league: { sp: {}, ath: {}, inbox: [] }, lineup: {}, // v2.2: League Play and the Lineup board (old saves fill in from here)
     settings: { music: 0.45, sfx: 0.8 },
@@ -2423,9 +2717,20 @@ function migrate(o) {
   if (o.townV !== 2) o.townV = 2;
   if (o.tutV !== 2) { if (o.tut > 0 && o.tut < 99) o.tut = 99; o.tutV = 2; }
   // v1.8.2: ranks were stretched; keep the rank a player had already earned on the old scale
-  if (o.legacy && o.legacy.rkV !== 2) { const e = o.legacy.earned || 0; o.legacy.rankFloor = [50, 150, 400, 1000, 2500].filter(a => e >= a).length; o.legacy.rkV = 2; }
+  if (o.legacy && !(o.legacy.rkV >= 2)) { const e = o.legacy.earned || 0; o.legacy.rankFloor = [50, 150, 400, 1000, 2500].filter(a => e >= a).length; o.legacy.rkV = 2; }
   // v2.0.2: Hall of Fame ranks come quicker. Runs give 25% more Legacy, so Legacy earned so far moves onto the same scale
   if (o.legacy && o.legacy.rkV === 2) { o.legacy.earned = Math.round((o.legacy.earned || 0) * 1.25); o.legacy.rkV = 3; }
+  // v2.3 "Built to Last": boosts shrank, so the tree is refunded in full and Legacy moves to the new scale (about 220 a retire). Rank stays.
+  // (Before 2.3 the two lines above ran again on every load and grew Legacy earned by 25% each time. Counting retires instead puts that right.)
+  if (o.legacy && o.legacy.rkV === 3) {
+    const L = o.legacy, OLD_AT = [200, 3125, 8750, 18750, 37500], n = L.retires || 0;
+    const old = L.pts || 0, ups = Object.values(L.nodes || {}).reduce((a, v) => a + v, 0); // (the tree's price list is not loaded yet at this point)
+    L.rankFloor = Math.max(L.rankFloor || 0, OLD_AT.filter(a => (L.earned || 0) >= a).length);
+    L.pts = n ? n * 220 : Math.min(220, old + ups * 2); L.earned = L.pts; L.nodes = {}; L.rkV = 4;
+    if (n || old || ups || Object.keys(o.athletes || {}).length > 5) L.note23 = { old, ups, pts: L.pts };
+    if (o.colV === 1 && o.col && o.col.floor) for (const sp in o.col.floor) o.col.floor[sp] = o.col.floor[sp].map(v => Math.round(v * SP_SCALE * 100) / 100);
+    o.goals23 = 1; // open "earn money" objectives are re-sized to the new income once the game has started
+  }
   // v2.0.2: owner levels are about 7% slower; rescale XP so every save keeps its owner level and its progress into the next one
   if (o.xpV !== 2) {
     const oldNeed = L => Math.round(64 * Math.pow(L, 1.36)); let xp = Math.max(0, o.xp || 0), L = 1, nx = 0;
@@ -2459,7 +2764,7 @@ function migrate(o) {
     for (const id in A) {
       const a = ATH[id], q = A[id]; if (!a || !q) continue; any++;
       let duo = 0; if (a.duo !== undefined) { const n = +id.slice(1), pid = 'v' + (n % 2 ? n + 1 : n - 1); if (A[pid] && ATH[pid]) duo = DB[Math.min(a.r, ATH[pid].r)]; }
-      const v = OLD[a.r] * (1 + 0.25 * ((q.level || 1) - 1)) * (1 + duo);
+      const v = OLD[a.r] * SP_SCALE * (1 + 0.25 * ((q.level || 1) - 1)) * (1 + duo);
       (floor[a.sport] || (floor[a.sport] = [])).push(Math.round(v * 100) / 100);
       A[id] = {};
     }
@@ -2584,10 +2889,8 @@ function staffBoosts(sp) { return staffFx(sp); }
 // v1.8.2: complex rating = every upgrade level built in every sport this run (past-max levels count too)
 function crRating() { let n = 0; for (const sp of SPORTS) { if (!owns(sp)) continue; const V = S[sp], T = tiersOf(sp); for (let i = 0; i < V.tier; i++) n += T[i].max * 6; for (const k of LINE_KEYS) n += V.lv[k] || 0; } return n; }
 const crMul = () => 1 + crRating() * CR_K;
-// v1.8.2: chemistry. Epic (+2%) and Legendary (+5%) athletes you own in older sports raise a newer sport's star power
-const CHEM = [0, 0, 0.02, 0.05, 0.05]; // v2.1: a GOAT counts like a Legendary
-function chemPct(sp) { const i = SPORTS.indexOf(sp); let p = 0; for (const id in S.athletes) { const a = ATH[id]; if (a && a.r >= 2 && SPORTS.indexOf(a.sport) < i) p += CHEM[a.r]; } return p; }
-const starMul = sp => lgStarMul(sp) * (1 + chemPct(sp));
+// v2.3: chemistry is gone (it had grown to +272% star power in the newest sport)
+const starMul = sp => lgStarMul(sp);
 // v2.1: the lineup's star power, never below the floor kept from the old card levels
 function lineupSP(sp) { const ids = playingIds(sp), n = tierOf(sp).roster, now = ids.reduce((a, id) => a + athleteSP(id), 0), f = (S.col && S.col.floor && S.col.floor[sp]) || []; let old = 0; for (let i = 0; i < Math.min(n, f.length); i++) old += f[i]; return Math.max(now, old); }
 function floorActive(sp) { const ids = playingIds(sp), f = (S.col && S.col.floor && S.col.floor[sp]) || [], n = tierOf(sp).roster; let old = 0; for (let i = 0; i < Math.min(n, f.length); i++) old += f[i]; return old > ids.reduce((a, id) => a + athleteSP(id), 0) + 1e-9 ? old : 0; }
@@ -2616,17 +2919,19 @@ function addXp(n) {
 let lvPopFrom = 0, lvPopTo = 0;
 const lvName = (sp, T, t) => t === 0 && sp !== 'hockey' ? `${SPORT[sp].name} lot for sale` : `${T.name} (${SPORT[sp].name})`;
 function levelUnlocks(L) { const out = []; for (const sp of SPORTS) TIERS_BY[sp].forEach((T, t) => { if (T.req === L) out.push(lvName(sp, T, t)); }); return out; }
+function nextUnlockV(L) { let best = null; for (const sp of SPORTS) TIERS_BY[sp].forEach((T, t) => { if (T.req > L && (t < 5 || lgT6(sp)) && (!best || T.req < best.req)) best = { req: T.req, sp, t, txt: lvName(sp, T, t) }; }); return best; }
 function nextUnlock(L) { let best = null; for (const sp of SPORTS) TIERS_BY[sp].forEach((T, t) => { if (T.req > L && (!best || T.req < best.req)) best = { req: T.req, txt: lvName(sp, T, t) }; }); return best; }
 function lvPopCheck() {
   if (!lvPopTo || S.tut < 99 || MG || uiOpen()) return;
   const from = lvPopFrom, to = lvPopTo; lvPopFrom = lvPopTo = 0;
   const ups = []; for (let L = from; L <= to; L++) ups.push(...levelUnlocks(L));
-  const nx = nextUnlock(to), old = document.getElementById('lvPop'); if (old) old.remove();
+  const nx = nextUnlockV(to), old = document.getElementById('lvPop'); if (old) old.remove();
   const el = document.createElement('div'); el.id = 'lvPop';
-  el.innerHTML = `<div class="lvh">${icon('star', 22)} Owner level ${to}</div>${ups.length ? `<div class="lvs">Unlocked</div><ul>${ups.map(u => `<li>${esc(u)}</li>`).join('')}</ul>` : `<div class="lvs">No new unlock this level. Keep upgrading!</div>`}${nx ? `<div class="lvn">Next: level ${nx.req} · ${esc(nx.txt)}</div>` : ''}`;
+  el.innerHTML = `<div class="lvh">${icon('star', 22)} Owner level ${to}</div>${ups.length ? `<div class="lvs">Unlocked</div><ul>${ups.map(u => `<li>${esc(u)}</li>`).join('')}</ul>` : `<div class="lvs">No new unlock this level. Keep upgrading!</div>`}${nx ? `<div class="lvn2"><span class="lvpic"><span class="ph">${icon(SPORT[nx.sp].icon, 40)}</span></span><div><small>Next at level ${nx.req}</small><b>${esc(TIERS_BY[nx.sp][nx.t].name)}</b><i>${nx.t === 0 && nx.sp !== 'hockey' ? `New sport: ${SPORT[nx.sp].name}` : `${SPORT[nx.sp].name} · venue ${nx.t + 1}`}</i></div></div>` : ''}`;
+  if (nx) setTimeout(() => { const box = el.querySelector('.lvpic'), src = el.isConnected && venuePic(nx.sp, nx.t); if (src && box) box.innerHTML = `<img src="${src}" alt="">`; }, 350); // v2.3: a picture of what unlocks next
   document.body.appendChild(el);
   const kill = () => { el.classList.add('out'); setTimeout(() => el.remove(), 260); };
-  el.onclick = kill; setTimeout(kill, ups.length ? 6500 : 4200);
+  el.onclick = kill; setTimeout(kill, ups.length ? 7500 : 5600);
 }
 function addPass(n) { ensurePass(); S.pass.xp += Math.round(n * lgPassMul()); }
 function tierLinesMaxed(sp, t) { const V = S[sp]; if (sp !== 'hockey' && !V.owned) return 0; if (V.tier > t) return 6; if (V.tier < t) return 0; return LINE_KEYS.filter(k => V.lv[k] >= tiersOf(sp)[t].max).length; }
@@ -3108,7 +3413,7 @@ const postMat = new THREE.ShaderMaterial({
 });
 postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), postMat));
 function resize() {
-  const w = innerWidth, h = innerHeight, dpr = Math.min(devicePixelRatio || 1, 3);
+  const w = innerWidth, h = viewH(), dpr = Math.min(devicePixelRatio || 1, 3);
   renderer.setPixelRatio(dpr); renderer.setSize(w, h, false);
   const px = Math.max(2, Math.min(w, h) / 200);
   lowW = Math.max(16, Math.round(w / px)); lowH = Math.max(16, Math.round(h / px));
@@ -3119,7 +3424,7 @@ function resize() {
   updateCam();
 }
 function updateCam() {
-  const a = innerWidth / innerHeight, h = CAM.zoom;
+  const a = innerWidth / viewH(), h = CAM.zoom;
   cam.left = -h * a / 2; cam.right = h * a / 2; cam.top = h / 2; cam.bottom = -h / 2; cam.updateProjectionMatrix();
   const d = 250, cp = Math.cos(CAM.pitch);
   cam.position.set(CAM.tx + Math.sin(CAM.yaw) * cp * d, Math.sin(CAM.pitch) * d, CAM.tz + Math.cos(CAM.yaw) * cp * d);
@@ -3138,8 +3443,8 @@ function updateCam() {
   sun.position.set(sx - 45, 90, sz + 28); sun.target.position.set(sx, 0, sz); sun.target.updateMatrixWorld();
 }
 const _ray = new THREE.Raycaster(), _ndc = new THREE.Vector2(), _plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), _v3 = new THREE.Vector3();
-function groundAt(cx, cy) { _ndc.set(cx / innerWidth * 2 - 1, -(cy / innerHeight) * 2 + 1); _ray.setFromCamera(_ndc, cam); const p = new THREE.Vector3(); return _ray.ray.intersectPlane(_plane, p) ? p : null; }
-function toScreen(x, y, z) { _v3.set(x, y, z).project(cam); return { x: (_v3.x + 1) / 2 * innerWidth, y: (1 - _v3.y) / 2 * innerHeight, vis: _v3.z < 1 && _v3.x > -1.3 && _v3.x < 1.3 && _v3.y > -1.3 && _v3.y < 1.3 }; }
+function groundAt(cx, cy) { _ndc.set(cx / innerWidth * 2 - 1, -(cy / viewH()) * 2 + 1); _ray.setFromCamera(_ndc, cam); const p = new THREE.Vector3(); return _ray.ray.intersectPlane(_plane, p) ? p : null; }
+function toScreen(x, y, z) { _v3.set(x, y, z).project(cam); return { x: (_v3.x + 1) / 2 * innerWidth, y: (1 - _v3.y) / 2 * viewH(), vis: _v3.z < 1 && _v3.x > -1.3 && _v3.x < 1.3 && _v3.y > -1.3 && _v3.y < 1.3 }; }
 
 // lights
 const hemi = new THREE.HemisphereLight(0xeaf6ff, 0x8a9a7a, 2.1); scene.add(hemi);
@@ -3363,7 +3668,7 @@ function buildWorld() {
   // trees
   for (let i = 0; i < 320; i++) {
     const x = rand(-210, 170), z = rand(-185, 95);
-    if (blocked(x, z, 3) || inBox(x, z, 68, 86, -105, 25) || inBox(x, z, -155, 145, 36, 47) || inBox(x, z, 35, 66, -42, -15) || inBox(x, z, -94, -83, -16, 22) || districtBlocked(x, z)) continue; // v1.7.0: Hall of Fame plaza, tailgate car park
+    if (blocked(x, z, 3) || inBox(x, z, 68, 86, -105, 25) || inBox(x, z, -155, 145, 36, 47) || inBox(x, z, 35, 74, -42, -13) || inBox(x, z, -94, -83, -16, 22) || districtBlocked(x, z)) continue; // v1.7.0: Hall of Fame plaza, tailgate car park
     const s = rand(0.8, 1.3);
     if (R() < 0.55) pine(B, x, z, s, z > -60 && x > -40 && x < 25 && R() < 0.3);
     else roundTree(B, x, z, s, pick2(['#4fae4a', '#5cbf55', '#3e9a46', '#f08a3c', '#e8574d', '#f2b84b'], R));
@@ -5200,7 +5505,9 @@ const PANTS = ['#2b3a67', '#3b4252', '#1c2541', '#5b6270', '#4a3b2a'];
 const TOQUES = ['#e63946', '#ffffff', '#3a7bd5', '#ffd23f', '#1c2541', '#2fbf63'];
 const HELMET_BY_RARITY = ['#1c2541', '#3a7bd5', '#8b5cf6', '#f4b400', '#ffd84d'];
 const pickR = (a, R) => a[Math.floor(R() * a.length)];
-const personCols = (R = Math.random, sp = 'hockey') => ({ shirt: pickR(sp === 'track' ? SHIRTS_T : sp === 'volleyball' ? SHIRTS_V : sp === 'baseball' ? SHIRTS_Y : sp === 'basketball' ? SHIRTS_B : sp === 'football' ? SHIRTS_F : SHIRTS, R), pants: pickR(PANTS, R), skin: pickR(SKINS, R), hair: sp === 'baseball' ? (R() < 0.55 ? pickR(CAPS_Y, R) : pickR(HAIRS, R)) : R() < (sp === 'football' ? 0.25 : 0.45) ? pickR(TOQUES, R) : pickR(HAIRS, R) });
+// v2.3: about 7 in 10 people wear the colours of the team they came to see (the kit it wears right now)
+const teamShirt = (sp, R) => { const [a, b] = teamCols(sp); return R() < 0.75 ? a : b; };
+const personCols = (R = Math.random, sp = 'hockey') => ({ shirt: R() < 0.7 ? teamShirt(sp, R) : pickR(sp === 'track' ? SHIRTS_T : sp === 'volleyball' ? SHIRTS_V : sp === 'baseball' ? SHIRTS_Y : sp === 'basketball' ? SHIRTS_B : sp === 'football' ? SHIRTS_F : SHIRTS, R), pants: pickR(PANTS, R), skin: pickR(SKINS, R), hair: sp === 'baseball' ? (R() < 0.55 ? pickR(CAPS_Y, R) : pickR(HAIRS, R)) : R() < (sp === 'football' ? 0.25 : 0.45) ? pickR(TOQUES, R) : pickR(HAIRS, R) });
 function moveTo(p, tx, tz, spd, dt) {
   const dx = tx - p.x, dz = tz - p.z, d = Math.hypot(dx, dz);
   if (d < 0.05) return true;
@@ -5832,7 +6139,7 @@ function mgStart(sp, pickId) {
 }
 function mgAbort() {
   const M = MG; if (!M) return;
-  if (M.banked) { S.mg.bank = Math.min(BANK_MAX, (S.mg.bank || 0) + 1); M.banked = false; }
+  if (M.banked) { S.mg.bank = Math.min(mgBankMax(), (S.mg.bank || 0) + 1); M.banked = false; }
   M.phase = 'res'; mgTeardown(); toast('That mini game could not start. Your play is saved.');
 }
 function mgFade(mid) {
@@ -5906,7 +6213,7 @@ function mgEndRun(banner) {
   $('#mgFire').classList.remove('on');
 }
 function mgQuit() {
-  if (!MG) return; if (MG.banked && (MG.phase === 'in' || MG.phase === 'ready')) { S.mg.bank = Math.min(BANK_MAX, (S.mg.bank || 0) + 1); toast('Mini game saved for later'); } // v1.9: quitting before GO gives the play back
+  if (!MG) return; if (MG.banked && (MG.phase === 'in' || MG.phase === 'ready')) { S.mg.bank = Math.min(mgBankMax(), (S.mg.bank || 0) + 1); toast('Mini game saved for later'); } // v1.9: quitting before GO gives the play back
   mgFade(mgTeardown);
 }
 function mgTeardown() {
@@ -5965,12 +6272,12 @@ function mgUp(e) {
   if (MG.sp === 'track') { if (len >= 30 && Math.abs(dy) > Math.abs(dx) * 0.8) mgHurdlesSwipe(dy < 0); return; } // v2.0: swipe up jumps, swipe down leans
   if (dy > -28 || len < 36) return;
   $('#mgHow').classList.remove('on');
-  const th = Math.atan2(dx, -dy), L = len / innerHeight;
+  const th = Math.atan2(dx, -dy), L = len / viewH();
   if (MG.sp === 'basketball') mgShootB(th, L); else if (MG.sp === 'hockey') mgShootH(th, L); else mgKick(th, L);
 }
 
 // ---- helpers ----
-function mgScreen(p) { _mv.copy(p).project(mgCam); return { x: (_mv.x + 1) / 2 * innerWidth, y: (1 - _mv.y) / 2 * innerHeight }; }
+function mgScreen(p) { _mv.copy(p).project(mgCam); return { x: (_mv.x + 1) / 2 * innerWidth, y: (1 - _mv.y) / 2 * viewH() }; }
 function mgFloat(p, txt, cls) { const s = mgScreen(p); floatText(s.x, s.y, txt, cls); }
 function mgBanner(txt, cls = '') { const b = $('#mgBan'); b.className = ''; void b.offsetWidth; b.textContent = txt; b.className = 'on ' + cls; }
 function mgRight() { return { x: -MG.fwd.z, z: MG.fwd.x }; }
@@ -6306,7 +6613,7 @@ function mgUpdateRally(dt) {
 function mgFrame(dt) {
   mgCallUpdate(dt);
   const M = MG; if (!M || !M.camOn) return;
-  M.t += dt; mgCam.aspect = innerWidth / innerHeight;
+  M.t += dt; mgCam.aspect = innerWidth / viewH();
   // camera: swoop in, then hold (football re-spots after each make)
   if (M.phase === 'in') {
     const u = Math.min(1, M.t / 1.0), e = 1 - Math.pow(1 - u, 3);
@@ -6645,18 +6952,19 @@ function stgSetup() {
   }
 }
 
-// ---- v1.9 banked plays: up to 3 saved mini games, one charges every 20 minutes (also while away) ----
-const BANK_MAX = 3, BANK_MS = 20 * 60 * 1000, MG_PAY = 2.65; // v2.1: was 4.5. A run at the 3-star line pays ~7.5 min of income, ~10 min with typical Hall of Fame boosts
+// ---- v1.9 banked plays: up to 3 (5 with Fourth Play) saved mini games, one charges every 20 minutes (also while away) ----
+const mgBankMax = () => 3 + lgLv('fourth'); // v2.3: Fourth Play banks up to 2 more
+const BANK_MS = 20 * 60 * 1000, MG_PAY = 2.65; // v2.1: was 4.5. A run at the 3-star line pays ~7.5 min of income, ~10 min with typical Hall of Fame boosts
 const MG_CAP = 1.2; // a run past the 3-star line pays up to 20% more (was 25%) // each play pays about 4.5x the old bubble game (v2.0.2: was 6x, mini game cash down about 25%)
 function mgBank() {
   const m = S.mg, now = Date.now();
-  if (m.bank === undefined) { m.bank = BANK_MAX; m.bankT = now; }
-  if (m.bank >= BANK_MAX) { m.bankT = now; return m; }
+  if (m.bank === undefined) { m.bank = mgBankMax(); m.bankT = now; }
+  if (m.bank >= mgBankMax()) { m.bankT = now; return m; }
   const n = Math.floor((now - (m.bankT ?? now)) / BANK_MS);
-  if (n > 0) { m.bank = Math.min(BANK_MAX, m.bank + n); m.bankT = m.bank >= BANK_MAX ? now : m.bankT + n * BANK_MS; }
+  if (n > 0) { m.bank = Math.min(mgBankMax(), m.bank + n); m.bankT = m.bank >= mgBankMax() ? now : m.bankT + n * BANK_MS; }
   return m;
 }
-const mgBankLeft = () => { const m = mgBank(); return m.bank >= BANK_MAX ? 0 : Math.max(0, BANK_MS - (Date.now() - m.bankT)); };
+const mgBankLeft = () => { const m = mgBank(); return m.bank >= mgBankMax() ? 0 : Math.max(0, BANK_MS - (Date.now() - m.bankT)); };
 const mmss = ms => { const s = Math.ceil(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 function mgPlayBanked(sp) {
   const m = mgBank(); if (m.bank <= 0) { toast(`Next mini game in ${mmss(mgBankLeft())}`); sfx('err'); return; }
@@ -6665,19 +6973,19 @@ function mgPlayBanked(sp) {
   mgPickAthlete(sp, id => { // v2.2: pick who plays first (your last pick is ready)
     const mb = mgBank(); if (MG || mb.bank <= 0) return;
     mgStart(sp, id); if (!MG || MG.sp !== sp) return; // v1.9.1: a play is only spent once the game has really started
-    if (mb.bank >= BANK_MAX) mb.bankT = Date.now(); mb.bank--; MG.banked = true; save(); mgBtnUpdate();
+    if (mb.bank >= mgBankMax()) mb.bankT = Date.now(); mb.bank--; MG.banked = true; save(); mgBtnUpdate();
   });
 }
 function mgLockedToast(sp) { sfx('err'); toast(owns(sp) ? `${MG_DEF[sp].name} opens when ${tiersOf(sp)[1].name} is built` : `Build the ${SPORT[sp].name} venue to play ${MG_DEF[sp].name}`); }
 function mgPicker() {
   auInit(); if ($('#modal').classList.contains('on')) return;
   const m = mgBank(), left = mgBankLeft();
-  const pips = Array.from({ length: BANK_MAX }, (_, i) => `<i class="${i < m.bank ? 'on' : ''}"></i>`).join('');
+  const pips = Array.from({ length: mgBankMax() }, (_, i) => `<i class="${i < m.bank ? 'on' : ''}"></i>`).join('');
   const cards = SPORTS.filter(owns).map(sp => {
     const d = MG_DEF[sp], ok = mgUnlocked(sp), best = S.mg.best[d.key] || 0, three = S.mg.three[d.key], c = TEAM_COL[sp];
     return `<button class="mgpc ${ok && m.bank ? '' : 'off'}${ok ? '' : ' lock'}" data-mgp="${sp}" style="--c1:${c[0]};--c2:${c[1]}"><span class="mgpi">${icon(SPORT[sp].icon, 34)}</span><b>${d.name}</b><small>${ok ? (best ? `Best ${best} ${d.unit}${three ? ' ★★★' : ''}` : 'Not played yet') : `Opens at ${tiersOf(sp)[1].name}`}</small></button>`;
   }).join('');
-  modal('Mini games', `<div class="mgph"><span class="mgpips big">${pips}</span><span>${m.bank ? `<b>${m.bank}</b> ready to play` : 'None ready'}${left ? ` · next in <b id="mgpT">${mmss(left)}</b>` : ''}</span></div><div class="mgpg">${cards}</div><p class="sub">A new play charges every 20 minutes, even while you're away. You can save up to ${BANK_MAX}.</p>`, [{ label: 'Close', cls: 'navy' }]);
+  modal('Mini games', `<div class="mgph"><span class="mgpips big">${pips}</span><span>${m.bank ? `<b>${m.bank}</b> ready to play` : 'None ready'}${left ? ` · next in <b id="mgpT">${mmss(left)}</b>` : ''}</span></div><div class="mgpg">${cards}</div><p class="sub">A new play charges every 20 minutes, even while you're away. You can save up to ${mgBankMax()}.</p>`, [{ label: 'Close', cls: 'navy' }]);
   document.querySelectorAll('#mBody [data-mgp]').forEach(el => el.onclick = () => { if (!mgUnlocked(el.dataset.mgp)) { mgLockedToast(el.dataset.mgp); return; } if (!mgBank().bank) { toast(`Next mini game in ${mmss(mgBankLeft())}`); sfx('err'); return; } $('#modal').classList.remove('on'); mgPlayBanked(el.dataset.mgp); });
 }
 let _mgbIdx = 0, _mgbAcc = 0;
@@ -6686,7 +6994,7 @@ function mgBtnUpdate() {
   const show = mgAnyUnlocked() && !MG; sw.style.display = show ? '' : 'none'; if (!show) return;
   const m = mgBank(), left = mgBankLeft(), btn = $('#mgBtn');
   btn.classList.toggle('ready', m.bank > 0); btn.classList.toggle('empty', m.bank <= 0);
-  $('#mgbPips').innerHTML = Array.from({ length: BANK_MAX }, (_, i) => `<i class="${i < m.bank ? 'on' : ''}"></i>`).join('');
+  $('#mgbPips').innerHTML = Array.from({ length: mgBankMax() }, (_, i) => `<i class="${i < m.bank ? 'on' : ''}"></i>`).join('');
   const t = $('#mgbT'); t.textContent = left ? mmss(left) : 'FULL'; t.classList.toggle('full', !left);
   const el = $('#mgpT'); if (el && left) el.textContent = mmss(left);
   if (m.bank > 0 && !S.mg.seen && S.tut >= 99 && !$('#modal').classList.contains('on')) hintOnce('mg', 'Your <strong>mini games</strong> are banked and ready! Tap <strong>PLAY</strong> on the left, pick a game and score big. A new one charges every 20 minutes.');
@@ -6889,7 +7197,7 @@ function applyLoadedSave(o, why) {
   sfx('levelup'); spawnConfetti(30); toast('Save loaded!');
 }
 function saveSectionHTML() {
-  let h = `<div class="sec">Save <span>${cloudRef ? 'this device + Claude account' : 'this device'}</span></div>`;
+  let h = `<div class="sec">Saves <span>${cloudRef ? 'this device + Claude account' : 'this device'}</span></div>`;
   h += `<div class="row"><div class="tile">${icon('check', 28)}</div><div class="mid"><div class="nm">Saved ${ago(lastSavedAt || Date.now())}</div><div class="sub">Big moves like buys, packs and claims save instantly.</div></div></div>`;
   h += `<div class="row"><div class="tile">${icon('clip', 28)}</div><div class="mid"><div class="nm">Save code</div><div class="sub">Copy it to keep a spare, or move your game to another phone, browser or your Home Screen.</div></div></div>`;
   h += `<div class="btn2"><button class="btn blue" data-act="export">Copy save code</button><button class="btn navy" data-act="import">Load a code</button></div>`;
@@ -6985,8 +7293,7 @@ function incParts() {
     if (inc > 0) { wA += inc / (ath / base); wS += inc / (all / ath); wL += inc / lgIncMul(sp); }
   }
   out.sort((a, b) => b.inc - a.inc);
-  const chem = ownedSports().map(sp => [sp, chemPct(sp)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
-  return { rows: out, sum, ath: sum && wA ? sum / wA : 1, staff: sum && wS ? sum / wS : 1, legacy: sum && wL ? sum / wL : 1, cr: crMul(), crN: crRating(), chem };
+  return { rows: out, sum, ath: sum && wA ? sum / wA : 1, staff: sum && wS ? sum / wS : 1, legacy: sum && wL ? sum / wL : 1, cr: crMul(), crN: crRating() };
 }
 function incCardHTML() {
   const P = incParts(), tot = P.sum;
@@ -7002,7 +7309,6 @@ function incCardHTML() {
   h += line('Staff', incFmt(P.staff), 'coaches, ticket staff, vendors, managers');
   h += line('Complex rating', incFmt(P.cr), `${P.crN.toLocaleString()} upgrade levels, every sport`);
   if (P.legacy > 1.001) h += line('Legacy', incFmt(P.legacy), 'Hall of Fame income perks');
-  if (P.chem.length) h += line('Chemistry', `+${Math.round(P.chem[0][1] * 100)}%`, `star power in ${SPORT[P.chem[0][0]].name}${P.chem.length > 1 ? ` and ${P.chem.length - 1} more` : ''}`);
   if (S.mg && S.mg.lastPay && Date.now() - (S.mg.lastPayT || 0) < 6 * 3600e3) h += line('Last mini game', money(S.mg.lastPay), tot ? `about ${fmtTime(S.mg.lastPay / tot)} of income` : '');
   return h;
 }
@@ -7017,31 +7323,214 @@ function incOpen(on) {
 }
 $('#cashB').addEventListener('click', e => { e.stopPropagation(); auInit(); sfx('click'); const c = $('#incCard'); incOpen(!(c && c.classList.contains('on'))); });
 document.addEventListener('pointerdown', e => { const c = $('#incCard'); if (c && c.classList.contains('on') && !c.contains(e.target) && !$('#cashB').contains(e.target)) incOpen(false); }, true);
+// ===== v2.3 STYLE: menu themes, owner badge effects, staff outfits, the Style section in Settings, trying a look before buying =====
+// A theme is a set of CSS rules in themes.css (body[data-theme="..."]) plus the small drawings below, made once when the theme is first worn.
+// To add one: a name here, a block in themes.css, its art in THEME_ART and, if it should be sold, an entry in LG_SHOW (legacy.js).
+const THEME_NAMES = { '': 'Classic', space: 'Space', football: 'Football Leather', varsity: 'Varsity', ice: 'Ice', neon: 'Neon Circuit', comic: 'Comic Book', gold: 'Gold Marble' };
+const THEME_FREE = ['', 'space'];
+const BFX_NAMES = { fire: 'Fire Badge', ice: 'Ice Badge', bolt: 'Lightning Badge' };
+const POSE_NAMES = ['Arms crossed', 'Trophy up', 'Pointing at the sky', 'Flexing'];
+Object.assign(ICONS, {
+  goldfan: ['...yyy...', '..yyyyy..', '..ykyky..', '..yyyyy..', '.y.yyy.y.', '..yyyyy..', '...yyy...', '...y.y...', '...o.o...'],
+  trophy2: ['.yyyyyyy.', 'y.yywyy.y', 'y.yywyy.y', '.yyyyyyy.', '..yyyyy..', '...yyy...', '....o....', '...ooo...', '..ooooo..'],
+  fountain: ['....c....', '..c.c.c..', '.c..c..c.', 'c...c...c', '...lll...', 'c...l...c', 'ccccccccc', '.lllllll.', '..lllll..'],
+  brush: ['.......rr', '......rrr', '.....rrr.', '....ll...', '...nn....', '..nn.....', '.nn......', 'nn.......'],
+});
+const styleState = () => S.style || (S.style = { theme: '', badge: '', pose: 0 });
+const themeOwned = t => THEME_FREE.includes(t) || lgLv('so.t_' + t) > 0;
+const badgeOwned = b => !b || lgLv('so.b_' + b) > 0;
+let styleTrial = null; // { theme | badge, until }
+const themeNow = () => styleTrial && styleTrial.theme ? styleTrial.theme : themeOwned(styleState().theme) ? styleState().theme : '';
+const badgeNow = () => styleTrial && styleTrial.badge ? styleTrial.badge : badgeOwned(styleState().badge) ? styleState().badge : '';
+
+// ---- theme drawings (tiny SVGs, handed to themes.css as variables) ----
+const svgUrl = (w, h, b, stretch) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"${stretch ? ' preserveAspectRatio="none"' : ''}>${b}</svg>`)}")`;
+const starPts = (n, cx, cy, rx, ry, k, jit = 0) => { const R = rng(n * 77 + 5), p = []; for (let i = 0; i < n * 2; i++) { const a = i / (n * 2) * Math.PI * 2 - Math.PI / 2, f = (i % 2 ? k : 1) * (1 - (i % 2 ? 0 : jit * R())); p.push((cx + Math.cos(a) * rx * f).toFixed(1) + ',' + (cy + Math.sin(a) * ry * f).toFixed(1)); } return p.join(' '); };
+const playDiagram = (c, o) => `<g fill="none" stroke="${c}" stroke-width="2" opacity="${o}"><path d="M10 12l7 7m0-7l-7 7M46 8l7 7m0-7l-7 7M96 60l7 7m0-7l-7 7"/><circle cx="30" cy="62" r="5"/><circle cx="46" cy="62" r="5"/><circle cx="62" cy="62" r="5"/><circle cx="78" cy="62" r="5"/><path stroke-dasharray="4 3" d="M30 55C28 40 40 38 40 26M62 55V34"/><path d="M78 55c2-20 24-14 24-38m-5 6l5-7 5 7"/></g>`;
+const icicles = (w, h, c1, c2, seed) => { const R = rng(seed); let d = 'M0 0', x = 0; while (x < w) { const s = 5 + R() * 9, e = Math.min(w, x + s), dp = h * (0.3 + 0.7 * R()); d += `L${x.toFixed(1)} 3L${((x + e) / 2).toFixed(1)} ${dp.toFixed(1)}`; x = e; } return `<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><path d="${d}L${w} 3V0Z" fill="url(#g)"/>`; };
+const flake = (x, y, r, o) => `<g transform="translate(${x} ${y})" stroke="#bfe9ff" stroke-width="1.6" opacity="${o}" stroke-linecap="round">${[0, 60, 120].map(a => `<path transform="rotate(${a})" d="M0 ${-r}V${r}M${-r * .3} ${-r * .75}L0 ${-r * .45}L${r * .3} ${-r * .75}M${-r * .3} ${r * .75}L0 ${r * .45}L${r * .3} ${r * .75}"/>`).join('')}</g>`;
+const circuit = c => `<g fill="none" stroke="${c}" stroke-width="1.5"><path d="M120 14H86L74 26H46M120 26H96L84 38H62M120 38H104L94 48H78M92 0V8L80 14"/></g><g fill="${c}"><circle cx="44" cy="26" r="3"/><circle cx="60" cy="38" r="3"/><circle cx="76" cy="48" r="3"/><circle cx="78" cy="15" r="2.5"/></g>`;
+const curl = (c1, c2) => `<g fill="none" stroke-linecap="round"><path d="M3 34V11Q3 3 11 3H34" stroke="${c2}" stroke-width="5"/><path d="M3 34V11Q3 3 11 3H34" stroke="${c1}" stroke-width="2.5"/><path d="M9 26c0-9 3-9 7-7s1 7-2 5M26 9c-9 0-9 3-7 7s7 1 5-2" stroke="${c1}" stroke-width="2"/></g><circle cx="7" cy="7" r="2.6" fill="#fff3b0"/>`;
+const corners = (fn, s) => [0, 90, 180, 270].map(a => svgUrl(s, s, `<g transform="rotate(${a} ${s / 2} ${s / 2})">${fn}</g>`));
+const goldBar = (w, h) => `<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#fff0a8"/><stop offset=".5" stop-color="#e2a93b"/><stop offset="1" stop-color="#8a5a12"/></linearGradient></defs>`;
+const crestTop = `${goldBar()}<g fill="none" stroke="url(#g)" stroke-width="3" stroke-linecap="round"><path d="M4 20C26 22 30 6 46 12s4 14-4 9M116 20C94 22 90 6 74 12s-4 14 4 9"/></g><polygon points="${starPts(5, 60, 12, 11, 11, 0.45)}" fill="url(#g)" stroke="#6b430b" stroke-width="1"/>`;
+const THEME_ART = {
+  '': () => ({}),
+  space: () => ({ spark: svgUrl(200, 60, `<g fill="#fff"><path d="M8 4l1.3 4 4 1.3-4 1.3L8 14.6l-1.3-4-4-1.3 4-1.3zM188 42l1.3 4 4 1.3-4 1.3-1.3 4-1.3-4-4-1.3 4-1.3z"/><circle cx="196" cy="10" r="1"/><circle cx="5" cy="50" r="1"/></g>`) }),
+  football: () => ({
+    laces: svgUrl(60, 12, `<rect x="2" y="5" width="56" height="2.6" rx="1.3" fill="#fff"/>${[6, 14, 22, 30, 38, 46, 54].map(x => `<rect x="${x - 1.6}" y="1" width="3.2" height="10" rx="1.4" fill="#fff"/>`).join('')}`),
+    play: svgUrl(112, 76, playDiagram('#dff5dc', 0.45)), playd: svgUrl(112, 76, playDiagram('#ffe2b8', 0.5)),
+    post: svgUrl(44, 40, `<path d="M5 2V24H39V2M22 24V39" fill="none" stroke="#7a5200" stroke-width="6"/><path d="M5 2V24H39V2M22 24V39" fill="none" stroke="#ffd23f" stroke-width="3.4"/>`, true),
+    yard: svgUrl(200, 120, `<path d="M0 60H200" stroke="#fff" stroke-width="2" opacity=".2"/>${[20, 40, 80, 100].map(y => `<path d="M0 ${y}h8M192 ${y}h8M64 ${y}h8M128 ${y}h8" stroke="#fff" stroke-width="2" opacity=".2"/>`).join('')}`),
+    hash: svgUrl(12, 8, `<path d="M6 0V7" stroke="#fff" stroke-width="2" opacity=".85"/>`),
+    clip: svgUrl(16, 12, [1, 6, 11].map(x => `<rect x="${x}" y="0" width="3.4" height="12" rx="1" fill="#ffc93c" stroke="#7a5200" stroke-width=".8"/>`).join('')),
+  }),
+  varsity: () => { const c = corners(`<path d="M0 0H26Q22 22 0 26Z" fill="#8a4b27" stroke="#4d2611" stroke-width="1.5"/><path d="M3 20Q17 17 20 3" fill="none" stroke="#d9a066" stroke-width="1.2" stroke-dasharray="3 2"/><circle cx="7" cy="7" r="2.4" fill="#e0b050" stroke="#6b430b" stroke-width=".8"/>`, 28);
+    return { c1: c[0], c2: c[1], c3: c[2], c4: c[3], rib: svgUrl(26, 10, '<path fill="#a3202b" d="M0 0h6v10H0zM20 0h6v10h-6z"/><path fill="#fff6e0" d="M6 0h3v10H6zM17 0h3v10h-3z"/><path fill="#e0a92e" d="M9 0h8v10H9z"/>'), chalk: svgUrl(160, 160, `<g fill="none" stroke="#fff" stroke-width="2" opacity=".10"><circle cx="34" cy="40" r="9"/><path d="M110 24l14 14m0-14l-14 14M20 120h34M120 110l18 10-18 10zM70 80c20-10 30 10 50 0"/></g>`) }; },
+  ice: () => ({ ici: svgUrl(150, 18, icicles(150, 18, '#f4fdff', '#7fd4ff', 11)), icis: svgUrl(70, 11, icicles(70, 11, '#ffffff', '#8adcff', 4)), snow: svgUrl(160, 10, `<path d="M0 6Q8 -2 22 3T52 3T86 2T120 4T160 2V0H0Z" fill="#f4fdff"/><path d="M0 7Q8 0 22 5T52 5T86 4T120 6T160 4" fill="none" stroke="#9fe2ff" stroke-width="1.5"/>`, true),
+    frost: svgUrl(56, 56, `<g stroke="#d9f6ff" stroke-width="1.6" fill="none" opacity=".55" stroke-linecap="round"><path d="M56 56L20 22M46 46l2-14M46 46L32 47M36 37l1-12M36 37l-12 0M27 28l0-9M27 28l-9 1"/><path d="M56 40L40 26M56 30l-8-8M40 56L28 46"/></g>`),
+    flakes: svgUrl(220, 260, flake(30, 40, 9, .5) + flake(180, 90, 7, .4) + flake(70, 170, 6, .35) + flake(200, 220, 10, .45) + [[110, 20], [150, 150], [20, 220], [96, 110]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6" fill="#fff" opacity=".6"/>`).join('')) }),
+  neon: () => ({ circ: svgUrl(120, 54, circuit('#4a7fd0')), circg: svgUrl(120, 54, circuit('#2fae7a'), true), grid: svgUrl(40, 40, '<path d="M0 .5H40M.5 0V40" stroke="#4aa8ff" opacity=".10"/>'), circb: svgUrl(240, 160, `<g opacity=".35">${circuit('#38c6ff')}<g transform="translate(240 160) rotate(180)">${circuit('#c04bff')}</g></g>`) }),
+  comic: () => ({ burst: svgUrl(100, 60, `<polygon points="${starPts(16, 50, 30, 49, 29, 0.78, 0.12)}" fill="#ffd21f" stroke="#111" stroke-width="2.6" stroke-linejoin="round"/>`, true), burstw: svgUrl(100, 60, `<polygon points="${starPts(16, 50, 30, 49, 29, 0.8, 0.12)}" fill="#fffaf0" stroke="#111" stroke-width="2.6" stroke-linejoin="round"/>`, true), bursts: svgUrl(80, 80, `<polygon points="${starPts(14, 40, 40, 39, 39, 0.76, 0.08)}" fill="#ffd21f" stroke="#111" stroke-width="3" stroke-linejoin="round"/>`, true), burstsw: svgUrl(80, 80, `<polygon points="${starPts(14, 40, 40, 39, 39, 0.76, 0.08)}" fill="#fff6df" stroke="#111" stroke-width="3" stroke-linejoin="round"/>`, true),
+    rays: svgUrl(200, 100, Array.from({ length: 18 }, (_, i) => { const a = i / 18 * 6.283, b = a + 0.17; return `<path d="M100 50L${(100 + Math.cos(a) * 200).toFixed(0)} ${(50 + Math.sin(a) * 200).toFixed(0)}L${(100 + Math.cos(b) * 200).toFixed(0)} ${(50 + Math.sin(b) * 200).toFixed(0)}Z" fill="#ffd21f" opacity=".55"/>`; }).join(''), true),
+    bubble: svgUrl(200, 66, '<path d="M8 6L14 2L22 6H178L190 0L188 12L198 16L190 22V48H52L30 65L34 48H8Z" fill="#fff6df" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M178 6L190 0L188 12L198 16L188 20L186 10Z" fill="#e8322f" stroke="#111" stroke-width="2"/>', true),
+    dots: svgUrl(8, 8, '<circle cx="2" cy="2" r="1.3" fill="#e2b98a" opacity=".55"/><circle cx="6" cy="6" r="1.3" fill="#e2b98a" opacity=".55"/>'), dotk: svgUrl(8, 8, '<circle cx="2" cy="2" r="1.3" fill="#000" opacity=".16"/><circle cx="6" cy="6" r="1.3" fill="#000" opacity=".16"/>'),
+    slash: svgUrl(100, 100, `<path d="M20 0H100V100H0Z" fill="#ffc21f"/><g fill="#ff9d1f">${Array.from({ length: 7 }, (_, i) => `<path d="M60 50L${100 * Math.cos(i * .9) + 60} ${100 * Math.sin(i * .9) + 50}L${100 * Math.cos(i * .9 + .22) + 60} ${100 * Math.sin(i * .9 + .22) + 50}Z"/>`).join('')}</g><path d="M20 0L0 100" stroke="#111" stroke-width="4" vector-effect="non-scaling-stroke"/>`, true) }),
+  gold: () => { const c = corners(curl('#ffe79a', '#8a5a12'), 36); return { c1: c[0], c2: c[1], c3: c[2], c4: c[3], crest: svgUrl(120, 26, crestTop),
+    marble: svgUrl(220, 160, `<rect width="220" height="160" fill="#f7eed8"/><g fill="none" stroke="#d8c08a" opacity=".55"><path d="M-10 40C40 20 60 80 120 50S200 60 230 20M30 170C60 120 120 140 150 100S210 90 230 110" stroke-width="1.6"/><path d="M60 -10C80 30 60 60 90 90S80 150 100 170M150 -10C140 30 180 40 170 80" stroke-width="1"/></g>`),
+    laurel: svgUrl(70, 52, `<g fill="#e2a93b" stroke="#7a4d0c" stroke-width=".9">${Array.from({ length: 7 }, (_, i) => { const a = 1.38 - i * 0.26, x = 35 - Math.cos(a) * 30, y = 20 + Math.sin(a) * 28, r = 5.6 - i * 0.25; return [[x, -(a * 57 - 90) - 24 + (i % 2 ? 34 : 0)], [70 - x, a * 57 - 90 + 24 - (i % 2 ? 34 : 0)]].map(([X, d]) => `<ellipse cx="${X.toFixed(1)}" cy="${y.toFixed(1)}" rx="2.6" ry="${r.toFixed(1)}" transform="rotate(${d.toFixed(0)} ${X.toFixed(1)} ${y.toFixed(1)})"/>`).join(''); }).join('')}</g>`),
+    crown: svgUrl(40, 20, `${goldBar()}<path d="M4 18L2 5L12 11L20 1L28 11L38 5L36 18Z" fill="url(#g)" stroke="#6b430b" stroke-width="1.4" stroke-linejoin="round"/>`) }; },
+};
+const themeArtDone = {};
+function applyTheme() {
+  const t = themeNow(), root = document.documentElement;
+  if (!themeArtDone[t]) { themeArtDone[t] = 1; const A = (THEME_ART[t] || THEME_ART[''])(); for (const k in A) root.style.setProperty(`--${t}-${k}`, A[k]); }
+  if (t) body.dataset.theme = t; else delete body.dataset.theme;
+}
+
+// ---- owner badge effects: a small pixel canvas around the badge art, about 12 frames a second ----
+const BFX_N = 44; // the drawing is 44x44 pixels; the shield sits in the middle 28
+let bfxT = 0, bfxAcc = 0, bfxHeat = null, bfxBolts = null, bfxKind = '';
+const inShield = (x, y, g = 0) => { const u = (x + 0.5 - 22) / (10.3 + g), v = (y + 0.5 - 22) / (12.1 + g); if (v < -1 || v > 1) return false; const w = v < 0.1 ? 1 - Math.max(0, -v - 0.72) * 1.6 : Math.sqrt(Math.max(0, 1 - Math.pow((v - 0.1) / 0.9, 2))) * 0.98 + 0.02; return Math.abs(u) <= w; };
+function drawBfx(ctx, kind, band, t, st) {
+  const N = BFX_N, im = ctx.createImageData(N, N), D = im.data, put = (x, y, c, a = 255) => { x |= 0; y |= 0; if (x < 0 || y < 0 || x >= N || y >= N) return; const i = (y * N + x) * 4; if (a < D[i + 3]) return; D[i] = c >> 16; D[i + 1] = c >> 8 & 255; D[i + 2] = c & 255; D[i + 3] = a; };
+  if (kind === 'fire') {
+    // heat rises off the shield's edge and cools as it climbs: tongues on top, licks down the sides
+    const H = st.heat || (st.heat = new Float32Array(N * N)), nx = new Float32Array(N * N);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (inShield(x, y, 1.3) && !inShield(x, y, -1.2)) H[y * N + x] = Math.min(1, 0.74 + 0.2 * Math.sin(x * 0.9 + t * 6) * Math.sin(x * 0.37 - t * 3.1) + Math.random() * 0.3);
+    for (let y = 0; y < N - 1; y++) for (let x = 0; x < N; x++) { const s = Math.random() < 0.36 ? (Math.random() < 0.5 ? -1 : 1) : 0, xx = clamp(x + s, 0, N - 1), side = Math.abs(x - 21.5), peak = side < 10 ? 0.10 + 0.13 * Math.abs(Math.sin(x * 0.62 + Math.sin(t * 2.2) * 1.4)) + side * 0.006 : 0.3 + (side - 10) * 0.05; nx[y * N + x] = Math.max(0, H[(y + 1) * N + xx] - (0.35 + 0.95 * Math.random()) * peak); }
+    H.set(nx);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const h = H[y * N + x]; if (h < 0.14) continue; put(x, y, h > 0.84 ? 0xffe98a : h > 0.64 ? 0xffb52e : h > 0.4 ? 0xff7a1a : 0xe03c1a, h < 0.22 ? 190 : 255); }
+  } else if (kind === 'ice') {
+    const R = rng(9 + band);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const m = Math.sin(x * 0.5 + t * 0.9) + Math.cos(y * 0.4 - t * 0.6); if (inShield(x, y, 5) && !inShield(x, y, 0.5) && m > 1.1) put(x, y, 0x9fdcff, 50); }
+    // an icicle: outlined, bright on the left, blue on the right, down to a point
+    const spike = (x, y, len, w) => { x = Math.round(x); for (let k = 0; k < len; k++) { const ww = Math.max(1, Math.round(w * (1 - k / len))); for (let j = -1; j <= ww; j++) put(x + j, y + k, j < 0 || j === ww ? 0x3f8fc8 : j === 0 ? 0xf4fdff : 0xa9e2ff); } put(x, y + len, 0x3f8fc8); };
+    for (const s of [-1, 1]) { const X = (v, w) => s < 0 ? 21.5 - v : 21.5 + v - w + 1; for (const [v, y, l, w] of [[8.5, 30, 5, 2], [10, 26, 7, 3], [11.5, 20, 8, 2], [12.5, 13, 10, 3], [9.5, 12, 6, 3], [6.5, 11, 4, 2]]) spike(X(v, w), y, l + Math.round(R() * 1.5), w); }
+    // snow piled on both shoulders, with frozen points sticking up
+    for (const s of [-1, 1]) for (let i = 0; i < 9; i++) { const x = Math.round(21.5 + s * (4.5 + i)), y = 11 - Math.round(i * 0.28), tip = [0, 0, 1, 0, 2, 1, 0, 3, 0][i]; for (let k = -1 - tip; k < 3; k++) put(x, y + k, k === -1 - tip ? 0xffffff : k < 1 ? 0xe2f7ff : 0x9ddcfb); }
+    for (let i = 0; i < 6; i++) { const p = (t * 0.5 + i / 6) % 1, a = R() * 6.28, r = 13 + R() * 5, x = 22 + Math.cos(a) * r, y = 22 + Math.sin(a) * r; if (p < 0.35) { put(x, y, 0xffffff); if (p < 0.2) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) put(x + dx, y + dy, 0xbdeaff, 200); } }
+  } else if (kind === 'bolt') {
+    const gold = band === 2, C = gold ? [0xfffbe0, 0xffe14a, 0xffb400] : [0xffffff, 0x6fe6ff, 0x1fa8e8];
+    if (!st.bolts || t - st.bt > 0.16) { st.bt = t; st.bolts = [];
+      for (const [x0, y0, x1, y1] of [[14, 13, 5, 6], [30, 13, 39, 5], [12, 19, 6, 27], [32, 18, 38, 26], [14, 29, 6, 36], [30, 29, 38, 37], [8, 9, 5, 15], [36, 10, 39, 16], [17, 11, 11, 5]]) if (Math.random() < 0.85) { const p = [[x0, y0]]; for (let k = 1; k <= 4; k++) { const f = k / 4; p.push([x0 + (x1 - x0) * f + (k < 4 ? rand(-2.6, 2.6) : 0), y0 + (y1 - y0) * f + (k < 4 ? rand(-2.6, 2.6) : 0)]); } st.bolts.push(p); } }
+    for (const p of st.bolts) for (let k = 0; k + 1 < p.length; k++) { const [ax, ay] = p[k], [bx, by] = p[k + 1], n = Math.ceil(Math.max(Math.abs(bx - ax), Math.abs(by - ay))) || 1; for (let i = 0; i <= n; i++) { const x = ax + (bx - ax) * i / n, y = ay + (by - ay) * i / n; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) put(x + dx, y + dy, C[2], 105); put(x, y, i % 3 ? C[1] : C[0]); } }
+  }
+  ctx.putImageData(im, 0, 0);
+}
+const bfxLive = {}, bfxMini = {};
+function updateBadgeFx(dt) {
+  const kind = badgeNow(), cv = $('#lvlFx'); if (!cv) return;
+  if (kind !== bfxKind) { bfxKind = kind; bfxLive.heat = null; bfxLive.bolts = null; cv.className = kind; cv.style.display = kind ? '' : 'none'; if (kind) bfxAcc = 1; }
+  bfxAcc += dt; if (bfxAcc < (S.settings.calm ? 0.4 : 0.085)) return; bfxT += bfxAcc; bfxAcc = 0;
+  if (kind && !MG) drawBfx(cv.getContext('2d'), kind, Math.max(0, hudBand), bfxT, bfxLive);
+  if (sheetId || $('#modal').classList.contains('on')) document.querySelectorAll('canvas[data-bfx]').forEach(c => drawBfx(c.getContext('2d'), c.dataset.bfx, Math.max(0, hudBand), bfxT, bfxMini[c.dataset.bfx] || (bfxMini[c.dataset.bfx] = {})));
+}
+const bfxHTML = (b, size) => `<span class="bfxP" style="width:${size}px;height:${size}px">${b ? `<canvas data-bfx="${b}" class="${b}" width="${BFX_N}" height="${BFX_N}"></canvas>` : ''}<img src="${HUD_ART[BADGE_ART[Math.max(0, hudBand)]]}" alt=""></span>`;
+
+// ---- staff dress up to match the theme (picked by Kian, Dec 21). Faces and hair stay their own ----
+function themeOutfit(rows, role) {
+  const t = themeNow(), g = rows.map(r => [...r]), P = {}, set = (y, x, c) => { if (g[y] && x >= 0 && x < 12) g[y][x] = c; }, each = (y, s) => [...s].forEach((c, x) => { if (c !== ' ') set(y, x, c); });
+  if (t === 'ice') { Object.assign(P, { 1: '#eef8ff', 2: '#a9cfe6', 3: '#6fb7ff', 4: '#9b7bff' }); each(1, ' 2        2 '); for (const y of [3, 4, 5]) { set(y, 0, '1'); set(y, 11, '1'); } each(3, '11        11'); each(4, '11        11'); each(5, '21        12'); each(8, '   344334   '); each(9, '  33443344  '); each(10, '       343  '); each(11, '       434  '); }
+  if (t === 'neon') { Object.assign(P, { 1: '#141a38', 2: '#38e1ff', 3: '#ff4fd8', 4: '#7a5bff', 5: '#8fa3c8' }); each(3, '51111111111 '); each(3, '5          5'); each(4, '512233443215'); each(5, '511111111115'); each(6, '5          5'); each(10, ' 1111  1111 '); each(11, '112111111211'); }
+  if (t === 'football' && (role === 'manager' || role === 'coach')) { Object.assign(P, { 1: '#1a1c22', 2: '#4a4f5c' }); each(0, '  11111111  '); each(1, ' 11      11 '); each(2, '11        11'); for (const y of [3, 4, 5]) { set(y, 0, y === 4 ? '2' : '1'); set(y, 11, y === 4 ? '2' : '1'); set(y, 10, '1'); set(y, 1, '1'); } set(6, 10, '1'); set(7, 9, '1'); set(7, 8, '1'); set(7, 7, '1'); }
+  if (t === 'varsity') { Object.assign(P, { 1: '#1f5136', 2: '#f4ead0', 3: '#d9a73a', 4: '#153a26' }); each(0, '   111111   '); each(1, '  11122111  '); each(2, '1111111111  '); each(2, '444444444444'); each(10, ' 2111331112 '); each(11, '221141141122'); }
+  if (t === 'comic') { Object.assign(P, { 1: '#e8322f', 2: '#ffffff', 3: '#1d5fd1', 4: '#ffd21f', 5: '#a81c1c' }); each(3, ' 1        1 '); each(4, ' 1121111211 '); each(5, '  11    11  '); each(8, ' 1        1 '); each(9, '111      111'); each(10, '113334433311'); each(11, '153334433351'); }
+  if (t === 'gold') { Object.assign(P, { 1: '#14161f', 2: '#ffffff', 3: '#e2a93b', 4: '#2b2f3d' }); each(9, '    1331    '.replace(/3/g, '1')); each(10, ' 1142112411 '); each(11, '111142231111'.replace('3', '2')); }
+  return { rows: g, pal: P };
+}
+
+// ---- trying a look for a few seconds before buying ----
+function styleTry(d) {
+  styleTrial = { theme: d.theme, badge: d.badge, until: performance.now() + 8000, name: d.name }; applyTheme(); renderSheet(); sfx('star');
+  let el = $('#styleTry'); if (!el) { el = document.createElement('button'); el.id = 'styleTry'; el.onclick = () => { sfx('click'); styleTryEnd(); }; body.appendChild(el); }
+  styleTryTick();
+}
+function styleTryTick() {
+  const el = $('#styleTry'); if (!styleTrial) return; const left = Math.ceil((styleTrial.until - performance.now()) / 1000);
+  if (left <= 0) { styleTryEnd(); return; } const tx = `Trying ${styleTrial.name} · ${left}s · tap to stop`; if (el && el.textContent !== tx) el.textContent = tx;
+}
+function styleTryEnd() { styleTrial = null; const el = $('#styleTry'); if (el) el.remove(); applyTheme(); if (sheetId) renderSheet(); }
+function styleBought(d) { // a new look goes on right away
+  styleTryEnd(); const s = styleState(); if (d.theme) s.theme = d.theme; if (d.badge) s.badge = d.badge;
+  applyTheme(); spawnConfetti(60); sfx('levelup'); if (d.id === 'statue' || d.id === 'fountain') buildPlaza();
+}
+
+// ---- pictures of the looks, for the Show-off tree and Settings ----
+const TH_SW = { '': ['#1c2541', '#fff', '#e63946'], space: ['#1a1250', '#6fe0ff', '#b04bff'], football: ['#2f7a3b', '#8a4b27', '#ffd23f'], varsity: ['#1f5136', '#f4ead0', '#8a4b27'], ice: ['#1d4a78', '#d9f6ff', '#6fd0ff'], neon: ['#0c1030', '#38e1ff', '#ff4fd8'], comic: ['#e8322f', '#ffd21f', '#fff6df'], gold: ['#14204a', '#e2a93b', '#f7eed8'] };
+function themeSwatch(t, size) { const [a, b, c] = TH_SW[t]; return `<svg class="thsw" width="${size}" height="${size}" viewBox="0 0 24 24" shape-rendering="crispEdges"><rect width="24" height="24" fill="${b}"/><rect x="2" y="2" width="20" height="20" fill="${a}"/><rect x="2" y="2" width="20" height="5" fill="${c}"/><rect x="4" y="9" width="16" height="4" fill="${b}"/><rect x="4" y="15" width="10" height="4" fill="${b}"/><rect x="16" y="15" width="4" height="4" fill="${c}"/></svg>`; }
+const soArt = (d, size) => d.theme ? themeSwatch(d.theme, size) : d.badge ? bfxHTML(d.badge, size) : icon(d.icon, size);
+function showoffHTML() {
+  const open = lgRank() >= SO_RANK, up = lgNextUp('so'), sec = (t, f) => `<div class="sec">${t}</div><div class="soG">${LG_SHOW.filter(f).map(d => {
+    const k = 'so.' + d.id, [tx, tc] = lgTag('so', d);
+    return `<button class="soN${lgLv(k) ? ' own' : ''}${!open ? ' lock' : ''}${up === d.id ? ' next' : ''}" data-act="lgnode" data-k="${k}"><span class="a">${soArt(d, 58)}</span><b>${d.name}</b><small class="${tc}">${lgLv(k) ? '✓ Yours' : tx}</small></button>`;
+  }).join('')}</div>`;
+  return `<div class="note">${open ? 'Looks only, no extra income. Themes and badges can be tried before you buy.' : `Opens at <b>${RANKS[SO_RANK].name}</b> rank. Looks only, no extra income.`}</div>` + sec('Menu themes', d => d.theme) + sec('Owner badge', d => d.badge) + sec('Plaza', d => d.kind === 'Plaza');
+}
+
+// ---- Settings > Style ----
+function styleSecHTML() {
+  const s = styleState(), th = themeOwned(s.theme) ? s.theme : '', bd = badgeOwned(s.badge) ? s.badge : '', chip = (on, own, act, k, art, nm) => `<button class="stc${on ? ' on' : ''}${own ? '' : ' lk'}" data-act="${act}" data-k="${k}">${art}<span>${nm}</span>${own ? '' : `<i>${icon('lock', 14)}</i>`}</button>`;
+  let h = `<div class="sec">Style</div><div class="stbox"><b>Menu theme</b><div class="stg">${['space', '', 'football', 'varsity', 'ice', 'neon', 'comic', 'gold'].map(t => chip(th === t, themeOwned(t), 'sttheme', t, themeSwatch(t, 40), THEME_NAMES[t].split(' ')[0])).join('')}</div></div>`;
+  h += `<div class="stbox"><b>Owner badge</b><div class="stg">${['', 'fire', 'ice', 'bolt'].map(b => chip(bd === b, badgeOwned(b), 'stbadge', b, bfxHTML(b, 44), b ? BFX_NAMES[b].split(' ')[0] : 'Plain')).join('')}</div></div>`;
+  const st = lgLv('so.statue') > 0;
+  h += `<div class="stbox"><b>Statue pose</b><div class="stg">${POSE_NAMES.map((n, i) => chip(st && (s.pose || 0) === i, st, 'stpose', i, poseArt(i, 40), ['Crossed', 'Trophy', 'Pointing', 'Flexing'][i])).join('')}</div></div>`;
+  return h;
+}
+function styleAct(act, k) {
+  const s = styleState(), need = nm => { sfx('err'); toast(`${nm} is in the Hall of Fame's Show-off tree`); };
+  if (act === 'sttheme') { if (!themeOwned(k)) return need(THEME_NAMES[k]); s.theme = k; styleTryEnd(); }
+  if (act === 'stbadge') { if (!badgeOwned(k)) return need(BFX_NAMES[k]); s.badge = k; }
+  if (act === 'stpose') { if (!lgLv('so.statue')) return need('The Owner Statue'); s.pose = +k; buildPlaza(); }
+  applyTheme(); sfx('buy'); renderSheet(); saveSoon();
+}
+const POSE_ROWS = [
+  ['...yyy...', '...yyy...', '..yyyyy..', '.yyyyyyy.', '.ooooooo.', '..yyyyy..', '..yy.yy..', '..yy.yy..', '..oo.oo..'],
+  ['..ooooo..', '..y.o.y..', '..yyyyy..', '...yyy...', '..yyyyy..', '...yyy...', '..yy.yy..', '..yy.yy..', '..oo.oo..'],
+  ['........y', '...yyy.yy', '...yyyyy.', '..yyyyy..', '.yyyyy...', '.y.yyy...', '..yy.yy..', '..yy.yy..', '..oo.oo..'],
+  ['yy.....yy', 'y..yyy..y', 'yy.yyy.yy', '.yyyyyyy.', '..yyyyy..', '...yyy...', '..yy.yy..', '..yy.yy..', '..oo.oo..'],
+];
+const poseArt = (i, size) => gridSvg(outline(POSE_ROWS[i]), size);
 // ===== LEGACY: prestige, the Hall of Fame tree and retiring (v1.7.0) =====
 // A run's earnings turn into Legacy points. Retiring resets the run (venues, cash, staff, lots, owner level)
 // and keeps athlete cards, gems, cosmetics, the tree and rank. Points are spent in the Hall of Fame tree.
 const LG_MIN = 12;                                   // a run must be worth this many points to retire
 // v1.8.2: softer above a full four-sport run (each new sport doubles a run's points instead of quadrupling them)
 // v2.0.2: 25% more points per run (LG_PTS), with the rank lines moved to match (Silver in about 2 to 3 retires)
-const LG_PTS = 1.25, lgPointsFor = E => { const r = Math.max(0, E) / 1e17; return Math.floor(LG_PTS * (r <= 1e3 ? 10 * Math.pow(r, 0.2) : 10 * Math.pow(1e3, 0.2) * Math.pow(r / 1e3, 0.1))); };
+// v2.3: 1.2 with half the income, so a normal retire pays about 220 (tuned in sims/sim15.js: the tree fills in about 20 retires)
+const LG_PTS = 1.2, lgPointsFor = E => { const r = Math.max(0, E) / 1e17; return Math.floor(LG_PTS * (r <= 1e3 ? 10 * Math.pow(r, 0.2) : 10 * Math.pow(1e3, 0.2) * Math.pow(r / 1e3, 0.1))); };
 const RANKS = [
-  // v1.8.2: stretched so each rank takes an active player about 1 to 2 weeks (was 50 / 150 / 400 / 1000 / 2500)
-  { name: 'Bronze', at: 0, col: '#cd7f32' }, { name: 'Silver', at: 200, col: '#c0c7d0' }, { name: 'Gold', at: 3125, col: '#ffc93c' },
-  { name: 'Platinum', at: 8750, col: '#9fe3e0' }, { name: 'Diamond', at: 18750, col: '#8be3ff' }, { name: 'Legend', at: 37500, col: '#ff4d8a' },
+  // v2.3: 1,500 a step, about 7 retires each. Silver stays at 200 because it opens the Track
+  { name: 'Bronze', at: 0, col: '#cd7f32' }, { name: 'Silver', at: 200, col: '#c0c7d0' }, { name: 'Gold', at: 1700, col: '#ffc93c' },
+  { name: 'Platinum', at: 3200, col: '#9fe3e0' }, { name: 'Diamond', at: 4700, col: '#8be3ff' }, { name: 'Legend', at: 6200, col: '#ff4d8a' },
 ];
 const lgCost = (b, g, n) => Array.from({ length: n }, (_, i) => Math.round(b * Math.pow(g, i)));
 // node layout: col/row inside its branch, parents must have at least 1 level
 const LG_GENERAL = [
-  { id: 'crowd', name: 'Legacy Crowd', icon: 'star', cost: lgCost(2, 1.28, 20), row: 0, col: 1, need: [], fx: l => `+${Math.round(lgCrowdPct(l) * 100)}% income in every sport`, kind: 'Income' },
+  { id: 'crowd', name: 'Legacy Crowd', icon: 'star', cost: lgCost(2, 1.28, 20), row: 0, col: 1, need: [], fx: l => `+${l * 2}% income in every sport`, kind: 'Income' },
   { id: 'mgstar', name: 'Mini Game Star', icon: 'whistle', cost: lgCost(2, 1.5, 5), row: 1, col: 0, need: ['crowd'], fx: l => `+${l * 10}% mini game cash`, kind: 'Pacing' },
+  { id: 'golden', name: 'Golden Fan', icon: 'goldfan', cost: [20, 40, 80], row: 1, col: 1, need: ['crowd'], fx: l => `A glowing fan strolls by about every ${GF_EVERY[l] / 60} minutes. Tap for 2 minutes of income`, kind: 'Pacing' },
   { id: 'pass', name: 'Pass Booster', icon: 'ticket', cost: lgCost(4, 1.6, 3), row: 1, col: 2, need: ['crowd'], fx: l => `+${l * 10}% Season Pass points`, kind: 'Pacing' },
-  { id: 'scout', name: 'Scout Network', icon: 'pack', cost: lgCost(3, 1.5, 5), row: 2, col: 0, need: ['mgstar'], fx: l => `Better pack odds in every sport (+${l * 2}% off Common)`, kind: 'Collection' },
-  { id: 'hof', name: 'Hall Decor', icon: 'home', cost: [10], row: 2, col: 1, need: ['pass'], fx: l => l ? 'Statues, lights and a gold dome on the Hall of Fame' : 'Statues, lights and a gold dome on the Hall of Fame', kind: 'Cosmetic' },
-  { id: 'trim', name: 'Legacy Trim', icon: 'cap', cost: [10], row: 2, col: 2, need: ['pass'], fx: () => 'Gold flag poles with team banners at every venue', kind: 'Cosmetic' },
-  { id: 'dynasty', name: 'Dynasty', icon: 'cash', cost: [150], row: 3, col: 1, need: ['scout', 'hof', 'trim'], needN: 5, fx: () => 'x2 income in every sport', kind: 'Keystone' },
+  { id: 'fourth', name: 'Fourth Play', icon: 'bball', cost: [40, 120], row: 2, col: 0.5, need: ['mgstar'], fx: l => `Bank up to ${3 + l} mini games (was 3)`, kind: 'Pacing' },
+  { id: 'buymax', name: 'Buy Max', icon: 'cash', cost: [60], row: 2, col: 1.5, need: ['pass'], fx: () => 'A Max button on every upgrade: buy as many levels as your cash allows', kind: 'Handy' },
+  { id: 'scout', name: 'Scout Network', icon: 'pack', cost: lgCost(3, 1.5, 5), row: 3, col: 0, need: ['fourth'], fx: l => `Better pack odds in every sport (+${l * 2}% off Common)`, kind: 'Collection' },
+  { id: 'hof', name: 'Hall Decor', icon: 'home', cost: [10], row: 3, col: 1, need: ['golden'], fx: () => 'Statues, lights and a gold dome on the Hall of Fame', kind: 'Cosmetic' },
+  { id: 'trim', name: 'Legacy Trim', icon: 'cap', cost: [10], row: 3, col: 2, need: ['buymax'], fx: () => 'Gold flag poles with team banners at every venue', kind: 'Cosmetic' },
+  { id: 'dynasty', name: 'Dynasty', icon: 'cash', cost: [60, 95, 155, 250, 390], row: 4, col: 1, need: ['scout', 'hof', 'trim'], needN: 5, fx: l => `+${l * 8}% income in every sport`, kind: 'Keystone' },
+  { id: 'forever', name: 'Forever Fans', icon: 'chair', endless: [100, 1.08], cost: [], row: 5, col: 1, need: ['dynasty'], fx: l => `+${l}% income in every sport. Never runs out`, kind: 'Endless' },
 ];
+// v2.3: the Show-off tree. Looks only, opens at Silver (Kian, Dec 21), one price for everything
+const SO_PRICE = 150, SO_RANK = 1;
+const LG_SHOW = [
+  ...['football', 'varsity', 'ice', 'neon', 'comic', 'gold'].map((t, i) => ({ id: 't_' + t, theme: t, name: THEME_NAMES[t], cost: [SO_PRICE], need: [], kind: 'Menu theme', fx: () => 'Restyles every menu, the top bar, the side buttons, the tabs and the League pop-ups' })),
+  ...['fire', 'ice', 'bolt'].map(b => ({ id: 'b_' + b, badge: b, name: BFX_NAMES[b], cost: [SO_PRICE], need: [], kind: 'Owner badge', fx: () => 'An animated effect around your owner badge, on every badge colour' })),
+  { id: 'statue', name: 'Owner Statue', icon: 'trophy2', cost: [SO_PRICE], need: [], kind: 'Plaza', fx: () => 'A giant gold statue of you by the Hall of Fame. It grows with your rank, and you pick the pose' },
+  { id: 'fountain', name: 'Trophy Fountain', icon: 'fountain', cost: [SO_PRICE], need: [], kind: 'Plaza', fx: () => 'A fountain by the Hall of Fame with a trophy for every League title. Tap it for fireworks' },
+];
+const lgMax = d => d.endless ? Infinity : d.cost.length;
+const lgPrice = (d, l) => d.endless ? Math.round(d.endless[0] * Math.pow(d.endless[1], l)) : d.cost[l];
 const LG_SPORT = [
-  { id: 'fans', name: 'Hometown Fans', icon: 'chair', cost: lgCost(2, 1.3, 10), row: 0, col: 1, need: [], fx: (l, sp) => `+${l * 15}% ${SPORT_NAME(sp)} income`, kind: 'Income' },
+  { id: 'fans', name: 'Hometown Fans', icon: 'chair', cost: lgCost(2, 1.3, 10), row: 0, col: 1, need: [], fx: (l, sp) => `+${l * 2}% ${SPORT_NAME(sp)} income`, kind: 'Income' },
   { id: 'bargain', name: 'Bargain Builder', icon: 'cash', cost: lgCost(3, 1.5, 5), row: 1, col: 0, need: ['fans'], fx: (l, sp) => `-${l * 4}% ${SPORT_NAME(sp)} prices`, kind: 'Pacing' },
   { id: 'star', name: 'Star Power', icon: 'star', cost: lgCost(2, 1.5, 5), row: 1, col: 2, need: ['fans'], fx: (l, sp) => `+${l * 5}% ${SPORT_NAME(sp)} star power`, kind: 'Income' },
   { id: 't6', name: 'Tier 6', icon: 'home', cost: [25], row: 2, col: 0, need: ['bargain'], fx: (l, sp) => `Unlocks the ${TIERS_BY[sp][5].name}`, kind: 'Venue' },
@@ -7052,19 +7541,21 @@ const LG_SPORT = [
   { id: 'moment', name: 'Signature Moment', icon: 'star', cost: [60], row: 4, col: 1, need: ['number', 'ceil'], fx: (l, sp) => `An Epic-or-better card in your first ${SPORT_NAME(sp)} pack after each retire, plus a gold statue`, kind: 'Keystone' },
 ];
 const SPORT_NAME = sp => ({ hockey: 'hockey', football: 'football', basketball: 'basketball', baseball: 'baseball', volleyball: 'volleyball', track: 'track' })[sp] || sp;
-const LG_BRANCHES = () => [{ key: 'g', name: 'Front Office', col: '#1c2541', nodes: LG_GENERAL }, ...SPORTS.map(sp => ({ key: sp, name: SPORT[sp].team === 'Pixel Plex' ? 'Hockey' : SPORT[sp].team, col: { hockey: '#e63946', football: '#ff7a1a', basketball: '#6b2fb3', baseball: '#203a74', volleyball: '#1fa3a3', track: '#b3263a' }[sp], nodes: LG_SPORT, sp }))];
+const LG_BRANCHES = () => [{ key: 'g', name: 'Front Office', col: '#1c2541', nodes: LG_GENERAL }, ...SPORTS.map(sp => ({ key: sp, name: SPORT[sp].team === 'Pixel Plex' ? 'Hockey' : SPORT[sp].team, col: { hockey: '#e63946', football: '#ff7a1a', basketball: '#6b2fb3', baseball: '#203a74', volleyball: '#1fa3a3', track: '#b3263a' }[sp], nodes: LG_SPORT, sp })), { key: 'so', name: 'Show-off', col: '#b8860b', nodes: LG_SHOW }];
 const lgKey = (branch, id) => branch === 'g' ? id : branch + '.' + id;
 const lgLv = key => (S.legacy && S.legacy.nodes[key]) || 0;
-const lgCrowdPct = l => l <= 10 ? 0.1 * l : 1 + 0.05 * (l - 10);
-function lgDef(key) { const [b, id] = key.includes('.') ? key.split('.') : ['g', key]; const d = (b === 'g' ? LG_GENERAL : LG_SPORT).find(n => n.id === id); return { d, b, sp: b === 'g' ? null : b }; }
+const lgCrowdPct = l => 0.02 * l;
+const lgNodes = b => b === 'g' ? LG_GENERAL : b === 'so' ? LG_SHOW : LG_SPORT;
+function lgDef(key) { const [b, id] = key.includes('.') ? key.split('.') : ['g', key]; const d = lgNodes(b).find(n => n.id === id); return { d, b, sp: b === 'g' || b === 'so' ? null : b }; }
 
 // ---- effects used around the game ----
-const lgIncMul = sp => (1 + lgCrowdPct(lgLv('crowd')) + 0.15 * lgLv(sp + '.fans')) * (lgLv('dynasty') ? 2 : 1);
+// v2.3: Crowd +40%, Hometown Fans +20% and Dynasty +40% add up to x2 at most; only Forever Fans goes past it, 1% at a time
+const lgIncMul = sp => 1 + lgCrowdPct(lgLv('crowd')) + 0.02 * lgLv(sp + '.fans') + 0.08 * lgLv('dynasty') + 0.01 * lgLv('forever');
 const lgCostMul = sp => 1 - 0.04 * lgLv(sp + '.bargain');
 const lgStarMul = sp => 1 + 0.05 * lgLv(sp + '.star');
 const lgMgMul = sp => 1 + 0.1 * lgLv('mgstar') + 0.2 * lgLv(sp + '.mg');
 const lgPassMul = () => 1 + 0.1 * lgLv('pass');
-const lgT6 = sp => lgLv(sp + '.t6') > 0;
+const lgT6 = sp => lgLv(sp + '.t6') > 0 || (S[sp] && S[sp].tier >= 5); // v2.3: a tier 6 venue you already built stays yours for this run after the refund
 function lgOdds(odds, sp) {
   const k = 2 * (lgLv('scout') + lgLv(sp + '.luck')); if (!k) return odds;
   const o = odds.slice(), take = Math.min(k, o[0] - 20); o[0] -= take; o[1] += take * 0.6; o[2] += take * 0.3; o[3] += take * 0.1; return o;
@@ -7075,7 +7566,7 @@ COST_HOOK = sp => lgCostMul(sp);
 function lgState() {
   if (!S.legacy) S.legacy = {};
   const L = S.legacy;
-  if (L.rkV === undefined) L.rkV = 3; // new Legacy data is on the current rank scale (v2.0.2)
+  if (L.rkV === undefined) L.rkV = 4; // new Legacy data is on the current scale (v2.3)
   if (!L.nodes) L.nodes = {}; if (!L.moment) L.moment = {}; if (!L.runMg) L.runMg = {};
   if (!L.run0) L.run0 = { earned: 0, playSec: 0, upgrades: 0, packs: 0, mgPlays: 0, t: S.created || Date.now() };
   return L;
@@ -7092,16 +7583,18 @@ function lgCheckHall() { // the Hall of Fame appears the first time a run is wor
   spawnConfetti(50); sfx('levelup');
 }
 function lgPrereqOk(b, n) {
-  if (n.needN) { const others = LG_GENERAL.filter(q => q.id !== n.id && lgLv(q.id) > 0).length; return others >= n.needN; }
+  if (b === 'so') return lgRank() >= SO_RANK;
+  if (n.needN) { const others = LG_GENERAL.filter(q => q.id !== n.id && q.id !== 'forever' && lgLv(q.id) > 0).length; return others >= n.needN; }
   return n.need.every(p => lgLv(lgKey(b, p)) > 0);
 }
 function lgBuy(key) {
   const { d, b } = lgDef(key), L = lgState(), l = lgLv(key);
-  if (!d || l >= d.cost.length || !lgPrereqOk(b, d)) return false;
-  const c = d.cost[l]; if (L.pts < c) { toast('Not enough Legacy points yet'); return false; }
-  L.pts -= c; L.nodes[key] = l + 1; S.stats.lgBuys = (S.stats.lgBuys || 0) + 1; sfx('buy'); toast(`${d.name} ${d.cost.length > 1 ? 'level ' + (l + 1) : 'unlocked'}!`);
+  if (!d || l >= lgMax(d) || !lgPrereqOk(b, d)) return false;
+  const c = lgPrice(d, l); if (L.pts < c) { toast('Not enough Legacy points yet'); return false; }
+  L.pts -= c; L.nodes[key] = l + 1; S.stats.lgBuys = (S.stats.lgBuys || 0) + 1; sfx('buy'); toast(`${d.name} ${lgMax(d) > 1 ? 'level ' + (l + 1) : 'unlocked'}!`);
   calc(); updateHUD();
   if (['hof', 'trim'].includes(d.id) || ['number', 'moment', 't6'].includes(d.id)) { buildHall(); for (const sp of ownedSports()) rebuildVenue(sp, null, false); }
+  if (b === 'so') styleBought(d);
   save(); return true;
 }
 
@@ -7179,6 +7672,7 @@ function lgRetireNow(gain) {
 // ---- the Hall of Fame building, on the plaza by the hockey arena ----
 const HALL = { x: 49, z: -27, group: null, label: null };
 function buildHall() {
+  buildPlaza(); // v2.3: the statue and fountain next door
   if (HALL.group) { scene.remove(HALL.group); HALL.group.traverse(o => { if (o.geometry) o.geometry.dispose(); }); HALL.group = null; }
   if (!lgHallOpen()) { if (HALL.label) HALL.label.style.display = 'none'; return; }
   const B = new Builder(), GL = new Builder(), rk = lgRank(), s = 1 + 0.1 * rk, deco = lgLv('hof') > 0, x = HALL.x, z = HALL.z;
@@ -7212,35 +7706,46 @@ function updateHall(dt) {
 }
 const hallHit = g => HALL.group && Math.abs(g.x - HALL.x) < HALL.w / 2 && Math.abs(g.z - HALL.z) < HALL.d / 2;
 
-// ---- the Hall of Fame sheet: a real skill tree ----
-const LG_COLW = 74, LG_ROWH = 96, LG_BRW = 250;
+// ---- the Hall of Fame sheet: one branch per screen (v2.3), sticky branch buttons on top, no sideways scrolling ----
+let lgBranch = 'g';
+const LG_ROWH = 118;
+const lgAfford = (b, n) => { const l = lgLv(lgKey(b, n.id)); return l < lgMax(n) && lgPrereqOk(b, n) && (lgState().pts || 0) >= lgPrice(n, l); };
+// the cheapest upgrade you can buy in a branch: that one glows
+function lgNextUp(b) { let best = null; for (const n of lgNodes(b)) if (lgAfford(b, n)) { const c = lgPrice(n, lgLv(lgKey(b, n.id))); if (!best || c < best.c) best = { id: n.id, c }; } return best && best.id; }
+function lgTag(b, n) { // the little label under a node
+  const l = lgLv(lgKey(b, n.id)); if (l >= lgMax(n)) return ['✓ Maxed', 'mx'];
+  const c = lgPrice(n, l), p = lgState().pts || 0; if (!lgPrereqOk(b, n)) return [`${icon('lock', 13)} ${c}`, 'lk'];
+  return p >= c ? [`${icon('star', 14)} ${c}`, 'ok'] : [`${c - p} Legacy to go`, 'far'];
+}
+function lgBranchTabs() {
+  return `<div class="lgtabs">${LG_BRANCHES().map(b => `<button data-act="lgbr" data-k="${b.key}" class="${lgBranch === b.key ? 'on' : ''}" style="--bc:${b.col}" aria-label="${esc(b.name)}">${icon(b.key === 'g' ? 'brief' : b.key === 'so' ? 'star' : SPORT[b.sp].icon, 22)}<span>${esc(b.name)}</span>${b.key !== lgBranch && lgNextUp(b.key) ? '<em></em>' : ''}</button>`).join('')}</div>`;
+}
 function hofHTML() {
-  const L = lgState(), rk = lgRank(), v = lgRunValue(), nx = RANKS[rk + 1];
-  let h = `<div class="hofTop"><div class="hofPts"><b>${icon('star', 22)} ${L.pts || 0}</b><span>Legacy to spend</span></div>
-    <div class="hofRank" style="--rc:${RANKS[rk].col}"><b>${RANKS[rk].name}</b><span>${L.earned || 0} earned${nx ? ` · ${nx.name} at ${nx.at}` : ''}</span></div></div>
-    ${lpShelfHTML()}<button class="btn wide ${lgCanRetire() ? 'red' : 'no'}" data-act="retire">${lgCanRetire() ? `Retire now for +${v + lgRunBonus()} Legacy` : `Retire at ${LG_MIN} Legacy (this run: ${v})`}</button>
-    <div class="note tiny" style="margin-top:10px">Scroll around the tree. Tap a node to see it and buy it.</div><div class="hofWrap"><div class="hofTree" style="width:${LG_BRANCHES().length * LG_BRW}px;height:${5 * LG_ROWH + 70}px">`;
-  let lines = '';
-  LG_BRANCHES().forEach((br, bi) => {
-    const ox = bi * LG_BRW + 16, pos = n => [ox + 30 + n.col * LG_COLW + 29, 52 + n.row * LG_ROWH + 29];
-    h += `<div class="hofBr" style="left:${ox}px;--bc:${br.col}">${esc(br.name)}</div>`;
-    for (const n of br.nodes) {
-      const key = lgKey(br.key, n.id), l = lgLv(key), mx = n.cost.length, ok = lgPrereqOk(br.key, n), [cx, cy] = pos(n);
-      const parents = n.needN ? n.need : n.need; for (const p of parents) { const pn = br.nodes.find(q => q.id === p), [px, py] = pos(pn); lines += `<line x1="${px}" y1="${py}" x2="${cx}" y2="${cy}" class="${lgLv(lgKey(br.key, p)) > 0 ? 'on' : ''}"/>`; }
-      const st = l >= mx ? 'max' : l > 0 ? 'own' : ok ? 'open' : 'lock', afford = l < mx && ok && (L.pts || 0) >= n.cost[l];
-      h += `<button class="hofN ${st} ${n.kind === 'Keystone' ? 'key' : ''} ${afford ? 'buy' : ''}" style="left:${cx - 29}px;top:${cy - 29}px;--bc:${br.col}" data-act="lgnode" data-k="${key}">${icon(st === 'lock' ? 'lock' : n.icon, 26)}<i>${mx > 1 ? `${l}/${mx}` : l ? '✓' : n.cost[0]}</i></button>`;
-    }
-  });
-  h += `<svg class="hofLines" width="${LG_BRANCHES().length * LG_BRW}" height="${5 * LG_ROWH + 70}">${lines}</svg></div></div>`;
-  return h;
+  const L = lgState(), rk = lgRank(), v = lgRunValue(), nx = RANKS[rk + 1], br = LG_BRANCHES().find(b => b.key === lgBranch) || LG_BRANCHES()[0];
+  let h = `<div class="hofTop"><div class="hofPts"><b>${icon('star', 22)} ${(L.pts || 0).toLocaleString('en-US')}</b><span>Legacy to spend</span></div>
+    <div class="hofRank" style="--rc:${RANKS[rk].col}"><b>${RANKS[rk].name}</b><span>${(L.earned || 0).toLocaleString('en-US')} earned${nx ? ` · ${nx.name} at ${nx.at.toLocaleString('en-US')}` : ''}</span></div></div>
+    ${lpShelfHTML()}<button class="btn wide ${lgCanRetire() ? 'red' : 'no'}" data-act="retire">${lgCanRetire() ? `Retire now for +${v + lgRunBonus()} Legacy` : `Retire at ${LG_MIN} Legacy (this run: ${v})`}</button>${lgBranchTabs()}`;
+  if (br.key === 'so') return h + showoffHTML();
+  const rows = Math.max(...br.nodes.map(n => n.row)) + 1, X = n => (n.col + 0.5) / 3 * 100, H = rows * LG_ROWH + 14, up = lgNextUp(br.key);
+  let lines = '', nodes = '';
+  for (const n of br.nodes) {
+    const key = lgKey(br.key, n.id), l = lgLv(key), mx = lgMax(n), ok = lgPrereqOk(br.key, n), y = n.row * LG_ROWH + 38;
+    for (const p of n.need) { const pn = br.nodes.find(q => q.id === p); lines += `<line x1="${X(pn).toFixed(2)}" y1="${pn.row * LG_ROWH + 104}" x2="${X(n).toFixed(2)}" y2="${y - 34}" class="${lgLv(lgKey(br.key, p)) > 0 ? 'on' : ''}" vector-effect="non-scaling-stroke"/>`; }
+    const st = l >= mx ? 'max' : l > 0 ? 'own' : ok ? 'open' : 'lock', [tx, tc] = lgTag(br.key, n);
+    nodes += `<button class="lgN ${st}${n.kind === 'Keystone' || n.kind === 'Endless' ? ' key' : ''}${up === n.id ? ' next' : ''}" style="left:${X(n)}%;top:${y - 32}px;--bc:${br.col}" data-act="lgnode" data-k="${key}"><span class="c">${icon(st === 'lock' ? 'lock' : n.icon, 28)}${mx > 1 ? `<i>${n.endless ? l : `${l}/${mx}`}</i>` : ''}</span><b>${n.name}</b><small class="${tc}">${tx}</small></button>`;
+  }
+  return h + `<div class="lgTree" style="height:${H}px"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none">${lines}</svg>${nodes}</div>`;
 }
 function lgNodeModal(key) {
-  const { d, b, sp } = lgDef(key), l = lgLv(key), mx = d.cost.length, ok = lgPrereqOk(b, d), L = lgState(), c = l < mx ? d.cost[l] : 0;
-  const needTxt = d.needN ? `Needs ${d.needN} other Front Office nodes` : `Needs ${d.need.map(p => (b === 'g' ? LG_GENERAL : LG_SPORT).find(q => q.id === p).name).join(' and ')}`;
-  const body = `<p class="sub">${d.kind}${sp ? ' · ' + (SPORT[sp].team === 'Pixel Plex' ? 'Hockey' : SPORT[sp].team) : ' · Front Office'}${mx > 1 ? ` · level ${l}/${mx}` : ''}</p>
-    <p>${l ? `<b>Now:</b> ${d.fx(l, sp)}<br>` : ''}${l < mx ? `<b>${l ? 'Next' : 'Gives'}:</b> ${d.fx(l + 1, sp)}` : '<b>Maxed out</b>'}</p>${!ok && l < mx ? `<p class="sub">${needTxt}</p>` : ''}`;
-  const btns = l < mx && ok ? [{ label: `${icon('star', 18)} ${c} Legacy`, cls: L.pts >= c ? '' : 'no', fn: () => { if (lgBuy(key)) renderSheet(); } }, { label: 'Close', cls: 'navy' }] : [{ label: 'Close', cls: 'navy' }];
-  modal(d.name, body, btns);
+  const { d, b, sp } = lgDef(key), l = lgLv(key), mx = lgMax(d), ok = lgPrereqOk(b, d), L = lgState(), c = l < mx ? lgPrice(d, l) : 0;
+  const needTxt = b === 'so' ? `Opens at ${RANKS[SO_RANK].name} rank` : d.needN ? `Needs ${d.needN} other Front Office upgrades` : `Needs ${d.need.map(p => lgNodes(b).find(q => q.id === p).name).join(' and ')}`;
+  const look = d.theme || d.badge, body = `${b === 'so' ? `<div class="soBig">${soArt(d, 96)}</div>` : ''}<p class="sub">${d.kind}${sp ? ' · ' + (SPORT[sp].team === 'Pixel Plex' ? 'Hockey' : SPORT[sp].team) : b === 'so' ? '' : ' · Front Office'}${mx > 1 ? ` · level ${l}${d.endless ? '' : '/' + mx}` : ''}</p>
+    <p>${l && b !== 'so' ? `<b>Now:</b> ${d.fx(l, sp)}<br>` : ''}${b === 'so' ? d.fx() : l < mx ? `<b>${l ? 'Next' : 'Gives'}:</b> ${d.fx(l + 1, sp)}` : '<b>Maxed out</b>'}</p>${!ok && l < mx ? `<p class="sub">${needTxt}</p>` : ok && l < mx && L.pts < c ? `<p class="sub"><b>${c - L.pts} Legacy to go</b></p>` : ''}`;
+  const btns = [];
+  if (l < mx && ok) btns.push({ label: `${icon('star', 18)} ${c} Legacy`, cls: L.pts >= c ? '' : 'no', fn: () => { if (lgBuy(key)) renderSheet(); } });
+  if (look && l < mx) btns.push({ label: 'Try it for 8 seconds', cls: 'blue', fn: () => styleTry(d) });
+  if (b === 'so' && l) btns.push(d.id === 'fountain' ? { label: 'Show me', cls: 'blue', fn: () => plazaShow('fountain') } : { label: 'Change it in Settings', cls: 'blue', fn: () => openSheet('settings') });
+  btns.push({ label: 'Close', cls: 'navy' }); modal(d.name, body, btns);
 }
 // tier 6 venue decorations from the tree (retired number, statue, gold trim), added after a venue is built
 function addLegacyDecor(nv, sp) {
@@ -7258,6 +7763,127 @@ function addLegacyDecor(nv, sp) {
     glowBox(B, GL, 1.8, 0.1, 1.8, '#ffc93c', '#fff1a8', sx, 1.1, sz);
   }
   if (any) { nv.group.add(B.build(MAT.venue)); const gl = GL.build(MAT.glow, false); nv.group.add(gl); }
+}
+// ===== v2.3 PLAZA: the owner statue, the trophy fountain, the Golden Fan, the level-up picture and the one-time 2.3 letter =====
+const PLAZA = { sx: 67.6, sz: -20.5, fx: 67.6, fz: -31.8, group: null, water: null, st: 0 };
+// gold that still reads as gold at night
+const GOLD_MAT = new THREE.MeshLambertMaterial({ vertexColors: true }); GOLD_MAT.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n  totalEmissiveRadiance += diffuseColor.rgb * 0.42;'); };
+const statueOn = () => lgLv('so.statue') > 0, fountainOn = () => lgLv('so.fountain') > 0;
+const leagueTitlesN = () => SPORTS.reduce((a, sp) => a + (lpTitles(sp) || 0), 0);
+// a gold owner in a suit. k = size (grows with rank), pose = 0..3
+function ownerFigure(B, x, y, z, k, pose) {
+  const G1 = '#ffc93c', G2 = '#ffe07a', G3 = '#d99a1e', G4 = '#a86f10', b = (w, h, d, c, px, py, pz) => B.box(w * k, h * k, d * k, c, x + px * k, y + py * k, z + pz * k);
+  const limb = (x0, y0, x1, y1, pz, w, c) => { const dx = x1 - x0, dy = y1 - y0; B.add(G.box, c, x + (x0 + x1) / 2 * k, y + (y0 + y1) / 2 * k, z + pz * k, 0, w * k, (Math.hypot(dx, dy) + w * 0.6) * k, w * k, 0, Math.atan2(-dx, dy)); };
+  for (const s of [-1, 1]) { b(0.62, 0.3, 0.95, G4, s * 0.4, 0, 0.12); b(0.55, 1.35, 0.6, G3, s * 0.4, 0.25, 0); }
+  b(1.65, 1.6, 0.85, G1, 0, 1.55, 0); b(1.75, 0.35, 0.92, G1, 0, 2.85, 0); b(0.5, 1.2, 0.1, G2, 0, 1.9, 0.44); b(0.2, 1.05, 0.14, G4, 0, 1.95, 0.48); // jacket, shirt, tie
+  for (const s of [-1, 1]) b(0.18, 1.2, 0.12, G3, s * 0.34, 1.9, 0.45);
+  b(0.4, 0.2, 0.4, G2, 0, 3.2, 0); b(0.95, 0.95, 0.9, G2, 0, 3.35, 0); b(1.05, 0.32, 1.0, G4, 0, 4.15, -0.03); b(1.05, 0.6, 0.25, G4, 0, 3.65, -0.45); // head and hair
+  for (const s of [-1, 1]) b(0.14, 0.18, 0.08, G4, s * 0.22, 3.8, 0.45); b(0.4, 0.09, 0.08, G4, 0, 3.52, 0.45);
+  const cup = (cx, cy, cz) => { b(0.5, 0.18, 0.5, G4, cx, cy, cz); b(0.2, 0.35, 0.2, G3, cx, cy + 0.18, cz); b(0.85, 0.7, 0.7, G2, cx, cy + 0.5, cz); b(1.0, 0.14, 0.8, '#fff3b0', cx, cy + 1.18, cz); for (const s of [-1, 1]) { b(0.14, 0.5, 0.2, G3, cx + s * 0.62, cy + 0.6, cz); b(0.24, 0.12, 0.2, G3, cx + s * 0.52, cy + 1.02, cz); } };
+  if (pose === 1) { for (const s of [-1, 1]) { limb(s * 1.0, 3.0, s * 1.05, 4.1, 0.05, 0.45, G1); limb(s * 1.05, 4.1, s * 0.45, 4.95, 0.05, 0.4, G1); b(0.4, 0.35, 0.4, G2, s * 0.42, 4.9, 0.05); } cup(0, 5.1, 0.05); }
+  else if (pose === 2) { limb(1.0, 2.95, 1.75, 4.0, 0, 0.45, G1); limb(1.75, 4.0, 2.45, 5.05, 0, 0.4, G1); b(0.38, 0.38, 0.38, G2, 2.55, 5.05, 0); limb(2.6, 5.4, 2.9, 5.9, 0, 0.16, G2); limb(-1.0, 2.95, -1.6, 2.2, 0, 0.45, G1); limb(-1.6, 2.2, -0.95, 1.7, 0.1, 0.4, G1); }
+  else if (pose === 3) for (const s of [-1, 1]) { limb(s * 0.95, 2.95, s * 1.95, 3.0, 0, 0.55, G1); limb(s * 1.95, 3.0, s * 1.75, 4.15, 0, 0.45, G1); b(0.6, 0.3, 0.55, G2, s * 1.45, 3.2, 0); b(0.48, 0.48, 0.48, G2, s * 1.65, 4.15, 0); }
+  else { for (const s of [-1, 1]) limb(s * 1.02, 2.95, s * 1.12, 2.1, 0.1, 0.46, G1); limb(-1.1, 2.12, 0.75, 2.5, 0.62, 0.38, G1); limb(1.1, 2.12, -0.75, 2.42, 0.78, 0.38, G2); b(0.34, 0.34, 0.34, G2, 0.85, 2.45, 0.68); b(0.34, 0.34, 0.34, G2, -0.88, 2.35, 0.78); }
+}
+function miniCup(B, x, y, z, s) { B.box(0.5 * s, 0.14 * s, 0.5 * s, '#7a4b2a', x, y, z); B.box(0.16 * s, 0.26 * s, 0.16 * s, '#d99a1e', x, y + 0.14 * s, z); B.box(0.6 * s, 0.5 * s, 0.5 * s, '#ffc93c', x, y + 0.4 * s, z); B.box(0.7 * s, 0.1 * s, 0.58 * s, '#fff0a8', x, y + 0.9 * s, z); for (const k of [-1, 1]) B.box(0.1 * s, 0.34 * s, 0.14 * s, '#d99a1e', x + k * 0.42 * s, y + 0.48 * s, z); }
+function buildPlaza() {
+  if (PLAZA.group) { scene.remove(PLAZA.group); PLAZA.group.traverse(o => { if (o.geometry && o.geometry !== _dGeo) o.geometry.dispose(); }); PLAZA.group = null; PLAZA.water = null; }
+  if (!lgHallOpen() || !(statueOn() || fountainOn())) return;
+  const B = new Builder(), GL = new Builder(), AU = new Builder(), rk = lgRank(), g = new THREE.Group();
+  B.box(9.6, 0.08, 23, '#d8d0bf', 67.6, 0.01, -26.5); for (let i = 0; i < 6; i++) B.box(9.6, 0.02, 0.18, '#c6bca6', 67.6, 0.09, -36.5 + i * 4);
+  if (statueOn()) {
+    const x = PLAZA.sx, z = PLAZA.sz, k = 1.15 + 0.2 * rk, ph = 1.6 + 0.3 * rk, w = 3.2 + 0.45 * rk;
+    B.box(w + 1.6, 0.35, w + 1.6, '#cfc0a0', x, 0.08, z); B.box(w + 0.8, 0.35, w + 0.8, '#e3d6bb', x, 0.43, z); B.box(w, ph, w, '#e3d6bb', x, 0.78, z); B.box(w + 0.4, 0.3, w + 0.4, '#cfc0a0', x, 0.78 + ph, z);
+    B.box(w * 0.7, ph * 0.5, 0.12, '#1c2541', x, 0.78 + ph * 0.25, z + w / 2 + 0.02); B.box(w * 0.7, 0.12, 0.14, RANKS[rk].col, x, 0.78 + ph * 0.75, z + w / 2 + 0.03); B.box(w * 0.5, 0.14, 0.16, '#ffc93c', x, 0.78 + ph * 0.45, z + w / 2 + 0.03);
+    ownerFigure(AU, x, 1.08 + ph, z, k, styleState().pose || 0);
+    for (const s of [-1, 1]) glowBox(B, GL, 0.4, 0.35, 0.4, '#e9eef3', '#fff1b0', x + s * (w / 2 + 0.55), 0.8, z + w / 2 + 0.5);
+    PLAZA.top = 1.08 + ph + 6 * k;
+  }
+  if (fountainOn()) {
+    const x = PLAZA.fx, z = PLAZA.fz, n = leagueTitlesN();
+    B.add(G.cyl, '#cfc0a0', x, 0.25, z, 0, 9, 0.4, 9); B.add(G.cyl, '#e3d6bb', x, 0.65, z, 0, 7.4, 0.7, 7.4); GL.add(G.disc, '#5cc8f2', x, 1.02, z, 0, 6.6, 6.6, 1, -Math.PI / 2);
+    B.add(G.cyl, '#e3d6bb', x, 1.7, z, 0, 1.3, 1.6, 1.3); B.add(G.cyl, '#cfc0a0', x, 2.6, z, 0, 4, 0.4, 4); GL.add(G.disc, '#7fd8f8', x, 2.82, z, 0, 3.5, 3.5, 1, -Math.PI / 2);
+    B.add(G.cyl, '#e3d6bb', x, 3.4, z, 0, 0.8, 1.2, 0.8); B.add(G.cyl, '#cfc0a0', x, 4.1, z, 0, 2, 0.3, 2); miniCup(AU, x, 4.25, z, 1.9);
+    // one trophy for every League title: first around the edge, then on the middle bowl, then a second ring outside
+    const ring = (from, cnt, r, y, s) => { for (let i = 0; i < Math.min(cnt, n - from); i++) { const a = i / cnt * Math.PI * 2 + 0.6; if (y < 1) B.box(0.62, 0.5, 0.62, '#cfc0a0', x + Math.cos(a) * r, 0.45, z + Math.sin(a) * r); miniCup(AU, x + Math.cos(a) * r, y < 1 ? 0.95 : y, z + Math.sin(a) * r, s); } };
+    ring(0, 16, 4.0, 0.5, 1.1); ring(16, 8, 1.6, 2.8, 0.8); ring(24, 20, 4.75, 0.6, 0.9);
+    const m = new THREE.InstancedMesh(new THREE.BoxGeometry(0.16, 0.22, 0.16), new THREE.MeshBasicMaterial({ color: 0xc9f1ff }), 44); m.frustumCulled = false; m.position.set(x, 0, z); g.add(m); PLAZA.water = m; PLAZA.titles = n;
+  }
+  g.add(B.build(MAT.venue), AU.build(GOLD_MAT), GL.build(MAT.glow, false)); scene.add(g); PLAZA.group = g;
+}
+let plzAcc = 0, plzShow = 0;
+function updatePlaza(dt) {
+  if ((plzAcc += dt) > 2) { plzAcc = 0; if (PLAZA.water && leagueTitlesN() !== PLAZA.titles) buildPlaza(); }
+  if (PLAZA.water && CAM.zoom < 80 && Math.hypot(CAM.tx - PLAZA.fx, CAM.tz - PLAZA.fz) < CAM.zoom + 10) {
+    const A = PLAZA.water.instanceMatrix.array, t = performance.now() / 1000;
+    for (let i = 0; i < 44; i++) { const up = i < 16, a = i * 2.4, p = (t * (up ? 0.9 : 0.75) + i * 0.381) % 1, r0 = up ? 0.9 : 1.85, r1 = up ? 1.7 : 3.1, y0 = up ? 4.2 : 2.8, y1 = up ? 2.8 : 1, r = r0 + (r1 - r0) * p, y = y0 + (y1 - y0) * p + Math.sin(p * Math.PI) * 0.55; A.set([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, Math.cos(a) * r, y, Math.sin(a) * r, 1], i * 16); }
+    PLAZA.water.instanceMatrix.needsUpdate = true;
+  }
+  if (plzShow > 0) { const b = Math.ceil(plzShow / 0.45); plzShow -= dt; if (Math.ceil(plzShow / 0.45) !== b) fireworks(PLAZA.fx + rand(-4, 4), rand(9, 14), PLAZA.fz + rand(-3, 3), 1); }
+}
+const plazaHit = g => !PLAZA.group ? '' : statueOn() && Math.abs(g.x - PLAZA.sx) < 3.6 && Math.abs(g.z - PLAZA.sz) < 4.6 ? 'statue' : fountainOn() && Math.hypot(g.x - PLAZA.fx, g.z - PLAZA.fz) < 5.2 ? 'fountain' : '';
+function plazaTap(k) {
+  if (k === 'fountain') { const n = leagueTitlesN(); plzShow = 2.7; cheerT = 2.4; sfx('cheer'); fireworks(PLAZA.fx, 11, PLAZA.fz, 1); toast(n ? `${n} League title${n > 1 ? 's' : ''} and counting!` : 'Win a League title to add your first trophy'); }
+  if (k === 'statue') { sfx('star'); toast(`${complexName()}'s owner, ${RANKS[lgRank()].name} rank`); }
+}
+function plazaShow(k) { closeSheet(); CAM.goal = k === 'fountain' ? { x: PLAZA.fx + 2, z: PLAZA.fz + 4, zoom: 26 } : { x: PLAZA.sx, z: PLAZA.sz - 7, zoom: 36 }; if (k === 'fountain') setTimeout(() => plazaTap('fountain'), 900); }
+
+// ---- Golden Fan: strolls along the walk in front of the venue you are looking at ----
+const GF_EVERY = [0, 480, 360, 240], GF_PAY = 120;
+const GF = { t: 0, p: null, x0: 0, x1: 0, leg: 0, tr: 0, el: null };
+function gfSpawn() {
+  const sp = nearestSport(), p = PLOTS[sp], z = sp === 'hockey' || sp === 'football' ? 22.5 : p.z + p.d / 2 + 1.3, flip = Math.random() < 0.5;
+  GF.x0 = p.x - p.w / 2 + 1; GF.x1 = p.x + p.w / 2 - 1; if (flip) [GF.x0, GF.x1] = [GF.x1, GF.x0]; GF.leg = 0; GF.z = z;
+  GF.p = spawn('gold', { x: GF.x0, z, y: groundY(GF.x0, z), s: 1.75, shirt: '#ffd23f', pants: '#f4b400', skin: '#ffe9a0', hair: '#fff6c2', goat: true });
+  if (GF.p) { sfx('star'); hintOnce('gfan', 'See the glowing fan out front? That is a <strong>Golden Fan</strong>. Tap them before they wander off and they pay 2 minutes of income.'); }
+}
+function gfGone() { if (GF.p) despawn(GF.p); GF.p = null; GF.t = 0; if (GF.el) GF.el.style.display = 'none'; }
+function gfCollect() {
+  if (!GF.p) return; const amt = Math.max(1, C.inc * GF_PAY), sc = toScreen(GF.p.x, 2, GF.p.z);
+  S.cash += amt; S.stats.earned += amt; S.stats.goldFans = (S.stats.goldFans || 0) + 1; for (let i = 0; i < 26; i++) { const a = rand(0, 6.28), v = rand(1.5, 4); fxPart(i % 2 ? '#ffd23f' : '#fff3b0', GF.p.x, 1.4, GF.p.z, Math.cos(a) * v, rand(2, 6), Math.sin(a) * v, 1, 0.2, 9); }
+  flyCoins(sc.x, sc.y, 9); floatText(sc.x, sc.y - 30, '+' + money(amt), 'g'); sfx('coin'); sfx('levelup'); cheerT = 1.2; gfGone(); updateHUD(); saveSoon();
+}
+function updateGoldenFan(dt) {
+  const l = lgLv('golden'); if (!l || MG) { if (GF.p) gfGone(); return; }
+  if (!GF.p) { GF.t += dt; if (GF.t >= GF_EVERY[l] && !uiOpen() && S.tut >= TUT_DONE) gfSpawn(); return; }
+  const p = GF.p, tx = GF.leg % 2 ? GF.x0 : GF.x1; p.bob = Math.abs(Math.sin(performance.now() / 110)) * 0.12; p.y = groundY(p.x, p.z);
+  if (moveTo(p, tx, GF.z, 2.1, dt) && ++GF.leg >= 3) { gfGone(); return; }
+  if ((GF.tr += dt) > 0.09) { GF.tr = 0; fxPart(pick(['#ffd23f', '#fff3b0', '#ffe27a']), p.x + rand(-0.4, 0.4), rand(0.3, 2.1), p.z + rand(-0.4, 0.4), 0, 0.5, 0, 0.9, 0.17, 0.2); }
+  if (!GF.el) { GF.el = document.createElement('button'); GF.el.id = 'gfan'; GF.el.setAttribute('aria-label', 'Golden Fan'); GF.el.onclick = () => { auInit(); gfCollect(); }; $('#labels').appendChild(GF.el); }
+  const sc = toScreen(p.x, 1.2, p.z); place(GF.el, sc, sc.vis && !uiOpen(), '-50%');
+}
+
+// ---- a small picture of a venue for the level-up card: the real venue, drawn once off screen ----
+function venuePic(sp, t, w = 150, h = 92) {
+  let tgt = null, nv = null;
+  try {
+    const T = TIERS_BY[sp][t], n = Math.round(T.max * 0.7), p = PLOTS[sp], sc2 = new THREE.Scene(); sc2.background = new THREE.Color(0x79c25f);
+    COL_MAP = venueColMap(sp); try { nv = SPORT[sp].build(t, { seats: n, tickets: n, food: n, merch: n, lights: n, ice: n }); } finally { COL_MAP = null; }
+    if (nv.group.parent) nv.group.parent.remove(nv.group);
+    const hm = new THREE.HemisphereLight(0xf2f8ff, 0x9aa98a, 1.5), sn = new THREE.DirectionalLight(0xfff4e0, 1.35); sn.position.set(p.x - 45, 90, p.z + 28); sn.target.position.set(p.x, 0, p.z); sc2.add(nv.group, hm, sn, sn.target); sc2.updateMatrixWorld(true);
+    const z = SPORT[sp].home[t] * 0.8, c2 = new THREE.OrthographicCamera(-z * w / h / 2, z * w / h / 2, z / 2, -z / 2, 1, 700), cp = Math.cos(CAM.pitch);
+    c2.position.set(p.x + Math.sin(CAM.yaw) * cp * 250, Math.sin(CAM.pitch) * 250, p.z + Math.cos(CAM.yaw) * cp * 250); c2.lookAt(p.x, 1, p.z);
+    tgt = new THREE.WebGLRenderTarget(w, h); const auto = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false; renderer.setRenderTarget(tgt); renderer.render(sc2, c2); renderer.shadowMap.autoUpdate = auto;
+    const px = new Uint8Array(w * h * 4); renderer.readRenderTargetPixels(tgt, 0, 0, w, h, px); renderer.setRenderTarget(null);
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const im = cv.getContext('2d').createImageData(w, h);
+    for (let y = 0; y < h; y++) im.data.set(px.subarray((h - 1 - y) * w * 4, (h - y) * w * 4), y * w * 4); for (let i = 3; i < im.data.length; i += 4) im.data[i] = 255;
+    cv.getContext('2d').putImageData(im, 0, 0); return cv.toDataURL('image/png');
+  } catch (e) { console.error('venue picture', e); return ''; } finally { renderer.setRenderTarget(null); if (tgt) tgt.dispose(); if (nv && nv.group) nv.group.traverse(o => { if (o.geometry && o.geometry !== _dGeo) o.geometry.dispose(); }); }
+}
+
+// ---- once after the update: open "earn money" goals fit the new income, and a letter explains what changed ----
+function goals23Fix() {
+  if (!S.goals23) return; delete S.goals23; calc();
+  for (const [list, id, secs, min] of [[S.missions.daily, 'earn', 900, 200], [S.missions.weekly, 'wEarn', 10800, 1000]]) for (const d of list || []) if (d.id === id && !d.claimed) d.target = Math.min(d.target, Math.max(min, Math.ceil(C.inc * secs)));
+}
+function letter23() {
+  const n = S.legacy && S.legacy.note23; if (!n) return; delete S.legacy.note23; save();
+  modal('Built to Last', `<p>The game now lasts longer, so your boosts are smaller and your Hall of Fame starts fresh.</p>
+    <div class="sline"><b>Smaller boosts</b>Athletes now top out near x3 and the Legacy tree at x2. Venues earn half as much. Chemistry is gone.</div>
+    <div class="sline"><b>Full refund</b>Every Hall of Fame upgrade is refunded, so you can pick again. Venues you already built stay for this run.</div>
+    <div class="sline"><b>Your points on the new scale</b><span class="n23">${n.old ? `${n.old.toLocaleString('en-US')} → ` : ''}<b>${n.pts.toLocaleString('en-US')} Legacy</b> to spend</span></div>
+    <p class="sub">You keep your ${RANKS[lgRank()].name} rank, cards, gems, titles and albums.</p>`,
+    [{ label: 'Spend my Legacy', fn: () => { openSheet('hof'); $('#sheet').classList.add('full'); } }, { label: 'Later', cls: 'navy' }]);
 }
 // ===== v2.1 COLLECTION: Spirit, shiny polish, GOATs and the Hall of Fame pack, albums, Collection Score, Depth bonus =====
 // Card levels are gone. Duplicates turn into Spirit (one pool for every sport). Spirit buys shiny polish (+20% star power)
@@ -7300,7 +7926,7 @@ function colIncMul(sp) { if (!COLC) colCalc(); const d = COLC.sp[sp] || { depth:
 let albumQ = [];
 function colCheckAlbum(sp) {
   const c = colState(); if (c.albums[sp] || !albumDone(sp)) return;
-  const L = lgState(), avg = L.retires ? (L.earned || 0) / L.retires : lgRunValue(), lg = Math.max(6, Math.round(avg * 0.5));
+  const L = lgState(), lg = Math.max(1, Math.round(lgRunValue() * 0.1)); // v2.3: a tenth of what this run is worth (the lifetime average could pay thousands)
   c.albums[sp] = Date.now(); colAddSpirit(ALBUM_SPIRIT); L.pts = (L.pts || 0) + lg;
   albumQ.push({ sp, lg });
 }
@@ -8131,8 +8757,10 @@ function lpHud() {
   if (sheetId === 'league') document.querySelectorAll('[data-lpcd]').forEach(el => { const t = +el.dataset.lpcd - Date.now(); el.textContent = t > 0 ? mmss(t) : 'any second'; });
   lpMomCheck();
 }
+// v2.3: news only from the sport you are looking at (the open page's sport, or the nearest venue)
+const viewedSport = () => sheetId && ['roster', 'staff', 'book', 'draft', 'venue', 'league'].includes(sheetId) ? sheetSport : nearestSport();
 function lpToast(e) {
-  if (MG || lpCardOpen) return; let box = $('#lpToasts'); if (!box) { box = document.createElement('div'); box.id = 'lpToasts'; body.appendChild(box); }
+  if (MG || lpCardOpen || e.sp !== viewedSport()) return; let box = $('#lpToasts'); if (!box) { box = document.createElement('div'); box.id = 'lpToasts'; body.appendChild(box); }
   const el = document.createElement('button'), r = lpRival(e.sp, e.tm), [c1] = teamCols(e.sp);
   el.className = 'lpT ' + (e.w ? 'win' : 'loss'); el.style.setProperty('--tc', c1);
   el.innerHTML = `<span class="lpTi">${icon(SPORT[e.sp].icon, 22)}</span><span><b>${e.w ? 'WIN' : 'LOSS'} ${e.us}-${e.them}${e.ot ? ' (OT)' : ''}</b><small>vs ${esc(r[0])}${e.po ? ' · ' + LP_ROUND_NAME[e.po] : ''}</small></span>`;
@@ -8204,12 +8832,12 @@ function lpHTML() {
     h += `<div class="vhead"><div class="stat"><b>${nT}</b><span>title${nT === 1 ? '' : 's'}</span></div><div class="stat"><b>+${Math.round(ban * 100)}%</b><span>banners</span></div><div class="stat"><b>+${(lu * 100).toFixed(1).replace('.0', '')}%</b><span>lineup fit</span></div></div>`;
     h += `<div class="note tiny">Each title hangs a banner: +1% ${SPORT[sp].name.toLowerCase()} income, up to +5%. A title also pays ${LP_TITLE_GEMS} gems and a ${SPORT[sp].name.toLowerCase()} Pro pack. Regular games pay nothing.</div>`;
     const L = lpState(), def = LP_DEF[sp], mine = Object.keys(L.ath).filter(id => ATH[id] && ATH[id].sport === sp && L.ath[id].sn === q.n && S.athletes[id]);
-    if (mine.length && q.n) h += `<div class="lpldr"><b>Season leaders</b>${def.stats.map(([k, nm], i) => { const ok = id => lpLabels(sp, ATH[id].pos, def)[i][0] === k && lpAthRec(id), best = mine.filter(ok).sort((a, b) => L.ath[b].s[i] - L.ath[a].s[i])[0]; return best && L.ath[best].s[i] ? `<span>${nm}: <b>${esc(ATH[best].name)}</b> ${L.ath[best].s[i]}</span>` : ''; }).join('')}</div>`; // v2.2.1: only athletes who record this stat
+    if (mine.length && q.n) h += `<div class="lpldr lead"><b>Season leaders</b><div>${def.stats.map(([k, nm], i) => { const ok = id => lpLabels(sp, ATH[id].pos, def)[i][0] === k && lpAthRec(id), best = mine.filter(ok).sort((a, b) => L.ath[b].s[i] - L.ath[a].s[i])[0]; return best && L.ath[best].s[i] ? `<span><em>${L.ath[best].s[i]} ${nm}</em><b>${esc(ATH[best].name)}</b></span>` : ''; }).join('')}</div></div>`; // v2.2.1: only athletes who record this stat
     const rvs = Object.keys(q.rv).map(Number); if (rvs.length) h += `<div class="lpldr"><b>Rivals</b>${rvs.map(t => `<span>${esc(lpRival(sp, t)[0])} · ${q.rvPaid[t] === q.n ? 'beaten this season' : 'beat them for a revenge bonus'}</span>`).join('')}</div>`;
   }
-  const L = lpState(); h += `<h4 class="lpih">Results ${L.inbox.length ? `<small>all sports, newest first</small>` : ''}</h4>`;
-  if (!L.inbox.length) h += '<div class="note">No games played yet. Results land here and on the LEAGUE button.</div>';
-  for (let i = 0; i < L.inbox.length; i++) { const e = L.inbox[i], r = lpRival(e.sp, e.tm);
+  const L = lpState(), here = L.inbox.filter(e => e.sp === sp).length; h += `<h4 class="lpih">Results ${here ? `<small>${SPORT[sp].name.toLowerCase()}, newest first</small>` : ''}</h4>`;
+  if (!here) h += '<div class="note">No games played yet. Results land here and on the LEAGUE button.</div>';
+  for (let i = 0; i < L.inbox.length; i++) { const e = L.inbox[i], r = lpRival(e.sp, e.tm); if (e.sp !== sp) continue;
     h += `<div class="row lpres${e.read ? '' : ' new'}" data-act="lp" data-do="res" data-i="${i}"><span class="tile" style="background:${teamCols(e.sp)[0]}">${icon(SPORT[e.sp].icon, 30)}</span><div class="mid"><div class="nm"><span class="tag ${e.w ? 'w' : 'l'}">${e.w ? 'W' : 'L'}</span> ${e.us}-${e.them}${e.ot ? ' OT' : ''} vs ${esc(r[0])}${e.read ? '' : ' <span class="tag new">NEW</span>'}${e.end === 'title' ? ' <span class="tag gold">CHAMPS</span>' : ''}</div><div class="sub">${e.po ? LP_ROUND_NAME[e.po] : `${SPORT[e.sp].name} · game ${e.gi}`} · season ${e.n}${e.rv ? ' · revenge!' : ''}</div></div></div>`; }
   return h;
 }
@@ -8784,10 +9412,10 @@ function focusVenue(sp, home) {
   const t = S[sp].tier, R = v.R, topB = $('#top').getBoundingClientRect().bottom + 6;
   let bottom, size;
   if (home) { bottom = $('#tabs').getBoundingClientRect().top - 10; size = SPORT[sp].home[t]; }
-  else { const sh = $('#sheet'); bottom = innerHeight - parseFloat(getComputedStyle(sh).bottom) - sh.offsetHeight - 8; size = SPORT[sp].sheet[t]; }
+  else { const sh = $('#sheet'); bottom = viewH() - parseFloat(getComputedStyle(sh).bottom) - sh.offsetHeight - 8; size = SPORT[sp].sheet[t]; }
   const band = Math.max(120, bottom - topB), yT = (topB + bottom) / 2;
-  const zoom = clamp(size * innerHeight / band, CAM_LIM.zMin, CAM_LIM.zMax);
-  const dist = (innerHeight / 2 - yT) * zoom / innerHeight / Math.sin(CAM.pitch);
+  const zoom = clamp(size * viewH() / band, CAM_LIM.zMin, CAM_LIM.zMax);
+  const dist = (viewH() / 2 - yT) * zoom / viewH() / Math.sin(CAM.pitch);
   const fx = R.cx, fz = R.cz - SPORT[sp].fz[t];
   CAM.goal = { x: fx + Math.sin(CAM.yaw) * dist, z: fz + Math.cos(CAM.yaw) * dist, zoom };
 }
@@ -8807,7 +9435,7 @@ function openSheet(id, sp) {
   if (sheetId === id && id !== 'venue' && !sp) { closeSheet(); return; }
   sheetId = id; sheetSport = nsp; resetScroll = true; body.classList.add('sheet-open'); freezeMap();
   $('#sheet').classList.toggle('tall', ['pass', 'notes', 'settings', 'missions', 'stats', 'help'].includes(id));
-  $('#sheet').classList.toggle('hudh', HUD_TABS.includes(id) && S.tut >= TUT_DONE); hudFit(); // v2.2.3 (the tutorial keeps the short page: its speech bubble needs the room above)
+  $('#sheet').classList.toggle('hudh', (HUD_TABS.includes(id) || ['pass', 'notes', 'settings', 'missions', 'stats', 'help', 'league'].includes(id)) && S.tut >= TUT_DONE); hudFit(); // v2.2.3 (the tutorial keeps the short page: its speech bubble needs the room above)
   renderSheet(); highlightTab(); sfx('click'); tutEvent('sheet:' + id);
   if (id === 'venue') focusVenue(sheetSport, false);
 }
@@ -8899,7 +9527,7 @@ function venueHTML(sp) {
   for (const k of LINE_KEYS) {
     const l = lv[k], mx = T.max + xtra, maxed = l >= mx, cost = maxed ? 0 : upgradeCostS(sp, t, k, l);
     const gain = maxed ? 0 : incomeFor(sp, t, Object.assign({}, lv, { [k]: l + 1 })) - cv.inc + (C.inc - cv.inc) * CR_K / crMul(); // v1.8.2: the complex rating lifts every other venue too
-    h += `<div class="row"><div class="tile">${icon(SPORT[sp].lineIcon[k], 32)}</div><div class="mid"><div class="nm">${lineName(sp, k, t)}</div><div class="sub">${maxed ? 'Maxed out' : `${LINE_DESC_BY[sp][k]} · <b class="shim">+${money(gain)}/s</b>`}</div><div class="pips">${pips(l, mx, T.max)}</div></div>${maxed ? '<button class="btn max" disabled>MAX</button>' : `<button class="btn mx" data-act="upmax" data-sp="${sp}" data-k="${k}" data-cost="${cost}">Max</button><button class="btn tk" data-act="up" data-sp="${sp}" data-k="${k}" data-cost="${cost}">${ico('cash', 18)}${money(cost)}</button>`}</div>`;
+    h += `<div class="row"><div class="tile">${icon(SPORT[sp].lineIcon[k], 32)}</div><div class="mid"><div class="nm">${lineName(sp, k, t)}</div><div class="sub">${maxed ? 'Maxed out' : `${LINE_DESC_BY[sp][k]} · <b class="shim">+${money(gain)}/s</b>`}</div><div class="pips">${pips(l, mx, T.max)}</div></div>${maxed ? '<button class="btn max" disabled>MAX</button>' : `${lgLv('buymax') ? `<button class="btn mx" data-act="upmax" data-sp="${sp}" data-k="${k}" data-cost="${cost}">Max</button>` : ''}<button class="btn tk" data-act="up" data-sp="${sp}" data-k="${k}" data-cost="${cost}">${ico('cash', 18)}${money(cost)}</button>`}</div>`;
   }
   if (t < tiersOf(sp).length - 1) {
     const nx = tiersOf(sp)[t + 1], c = transformCostS(sp, t), L = lvlInfo().level, okA = allMaxed(sp), okL = L >= nx.req;
@@ -8915,18 +9543,19 @@ function venueHTML(sp) {
 const POS_SPORT = { basketball: { PG: 'point guard', SG: 'shooting guard', SF: 'small forward', PF: 'power forward', C: 'centre' }, baseball: { P: 'pitcher', C: 'catcher', '1B': 'first baseman', '2B': 'second baseman', '3B': 'third baseman', SS: 'shortstop', LF: 'left fielder', CF: 'center fielder', RF: 'right fielder' } };
 const posName = a => (POS_SPORT[a.sport] && POS_SPORT[a.sport][a.pos]) || POS_NAME[a.pos] || 'player'; // v2.0.1: never prints "undefined"
 const POS_NAME = { SP: 'sprinter', HU: 'hurdler', DI: 'distance runner', LJ: 'long jumper', HJ: 'high jumper', PV: 'pole vaulter', TH: 'thrower', RE: 'relay runner', C: 'centre', LW: 'left wing', RW: 'right wing', D: 'defenceman', G: 'goalie', QB: 'quarterback', RB: 'running back', WR: 'wide receiver', TE: 'tight end', OL: 'offensive lineman', DL: 'defensive lineman', LB: 'linebacker', CB: 'cornerback', S: 'safety', K: 'kicker' };
+const spTxt = v => v >= 10 ? Math.round(v) : v.toFixed(1).replace('.0', '');
 function athleteCard(id, extra = '', locked = false) {
   const a = ATH[id], R = RARITY[a.r], o = S.athletes[id];
   if (locked) return `<div class="card locked${a.r === 4 ? ' goatL' : ''}"><span class="pos">${a.pos}</span><div class="art">${athleteArt(id, true)}</div><div class="cn">???</div><div class="cs">${R.name}</div></div>`;
   const sh = o && o.s, alb = S.col && S.col.albums && S.col.albums[a.sport]; // v2.1: shiny and finished-album frames
-  return `<div class="card r${a.r}${sh ? ' shiny' : ''}${alb ? ' alb' : ''}" data-act="card" data-id="${id}" style="--rc:${R.col}"><span class="pos">${a.pos}</span>${a.r === 4 ? '<span class="lv one">1/1</span>' : sh ? '<span class="lv shy">✦</span>' : ''}<div class="art">${athleteArt(id)}</div><div class="cn">${esc(a.name)}</div><div class="cs"><b style="color:${a.r === 4 ? '#ff4fb0' : R.col}">${R.name}</b> · +${(R.sp * (sh ? SHINY_X : 1)).toFixed(0)}%</div>${extra}</div>`;
+  return `<div class="card r${a.r}${sh ? ' shiny' : ''}${alb ? ' alb' : ''}" data-act="card" data-id="${id}" style="--rc:${R.col}"><span class="pos">${a.pos}</span>${a.r === 4 ? '<span class="lv one">1/1</span>' : sh ? '<span class="lv shy">✦</span>' : ''}<div class="art">${athleteArt(id)}</div><div class="cn">${esc(a.name)}</div><div class="cs"><b style="color:${a.r === 4 ? '#ff4fb0' : R.col}">${R.name}</b> · +${spTxt(R.sp * (sh ? SHINY_X : 1))}%</div>${extra}</div>`;
 }
 function rosterHTML() {
   const sp = sheetSport; let h = segHTML();
   if (!owns(sp)) return h + lockedNote(sp, `${SPORT[sp].team} rosters`);
   const ids = rosterSorted(sp), slots = tierOf(sp).roster, play = new Set(playingIds(sp)), cv = C.v[sp];
   if (!ids.length) return h + `<div class="note">No ${SPORT[sp].name.toLowerCase()} athletes yet. Open a ${SPORT[sp].name.toLowerCase()} draft pack to sign your first player. Athletes add star power to ticket sales.</div><button class="btn wide blue" data-act="tab" data-tab="draft">${ico('pack', 20)} Go to Draft</button>`;
-  h += `<div class="vhead"><div class="stat"><b>${play.size}/${slots}</b><span>playing</span></div><div class="stat"><b>+${Math.round(cv.sp)}%</b><span>athletes</span></div><div class="stat"><b>+${Math.round(cv.star)}%</b><span>with boosts</span></div></div>${luBoardHTML(sp)}${chemPct(sp) > 0 ? `<div class="crline">Chemistry · <b class="g">+${Math.round(chemPct(sp) * 100)}% star power</b></div><div class="note tiny">From your Epic (+2%), Legendary and GOAT (+5%) athletes in older sports.</div>` : ''}`;
+  h += `<div class="vhead"><div class="stat"><b>${play.size}/${slots}</b><span>playing</span></div><div class="stat"><b>+${Math.round(cv.sp)}%</b><span>athletes</span></div><div class="stat"><b>+${Math.round(cv.star)}%</b><span>with boosts</span></div></div>${luBoardHTML(sp)}`;
   { const fl = floorActive(sp), dp = (COLC && COLC.sp[sp] || {}).depth || 0; // v2.1
     if (fl) h += `<div class="crline">Veteran floor · <b class="g">+${Math.round(fl)}% star power</b></div><div class="note tiny">Your lineup counts at least what it did with the old card levels. New cards, shiny polish and GOATs take over once they beat it.</div>`;
     if (dp > 0) h += `<div class="crline">Depth bonus · <b class="g">+${dp.toFixed(1).replace('.0', '')}% income</b></div><div class="note tiny">Every card on the bench adds a little, up to ${DEPTH_CAP}%.</div>`; }
@@ -9074,23 +9703,20 @@ function missionsHTML() {
   if (open.length > 3) h += `<button class="btn wide navy" data-act="achall">${achOpen ? 'Show fewer' : `Show all ${open.length} trophies`}</button>`;
   return h;
 }
+// v2.3: neat groups with headings: Style, Sound, Display, Saves, Help, Danger zone
 function settingsHTML() {
-  const dm = S.settings.day || 'real';
-  return `<div class="row"><div class="tile">${icon('bulb', 28)}</div><div class="mid"><div class="nm">Music</div><div class="slider"><input type="range" min="0" max="100" value="${Math.round(S.settings.music * 100)}" data-set="music" aria-label="Music volume"></div></div></div>
-  <div class="row"><div class="tile">${icon('whistle', 28)}</div><div class="mid"><div class="nm">Sound effects</div><div class="slider"><input type="range" min="0" max="100" value="${Math.round(S.settings.sfx * 100)}" data-set="sfx" aria-label="Sound effects volume"></div></div></div>
-  <div class="row"><div class="tile">${icon('moon', 28)}</div><div class="mid"><div class="nm">Time of day</div><div class="sub">${dm === 'real' ? 'Matches your clock' : dm === 'day' ? 'Always day' : 'Always night'}</div></div><button class="btn navy" data-act="daymode">${dm === 'real' ? 'Real time' : dm === 'day' ? 'Day' : 'Night'}</button></div>
-  <div class="row"><div class="tile">${icon('star', 28)}</div><div class="mid"><div class="nm">Number style</div><div class="sub">${S.settings.sci ? 'Scientific, like 1.5e12' : 'Letters, like 1.5T'}</div></div><button class="btn navy" data-act="numstyle">${S.settings.sci ? 'Scientific' : 'Letters'}</button></div>
-  <div class="row"><div class="tile">${icon('gear', 28)}</div><div class="mid"><div class="nm">Notched iPhone</div><div class="sub">${notchOn() ? 'Cash on the left, gems on the right, below the status bar' : 'Bigger cash and gems side by side'}</div></div><button class="btn navy" data-act="notch">${notchOn() ? 'On' : 'Off'}</button></div>
-  <div class="row"><div class="tile">${icon('whistle', 28)}</div><div class="mid"><div class="nm">Calm effects</div><div class="sub">${S.settings.calm ? 'No screen flashes or shaking' : 'Flashes and shaking on big moments'}</div></div><button class="btn navy" data-act="calm">${S.settings.calm ? 'On' : 'Off'}</button></div>
-  <button class="btn wide blue" data-act="help">${ico('clip', 20)} Help and glossary</button><div style="height:10px"></div>
-  <button class="btn wide blue" data-act="notes">${ico('clip', 20)} Patch Notes</button><div style="height:10px"></div>
-  <button class="btn wide blue" data-act="stats">${ico('star', 20)} Lifetime stats</button><div style="height:10px"></div>
-  <button class="btn wide navy" data-act="debug">Copy debug info${ERRLOG.length ? ` (${ERRLOG.length} logged)` : ''}</button><div style="height:10px"></div>
-  ${saveSectionHTML()}
-  <div class="sec">Other</div>
-  <div class="row"><div class="mid"><div class="sub">Your complex</div><div class="nm" id="cnameTop">${complexName()}</div></div><button class="btn tk" data-act="rename">Rename</button></div><div style="height:10px"></div><button class="btn wide navy" data-act="retut">Replay tutorial</button><div style="height:10px"></div>
-  <button class="btn wide red" data-act="reset">Reset progress</button>
-  <div class="note">Pixel Plex v${PATCH_NOTES[0].v}</div>`;
+  const dm = S.settings.day || 'real', sec = t => `<div class="sec">${t}</div>`, row = (ic, nm, sub, act, val) => `<div class="row"><div class="tile">${icon(ic, 28)}</div><div class="mid"><div class="nm">${nm}</div><div class="sub">${sub}</div></div><button class="btn navy" data-act="${act}">${val}</button></div>`;
+  const vol = (ic, nm, k, al) => `<div class="row"><div class="tile">${icon(ic, 28)}</div><div class="mid"><div class="nm">${nm}</div><div class="slider"><input type="range" min="0" max="100" value="${Math.round(S.settings[k] * 100)}" data-set="${k}" aria-label="${al}"></div></div></div>`;
+  return styleSecHTML()
+    + sec('Sound') + vol('bulb', 'Music', 'music', 'Music volume') + vol('whistle', 'Sound effects', 'sfx', 'Sound effects volume')
+    + sec('Display') + row('moon', 'Time of day', dm === 'real' ? 'Matches your clock' : dm === 'day' ? 'Always day' : 'Always night', 'daymode', dm === 'real' ? 'Real time' : dm === 'day' ? 'Day' : 'Night')
+    + row('star', 'Number style', S.settings.sci ? 'Scientific, like 1.5e12' : 'Letters, like 1.5T', 'numstyle', S.settings.sci ? 'Scientific' : 'Letters')
+    + row('gear', 'Notched iPhone', notchOn() ? 'Cash on the left, gems on the right, below the status bar' : 'Bigger cash and gems side by side', 'notch', notchOn() ? 'On' : 'Off')
+    + row('bulb', 'Calm effects', S.settings.calm ? 'No screen flashes or shaking' : 'Flashes and shaking on big moments', 'calm', S.settings.calm ? 'On' : 'Off')
+    + `<div class="row"><div class="tile">${icon('home', 28)}</div><div class="mid"><div class="sub">Your complex</div><div class="nm" id="cnameTop">${complexName()}</div></div><button class="btn navy" data-act="rename">Rename</button></div>`
+    + saveSectionHTML()
+    + sec('Help') + `<div class="btn2"><button class="btn blue" data-act="help">${ico('clip', 18)} Help</button><button class="btn blue" data-act="notes">${ico('book', 18)} Patch Notes</button><button class="btn blue" data-act="stats">${ico('star', 18)} Lifetime stats</button><button class="btn blue" data-act="retut">${ico('whistle', 18)} Tutorial</button></div><button class="btn wide navy" data-act="debug">Copy debug info${ERRLOG.length ? ` (${ERRLOG.length} logged)` : ''}</button>`
+    + sec('Danger zone') + `<div class="dzone"><button class="btn wide red" data-act="reset">Reset progress</button></div><div class="note">Pixel Plex v${PATCH_NOTES[0].v}${PATCH_NOTES[0].name ? ` “${PATCH_NOTES[0].name}”` : ''}</div>`;
 }
 function helpHTML() {
   const t = (h, p) => `<div class="sec">${h}</div><div class="note">${p}</div>`;
@@ -9102,7 +9728,7 @@ function helpHTML() {
     + t('Staff', 'Each sport has vendors, coaches and a manager. Staff earn levels and you pick their perks.')
     + t('Mini games', 'Play a sport\'s mini game for bonus money. You can bank up to 3 plays and one comes back every 20 minutes. Better scores pay more.')
     + t('Season Pass', 'A new pass starts every month. Any rewards you did not claim are claimed for you when the month ends.')
-    + t('Retire and Legacy', 'When a run is worth enough Legacy you can retire. Venues, upgrades, cash and staff reset. Athlete cards, gems, Legacy points, the Hall of Fame tree, league titles and athlete stats stay. Spend Legacy in the Hall of Fame for permanent boosts.')
+    + t('Retire and Legacy', 'When a run is worth enough Legacy you can retire. Venues, upgrades, cash and staff reset. Athlete cards, gems, Legacy points, the Hall of Fame tree, your looks, league titles and athlete stats stay. Spend Legacy in the Hall of Fame for permanent boosts.')
     + t('Big numbers', 'K is a thousand, M a million, B a billion and T a trillion. After that the letters count up: aa, ab, ac and so on. Each step is 1,000 times bigger. You can switch to scientific numbers in Settings.')
     + t('Something wrong?', 'Open Settings and tap Copy debug info, then send it to Claude. It lists your version, your phone and any errors the game caught.');
 }
@@ -9137,12 +9763,9 @@ function renderSheet() {
   if (!sheetId) return; const b = $('#shBody'), fresh = resetScroll, st = resetScroll ? 0 : b.scrollTop; resetScroll = false;
   if (sheetId === 'venue' && !owns(sheetSport)) sheetSport = 'hockey';
   const [t, sub, fn] = SHEETS[sheetId]();
-  // v1.9.6: inner scroll areas (the Hall of Fame tree) are rebuilt on every redraw, so remember where they were
-  const inner = fresh ? [] : [...b.querySelectorAll('.hofWrap')].map(e => [e.scrollLeft, e.scrollTop]);
   $('#shTitle').innerHTML = esc(t) + (sub ? `<small>${esc(sub)}</small>` : '');
   if (segAnim) segAnim.finish();
-  b.innerHTML = fn(); wrapPane(b); $('#sheet').classList.toggle('space', sheetId === 'draft'); $('#sheet').classList.toggle('calm', !!S.settings.calm); b.scrollTop = st; segScroll(); refreshSheet();
-  b.querySelectorAll('.hofWrap').forEach((e, i) => { if (inner[i]) { e.scrollLeft = inner[i][0]; e.scrollTop = inner[i][1]; } });
+  b.innerHTML = fn(); wrapPane(b); $('#sheet').classList.toggle('space', sheetId === 'draft' && !themeNow()); $('#sheet').classList.toggle('calm', !!S.settings.calm); b.scrollTop = st; segScroll(); refreshSheet();
   if (fresh && sheetId === 'pass') { const n = $('#passNow'); if (n) b.scrollTop = Math.max(0, b.scrollTop + n.getBoundingClientRect().top - b.getBoundingClientRect().top - 150); }
 }
 function refreshSheet() {
@@ -9272,7 +9895,7 @@ function tutUpdate() {
   if (S.tut === 9 && sheetId) sel = '#shX';
   const el = sel && $(sel); if (!el) { hand.style.display = 'none'; return; }
   if (el.closest('#shBody') && tutScrolled !== S.tut) { tutScrolled = S.tut; el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
-  const r = el.getBoundingClientRect(); if (!r.width || r.top > innerHeight || r.bottom < 0) { hand.style.display = 'none'; return; }
+  const r = el.getBoundingClientRect(); if (!r.width || r.top > viewH() || r.bottom < 0) { hand.style.display = 'none'; return; }
   hand.style.display = 'block'; hand.style.transform = `translate(${(r.left + r.width * 0.55).toFixed(0)}px,${(r.top + r.height * 0.5).toFixed(0)}px)`;
 }
 // ---- name your complex ----
@@ -9346,6 +9969,7 @@ document.addEventListener('gesturestart', e => e.preventDefault());
 document.addEventListener('dblclick', e => e.preventDefault());
 function tapWorld(x, y) {
   const g = groundAt(x, y); if (!g) return;
+  { const k = plazaHit(g); if (k) { plazaTap(k); return; } }
   if (hallHit(g)) { openSheet('hof'); $('#sheet').classList.add('full'); sfx('click'); return; }
   const inPlot = k => { const p = PLOTS[k]; return Math.abs(g.x - p.x) < p.w / 2 && Math.abs(g.z - p.z) < p.d / 2; };
   if (inPlot('hockey')) { collect('hockey'); openSheet('venue', 'hockey'); return; }
@@ -9398,6 +10022,8 @@ $('#shBody').addEventListener('click', e => {
     case 'cusname': nameModal(b.dataset.sp); sfx('click'); break;
     case 'hof': openSheet('hof'); $('#sheet').classList.add('full'); sfx('click'); break;
     case 'retire': lgRetireFlow(); break;
+    case 'sttheme': case 'stbadge': case 'stpose': styleAct(b.dataset.act, b.dataset.k); break;
+    case 'lgbr': lgBranch = b.dataset.k; { const y = $('#shBody').scrollTop; renderSheet(); const t = $('#shBody .lgtabs'); $('#shBody').scrollTop = Math.min(y, t ? t.offsetTop : y); } sfx('click'); break;
     case 'lgnode': lgNodeModal(b.dataset.k); sfx('click'); break;
     case 'ms': claimMilestone(b.dataset.w, b.dataset.k === undefined ? undefined : +b.dataset.k); renderSheet(); break;
     case 'msall': claimAllMilestones(); renderSheet(); break;
@@ -9457,7 +10083,7 @@ document.addEventListener('visibilitychange', () => {
 addEventListener('pagehide', save);
 addEventListener('resize', () => { resize(); });
 function onStateReplaced() {
-  dayMode = S.settings.day || 'real'; SCI = !!S.settings.sci; ensureDaily(); ensurePass(); calc();
+  dayMode = S.settings.day || 'real'; SCI = !!S.settings.sci; ensureDaily(); ensurePass(); calc(); goals23Fix(); applyTheme(); gfGone(); setTimeout(letter23, 700);
   closeSheet();
   for (const sp of SPORTS) { if (venues[sp]) { clearVenuePeople(venues[sp]); scene.remove(venues[sp].group); venues[sp] = null; } }
   for (const k of ['football', 'basketball', 'baseball']) if (lotMeshes[k]) lotMeshes[k].visible = !S[k].owned;
@@ -9498,9 +10124,10 @@ function frameBody(now) {
   cheerT = Math.max(0, cheerT - dt);
   updateVenueAnims(dt); updateTraffic(dt); updateGoal(dt); updateLightsDecor(performance.now() / 1000);
   for (const sp of SPORTS) { const v = venues[sp]; if (!v) continue; updateFans(v, dt, T); updateWalkers(v, dt); SPORT[sp].update(v, dt, T); updateStaff(v, dt, T); }
-  updateSmoke(dt); updateShirts(dt); updateHotdogs(dt); updateEmos(dt); renderPeople(); updateOverlays(dt); updateHall(dt); updateDistrict(dt); tutUpdate();
+  updateSmoke(dt); updateShirts(dt); updateHotdogs(dt); updateEmos(dt); renderPeople(); updateOverlays(dt); updateHall(dt); updatePlaza(dt); updateGoldenFan(dt); updateDistrict(dt); tutUpdate();
   if ((lgAcc += dt) > 1) { lgAcc = 0; lgCheckHall(); runChCheck(); lpTick(); }
   lpDecorUpdate(dt); // v2.2: jumbotrons, banners and the playoff takeover
+  updateBadgeFx(dt); if (styleTrial) styleTryTick();
   if ((hudAcc += dt) > 0.15) { hudAcc = 0; updateHUD(); }
   if ((refAcc += dt) > 0.3) { refAcc = 0; refreshSheet(); }
   if ((dnAcc += dt) > 20) { dnAcc = 0; applyDayNight(); }
@@ -9512,11 +10139,11 @@ function frameBody(now) {
 
 // ---- boot ----
 function boot() {
-  hydrateIcons(); hudLayout(); checkLineNames();
+  hydrateIcons(); hudLayout(); checkLineNames(); applyTheme();
   ['touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, auInit, { passive: true }));
   dayMode = S.settings.day || 'real'; SCI = !!S.settings.sci;
   mgBind(); sheetDragInit(); resize(); buildWorld(); buildTraffic(); initPeople(); initLabels();
-  ensureDaily(); ensurePass(); calc();
+  ensureDaily(); ensurePass(); calc(); goals23Fix();
   lgState(); applyTeamColors();
   for (const sp of ownedSports()) rebuildVenue(sp, null, true);
   buildHall(); buildDistrict();
@@ -9528,7 +10155,7 @@ function boot() {
   requestAnimationFrame(t => { last = t; frame(t); });
   const ld = $('#load'); ld.style.transition = 'opacity .4s'; ld.style.opacity = '0'; setTimeout(() => ld.remove(), 450);
   lpTick(); setTimeout(welcomeBack, 600);
-  setTimeout(whatsNew, 700);
+  setTimeout(whatsNew, 700); setTimeout(letter23, 760);
   setTimeout(cloudInit, 800);
   setTimeout(installInit, 1500);
 }
@@ -9674,7 +10301,7 @@ function devAct(a, arg) {
     case 'exit': devOpenMenu(false); devExit(); return;
     // time
     case 'skip': {
-      const secs = +arg; if (S.mg && S.mg.bank !== undefined && S.mg.bank < BANK_MAX) S.mg.bankT = (S.mg.bankT ?? Date.now()) - secs * 1000;
+      const secs = +arg; if (S.mg && S.mg.bank !== undefined && S.mg.bank < mgBankMax()) S.mg.bankT = (S.mg.bankT ?? Date.now()) - secs * 1000;
       if (secs >= 86400) { S.missions.day = ''; ensureDaily(); }
       if (!S.stats.collects) S.stats.collects = 1;
       offlineSecs = secs; devOpenMenu(false); keepOpen = false; welcomeBack(); mgBtnUpdate();
@@ -9704,7 +10331,7 @@ function devAct(a, arg) {
     case 'lpnext': { let k = 0; for (const s of SPORTS) { if (!lpOpen(s)) continue; const q = lpSp(s); if (!lpActive(q)) lpStart(s, false); q.next = Date.now() + 2000 + k * 1500; q.live = null; k++; } devLog(k ? `Next league games in a few seconds (${k} sports)` : 'No league open yet (needs a third venue)'); break; }
     case 'lpfin': { let k = 0; for (const s of SPORTS) { if (!lpOpen(s)) continue; const q = lpSp(s); if (!lpActive(q)) lpStart(s, false); for (let g = 0; g < 12 && lpActive(q); g++) { q.next = Date.now() - 30000; q.live = null; lpTick(); k++; } } devLog(`Played out ${k} league games`); break; }
     case 'lpwin': DEV.lpWin = !DEV.lpWin; devLog(`League always win ${DEV.lpWin ? 'on' : 'off'}`); break;
-    case 'bank': mgBank(); S.mg.bank = BANK_MAX; S.mg.bankT = Date.now(); mgBtnUpdate(); devLog('Filled the mini game bank'); break;
+    case 'bank': mgBank(); S.mg.bank = mgBankMax(); S.mg.bankT = Date.now(); mgBtnUpdate(); devLog('Filled the mini game bank'); break;
     case 'lvup': { const L = lvlInfo().level + 1; addXp(xpToLevel(L) - S.xp); devLog(`Level up to ${L}`); break; }
     case 'away': if (!S.stats.collects) S.stats.collects = 1; offlineSecs = 3 * 3600; devOpenMenu(false); keepOpen = false; welcomeBack(); devLog('Previewed welcome back (3 hours)'); break;
     case 'news': S.seenV = (PATCH_NOTES[1] || {}).v || ''; devOpenMenu(false); keepOpen = false; whatsNew(); devLog("Previewed What's New"); break;

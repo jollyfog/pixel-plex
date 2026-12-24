@@ -31,7 +31,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* v1.7.6 onboarding: locked buttons until the tutorial unlocks them, next goal pill, complex name input */
-body.lk-draft [data-tab="draft"],body.lk-roster [data-tab="roster"],body.lk-staff [data-tab="staff"],body.lk-book [data-tab="book"]{opacity:.28;pointer-events:none;filter:grayscale(1)}
+body.lk-draft [data-tab="draft"],body.lk-roster [data-tab="roster"],body.lk-staff [data-tab="staff"],body.lk-book [data-tab="book"]{opacity:.28;pointer-events:none;filter:grayscale(1)}body.lk-roster:not(.lk-draft) [data-tab="roster"]{pointer-events:auto}
 body.lk-mis #sideR,body.lk-pass #sideL{opacity:0;pointer-events:none}
 #goal{position:fixed;left:50%;transform:translateX(-50%);top:calc(var(--sat) + 74px);z-index:40;display:none;flex-direction:column;align-items:center;background:#fff;border:3px solid var(--navy);border-radius:12px;padding:4px 12px 5px;box-shadow:0 3px 0 var(--navy);max-width:50vw;text-align:center;line-height:1.1;pointer-events:auto}
 #goal.on{display:flex}
@@ -126,17 +126,11 @@ input.cname{width:100%;font:inherit;font-size:20px;padding:10px 12px;border:3px 
 .trs{margin-top:1px}.trline{text-align:center;margin:4px 0}.sub.tight{margin:3px 0}
 .lpst{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 2px}.lpst div{background:#fff;border:2px solid var(--navy);border-radius:10px;padding:5px 6px;text-align:center}.lpst b{display:block;font-size:13px;color:var(--muted)}.lpst span{font-size:15px}
 .luhd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 8px}.luhd b{display:block;font-size:18px}.luhd span{font-size:14px;color:var(--muted)}.luhd span.g{color:#1f9d4f;font-weight:700}.luhd .btn{margin:0;min-width:0;padding:7px 10px;font-size:15px}.luhd .btn.on{background:var(--navy2)}
-.luboard{position:relative;height:380px;border:3px solid var(--navy);border-radius:14px;overflow:hidden;box-shadow:0 3px 0 rgba(28,37,65,.3);image-rendering:pixelated;margin-bottom:6px}
-.luboard .lbm{position:absolute;inset:0;pointer-events:none}
-.lb-rink{background:#eef7ff}.lb-rink .lbm{border:6px solid #f4f8fb;border-radius:40px;margin:8px;background:linear-gradient(#0000 calc(50% - 2px),#e63946 calc(50% - 2px) calc(50% + 2px),#0000 0),linear-gradient(#0000 31%,#3a7bd5 31% 33%,#0000 0 67%,#3a7bd5 67% 69%,#0000 0);box-shadow:inset 0 0 0 3px #9fb7cf}
-.lb-field{background:repeating-linear-gradient(#3aa35a 0 22px,#34964f 22px 44px)}.lb-field .lbm{background:linear-gradient(#0000 calc(55% - 2px),#ffd23f calc(55% - 2px) calc(55% + 1px),#0000 0),repeating-linear-gradient(#0000 0 43px,rgba(255,255,255,.55) 43px 45px);margin:0 6%;border-left:3px solid #fff;border-right:3px solid #fff}
-.lb-court{background:linear-gradient(90deg,#1c2541 0 16%,#d9a066 16% 84%,#1c2541 84%)}.lb-court .lbm{left:16%;right:16%;background:radial-gradient(circle at 50% 100%,#0000 0 58px,#fff 58px 61px,#0000 61px),linear-gradient(90deg,#0000 calc(50% - 30px),rgba(0,0,0,.08) calc(50% - 30px) calc(50% + 30px),#0000 0);border:3px solid #fff;border-top:0;border-bottom:0}
-.lb-diamond{background:#3aa35a}.lb-diamond .lbm{inset:auto;left:50%;top:50%;width:42%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(45deg);background:#c98a4b;border:4px solid #fff;box-shadow:0 0 0 18px #c98a4b33}
-.lb-beach{background:#ecd59a}.lb-beach .lbm{inset:52% 24% 4% 24%;border:3px solid #1fa3a3;background:linear-gradient(#1c2541 0 4px,#0000 4px)}
-.lb-oval{background:#3aa35a}.lb-oval .lbm{margin:6px;border:22px solid #c8553d;border-radius:120px;box-shadow:inset 0 0 0 2px #fff,0 0 0 2px #fff}
+.luboard{position:relative;height:var(--lh,440px);border:3px solid var(--navy);border-radius:14px;overflow:hidden;box-shadow:0 3px 0 rgba(28,37,65,.3);image-rendering:pixelated;margin-bottom:6px}
+.luboard .lbm{position:absolute;inset:0;pointer-events:none}.luboard .lbm svg{display:block;width:100%;height:100%}
 .lus{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:0;padding:0;background:none;border:0;cursor:pointer;z-index:1}
-.lus .lua{width:40px;height:48px;border-radius:8px;border:3px solid var(--navy);display:grid;place-items:center;overflow:hidden;box-shadow:0 2px 0 rgba(0,0,0,.4)}
-.lus .lua svg{width:36px;height:45px}
+.lus .lua{width:var(--ls,50px);height:calc(var(--ls,50px)*1.2);border-radius:8px;border:3px solid var(--navy);display:grid;place-items:center;overflow:hidden;box-shadow:0 2px 0 rgba(0,0,0,.4)}
+.lus .lua svg{width:calc(var(--ls,50px)*.9);height:calc(var(--ls,50px)*1.125)}
 .lus b{margin-top:-6px;font-size:12px;line-height:1;padding:2px 5px 1px;border-radius:5px;background:var(--navy);color:#fff;border:2px solid #fff}
 .lus.fit .lua{border-color:#22c55e;box-shadow:0 0 0 2px #22c55e,0 2px 0 rgba(0,0,0,.4)}.lus.fit b{background:#1f9d4f}
 .lus.empty .lua{background:rgba(255,255,255,.35);border-style:dashed}
@@ -1439,6 +1433,14 @@ function passReward(i) { // i = 0-based level index (packs rotate through the sp
   return { type: 'cash', mins: (2 + i * 0.15) * 0.7 }; // v2.0.2: about 30% less Season Pass cash
 }
 const PATCH_NOTES = [
+  { v: '2.3.2', date: 'Dec 24, 2026', items: [
+    ['update', 'New lineup boards for all six sports, with bigger portraits, real formations and a redrawn rink, field, court, diamond, beach and track.'],
+    ['update', 'Every roster spot is open from the start: 6 in hockey, 17 in football, 5 in basketball, 9 in baseball, 2 in volleyball and 8 in track. Bigger stadiums no longer add spots.'],
+    ['tweak', 'The Roster opens with your third hockey stadium, for every sport at once, and stays open for good. Athletes start boosting income then.'],
+    ['tweak', 'A full lineup is worth the same as the biggest lineup was before, so each spot counts more in the sports with fewer players. Cards show what an athlete adds when they play.'],
+    ['tweak', 'Your lineups moved to the new spots by position, and your stadiums earn at least what they did before.'],
+    ['fix', 'Auto-fill picks the athlete who fits an open position when two are equally good.'],
+  ] },
   { v: '2.3.1', date: 'Dec 24, 2026', items: [
     ['update', 'Stadiums now take time to build, up to 8 hours for the biggest one. A stadium stays open and earning while it is being upgraded, any number can build at once, and the crews keep working while the game is closed. Gems finish a build early.'],
     ['update', 'Speed Crew, a new Hall of Fame upgrade in the Front Office: every stadium builds up to 50% faster.'],
@@ -2158,54 +2160,54 @@ function athleteNumber(id) { return athleteLook(id).num; }
 // ===== ECONOMY (shared by game + sim) =====
 const TIERS_BY = {
   hockey: [
-    { key: 'backyard', name: 'Backyard Rink', max: 5, req: 1, cap: 4, roster: 2, vendors: 1, coaches: 0 },
-    { key: 'community', name: 'Community Rink', max: 6, req: 3, cap: 30, roster: 4, vendors: 2, coaches: 1 },
-    { key: 'junior', name: 'Junior Arena', max: 8, req: 5, cap: 120, roster: 6, vendors: 3, coaches: 1 },
-    { key: 'minor', name: 'Minor League Arena', max: 9, req: 7, cap: 400, roster: 8, vendors: 4, coaches: 2 },
-    { key: 'pro', name: 'Pro Arena', max: 10, req: 10, cap: 1200, roster: 10, vendors: 5, coaches: 3 },
-    { key: 'garden', name: 'Pixel Plex Garden', max: 12, req: 12, cap: 3000, roster: 12, vendors: 6, coaches: 3 },
+    { key: 'backyard', name: 'Backyard Rink', max: 5, req: 1, cap: 4, vendors: 1, coaches: 0 },
+    { key: 'community', name: 'Community Rink', max: 6, req: 3, cap: 30, vendors: 2, coaches: 1 },
+    { key: 'junior', name: 'Junior Arena', max: 8, req: 5, cap: 120, vendors: 3, coaches: 1 },
+    { key: 'minor', name: 'Minor League Arena', max: 9, req: 7, cap: 400, vendors: 4, coaches: 2 },
+    { key: 'pro', name: 'Pro Arena', max: 10, req: 10, cap: 1200, vendors: 5, coaches: 3 },
+    { key: 'garden', name: 'Pixel Plex Garden', max: 12, req: 12, cap: 3000, vendors: 6, coaches: 3 },
   ],
   football: [
-    { key: 'park', name: 'Park Field', max: 5, req: 6, cap: 40, roster: 4, vendors: 1, coaches: 1 },
-    { key: 'highschool', name: 'High School Field', max: 6, req: 10, cap: 300, roster: 6, vendors: 2, coaches: 1 },
-    { key: 'college', name: 'College Stadium', max: 8, req: 12, cap: 1500, roster: 8, vendors: 3, coaches: 2 },
-    { key: 'semipro', name: 'Semi-Pro Stadium', max: 9, req: 14, cap: 6000, roster: 10, vendors: 4, coaches: 2 },
-    { key: 'pro', name: 'Pro Stadium', max: 10, req: 16, cap: 20000, roster: 12, vendors: 5, coaches: 3 },
-    { key: 'tigers', name: 'Tigers Stadium', max: 12, req: 18, cap: 45000, roster: 14, vendors: 6, coaches: 3 },
+    { key: 'park', name: 'Park Field', max: 5, req: 6, cap: 40, vendors: 1, coaches: 1 },
+    { key: 'highschool', name: 'High School Field', max: 6, req: 10, cap: 300, vendors: 2, coaches: 1 },
+    { key: 'college', name: 'College Stadium', max: 8, req: 12, cap: 1500, vendors: 3, coaches: 2 },
+    { key: 'semipro', name: 'Semi-Pro Stadium', max: 9, req: 14, cap: 6000, vendors: 4, coaches: 2 },
+    { key: 'pro', name: 'Pro Stadium', max: 10, req: 16, cap: 20000, vendors: 5, coaches: 3 },
+    { key: 'tigers', name: 'Tigers Stadium', max: 12, req: 18, cap: 45000, vendors: 6, coaches: 3 },
   ],
   basketball: [
-    { key: 'driveway', name: 'Driveway Hoop', max: 5, req: 14, cap: 20, roster: 3, vendors: 1, coaches: 1 },
-    { key: 'park', name: 'Park Court', max: 6, req: 16, cap: 150, roster: 5, vendors: 2, coaches: 1 },
-    { key: 'highschool', name: 'High School Gym', max: 8, req: 18, cap: 800, roster: 7, vendors: 3, coaches: 2 },
-    { key: 'college', name: 'College Arena', max: 9, req: 20, cap: 4000, roster: 9, vendors: 4, coaches: 2 },
-    { key: 'pro', name: 'Pro Arena', max: 10, req: 22, cap: 18000, roster: 12, vendors: 5, coaches: 3 },
-    { key: 'comets', name: 'Comets Center', max: 12, req: 24, cap: 40000, roster: 14, vendors: 6, coaches: 3 },
+    { key: 'driveway', name: 'Driveway Hoop', max: 5, req: 14, cap: 20, vendors: 1, coaches: 1 },
+    { key: 'park', name: 'Park Court', max: 6, req: 16, cap: 150, vendors: 2, coaches: 1 },
+    { key: 'highschool', name: 'High School Gym', max: 8, req: 18, cap: 800, vendors: 3, coaches: 2 },
+    { key: 'college', name: 'College Arena', max: 9, req: 20, cap: 4000, vendors: 4, coaches: 2 },
+    { key: 'pro', name: 'Pro Arena', max: 10, req: 22, cap: 18000, vendors: 5, coaches: 3 },
+    { key: 'comets', name: 'Comets Center', max: 12, req: 24, cap: 40000, vendors: 6, coaches: 3 },
   ],
   baseball: [
-    { key: 'backyard', name: 'Backyard Wiffle Ball', max: 5, req: 22, cap: 16, roster: 3, vendors: 1, coaches: 1 },
-    { key: 'sandlot', name: 'Sandlot', max: 6, req: 23, cap: 140, roster: 5, vendors: 2, coaches: 1 },
-    { key: 'littleleague', name: 'Little League Field', max: 8, req: 24, cap: 900, roster: 7, vendors: 3, coaches: 2 },
-    { key: 'minor', name: 'Minor League Park', max: 9, req: 25, cap: 5000, roster: 9, vendors: 4, coaches: 2 },
-    { key: 'pro', name: 'Waterfront Park', max: 10, req: 26, cap: 24000, roster: 12, vendors: 5, coaches: 3 },
-    { key: 'owls', name: 'Owls Ballpark', max: 12, req: 27, cap: 50000, roster: 14, vendors: 6, coaches: 3 },
+    { key: 'backyard', name: 'Backyard Wiffle Ball', max: 5, req: 22, cap: 16, vendors: 1, coaches: 1 },
+    { key: 'sandlot', name: 'Sandlot', max: 6, req: 23, cap: 140, vendors: 2, coaches: 1 },
+    { key: 'littleleague', name: 'Little League Field', max: 8, req: 24, cap: 900, vendors: 3, coaches: 2 },
+    { key: 'minor', name: 'Minor League Park', max: 9, req: 25, cap: 5000, vendors: 4, coaches: 2 },
+    { key: 'pro', name: 'Waterfront Park', max: 10, req: 26, cap: 24000, vendors: 5, coaches: 3 },
+    { key: 'owls', name: 'Owls Ballpark', max: 12, req: 27, cap: 50000, vendors: 6, coaches: 3 },
   ],
   // v1.8: volleyball, the Sharks (opens after your first retire, on the pond district beach)
   volleyball: [
-    { key: 'sandbar', name: 'Sandbar Court', max: 5, req: 26, cap: 18, roster: 3, vendors: 1, coaches: 1 },
-    { key: 'reef', name: 'Reef Beach Club', max: 6, req: 27, cap: 160, roster: 5, vendors: 2, coaches: 1 },
-    { key: 'pavilion', name: 'Fin Pavilion', max: 8, req: 28, cap: 1000, roster: 7, vendors: 3, coaches: 2 },
-    { key: 'shoreline', name: 'Shoreline Arena', max: 9, req: 29, cap: 5500, roster: 9, vendors: 4, coaches: 2 },
-    { key: 'tidewater', name: 'Tidewater Dome', max: 10, req: 30, cap: 26000, roster: 12, vendors: 5, coaches: 3 },
-    { key: 'sharks', name: 'Sharks Bay', max: 12, req: 31, cap: 56000, roster: 14, vendors: 6, coaches: 3 },
+    { key: 'sandbar', name: 'Sandbar Court', max: 5, req: 26, cap: 18, vendors: 1, coaches: 1 },
+    { key: 'reef', name: 'Reef Beach Club', max: 6, req: 27, cap: 160, vendors: 2, coaches: 1 },
+    { key: 'pavilion', name: 'Fin Pavilion', max: 8, req: 28, cap: 1000, vendors: 3, coaches: 2 },
+    { key: 'shoreline', name: 'Shoreline Arena', max: 9, req: 29, cap: 5500, vendors: 4, coaches: 2 },
+    { key: 'tidewater', name: 'Tidewater Dome', max: 10, req: 30, cap: 26000, vendors: 5, coaches: 3 },
+    { key: 'sharks', name: 'Sharks Bay', max: 12, req: 31, cap: 56000, vendors: 6, coaches: 3 },
   ],
   // v2.0: track, the Greyhounds (opens at Silver rank, on the oval plot north of the lake)
   track: [
-    { key: 'schoolyard', name: 'Schoolyard Oval', max: 5, req: 30, cap: 20, roster: 3, vendors: 1, coaches: 1 },
-    { key: 'kennel', name: 'Kennel Field', max: 6, req: 31, cap: 180, roster: 5, vendors: 2, coaches: 1 },
-    { key: 'fieldhouse', name: 'Hound Fieldhouse', max: 8, req: 32, cap: 1100, roster: 7, vendors: 3, coaches: 2 },
-    { key: 'silver', name: 'Silver Stadium', max: 9, req: 33, cap: 6000, roster: 9, vendors: 4, coaches: 2 },
-    { key: 'crimson', name: 'Crimson Coliseum', max: 10, req: 34, cap: 28000, roster: 12, vendors: 5, coaches: 3 },
-    { key: 'games', name: 'Greyhound Games Park', max: 12, req: 36, cap: 60000, roster: 14, vendors: 6, coaches: 3 },
+    { key: 'schoolyard', name: 'Schoolyard Oval', max: 5, req: 30, cap: 20, vendors: 1, coaches: 1 },
+    { key: 'kennel', name: 'Kennel Field', max: 6, req: 31, cap: 180, vendors: 2, coaches: 1 },
+    { key: 'fieldhouse', name: 'Hound Fieldhouse', max: 8, req: 32, cap: 1100, vendors: 3, coaches: 2 },
+    { key: 'silver', name: 'Silver Stadium', max: 9, req: 33, cap: 6000, vendors: 4, coaches: 2 },
+    { key: 'crimson', name: 'Crimson Coliseum', max: 10, req: 34, cap: 28000, vendors: 5, coaches: 3 },
+    { key: 'games', name: 'Greyhound Games Park', max: 12, req: 36, cap: 60000, vendors: 6, coaches: 3 },
   ],
 };
 const TIERS = TIERS_BY.hockey;
@@ -2396,23 +2398,38 @@ const LU_MAX_BOOST = 0.05;                       // every lineup slot filled by 
 const LP_BANNER_STEP = 0.01, LP_BANNER_CAP = 0.05; // +1% income per championship banner in that sport, capped at +5%
 const LP_TOTAL_CAP = 0.10;
 
-// ---- lineup slots: real positions per sport, matching the card position names. A tier with N roster spots uses the first N ----
+// ---- lineup slots: real positions per sport, matching the card position names (v2.3.2: Kian's own formations) ----
+// Every spot is open from the moment the Roster opens. Bigger stadiums never add spots.
 const LU_SLOTS = {
-  hockey: ['C', 'G', 'LW', 'RW', 'D', 'D', 'C', 'LW', 'RW', 'D', 'D', 'G'],
-  football: ['QB', 'RB', 'WR', 'OL', 'DL', 'LB', 'WR', 'TE', 'CB', 'S', 'OL', 'DL', 'K', 'LB'],
-  basketball: ['PG', 'SG', 'C', 'SF', 'PF', 'PG', 'SG', 'SF', 'PF', 'C', 'PG', 'SG', 'SF', 'PF'],
-  baseball: ['P', 'C', 'SS', '1B', 'CF', '2B', '3B', 'LF', 'RF', 'P', 'SS', 'CF', '1B', 'P'],
-  volleyball: ['B', 'D', 'B', 'D', 'B', 'D', 'B', 'D', 'B', 'D', 'B', 'D', 'B', 'D'],
-  track: ['SP', 'HU', 'DI', 'LJ', 'HJ', 'PV', 'TH', 'SP', 'RE', 'DI', 'HU', 'LJ', 'TH', 'SP'],
+  hockey: ['C', 'G', 'D', 'LW', 'RW', 'D'],
+  football: ['QB', 'RB', 'WR', 'DL', 'OL', 'LB', 'TE', 'CB', 'S', 'WR', 'OL', 'DL', 'K', 'LB', 'DL', 'OL', 'CB'],
+  basketball: ['PG', 'SG', 'C', 'SF', 'PF'],
+  baseball: ['P', 'C', 'SS', '1B', 'CF', '2B', '3B', 'LF', 'RF'],
+  volleyball: ['B', 'D'],
+  track: ['LJ', 'HJ', 'PV', 'SP', 'RE', 'DI', 'HU', 'TH'],
 };
-// Auto-fill: the same top athletes by star power as before 2.2 (so nobody's income drops), arranged so as many as possible
-// stand in their own position. ids are sorted best first; pos(id) gives the card position. Returns n slots (null = empty).
-function luArrange(slotPos, ids, n, pos) {
-  const want = slotPos.slice(0, n), out = Array(n).fill(null), left = ids.slice(0, n);
+// v2.3.2: how much one athlete's star power counts in each sport. The best possible full lineup is worth the same as the old
+// 12 to 14 spot lineup was, so a sport with few spots counts each one for more (sims/sim17.js works these out from the card list)
+const LU_PW = { hockey: 1.5, football: 0.905, basketball: 1.744, baseball: 1.213, volleyball: 3.543, track: 1.267 };
+// Auto-fill: the best athletes by star power, arranged so as many as possible stand in their own position. When several are
+// equally good (pw gives the star power) the ones who fit an open position get the last spots.
+// ids are sorted best first; pos(id) gives the card position. Returns n slots (null = empty).
+function luArrange(slotPos, ids, n, pos, pw) {
+  const want = slotPos.slice(0, n), out = Array(n).fill(null); let left = ids.slice(0, n);
+  if (pw && ids.length > n) {
+    const cut = pw(ids[n - 1]), top = left.filter(id => pw(id) > cut + 1e-9), tie = ids.filter(id => Math.abs(pw(id) - cut) <= 1e-9), need = want.slice();
+    for (const id of top) { const j = need.indexOf(pos(id)); if (j >= 0) need.splice(j, 1); }
+    left = top; const rest = [];
+    for (const id of tie) { const j = left.length < n ? need.indexOf(pos(id)) : -1; if (j >= 0) { need.splice(j, 1); left.push(id); } else rest.push(id); }
+    while (left.length < n && rest.length) left.push(rest.shift());
+  }
   for (let i = 0; i < n; i++) { const j = left.findIndex(id => pos(id) === want[i]); if (j >= 0) out[i] = left.splice(j, 1)[0]; }
   for (let i = 0; i < n; i++) if (!out[i] && left.length) out[i] = left.shift();
   return out;
 }
+// before 2.3.2 the number of spots grew with the stadium. Only old saves need these (their income is protected when they update)
+const LU_OLD_N = { hockey: [2, 4, 6, 8, 10, 12], football: [4, 6, 8, 10, 12, 14], other: [3, 5, 7, 9, 12, 14] };
+const luOldN = (sp, t) => (LU_OLD_N[sp] || LU_OLD_N.other)[t] || 0;
 function luFitCount(slotPos, slots, pos) { let k = 0; slots.forEach((id, i) => { if (id && pos(id) === slotPos[i]) k++; }); return k; }
 const luBoostFor = (fit, n) => n > 0 ? LU_MAX_BOOST * Math.min(1, fit / n) : 0;
 const lpBannerBoost = titles => Math.min(LP_BANNER_CAP, LP_BANNER_STEP * (titles || 0));
@@ -2482,10 +2499,14 @@ const LP_ROUND_NAME = ['', 'Playoffs: round 1', 'Semifinal', 'The Final'];
 // team rating: average card quality in the lineup (log scale, so Common 0, Rare 1.3, Epic 2.5, Legendary 3.5, GOAT 4.5),
 // empty slots count -1, plus a little for players standing in their own position. sps = star power per slot (0 = empty)
 const LP_COMMON = 4 * 16 / 45; // a Common's star power (v2.3: every card shrank by the same share, so ratings and win odds stay as they were)
-function lpRating(sps, fitShare) {
-  if (!sps.length) return -1;
+// v2.3.2: rosters now hold a different number of spots per sport, so each sport's average is moved back onto the old scale and seasons are as hard as
+// they were (fewer spots means a better average, 17 football spots a lower one). [start, slope] from sims/sim14.js
+const LP_RATE = { hockey: [0.59, 0.72], football: [1.19, 0.66], basketball: [0.59, 0.67], baseball: [0.68, 0.72], volleyball: [0.39, 0.65], track: [0.73, 0.69] };
+function lpRating(sps, fitShare, sp) {
+  if (!sps.some(v => v > 0)) return -1;
   let s = 0; for (const v of sps) s += v > 0 ? Math.log2(v / LP_COMMON) : -1;
-  return s / sps.length + 0.4 * (fitShare || 0);
+  const r = s / sps.length + 0.4 * (fitShare || 0), q = LP_RATE[sp];
+  return q ? q[0] + q[1] * r : r;
 }
 // chance to win against a rival rating with a game plan (Attack makes games wilder, Defend tighter)
 function lpWinP(r, rr, plan) {
@@ -2622,7 +2643,7 @@ function lpPickTop(ids, sp, R) { const tot = ids.reduce((a, id) => a + sp(id), 0
 // rivals faced in a season: every rival once plus one return game, shuffled; playoff opponents come from the top of the league
 function lpSchedule(R) { const s = [0, 1, 2, 3, 4, 5, 6, Math.floor(R() * 7)]; for (let i = s.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [s[i], s[j]] = [s[j], s[i]]; } for (let i = 1; i < s.length; i++) if (s[i] === s[i - 1]) { const j = (i + 2) % s.length; [s[i], s[j]] = [s[j], s[i]]; } return s; }
 function lpPlayoffOpp(round, faced, R) { const pools = [null, [3, 4, 5, 6], [4, 5, 6], [5, 6]], p = pools[round].filter(i => !faced.includes(i)); return round === 3 ? Math.max(...(p.length ? p : [6])) : (p.length ? p[Math.floor(R() * p.length)] : 6); }
-if (typeof module !== 'undefined') module.exports = { LU_MAX_BOOST, LP_BANNER_STEP, LP_BANNER_CAP, LP_TOTAL_CAP, LU_SLOTS, luArrange, luFitCount, luBoostFor, lpBannerBoost, lpTotalBoost, ATH_TRAITS, LP_ROOKIE_GP, TRAIT_LEAN, traitsBase, LP_RIVAL_R, LP_DEF, LP_PLANS, LP_PLAN_KEYS, LP_SPREAD, LP_REG, LP_ROUNDS, LP_QUAL, lpRating, lpWinP, lpScoreGame, lpSplit, lpLines, lpTopPerf, lpLabels, lpStatsChanged, LP_POS_LABELS, LP_STAT_V, lpK, lpPickTop, lpSchedule, lpPlayoffOpp };
+if (typeof module !== 'undefined') module.exports = { LU_MAX_BOOST, LP_BANNER_STEP, LP_BANNER_CAP, LP_TOTAL_CAP, LU_SLOTS, LU_PW, luOldN, luArrange, luFitCount, luBoostFor, lpBannerBoost, lpTotalBoost, ATH_TRAITS, LP_ROOKIE_GP, TRAIT_LEAN, traitsBase, LP_RIVAL_R, LP_DEF, LP_PLANS, LP_PLAN_KEYS, LP_SPREAD, LP_REG, LP_ROUNDS, LP_QUAL, lpRating, lpWinP, lpScoreGame, lpSplit, lpLines, lpTopPerf, lpLabels, lpStatsChanged, LP_POS_LABELS, LP_STAT_V, lpK, lpPickTop, lpSchedule, lpPlayoffOpp };
 // ===== v1.5.0 STAFF: rarity, traits and perks =====
 // Every hire is picked from 3 candidates. Rarity (same colours as athletes) sets max level and trait strength.
 // Each training level offers 2 random perks; the pick is final.
@@ -2743,7 +2764,7 @@ function newState() {
     style: { theme: '', badge: '', pose: 0 }, // v2.3: menu theme, owner badge effect and statue pose
     legacy: { pts: 0, earned: 0, retires: 0, nodes: {}, moment: {}, runMg: {}, seen: false, run0: null },
     daily: { day: '', n: 0 }, frames: { own: {}, sel: '' }, // v2.3.1: daily rewards and card frames
-    league: { sp: {}, ath: {}, inbox: [] }, lineup: {}, // v2.2: League Play and the Lineup board (old saves fill in from here)
+    rosterOn: 0, luV: 2, league: { sp: {}, ath: {}, inbox: [] }, lineup: {}, // v2.2: League Play and the Lineup board (old saves fill in from here)
     settings: { music: 0.45, sfx: 0.8 },
   };
 }
@@ -2764,6 +2785,8 @@ function migrate(o) {
   if (o.tutV === 2) { o.tutV = 3; if (o.tut > 4 && o.tut < 99) { o.free = { pack: o.tut <= 6 ? 1 : 0, vendor: o.tut <= 8 ? 1 : 0 }; o.tut = 99; o.goalT0 = (o.stats && o.stats.playSec) || 0; } }
   // players who already know their way around do not get the new first-time tab tips
   if (!o.tipsV) { o.tipsV = 1; if (o.tut >= 99 && (((o.stats && o.stats.upgrades) || 0) >= 60 || (o.legacy && o.legacy.retires))) { o.hints = o.hints || {}; for (const k of ['draft', 'roster', 'staff', 'book', 'missions', 'pass', 'league', 'hof']) o.hints['tab_' + k] = 1; } }
+  // v2.3.2: the Roster opens with hockey's third stadium and every spot opens with it (luMigrate in league.js moves old lineups over)
+  if (!o.luV) { o.luV = 1; o.rosterOn = (o.hockey && o.hockey.tier >= 2) || (o.legacy && o.legacy.retires > 0) ? 1 : 0; }
   // v1.8.2: ranks were stretched; keep the rank a player had already earned on the old scale
   if (o.legacy && !(o.legacy.rkV >= 2)) { const e = o.legacy.earned || 0; o.legacy.rankFloor = [50, 150, 400, 1000, 2500].filter(a => e >= a).length; o.legacy.rkV = 2; }
   // v2.0.2: Hall of Fame ranks come quicker. Runs give 25% more Legacy, so Legacy earned so far moves onto the same scale
@@ -2940,14 +2963,18 @@ const crMul = () => 1 + crRating() * CR_K;
 // v2.3: chemistry is gone (it had grown to +272% star power in the newest sport)
 const starMul = sp => lgStarMul(sp);
 // v2.1: the lineup's star power, never below the floor kept from the old card levels
-function lineupSP(sp) { const ids = playingIds(sp), n = tierOf(sp).roster, now = ids.reduce((a, id) => a + athleteSP(id), 0), f = (S.col && S.col.floor && S.col.floor[sp]) || []; let old = 0; for (let i = 0; i < Math.min(n, f.length); i++) old += f[i]; return Math.max(now, old); }
-function floorActive(sp) { const ids = playingIds(sp), f = (S.col && S.col.floor && S.col.floor[sp]) || [], n = tierOf(sp).roster; let old = 0; for (let i = 0; i < Math.min(n, f.length); i++) old += f[i]; return old > ids.reduce((a, id) => a + athleteSP(id), 0) + 1e-9 ? old : 0; }
+// v2.3.2: each spot counts by LU_PW, and keep protects what an old save earned at the update until the new lineup beats it (gone after a retire)
+const luNow = sp => playingIds(sp).reduce((a, id) => a + spPct(id), 0);
+function luFloor(sp) { if (!rosterOpen()) return 0; const c = S.col || {}, f = (c.floor && c.floor[sp]) || []; let old = 0; for (let i = 0; i < Math.min(luOldN(sp, S[sp].tier), f.length); i++) old += f[i]; return Math.max(old, (c.keep && c.keep[sp]) || 0); }
+function lineupSP(sp) { return Math.max(luNow(sp), luFloor(sp)); }
+function floorActive(sp) { const f = luFloor(sp); return f > luNow(sp) + 1e-9 ? f : 0; }
 function incomeFor(sp, t, lvIn) {
   const b = staffBoosts(sp), spw = lineupSP(sp) * starMul(sp);
   let m = crMul(); if (lvIn !== S[sp].lv) { let d = 0; for (const k of LINE_KEYS) d += (lvIn[k] || 0) - (S[sp].lv[k] || 0); m += d * CR_K; } // previews count the extra level too
   return venueIncome(sp, t, lvIn, (1 + spw / 100 * (1 + b.coach)) * (1 + b.tk), 1 + b.vend, 1 + b.mgr) * lgIncMul(sp) * m * colIncMul(sp) * lpIncMul(sp); // v2.2: lineup fit + banners
 }
 function calc() {
+  const opened = rosterCheck(); if (S.luV !== 2) luMigrate();
   C = { inc: 0, v: {} }; colCalc();
   for (const sp of SPORTS) {
     if (!owns(sp)) continue;
@@ -2957,6 +2984,7 @@ function calc() {
     C.v[sp] = { inc, sp: spw, star: spw * (1 + b.coach), boosts: b, att, fans: Math.round(T.cap * (1 + 0.6 * V.lv.seats) * att), pileCap: Math.max(25, inc * 300), offCap: b.cap, offRate: b.off };
     C.inc += inc;
   }
+  if (opened) { lpRef = null; tutLocks(); }
 }
 const lvlInfo = () => levelFromXp(S.xp);
 function addXp(n) {
@@ -7335,7 +7363,7 @@ function incParts() {
   let sum = 0, wA = 0, wS = 0, wL = 0;
   for (const sp of ownedSports()) {
     const V = S[sp], t = V.tier, inc = (C.v[sp] || {}).inc || 0, b = staffBoosts(sp);
-    const spw = playingIds(sp).reduce((a, id) => a + athleteSP(id), 0) * starMul(sp);
+    const spw = lineupSP(sp) * starMul(sp);
     const base = venueIncome(sp, t, V.lv, 1, 1, 1) || 1, ath = venueIncome(sp, t, V.lv, 1 + spw / 100, 1, 1) || base;
     const all = venueIncome(sp, t, V.lv, (1 + spw / 100 * (1 + b.coach)) * (1 + b.tk), 1 + b.vend, 1 + b.mgr) || ath;
     out.push({ sp, inc }); sum += inc;
@@ -7688,7 +7716,7 @@ function lgRecap() {
     ${mgLine ? `<div class="rhd">Top mini game scores</div>${mgLine}` : ''}
     ${R.ch.length ? `<div class="rhd">Run challenges</div>${R.ch.map(c => `<div class="rcl"><span>${esc(c.text)}</span><b>${c.done ? '✓' : '—'}</b></div>`).join('')}${R.bonus ? `<div class="rcl"><span>Bonus Legacy</span><b>+${R.bonus}</b></div>` : ''}` : ''}
     <div class="rhd">Venues</div>${R.built.map(b => `<div class="rcl"><span>${b.split(':')[0]}</span><b>${b.split(': ')[1]}</b></div>`).join('')}
-    ${R.best ? `<div class="rhd">Best athlete</div><div class="rbest"><div class="tile ath" style="background:${RARITY[ATH[R.best].r].col}">${athleteArt(R.best)}</div><div><b>${esc(ATH[R.best].name)}</b><span>${RARITY[ATH[R.best].r].name} · +${athleteSP(R.best).toFixed(1)}% star power</span></div></div>` : ''}
+    ${R.best ? `<div class="rhd">Best athlete</div><div class="rbest"><div class="tile ath" style="background:${RARITY[ATH[R.best].r].col}">${athleteArt(R.best)}</div><div><b>${esc(ATH[R.best].name)}</b><span>${RARITY[ATH[R.best].r].name} · +${spTxt(spPct(R.best))}% star power</span></div></div>` : ''}
     <button class="btn wide" id="rcGo">Hang up the jersey</button></div>`;
   ov.classList.add('on'); sfx('whistle');
   $('#rcGo').onclick = () => lgCeremony(R);
@@ -7713,7 +7741,7 @@ function lgRetireNow(gain) {
   for (const sp of SPORTS) S[sp] = fresh[sp];
   S.cash = fresh.cash; S.xp = 0; S.mg.next = 0;
   L.run0 = { earned: S.stats.earned, playSec: S.stats.playSec, upgrades: S.stats.upgrades, packs: S.stats.packs, mgPlays: S.stats.mgPlays || 0, mgFire: S.stats.mgFire || 0, t: Date.now() };
-  L.runMg = {}; lgNewRunCh(); lpOnRetire(); // v2.2: titles, stats and rivals stay; the season in progress ends
+  if (S.col) S.col.keep = {}; L.runMg = {}; lgNewRunCh(); lpOnRetire(); // v2.2: titles, stats and rivals stay; the season in progress ends
   S.stats.retires = L.retires;
   save(); onStateReplaced(); buildHall();
   toast(`Run ${L.retires + 1} starts now. Spend your Legacy points in the Hall of Fame!`);
@@ -7967,7 +7995,7 @@ function scoreTotal() {
 }
 const scoreTier = (s = scoreTotal()) => SCORE_TIERS.filter(t => s >= t.at).length;
 function depthPct(sp) { // % income: owned cards in this sport that are not playing, capped
-  if (!owns(sp)) return 0; const play = new Set(playingIds(sp)); let p = 0;
+  if (!owns(sp) || !rosterOpen()) return 0; const play = new Set(playingIds(sp)); let p = 0;
   for (const id in S.athletes) { const a = ATH[id]; if (a && a.sport === sp && !play.has(id)) p += DEPTH_PCT[a.r]; }
   return Math.min(DEPTH_CAP, p);
 }
@@ -8019,7 +8047,7 @@ function goatReveal(unit) {
   ov.innerHTML = `<div class="gBack"><div class="gBeams"></div></div><div class="gBurst"></div><div class="gPack" id="gPack">${icon('star', 70)}<b>HALL OF FAME</b></div>
     <div class="gWord" id="gWord">${'G.O.A.T'.split('').map((ch, i) => `<span style="--i:${i}">${ch}</span>`).join('')}</div>
     <div class="gCards" id="gCards">${unit.map(id => `<div class="gCard">${athleteCard(id)}</div>`).join('')}</div>
-    <div class="gName" id="gName"><small>${SPORT[sp].team === 'Pixel Plex' ? 'Hockey' : SPORT[sp].team} · GOAT${unit.length > 1 ? ' duo' : ''}</small>${esc(names)}<em>+${RARITY[4].sp}% star power${unit.length > 1 ? ' each' : ''}</em></div>
+    <div class="gName" id="gName"><small>${SPORT[sp].team === 'Pixel Plex' ? 'Hockey' : SPORT[sp].team} · GOAT${unit.length > 1 ? ' duo' : ''}</small>${esc(names)}<em>+${spTxt(unit.length > 1 ? spPct(unit[0]) : RARITY[4].sp * LU_PW[sp])}% star power${unit.length > 1 ? ' each' : ''}</em></div>
     <div class="gBtns"><button class="btn navy" id="gSkip">Skip</button><button class="btn wide" id="gDone" style="display:none">Legendary… no, GOAT!</button></div>`;
   body.appendChild(ov);
   const T = [], at = (ms, fn) => T.push(setTimeout(fn, ms)), step = n => ov.dataset.st = n;
@@ -8041,7 +8069,7 @@ function hofPackRow() { // v2.2.3: the Spirit count lives in here, above the buy
   const left = goatsLeft().length, p = hofPackPrice(), side = b => `<div class="hofR">${spiritChip()}${b || ''}</div>`;
   if (!left) return `<div data-static="1" class="row hofp done"><div class="tile">${icon('spirit', 34)}</div><div class="mid"><div class="nm">Hall of Fame Pack</div><div class="sub">All 17 GOATs signed. What a Hall!</div></div>${side()}</div>`;
   if (!hofPackUnlocked()) return `<div data-static="1" class="row hofp lk"><div class="tile">${icon('lock', 30)}</div><div class="mid"><div class="nm">Hall of Fame Pack</div><div class="sub">Opens after your first retire. One new GOAT from any sport, bought with Spirit.</div></div>${side()}</div>`;
-  return `<div data-static="1" class="row hofp"><div class="tile">${icon('spirit', 34)}</div><div class="mid"><div class="nm">Hall of Fame Pack</div><div class="sub">1 new GOAT you do not own, from any sport · ${left} left</div><div class="sub">GOATs: +${RARITY[4].sp}% star power, a gold aura on the field</div></div>${side(`<button class="btn tk purple" data-act="hofpack" data-cost="${p}" data-cur="spirit">${ico('spirit', 18)}${p}</button>`)}</div>`;
+  return `<div data-static="1" class="row hofp"><div class="tile">${icon('spirit', 34)}</div><div class="mid"><div class="nm">Hall of Fame Pack</div><div class="sub">1 new GOAT you do not own, from any sport · ${left} left</div><div class="sub">GOATs: the strongest cards there are, with a gold aura on the field</div></div>${side(`<button class="btn tk purple" data-act="hofpack" data-cost="${p}" data-cur="spirit">${ico('spirit', 18)}${p}</button>`)}</div>`;
 }
 let colTab = 'album';
 function bookHTML() {
@@ -8077,7 +8105,7 @@ function shinyTab(sp) {
   if (!ids.length) return h + `<div class="note">No ${SPORT[sp].name.toLowerCase()} cards yet.</div>`;
   for (const id of ids) {
     const a = ATH[id], R = RARITY[a.r], sh = S.athletes[id].s, cost = shinyCost(id);
-    h += `<div class="row" data-act="card" data-id="${id}"><div class="tile ath${sh ? ' shiny' : ''}" style="background:${R.col}">${athleteArt(id)}</div><div class="mid"><div class="nm">${esc(a.name)}${sh ? ' <span class="tag shy">SHINY</span>' : ''}</div><div class="sub">${R.name} · +${athleteSP(id).toFixed(1)}% star power</div></div>${sh ? '' : `<button class="btn tk purple" data-act="polish" data-id="${id}" data-cost="${cost}" data-cur="spirit">${ico('spirit', 18)}${cost}</button>`}</div>`;
+    h += `<div class="row" data-act="card" data-id="${id}"><div class="tile ath${sh ? ' shiny' : ''}" style="background:${R.col}">${athleteArt(id)}</div><div class="mid"><div class="nm">${esc(a.name)}${sh ? ' <span class="tag shy">SHINY</span>' : ''}</div><div class="sub">${R.name} · +${spPct(id).toFixed(1)}% star power</div></div>${sh ? '' : `<button class="btn tk purple" data-act="polish" data-id="${id}" data-cost="${cost}" data-cur="spirit">${ico('spirit', 18)}${cost}</button>`}</div>`;
   }
   return h;
 }
@@ -8655,7 +8683,7 @@ function lpState() {
   return lpRef = L;
 }
 const lpSp = sp => lpState().sp[sp];
-const lpOpen = sp => owns(sp) && S[sp].tier >= LP_TIER && S.tut >= 99;
+const lpOpen = sp => owns(sp) && S[sp].tier >= LP_TIER && S.tut >= 99 && rosterOpen(); // v2.3.2: no season without a roster
 const lpAnyOpen = () => SPORTS.some(lpOpen);
 const lpTeam = sp => SPORT[sp].team;
 const lpAbbr = sp => teamCodeOf(sp); // v2.2.1: your own 3-letter code if you set one
@@ -8666,6 +8694,10 @@ const lpActive = q => q.st === 'reg' || q.st === 'po';
 const lpNextOpp = q => q.st === 'po' ? q.opp : q.sched[q.g];
 
 // ---------- lineup board ----------
+// v2.3.2: the Roster opens for every sport at once with hockey's third stadium, and stays open for good (retiring too). Before that, athletes add nothing
+const rosterOpen = () => !!S.rosterOn;
+function rosterCheck() { if (!S.rosterOn && (S.hockey.tier >= LP_TIER || (S.legacy && S.legacy.retires > 0))) { S.rosterOn = 1; return true; } return false; }
+const spPct = id => athleteSP(id) * LU_PW[ATH[id].sport]; // what an athlete adds to ticket sales when they play
 const luPos = id => (ATH[id] && ATH[id].pos) || '';
 function luState(sp) {
   const L = S.lineup && typeof S.lineup === 'object' ? S.lineup : (S.lineup = {});
@@ -8674,13 +8706,52 @@ function luState(sp) {
 }
 // the lineup by slot (null = empty). Auto-fill plays the same best athletes as before, placed in their own positions where possible.
 function luSlots(sp) {
-  if (!owns(sp)) return [];
-  const n = tierOf(sp).roster, ros = rosterSorted(sp), st = luState(sp), want = LU_SLOTS[sp];
+  if (!owns(sp) || !rosterOpen()) return [];
+  const want = LU_SLOTS[sp], n = want.length, ros = rosterSorted(sp), st = luState(sp);
+  if (st.auto) return luArrange(want, ros, n, luPos, athleteSP);
+  const used = new Set(), out = [];
+  for (let i = 0; i < n; i++) { const id = st.slots[i]; if (id && S.athletes[id] && ATH[id] && ATH[id].sport === sp && !used.has(id)) { out.push(id); used.add(id); } else out.push(null); }
+  for (let i = 0; i < n; i++) if (!out[i]) { const j = ros.find(id => !used.has(id) && luPos(id) === want[i]); if (j) { out[i] = j; used.add(j); } } // an empty spot: fill from the bench, own position first
+  for (let i = 0; i < n; i++) if (!out[i]) { const j = ros.find(id => !used.has(id)); if (j) { out[i] = j; used.add(j); } }
+  return out;
+}
+// ---- v2.3.2: old saves move to the new spots once. A lineup set by hand keeps its athletes (own position first), and nobody earns less than the day before ----
+const LU_OLD_SLOTS = {
+  hockey: ['C', 'G', 'LW', 'RW', 'D', 'D', 'C', 'LW', 'RW', 'D', 'D', 'G'],
+  football: ['QB', 'RB', 'WR', 'OL', 'DL', 'LB', 'WR', 'TE', 'CB', 'S', 'OL', 'DL', 'K', 'LB'],
+  basketball: ['PG', 'SG', 'C', 'SF', 'PF', 'PG', 'SG', 'SF', 'PF', 'C', 'PG', 'SG', 'SF', 'PF'],
+  baseball: ['P', 'C', 'SS', '1B', 'CF', '2B', '3B', 'LF', 'RF', 'P', 'SS', 'CF', '1B', 'P'],
+  volleyball: ['B', 'D', 'B', 'D', 'B', 'D', 'B', 'D', 'B', 'D', 'B', 'D', 'B', 'D'],
+  track: ['SP', 'HU', 'DI', 'LJ', 'HJ', 'PV', 'TH', 'SP', 'RE', 'DI', 'HU', 'LJ', 'TH', 'SP'],
+};
+function luOldSlots(sp) { // the lineup exactly as 2.3.1 filled it
+  const want = LU_OLD_SLOTS[sp], n = luOldN(sp, S[sp].tier), ros = rosterSorted(sp), st = luState(sp);
   if (st.auto) return luArrange(want, ros, n, luPos);
   const used = new Set(), out = [];
   for (let i = 0; i < n; i++) { const id = st.slots[i]; if (id && S.athletes[id] && ATH[id] && ATH[id].sport === sp && !used.has(id)) { out.push(id); used.add(id); } else out.push(null); }
-  for (let i = 0; i < n; i++) if (!out[i]) { const j = ros.find(id => !used.has(id) && luPos(id) === want[i]) || ros.find(id => !used.has(id)); if (j) { out[i] = j; used.add(j); } } // a bigger venue or a missing card: fill from the bench
+  for (let i = 0; i < n; i++) if (!out[i]) { const j = ros.find(id => !used.has(id) && luPos(id) === want[i]) || ros.find(id => !used.has(id)); if (j) { out[i] = j; used.add(j); } }
   return out;
+}
+function luMigrate() {
+  S.luV = 2; const c = colState(); c.keep = {}; if (!rosterOpen()) { for (const sp of SPORTS) { const st = luState(sp); st.auto = true; st.slots = []; } return; }
+  for (const sp of SPORTS) {
+    const st = luState(sp), want = LU_SLOTS[sp]; if (!owns(sp)) { st.auto = true; st.slots = []; continue; }
+    const old = luOldSlots(sp), ids = old.filter(Boolean).sort((a, b) => athleteSP(b) - athleteSP(a)), n0 = old.length;
+    // what the old lineup was worth: star power, matching positions and the bench
+    let vet = 0; ((c.floor || {})[sp] || []).slice(0, n0).forEach(v => { vet += v; });
+    const p0 = Math.max(vet, ids.reduce((a, id) => a + athleteSP(id), 0)), ban = lpBannerBoost(lpTitles(sp));
+    const play = new Set(ids); let dep = 0; for (const id in S.athletes) if (ATH[id] && ATH[id].sport === sp && !play.has(id)) dep += DEPTH_PCT[ATH[id].r];
+    const mul0 = (1 + Math.min(DEPTH_CAP, dep) / 100) * (1 + lpTotalBoost(luBoostFor(luFitCount(LU_OLD_SLOTS[sp], old, luPos), n0), ban));
+    if (!st.auto) { const mine = new Set(st.slots.slice(0, n0)), left = ids.filter(id => mine.has(id)).concat(ids.filter(id => !mine.has(id))), // the ones you picked come before the ones that filled in
+      keep = left.slice(0, want.length), out = want.map(p => { const j = keep.findIndex(id => luPos(id) === p); return j >= 0 ? keep.splice(j, 1)[0] : null; });
+      for (let i = 0; i < out.length; i++) if (!out[i] && keep.length) out[i] = keep.shift(); st.slots = out; }
+    const mul1 = (1 + depthPct(sp) / 100) * lpIncMul(sp);
+    // income is a straight line in star power, so two points give the power that earns the same as before
+    c.keep[sp] = 1e3; colCalc(); const i1 = incomeFor(sp, S[sp].tier, S[sp].lv); c.keep[sp] = 2e3; const i2 = incomeFor(sp, S[sp].tier, S[sp].lv), b = (i2 - i1) / 1e3, a = i1 - b * 1e3;
+    delete c.keep[sp]; if (b <= 0) continue;
+    const p = ((a + b * p0) * mul0 / mul1 - a) / b * 1.0001; if (p > lineupSP(sp)) c.keep[sp] = Math.round(p * 1000) / 1000;
+  }
+  colCalc();
 }
 function luFit(sp) { const sl = luSlots(sp); return { fit: luFitCount(LU_SLOTS[sp], sl, luPos), n: sl.length, slots: sl }; }
 function luBoost(sp) { if (!owns(sp)) return 0; const f = luFit(sp); return luBoostFor(f.fit, f.n); }
@@ -8698,25 +8769,31 @@ function luPick(sp, i) {
   const want = LU_SLOTS[sp][i], cur = luSlots(sp), now = cur[i], cap = luCaptain(sp);
   const ros = rosterSorted(sp).slice().sort((a, b) => (luPos(b) === want) - (luPos(a) === want) || athleteSP(b) - athleteSP(a));
   const rows = ros.map(id => { const a = ATH[id], at = cur.indexOf(id), R = RARITY[a.r];
-    return `<button class="lupk${id === now ? ' on' : ''}" data-lupk="${id}"><span class="tile ath" style="background:${R.col}">${athleteArt(id)}</span><span class="mid"><b>${esc(a.name)}</b><small>${a.pos}${luPos(id) === want ? ' <i class="g">fits</i>' : ''} · ${R.name} · +${athleteSP(id).toFixed(0)}%</small><span>${athTraits(id).map(t => traitChip(t)).join('')}${at >= 0 ? `<em>${at === i ? 'HERE' : 'IN ' + LU_SLOTS[sp][at]}</em>` : ''}</span></span></button>`; }).join('');
+    return `<button class="lupk${id === now ? ' on' : ''}" data-lupk="${id}"><span class="tile ath" style="background:${R.col}">${athleteArt(id)}</span><span class="mid"><b>${esc(a.name)}</b><small>${a.pos}${luPos(id) === want ? ' <i class="g">fits</i>' : ''} · ${R.name} · +${spTxt(spPct(id))}%</small><span>${athTraits(id).map(t => traitChip(t)).join('')}${at >= 0 ? `<em>${at === i ? 'HERE' : 'IN ' + LU_SLOTS[sp][at]}</em>` : ''}</span></span></button>`; }).join('');
   const btns = [{ label: 'Close', cls: 'navy' }];
   if (now && now !== cap) btns.unshift({ label: `Make ${esc(ATH[now].name.split(' ').slice(-1)[0])} captain`, cls: 'blue', fn: () => { luState(sp).cap = now; sfx('click'); toast(`${ATH[now].name} wears the C`); luChanged(sp); } });
   modal(`${want} slot`, `<p class="sub">A ${want} here adds to your lineup fit. Pick anyone you like: star power still counts the same.</p><div class="lupks">${rows}</div>`, btns);
   document.querySelectorAll('#mBody [data-lupk]').forEach(el => el.onclick = () => { $('#modal').classList.remove('on'); luSet(sp, i, el.dataset.lupk); });
 }
-// the board: a pixel field, court or rink with a chip on every slot
+// the board: a drawn field, court or rink with a portrait on every spot (v2.3.2: laid out by Kian in the Lineup builder; h = height, sz = portrait size, on = x% and y% per spot)
 const LU_BOARD = {
-  hockey: { look: 'rink', on: [[50, 17], [38, 85], [17, 17], [83, 17], [22, 55], [41, 55], [50, 36], [17, 36], [83, 36], [59, 55], [78, 55], [62, 85]] },
-  football: { look: 'field', on: [[50, 76], [50, 91], [9, 60], [37, 60], [37, 44], [26, 28], [91, 60], [76, 62], [9, 32], [50, 11], [63, 60], [63, 44], [83, 90], [74, 28]] },
-  basketball: { look: 'court', on: [[50, 82], [27, 66], [63, 42], [73, 66], [37, 46], [8, 10], [8, 28], [8, 46], [8, 64], [8, 82], [92, 10], [92, 28], [92, 46], [92, 64]] },
-  baseball: { look: 'diamond', on: [[50, 58], [50, 89], [37, 40], [71, 55], [50, 12], [63, 40], [29, 55], [17, 22], [83, 22], [8, 88], [8, 72], [92, 72], [92, 88], [8, 56]] },
-  volleyball: { look: 'beach', on: [[38, 70], [62, 82], [10, 14], [26, 14], [74, 14], [90, 14], [10, 34], [26, 34], [74, 34], [90, 34], [10, 54], [26, 54], [74, 54], [90, 54]] },
-  track: { look: 'oval', on: [[22, 88], [40, 88], [12, 46], [32, 44], [50, 34], [68, 44], [50, 58], [58, 88], [88, 46], [30, 11], [76, 88], [32, 64], [68, 64], [70, 11]] },
+  hockey: { h: 440, sz: 58, on: [[50, 33], [50, 83], [32, 60], [19, 33], [81, 33], [68, 60]],
+    bg: '<svg viewBox="0 0 352 440" preserveAspectRatio="none" width="100%" height="100%"><rect width="352" height="440" fill="#c3d3e2"/><rect x="8" y="-60" width="336" height="492" rx="70" fill="#eef7ff" stroke="#1c2541" stroke-width="5"/><path d="M11 12H341" stroke="#e63946" stroke-width="7"/><path d="M11 196H341" stroke="#3a7bd5" stroke-width="9"/><path d="M26 400H326" stroke="#e63946" stroke-width="3"/><g fill="none" stroke="#e63946" stroke-width="2.5" opacity=".7"><circle cx="82" cy="318" r="42"/><circle cx="270" cy="318" r="42"/><path d="M131 12a45 45 0 0 0 90 0"/></g><g fill="#e63946"><circle cx="82" cy="318" r="4"/><circle cx="270" cy="318" r="4"/></g><path d="M138 400a38 30 0 0 1 76 0z" fill="#a9dbff" stroke="#e63946" stroke-width="2.5"/><path d="M152 401h48v18q-24 8-48 0z" fill="#fff" stroke="#e63946" stroke-width="4"/></svg>' },
+  football: { h: 500, sz: 42, on: [[50, 75], [33, 85], [9, 59], [36, 42], [36, 59], [38, 25], [78, 64], [9, 40], [50, 10], [91, 59], [64, 59], [64, 42], [83, 87], [62, 25], [50, 42], [50, 59], [91, 40]],
+    bg: '<svg viewBox="0 0 352 500" preserveAspectRatio="none" width="100%" height="100%"><rect y="-10" width="352" height="45" fill="#34964f"/><rect y="35" width="352" height="45" fill="#3aa35a"/><rect y="80" width="352" height="45" fill="#34964f"/><rect y="125" width="352" height="45" fill="#3aa35a"/><rect y="170" width="352" height="45" fill="#34964f"/><rect y="215" width="352" height="45" fill="#3aa35a"/><rect y="260" width="352" height="45" fill="#34964f"/><rect y="305" width="352" height="45" fill="#3aa35a"/><rect y="350" width="352" height="45" fill="#34964f"/><rect y="395" width="352" height="45" fill="#3aa35a"/><rect y="440" width="352" height="45" fill="#34964f"/><rect y="485" width="352" height="45" fill="#3aa35a"/><path d="M20 35H332" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><path d="M118 44h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M118 53h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M118 62h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M226 44h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M226 53h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M226 62h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M20 80H332" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><path d="M118 89h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M118 98h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M118 107h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M226 89h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M226 98h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M226 107h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M20 125H332" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><path d="M118 134h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M118 143h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M118 152h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M226 134h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M226 143h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M226 152h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M20 170H332" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><path d="M118 179h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M118 188h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M118 197h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M226 179h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M226 188h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M226 197h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M20 215H332" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><path d="M118 224h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M118 233h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M118 242h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M226 224h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M226 233h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M226 242h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M20 260H332" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><path d="M118 269h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M118 278h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M118 287h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M226 269h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M226 278h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M226 287h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M20 305H332" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><path d="M118 314h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M118 323h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M118 332h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M226 314h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M226 323h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M226 332h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M20 350H332" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><path d="M118 359h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M118 368h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M118 377h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M226 359h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M226 368h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M226 377h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M20 395H332" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><path d="M118 404h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M118 413h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M118 422h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M226 404h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M226 413h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M226 422h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M20 440H332" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><path d="M118 449h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M118 458h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M118 467h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M226 449h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M226 458h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M226 467h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M20 485H332" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><path d="M118 494h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M118 503h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M118 512h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M226 494h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M226 503h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M226 512h8" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M20 0V500M332 0V500" stroke="#fff" stroke-width="4"/><path d="M20 252H332" stroke="#ffd23f" stroke-width="4"/></svg>' },
+  basketball: { h: 440, sz: 58, on: [[66, 37], [19, 68], [50, 72], [81, 68], [34, 37]],
+    bg: '<svg viewBox="0 0 352 440" preserveAspectRatio="none" width="100%" height="100%"><rect width="352" height="440" fill="#d9a066"/><path d="M22 0V440" stroke="#c58d55" stroke-width="1.5"/><path d="M44 0V440" stroke="#c58d55" stroke-width="1.5"/><path d="M66 0V440" stroke="#c58d55" stroke-width="1.5"/><path d="M88 0V440" stroke="#c58d55" stroke-width="1.5"/><path d="M110 0V440" stroke="#c58d55" stroke-width="1.5"/><path d="M132 0V440" stroke="#c58d55" stroke-width="1.5"/><path d="M154 0V440" stroke="#c58d55" stroke-width="1.5"/><path d="M176 0V440" stroke="#c58d55" stroke-width="1.5"/><path d="M198 0V440" stroke="#c58d55" stroke-width="1.5"/><path d="M220 0V440" stroke="#c58d55" stroke-width="1.5"/><path d="M242 0V440" stroke="#c58d55" stroke-width="1.5"/><path d="M264 0V440" stroke="#c58d55" stroke-width="1.5"/><path d="M286 0V440" stroke="#c58d55" stroke-width="1.5"/><path d="M308 0V440" stroke="#c58d55" stroke-width="1.5"/><path d="M330 0V440" stroke="#c58d55" stroke-width="1.5"/><g fill="none" stroke="#fff" stroke-width="4"><path d="M8 8H344V432H8Z"/><path d="M126 8a50 44 0 0 0 100 0"/><path d="M30 432V338C30 178 322 178 322 338V432"/></g><rect x="120" y="296" width="112" height="136" fill="var(--c1)" fill-opacity=".5" stroke="#fff" stroke-width="4"/><path d="M126 296a50 42 0 0 1 100 0" fill="none" stroke="#fff" stroke-width="4"/><path d="M148 420h56" stroke="#fff" stroke-width="6"/><circle cx="176" cy="408" r="10" fill="none" stroke="#ff5a1f" stroke-width="5"/></svg>' },
+  baseball: { h: 440, sz: 50, on: [[50, 59], [50, 89], [34, 40], [81, 59], [50, 12], [66, 40], [19, 59], [16, 20], [84, 20]],
+    bg: '<svg viewBox="0 0 352 440" preserveAspectRatio="none" width="100%" height="100%"><rect width="352" height="440" fill="#2f7a45"/><path d="M176 408L-30 200Q-20 6 176 4Q372 6 382 200Z" fill="#46b063"/><path d="M-30 200Q-20 6 176 4Q372 6 382 200" fill="none" stroke="#c98a4b" stroke-width="12"/><path d="M176 420L28 262Q176 66 324 262Z" fill="#c98a4b"/><path d="M176 372L74 262L176 166L278 262Z" fill="#46b063"/><path d="M176 392L4 212M176 392L348 212" stroke="#fff" stroke-width="3"/><circle cx="176" cy="268" r="27" fill="#c98a4b"/><circle cx="176" cy="392" r="30" fill="#c98a4b"/><g fill="#fff"><path d="M176 145l9 9-9 9-9-9zM67 253l9 9-9 9-9-9zM285 253l9 9-9 9-9-9zM169 384h14v8l-7 7-7-7z"/></g></svg>' },
+  volleyball: { h: 380, sz: 74, on: [[35, 42], [65, 73]],
+    bg: '<svg viewBox="0 0 352 380" preserveAspectRatio="none" width="100%" height="100%"><rect width="352" height="90" fill="#57c4dd"/><path d="M0 74q22-10 44 0t44 0 44 0 44 0 44 0 44 0 44 0 44 0V96H0z" fill="#fff"/><path d="M0 84q22-10 44 0t44 0 44 0 44 0 44 0 44 0 44 0 44 0V380H0z" fill="#ecd59a"/><g fill="#d9bd7c"><circle cx="22" cy="150" r="3"/><circle cx="330" cy="220" r="3"/><circle cx="26" cy="300" r="3"/><circle cx="318" cy="340" r="3"/><circle cx="180" cy="230" r="3"/><circle cx="120" cy="330" r="3"/></g><path d="M44 74H308V362H44Z" fill="none" stroke="#1fa3a3" stroke-width="5"/><path d="M24 40V84M328 40V84" stroke="#1c2541" stroke-width="7"/><rect x="24" y="42" width="304" height="30" fill="#fff" fill-opacity=".55"/><path d="M34 44V72" stroke="#1c2541" stroke-width="1.5"/><path d="M46 44V72" stroke="#1c2541" stroke-width="1.5"/><path d="M58 44V72" stroke="#1c2541" stroke-width="1.5"/><path d="M70 44V72" stroke="#1c2541" stroke-width="1.5"/><path d="M82 44V72" stroke="#1c2541" stroke-width="1.5"/><path d="M94 44V72" stroke="#1c2541" stroke-width="1.5"/><path d="M106 44V72" stroke="#1c2541" stroke-width="1.5"/><path d="M118 44V72" stroke="#1c2541" stroke-width="1.5"/><path d="M130 44V72" stroke="#1c2541" stroke-width="1.5"/><path d="M142 44V72" stroke="#1c2541" stroke-width="1.5"/><path d="M154 44V72" stroke="#1c2541" stroke-width="1.5"/><path d="M166 44V72" stroke="#1c2541" stroke-width="1.5"/><path d="M178 44V72" stroke="#1c2541" stroke-width="1.5"/><path d="M190 44V72" stroke="#1c2541" stroke-width="1.5"/><path d="M202 44V72" stroke="#1c2541" stroke-width="1.5"/><path d="M214 44V72" stroke="#1c2541" stroke-width="1.5"/><path d="M226 44V72" stroke="#1c2541" stroke-width="1.5"/><path d="M238 44V72" stroke="#1c2541" stroke-width="1.5"/><path d="M250 44V72" stroke="#1c2541" stroke-width="1.5"/><path d="M262 44V72" stroke="#1c2541" stroke-width="1.5"/><path d="M274 44V72" stroke="#1c2541" stroke-width="1.5"/><path d="M286 44V72" stroke="#1c2541" stroke-width="1.5"/><path d="M298 44V72" stroke="#1c2541" stroke-width="1.5"/><path d="M310 44V72" stroke="#1c2541" stroke-width="1.5"/><path d="M322 44V72" stroke="#1c2541" stroke-width="1.5"/><path d="M24 42H328M24 57H328M24 72H328" stroke="#1c2541" stroke-width="2.5"/><path d="M24 42H328" stroke="#ffd23f" stroke-width="6"/></svg>' },
+  track: { h: 440, sz: 50, on: [[25, 59], [75, 59], [35, 38], [34, 87], [65, 38], [50, 13], [66, 87], [50, 59]],
+    bg: '<svg viewBox="0 0 352 440" preserveAspectRatio="none" width="100%" height="100%"><rect width="352" height="440" fill="#2f7a45"/><rect x="6" y="6" width="340" height="428" rx="150" fill="#c8553d" stroke="#fff" stroke-width="3"/><g fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"><rect x="20" y="29" width="312" height="382" rx="134"/><rect x="34" y="52" width="284" height="336" rx="118"/></g><rect x="48" y="96" width="256" height="238" rx="92" fill="#46b063" stroke="#fff" stroke-width="3"/><path d="M286 336V432" stroke="#fff" stroke-width="5"/></svg>' },
 };
 function luBoardHTML(sp) {
   const f = luFit(sp), cap = luCaptain(sp), st = luState(sp), B = LU_BOARD[sp], [c1, c2] = teamCols(sp), boost = luBoostFor(f.fit, f.n);
   let h = `<div class="luteam"><span class="lpteam">${esc(lpTeam(sp))} <i class="lpcode">${esc(lpAbbr(sp))}</i> <button class="pen" data-act="lp" data-do="rename" data-sp="${sp}" aria-label="Rename your team">${ico('pencil', 16)}</button></span></div><div class="luhd"><div><b>Lineup fit ${f.fit}/${f.n}</b><span class="${boost > 0 ? 'g' : ''}">+${(boost * 100).toFixed(1).replace('.0', '')}% ${SPORT[sp].name.toLowerCase()} income</span></div><button class="btn ${st.auto ? 'on navy' : 'blue'}" data-act="lu" data-do="auto">${st.auto ? 'Auto-fill: ON' : 'Auto-fill'}</button></div>`;
-  h += `<div class="luboard lb-${B.look}" style="--c1:${c1};--c2:${c2}"><i class="lbm"></i>`;
+  h += `<div class="luboard" style="--c1:${c1};--c2:${c2};--lh:${B.h}px;--ls:${B.sz}px"><i class="lbm">${B.bg}</i>`;
   f.slots.forEach((id, i) => { const [x, y] = B.on[i] || [50, 50], want = LU_SLOTS[sp][i], ok = id && luPos(id) === want;
     h += `<button class="lus${id ? '' : ' empty'}${ok ? ' fit' : ''}${id && id === cap ? ' cap' : ''}" style="left:${x}%;top:${y}%" data-act="lu" data-do="slot" data-i="${i}">${id ? `<span class="lua" style="background:${RARITY[ATH[id].r].col}">${athleteArt(id)}</span>` : '<span class="lua"></span>'}<b>${want}</b>${id && id === cap ? '<em>C</em>' : ''}</button>`; });
   h += `</div><div class="note tiny">${st.auto ? 'Auto-fill plays your best athletes and moves them into their own positions. It keeps up as you sign new ones.' : 'Your lineup stays as you set it. Empty spots fill from the bench. Tap Auto-fill to hand it back.'} Green = a matching position. Tap a spot to swap who plays there.</div>`;
@@ -8741,7 +8818,7 @@ function lpStart(sp, first) {
 function lpStartTap(sp) { const q = lpSp(sp); if (!lpOpen(sp) || lpActive(q)) return; lpStart(sp, false); sfx('click'); renderSheet(); updateHUD(); saveSoon(); }
 function lpRoll(sp) {
   const q = lpSp(sp), def = LP_DEF[sp], tm = lpNextOpp(q), slots = luSlots(sp); let ids = slots.filter(Boolean);
-  const fit = luFitCount(LU_SLOTS[sp], slots, luPos), r = lpRating(slots.map(id => id ? athleteSP(id) : 0), slots.length ? fit / slots.length : 0);
+  const fit = luFitCount(LU_SLOTS[sp], slots, luPos), r = lpRating(slots.map(id => id ? athleteSP(id) : 0), slots.length ? fit / slots.length : 0, sp);
   const p = lpWinP(r, LP_RIVAL_R[tm], q.plan), win = !!DEV.lpWin || Math.random() < p, g = lpScoreGame(def, win, q.plan, Math.random);
   if (sp === 'hockey') { const gs = ids.filter(id => luPos(id) === 'G'); if (gs.length > 1) { const st = gs[Math.random() < 0.8 ? 0 : 1]; ids = ids.filter(id => luPos(id) !== 'G' || id === st); } } // v2.2.1: one goalie plays a game (the starter 4 games in 5)
   const stats = lpLines(sp, g, ids, luPos, athleteSP, null, Math.random), top = lpTopPerf(sp, ids, stats, luPos, Math.random);
@@ -8872,13 +8949,13 @@ function lpHTML() {
   { const L0 = lpState(), un = lpUnread(); // v2.2.1: Mark all read (small) and one Auto-start toggle for every sport, at the top
     h += `<div class="lptools"><span class="lpteam">${esc(lpTeam(sp))} <button class="pen" data-act="lp" data-do="rename" data-sp="${sp}" aria-label="Rename your team">${ico('pencil', 16)}</button></span>${un ? `<button class="lpmini" data-act="lp" data-do="readall">Mark all read</button>` : ''}<button class="lpmini tg ${L0.auto ? 'on' : ''}" data-act="lp" data-do="autostart" aria-pressed="${!!L0.auto}">Auto-start next season: ${L0.auto ? 'ON' : 'OFF'}</button></div>`; }
   const q = lpSp(sp), T = TIERS_BY[sp][LP_TIER], [c1, c2] = teamCols(sp), now = Date.now();
-  if (!lpOpen(sp)) h += `<div class="note">The ${esc(lpLeague(sp))} opens when you build the <b>${esc(T.name)}</b>. Your ${esc(lpTeam(sp))} then play a season of ${LP_REG} games in the background, with playoffs and a championship.</div>`;
+  if (!lpOpen(sp)) h += `<div class="note">The ${esc(lpLeague(sp))} opens ${S[sp].tier >= LP_TIER && !rosterOpen() ? `with your Roster, when you build the <b>${esc(TIERS_BY.hockey[LP_TIER].name)}</b>` : `when you build the <b>${esc(T.name)}</b>`}. Your ${esc(lpTeam(sp))} then play a season of ${LP_REG} games in the background, with playoffs and a championship.</div>`;
   else {
     const st = q.st === 'po' ? (q.live ? `LIVE · ${LP_ROUND_NAME[q.po + 1]}` : `${LP_ROUND_NAME[q.po + 1]} next`) : q.st === 'reg' ? (q.live ? `LIVE · game ${q.g + 1} of ${LP_REG}` : `Game ${q.g + 1} of ${LP_REG} next`) : q.n ? 'Season over' : 'Starting soon';
     h += `<div class="lphead" style="--c1:${c1};--c2:${c2}"><small>${esc(lpLeague(sp).toUpperCase())} · SEASON ${Math.max(1, q.n)}</small><b>${q.w}-${q.l}</b><span>${st}</span>${!lpActive(q) && q.last ? `<em class="lplast ${q.last.w ? 'w' : 'l'}">${esc(lpLastTxt(q.last))}</em>` : ''}</div>`;
     if (lpActive(q)) {
       const tm = lpNextOpp(q), r = lpRival(sp, tm), rv = q.rv[tm] !== undefined && q.rv[tm] < q.n, rvd = q.rvPaid[tm] === q.n, sl = luSlots(sp), fit = luFitCount(LU_SLOTS[sp], sl, luPos);
-      const rt = lpRating(sl.map(id => id ? athleteSP(id) : 0), sl.length ? fit / sl.length : 0), d = rt - LP_RIVAL_R[tm], lean = d > 0.25 ? 'Favoured' : d < -0.25 ? 'Underdog' : 'Even match';
+      const rt = lpRating(sl.map(id => id ? athleteSP(id) : 0), sl.length ? fit / sl.length : 0, sp), d = rt - LP_RIVAL_R[tm], lean = d > 0.25 ? 'Favoured' : d < -0.25 ? 'Underdog' : 'Even match';
       h += `<div class="row lpnext" style="--r1:${r[2]};--r2:${r[3]}"><span class="lpRb">${r[1]}</span><div class="mid"><div class="nm">vs ${esc(r[0])}${rv ? ` <span class="tag rvl">RIVAL${rvd ? ' · BEATEN' : ''}</span>` : ''}</div><div class="sub">${q.live ? `<b class="live">LIVE NOW</b> on the jumbotron` : `in <b data-lpcd="${q.next}">${mmss(q.next - now)}</b>`} · ${lean}</div></div></div>`;
       h += `<div class="lpplan">${LP_PLAN_KEYS.map(k => `<button class="${q.plan === k ? 'on' : ''}" data-act="lp" data-do="plan" data-k="${k}">${LP_PLANS[k].name}</button>`).join('')}</div><div class="note tiny">Game plan${q.live ? ' (from the next game)' : ''}: <b>Attack</b> makes games wild, the underdog's best shot. <b>Defend</b> keeps them tight when you are favoured. Balanced is always fine.</div>`;
     } else if (q.n) h += `<button class="btn wide" data-act="lp" data-do="start">Start season ${q.n + 1}</button><div class="note tiny">The league waits for you. Games appear as soon as you start.</div>`;
@@ -9027,7 +9104,7 @@ function cvBack(id) {
   const box = (b, s) => `<div><b>${b}</b><span>${s}</span></div>`, line = (l, v) => `<div class="cvl"><span>${l}</span><b>${v}</b></div>`;
   let h = `<div class="cvhd"><span class="cvn">${esc(a.name)}</span><span class="cvs">#${athleteNumber(id)} · ${R.name} ${cvRole(a)}${o.s ? ' · Shiny' : ''}</span></div><div class="cvbd">`;
   h += `<div class="cvtr">${tr.map(t => traitChip(t, true)).join('')}${luCaptain(a.sport) === id ? '<span class="trt lg cap">Captain</span>' : ''}</div>`;
-  h += `<div class="cvg">${box(`+${athleteSP(id).toFixed(1).replace('.0', '')}%`, 'star power')}${box(pts, 'Collection Score')}</div>`;
+  h += `<div class="cvg">${box(`+${spPct(id).toFixed(1).replace('.0', '')}%`, 'star power')}${box(pts, 'Collection Score')}</div>`;
   h += line('Mini game', tr.map(t => ATH_TRAITS[t].mg).join('; '));
   if (tr.includes('rookie')) h += line('Veteran in', `${Math.max(0, LP_ROOKIE_GP - (q ? q.gp || 0 : 0))} league games`);
   h += line(`Season ${qs.n || 1}`, cur ? `${q.sg || 0} GP · ${q.s[0]} ${sk[0]} · ${q.s[1]} ${sk[1]}` : 'No games yet');
@@ -9194,7 +9271,8 @@ function bldParty(done) {
   if (done.length > 1) { if (sheetId) renderSheet(); modal('Grand openings!', `<p>Your crews finished while you were busy:</p>${done.map(([k, q]) => `<div class="sline"><b>${esc(tierOf(k).name)}</b>${SPORT[k].name} · +${q} gems</div>`).join('')}`, [{ label: "Let's go" }]); sfx('horn'); return; }
   if (!free) { toast(`The ${tierOf(sp).name} is open! +${g} gems`, 4200); sfx('horn'); if (sheetId) renderSheet(); return; }
   closeSheet(); focusVenue(sp, true); sfx('horn'); setTimeout(() => sfx('cheer'), 350); spawnConfetti(to ? 90 : 110);
-  const w = to ? [`${tierOf(sp).name}!`, `The ${esc(SPORT[sp].team)} just leveled up. New upgrades, more roster spots and more staff slots are ready.`] : LOT_COPY[sp].welcome;
+  const ros = sp === 'hockey' && to === LP_TIER && !(S.legacy && S.legacy.retires); // v2.3.2
+  const w = to ? [`${tierOf(sp).name}!`, `The ${esc(SPORT[sp].team)} just leveled up. New upgrades and more staff slots are ready.${ros ? ' <b>Your Roster is open!</b> Pick who plays, in every sport. Your athletes start earning now.' : ''}`] : LOT_COPY[sp].welcome;
   setTimeout(() => modal(w[0], `<p>${w[1]}</p><div class="big">${icon('gem', 30)} +${g}</div>`, [{ label: "Let's go" }]), 1100);
   if (!to) setTimeout(() => maxSay(`${SPORT_NAME(sp)[0].toUpperCase() + SPORT_NAME(sp).slice(1)}? Now we're talking. New fans, new money, same agent. Build it up, kid.`, 'Nice'), 2600);
 }
@@ -9729,6 +9807,7 @@ addEventListener('resize', () => { if (sheetId) hudFit(); });
 function openSheet(id, sp) {
   const nsp = sp || (['roster', 'staff', 'book', 'draft'].includes(id) ? (sheetId && ['roster', 'staff', 'book', 'draft', 'venue'].includes(sheetId) ? sheetSport : nearestSport()) : sheetSport);
   if (id === 'venue' && !owns(nsp)) { bldTap(nsp); return; } // v2.3.1: nothing to upgrade before the first venue is built
+  if (id === 'roster' && !rosterOpen()) { toast(`The Roster opens with your ${TIERS_BY.hockey[LP_TIER].name}`); return; } // v2.3.2
   if (sheetId === id && id !== 'venue' && !sp) { closeSheet(); return; }
   sheetId = id; sheetSport = nsp; resetScroll = true; body.classList.add('sheet-open'); freezeMap();
   $('#sheet').classList.toggle('tall', ['pass', 'notes', 'settings', 'missions', 'stats', 'help'].includes(id));
@@ -9833,7 +9912,7 @@ function venueHTML(sp) {
     h += `<div class="xform"><h3>${ico('star', 20)} Next: ${nx.name}</h3>
       <div class="req ${okA ? 'ok' : ''}"><i>${okA ? '✓' : '✗'}</i>Max all 6 upgrades (${tierLinesMaxed(sp, t)}/6)</div>
       <div class="req ${okL ? 'ok' : ''}"><i>${okL ? '✓' : '✗'}</i>Owner level ${tierReq(sp, t + 1)} (you're ${L})${okL ? '' : '. Upgrade your older arenas to earn XP'}</div>
-      <div class="req"><i style="background:var(--kick);color:var(--navy)">+</i>${SPORT[sp].gems[t + 1]} gems · ${nx.roster} roster spots · ${nx.vendors} vendor slots</div>
+      <div class="req"><i style="background:var(--kick);color:var(--navy)">+</i>${SPORT[sp].gems[t + 1]} gems · ${nx.vendors} vendor slots</div>
       <div class="req"><i style="background:var(--navy2)">${icon('clock', 14)}</i>Takes ${bldTime(bldSecs(sp, t + 1))} to build. It stays open and earning</div>
       <button class="btn wide" data-act="transform" data-sp="${sp}" data-cost="${c}" ${okA && okL ? '' : 'data-locked="1"'}>${ico('cash', 20)} Build for ${money(c)}</button></div>`;
   } else if (t === 4 && lgHallOpen()) h += `<div class="xform"><h3>${ico('star', 20)} Next: ${TIERS_BY[sp][5].name}</h3><div class="req"><i>✗</i>Unlock Tier 6 in the ${SPORT[sp].team === 'Pixel Plex' ? 'Hockey' : SPORT[sp].team} branch of the Hall of Fame tree</div><button class="btn wide navy" data-act="hof">${ico('star', 20)} Open the Hall of Fame</button></div>`;
@@ -9848,20 +9927,20 @@ function athleteCard(id, extra = '', locked = false) {
   const a = ATH[id], R = RARITY[a.r], o = S.athletes[id];
   if (locked) return `<div class="card locked${a.r === 4 ? ' goatL' : ''}"><span class="pos">${a.pos}</span><div class="art">${athleteArt(id, true)}</div><div class="cn">???</div><div class="cs">${R.name}</div></div>`;
   const sh = o && o.s, alb = S.col && S.col.albums && S.col.albums[a.sport]; // v2.1: shiny and finished-album frames
-  return `<div class="card r${a.r}${sh ? ' shiny' : ''}${alb ? ' alb' : ''}" data-act="card" data-id="${id}" style="--rc:${R.col}"><span class="pos">${a.pos}</span>${a.r === 4 ? '<span class="lv one">1/1</span>' : sh ? '<span class="lv shy">✦</span>' : ''}<div class="art">${athleteArt(id)}</div><div class="cn">${esc(a.name)}</div><div class="cs"><b style="color:${a.r === 4 ? '#ff4fb0' : R.col}">${R.name}</b> · +${spTxt(R.sp * (sh ? SHINY_X : 1))}%</div>${extra}</div>`;
+  return `<div class="card r${a.r}${sh ? ' shiny' : ''}${alb ? ' alb' : ''}" data-act="card" data-id="${id}" style="--rc:${R.col}"><span class="pos">${a.pos}</span>${a.r === 4 ? '<span class="lv one">1/1</span>' : sh ? '<span class="lv shy">✦</span>' : ''}<div class="art">${athleteArt(id)}</div><div class="cn">${esc(a.name)}</div><div class="cs"><b style="color:${a.r === 4 ? '#ff4fb0' : R.col}">${R.name}</b> · +${spTxt(R.sp * LU_PW[a.sport] * (sh ? SHINY_X : 1))}%</div>${extra}</div>`;
 }
 function rosterHTML() {
   const sp = sheetSport; let h = segHTML();
   if (!owns(sp)) return h + lockedNote(sp, `${SPORT[sp].team} rosters`);
-  const ids = rosterSorted(sp), slots = tierOf(sp).roster, play = new Set(playingIds(sp)), cv = C.v[sp];
+  const ids = rosterSorted(sp), slots = LU_SLOTS[sp].length, play = new Set(playingIds(sp)), cv = C.v[sp];
   if (!ids.length) return h + `<div class="note">No ${SPORT[sp].name.toLowerCase()} athletes yet. Open a ${SPORT[sp].name.toLowerCase()} draft pack to sign your first player. Athletes add star power to ticket sales.</div><button class="btn wide blue" data-act="tab" data-tab="draft">${ico('pack', 20)} Go to Draft</button>`;
   h += `<div class="vhead"><div class="stat"><b>${play.size}/${slots}</b><span>playing</span></div><div class="stat"><b>+${Math.round(cv.sp)}%</b><span>athletes</span></div><div class="stat"><b>+${Math.round(cv.star)}%</b><span>with boosts</span></div></div>${luBoardHTML(sp)}`;
   { const fl = floorActive(sp), dp = (COLC && COLC.sp[sp] || {}).depth || 0; // v2.1
-    if (fl) h += `<div class="crline">Veteran floor · <b class="g">+${Math.round(fl)}% star power</b></div><div class="note tiny">Your lineup counts at least what it did with the old card levels. New cards, shiny polish and GOATs take over once they beat it.</div>`;
+    if (fl) h += `<div class="crline">Veteran floor · <b class="g">+${Math.round(fl)}% star power</b></div><div class="note tiny">Your lineup counts at least what it did before the update. New cards, shiny polish and GOATs take over once they beat it.</div>`;
     if (dp > 0) h += `<div class="crline">Depth bonus · <b class="g">+${dp.toFixed(1).replace('.0', '')}% income</b></div><div class="note tiny">Every card on the bench adds a little, up to ${DEPTH_CAP}%.</div>`; }
   for (const id of ids) {
     const a = ATH[id], o = S.athletes[id], R = RARITY[a.r];
-    h += `<div class="row" data-act="card" data-id="${id}"><div class="tile ath${o.s ? ' shiny' : ''}${a.r === 4 ? ' goat' : ''}" style="background:${R.col}">${athleteArt(id)}</div><div class="mid"><div class="nm">${esc(a.name)} ${play.has(id) ? '<span class="tag play">PLAYING</span>' : '<span class="tag bench">BENCH</span>'}${o.s ? ' <span class="tag shy">SHINY</span>' : ''}</div><div class="sub">${R.name} · ${a.pos} · <b>+${athleteSP(id).toFixed(1)}%</b>${play.has(id) ? '' : ` · bench +${DEPTH_PCT[a.r]}% income`}</div><div class="trs">${athTraits(id).map(t => traitChip(t)).join('')}</div></div></div>`;
+    h += `<div class="row" data-act="card" data-id="${id}"><div class="tile ath${o.s ? ' shiny' : ''}${a.r === 4 ? ' goat' : ''}" style="background:${R.col}">${athleteArt(id)}</div><div class="mid"><div class="nm">${esc(a.name)} ${play.has(id) ? '<span class="tag play">PLAYING</span>' : '<span class="tag bench">BENCH</span>'}${o.s ? ' <span class="tag shy">SHINY</span>' : ''}</div><div class="sub">${R.name} · ${a.pos} · <b>+${spPct(id).toFixed(1)}%</b>${play.has(id) ? '' : ` · bench +${DEPTH_PCT[a.r]}% income`}</div><div class="trs">${athTraits(id).map(t => traitChip(t)).join('')}</div></div></div>`;
   }
   return h;
 }
@@ -9902,6 +9981,7 @@ function staffHTML() {
 }
 function draftHTML() {
   let h = segHTML() + hofPackRow();
+  if (!rosterOpen()) h += `<div class="note">Your athletes start playing when the Roster opens with your <b>${esc(TIERS_BY.hockey[LP_TIER].name)}</b>. Every card you sign now is ready for that day.</div>`; // v2.3.2
   { const sp = sheetSport;
     h += `<div class="sec">${SPORT[sp].name} packs <span>${albumHave(sp)}/${albumIds(sp).length} collected</span></div>`;
     if (!owns(sp)) h += lockedNote(sp, `${SPORT[sp].team} packs`);
@@ -10023,7 +10103,7 @@ function helpHTML() {
   return t('Money', 'Your venues earn money every second, even when the game is closed. Upgrade a venue or build the next one to earn faster.')
     + t('Gems and packs', 'Gems buy packs in the Draft tab. You earn gems from objectives, the Season Pass and building new venues.')
     + t('Athletes', 'Athletes boost the income of their sport. Your best play; the rest sit on the bench and add a small Depth bonus. A duplicate card turns into Spirit, which polishes cards shiny (+20% star power) and, after your first retire, buys the Hall of Fame pack: a new GOAT from any sport.')
-    + t('Lineup', 'The Roster tab is your Lineup board: a spot for each position. Athletes standing in their own position add up to +5% income to that sport. Auto-fill does it for you until you change a spot. Every athlete has a trait that gives a small perk when you pick them for a mini game.')
+    + t('Lineup', 'The Roster tab is your Lineup board: a spot for each position, all open from the start. It opens with your third hockey stadium, and athletes start earning then. Athletes standing in their own position add up to +5% income to that sport. Auto-fill does it for you until you change a spot. Every athlete has a trait that gives a small perk when you pick them for a mini game.')
     + t('League Play', `From a sport's third venue your team plays a season of ${LP_REG} games in the background, one every few minutes. ${LP_QUAL} wins make the playoffs. Win the Final for a banner (+1% income in that sport, up to +5%), ${LP_TITLE_GEMS} gems and a Pro pack. Regular games pay nothing. Results land on the LEAGUE button.`)
     + t('Staff', 'Each sport has vendors, coaches and a manager. Staff earn levels and you pick their perks.')
     + t('Mini games', 'Play a sport\'s mini game for bonus money. You can bank up to 3 plays and one comes back every 20 minutes. Better scores pay more.')
@@ -10149,10 +10229,10 @@ const TUT = [
 ];
 const tut0 = () => !bldOf('hockey') ? 0 : bldWait('hockey') ? (S.tutB ? 1 : 0) : 2; // which part of step 0 we are on
 const tutStep = () => S.tut === 0 ? TUT0[tut0()] : TUT[S.tut];
-const TUT_DONE = 99, TUT_LOCKS = { draft: 99, roster: 99, staff: 99, mis: 99 };
+const TUT_DONE = 99, TUT_LOCKS = { draft: 99, roster: 100, staff: 99, mis: 99 };
 let coachStep = -1, tutScrolled = -1, maxQ = [], maxShowing = false, maxTip = false;
 function tutLocks() {
-  const t = S.tut >= TUT_DONE ? TUT_DONE : S.tut;
+  const t = S.tut >= TUT_DONE ? (rosterOpen() ? 100 : TUT_DONE) : S.tut; // v2.3.2: 100 = the Roster is open too
   for (const k in TUT_LOCKS) { const was = body.classList.contains('lk-' + k); body.classList.toggle('lk-' + k, t < TUT_LOCKS[k]); if (was && t >= TUT_LOCKS[k]) { const el = k === 'mis' ? $('#misBtn') : $(`[data-tab="${k === 'draft' ? 'draft' : k}"]`); if (el && el.animate) el.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.35)' }, { transform: 'scale(1)' }], { duration: 600, easing: 'cubic-bezier(.2,1.6,.4,1)' }); } }
   body.classList.toggle('lk-book', t < 99); body.classList.toggle('lk-pass', t < 99);
 }
